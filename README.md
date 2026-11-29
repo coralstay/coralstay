@@ -13,18 +13,19 @@ Autonomous Software Factory · Systems & eBPF Observability · Reference-Driven 
 
 ---
 
-## 4-Domain Engineering Architecture
+## Domain Engineering Architecture
 
-전체 워크스페이스(`~/githubs`)와 GitHub 저장소(`github.com/coralstay`)는 역할에 따라 4개의 도메인과 오픈소스 디렉터리(`opensource/`)로 구성됩니다.
+전체 워크스페이스(`~/githubs`)와 GitHub 저장소(`github.com/coralstay`)는 역할에 따라 5개의 도메인 영역과 오픈소스 디렉터리(`opensource/`)로 구성됩니다.
 
 ```text
 ~/githubs/
-├── bin/                         # 통합 실행 명령어 (53종)
+├── bin/                         # 통합 실행 명령어 (55종)
 ├── coralstay-software-factory/  # [1] 에이전트 소프트웨어 팩토리
 ├── dev-tools/                   # [2] 개발 인프라·관측·생산성 도구
 ├── freeride/                    # [3] 234권 원서 해부·실습(Kata) 연합체
 ├── toy-project/                 # [4] 풀스택·클라우드 통합 레퍼런스
-└── opensource/                  # [5] 48종 오픈소스 버전 관리 (.bundle)
+├── troubleshooting/             # [5] 실전 장애 근본 원인 추적·재현 아카이브
+└── opensource/                  # [6] 48종 오픈소스 버전 관리 (.bundle)
 ```
 
 ---
@@ -43,14 +44,15 @@ Autonomous Software Factory · Systems & eBPF Observability · Reference-Driven 
 ---
 
 ### 2. `dev-tools` — Developer Tooling & Kernel Observability
-> macOS 개발 환경 부트스트랩, 2계층 `.tool-versions` 기반 언어·오픈소스(`@oss`) 버전 관리, L2~L7 커널 패킷/코드 추적, 에디터·문서 자동화를 담당하는 도구군입니다.
+> macOS 개발 환경 부트스트랩, 2계층 `.tool-versions` 기반 언어·오픈소스(`@oss`) 버전 관리, L2~L7 커널 패킷/코드 추적, 소스 헤더 린트, 에디터·문서 자동화를 담당하는 도구군입니다.
 
 | 저장소 | 공개 | 핵심 역할 | CLI 명령어 |
 | :--- | :---: | :--- | :--- |
 | [dev-toolchain](https://github.com/coralstay/dev-toolchain) | `Public` | macOS 언어 런타임(`asdf` 8종) & 오픈소스(`@oss` 48종) 통합 버전 매니저 | `dev-toolchain --help`<br>`dev-toolchain-uninstall --help` |
-| [ebpf-wire-to-code-tracer](https://github.com/coralstay/ebpf-wire-to-code-tracer) | `Private` | eBPF(`libbpf` · `bpftool` · `bcc`) 기반 L2~L7 Pre-Compute 전 계층 가시성 트레이서 | — |
-| [omnivim](https://github.com/coralstay/omnivim) | `Private` | Neovim · Vim · IdeaVim · VS Code 키바인딩 단일화 및 144개 인터랙티브 실습 드릴 | `omnivim --help` · `practice --help`<br>`check --help` · `reset --help` |
+| [ebpf-wire-to-code-tracer](https://github.com/coralstay/ebpf-wire-to-code-tracer) | `Private` | eBPF(`libbpf` · `bpftool` · `bcc`) 기반 L2~L7 Pre-Compute 전 계층 가시성 트레이서 | `krayctl --help` |
+| [omnivim](https://github.com/coralstay/omnivim) | `Private` | Neovim · Vim · IdeaVim · VS Code 키바인딩 단일화 및 144개 인터랙티브 실습 드릴 | `omnivim --help` · `omnivim-ai --help`<br>`practice --help` · `check --help` · `reset --help` |
 | [central-docs-collector](https://github.com/coralstay/central-docs-collector) | `Private` | 워크스페이스 내 설계·보안·운영 문서 및 AI 에이전트 지침/프롬프트 중앙 수집기 | `central-docs --help` |
+| [source-header](https://github.com/coralstay/source-header) | `Public` | 소스 파일 최상단 YAML 프론트매터 린트·초기화·갱신 및 pre-commit 훅 CLI | `source-header --help` |
 
 ---
 
@@ -60,13 +62,16 @@ Autonomous Software Factory · Systems & eBPF Observability · Reference-Driven 
 
 | 저장소 | 공개 | 핵심 도메인 및 수련 내용 | CLI / 실행기 |
 | :--- | :---: | :--- | :--- |
-| [freeride](https://github.com/coralstay/freeride) | `Private` | 8개 수련 트랙 마스터 연합 워크스페이스 및 `layout.yaml` 토폴로지 | — |
-| [doctree](https://github.com/coralstay/doctree) | `Private` | Google Drive PDF 대장 · 3-Way SHA-256 동기화 · Apple Vision + Graphviz DOT 파서 | `doctree --help` |
+| [freeride](https://github.com/coralstay/freeride) | `Private` | 15개 컴포넌트(`layout.yaml` 토폴로지: 독립 레포 8 + 스캐폴딩 7) 마스터 연합 워크스페이스 | — |
+| [doctree](https://github.com/coralstay/doctree) | `Private` | Google Drive PDF 대장 · 3-Way SHA-256 동기화 · 보안 감사 · Apple Vision OCR/VLM/IR · 스캐폴딩 | `doctree --help` |
 | [handcrafted-cpp](https://github.com/coralstay/handcrafted-cpp) | `Private` | C/C++17, STL, 알고리즘(TAOCP·종만북), Linux 시스템 프로그래밍(TLPI·eBPF) 실습장 | `./scripts/run.sh`<br>`./scripts/test.sh` |
+| [handcrafted-python](https://github.com/coralstay/handcrafted-python) | `Private` | Python 코어 및 AI · ML · LLM · 데이터 과학 15권 통합 수련 실습장 | `./scripts/run.sh`<br>`./scripts/test.sh` |
 | [handcrafted-java](https://github.com/coralstay/handcrafted-java) | `Private` | Java 25 LTS 언어 명세(JLS), JVM 내부 구조 및 Spring 7 실습장 | `./gradlew test` |
 | [databases](https://github.com/coralstay/databases) | `Private` | 데이터베이스 18권 기반 SQL · 스토리지 엔진 · 실행계획 튜닝 실습장 | `./scripts/test.sh` |
-| [devOps-LifeCycle](https://github.com/coralstay/devOps-LifeCycle) | `Private` | 30개 AWS 클라우드 아키텍처 시나리오 및 Terraform · DevSecOps 검증 파이프라인 | `./scripts/test.sh` |
+| [devOps-LifeCycle](https://github.com/coralstay/devOps-LifeCycle) | `Private` | 30개 AWS 클라우드 아키텍처 시나리오 및 Terraform · TLA+ · OPA · DevSecOps 검증 파이프라인 | `./scripts/test.sh` |
 | [coding-style-refactoring-principles](https://github.com/coralstay/coding-style-refactoring-principles) | `Private` | 소프트웨어 공학 9대 명저 기반 클린 코드 · 리팩터링 · 단위 테스트 다국어 실습장 | `./scripts/test.sh` |
+
+> 추가 스캐폴딩 트랙(7개, `layout.yaml` `handcrafted` 프로필): `handcrafted-ts`, `math`, `real-estate`, `architecture`, `business`, `learning`, `research` (+ `dev-toolchain -> ../dev-tools/dev-toolchain` 심볼릭 링크)
 
 ---
 
@@ -74,13 +79,21 @@ Autonomous Software Factory · Systems & eBPF Observability · Reference-Driven 
 
 | 저장소 | 공개 | 기술 스택 및 아키텍처 |
 | :--- | :---: | :--- |
-| [react-next-spring-postgresql-terraform-aws](https://github.com/coralstay/react-next-spring-postgresql-terraform-aws) | `Private` | Next.js (React) · Spring Boot (Java 25) · PostgreSQL · Terraform · AWS · k3d 기반 풀스택 및 클라우드 IaC 통합 레퍼런스 |
+| [react-next-spring-postgresql-terraform-aws](https://github.com/coralstay/react-next-spring-postgresql-terraform-aws) | `Private` | Next.js (React) · Spring Boot (Java 25) · PostgreSQL · Terraform · AWS · k3d/Rocky VM · SonarQube · Infracost 기반 풀스택 및 클라우드 IaC 통합 레퍼런스 |
+
+---
+
+### 5. `troubleshooting` — Root-Cause Incident Archive
+
+| 저장소 | 공개 | 핵심 내용 |
+| :--- | :---: | :--- |
+| [troubleshooting](https://github.com/coralstay/troubleshooting) | `Public` | 실전 장애의 근본 원인 추적 리포트와 독립 재현·검증 코드 아카이브 (`troubleshooting-1`: Secretive SSH agent `SOCK_STREAM` short read 결함 및 C 프레임 재조립 릴레이 검증) |
 
 ---
 
 ## 2-Tier `.tool-versions` & Git Bundle 오픈소스 구조
 
-외부 오픈소스(48종)는 포크(Fork) 없이 원본(Upstream) 클론과 버전별 Git Bundle(`bundles/<tag>.bundle`), 버전별 워크트리(`<tag>/`) 구조로 관리합니다.
+외부 오픈소스(48종: `in-use/` 46종 + `to-study/` 2종)는 포크(Fork) 없이 원본(Upstream) 클론과 버전별 Git Bundle(`bundles/<tag>.bundle`), 버전별 워크트리(`<tag>/`) 구조로 관리합니다.
 
 ```text
 opensource/in-use/<오픈소스명>/
