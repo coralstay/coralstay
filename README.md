@@ -114,67 +114,113 @@ flowchart TD
 
 ## 1. 28개 저장소 아키텍처 카탈로그
 
-> 가로로 좁은 다열 표 대신, **빠른 CLI 색인(접기)** 과 **전체 폭 상세 카드**로 구성해 모든 문장을 줄바꿈 압박 없이 읽을 수 있게 정리했습니다.
+> **위계 · 종속 트리(한눈에 보기)**, **접이식 CLI · 종속 색인표**, **전체 폭 상세 카드** 3단계로 구성해 소속 위계(`상위 ➔ 하위`)와 의존 방향(`← / ➔`)을 줄바꿈 압박 없이 따라갈 수 있게 정리했습니다.
+
+### 28개 저장소 위계 · 종속 트리
+
+> 기호 구분: `├── / └──` 직접 소속(상위 루트 → 하위 저장소) · `└─▶` 1:1 발행(수집기 → 공개 원장) · `← / ➔` 의존(입력·참조) · 제어 · 검증 · 환류
+
+```text
+[L0. 기반 플랫폼 — 전 저장소 공통 토대]
+  01 dev-toolchain — 런타임·저장소 배치·링크 SSOT (➔ 02 · 전 저장소 드리프트 검증)
+  02 bin — 57종 통합 CLI 허브 (← 01 매니페스트 · 자체 CLI 저장소 18종 링크 집약)
+  03 upkeep — 3신원 하드웨어 서명·운영 가드 (➔ 전 저장소 서명 · 19 승인 키 제공)
+  04 coralstay — GitHub 프로필 대문 (← 01~28 카탈로그 · 28 분석 반영)
+
+[L1. 지식 인제스천 · 실행 검증 — 텍스트 ➔ 검증 코드]
+  05 freeride — 상위 루트 · layout.yaml 규약 (← 01 심링크)
+  ├── 06 doctree — 하위 컨트롤러 CLI (➔ 07~12 + 확장 9트랙 스캐폴딩·추출 제어)
+  ├── 07 handcrafted-python — 하위 실습 트랙 (← 05·06)
+  ├── 08 handcrafted-cpp — 하위 실습 트랙 (← 05·06)
+  ├── 09 handcrafted-java — 하위 실습 트랙 (← 05·06)
+  ├── 10 databases — 하위 실습 트랙 (← 05·06)
+  ├── 11 devOps-LifeCycle — 하위 실습 트랙 (← 05·06)
+  └── 12 coding-style-refactoring-principles — 하위 실습 트랙 (← 05·06 ➔ 19·리뷰 규칙 환류)
+  13 omnivim — 독립 에디터·채점 도구 (➔ 07~12 및 전 저장소 편집)
+
+[L2. 공학 기준 · 요구공학 · Agent OS — 설계 · 격리 실행 · 게이트]
+  15 engineering-standards — 3대 공학 표준 참고 원장 (➔ 14·17·테스트 게이트 참고)
+  14 requirements-engineering — 상류 SRS·RTM 린터 (← 15 참고 ➔ 17~19 입력 검증)
+  16 engineering-baselines — CLI 계약 감사기 (➔ 02 등록 자체 CLI 18종 감사)
+  17 coralstay-software-factory — Agent OS 상위 SDD 설계 (← 14·15 · components/ 3종 명세)
+  ├── 18 agent-orchestrator — 하위 컴포넌트 · 실행 (← 17 · 05~12 코드 선별 예정 · 19·20 연동)
+  ├── 19 claude-code-agile-hooks — 하위 컴포넌트 · 규율 (← 17 · 03 서명 검증 · 절차 강제)
+  └── 20 coding-agent-git-commit-tool — 하위 컴포넌트 · 커밋 (← 17 · 태스크·에이전트 출처 트레일러)
+  21 source-header — 독립 정책 린터 (➔ 전 저장소 소스·테스트 4절 헤더 검사)
+
+[L3. 타겟 워크로드 · 커널 관측 · 장애 · 공개 원장 — 실행 ➔ 실측 ➔ 환류]
+  22 react-next-spring-postgresql-terraform-aws — 풀스택 검증 타겟 (← L2 적용 대상)
+  23 media-orchestrator — 폴리글랏 gRPC 타겟 (← L2 적용 대상)
+  24 ebpf-wire-to-code-tracer — 커널 나노초 계측 (← 22·23 실측 ➔ L2 태스크 환류)
+  25 troubleshooting — 장애 재현 · RCA (← 03 등 실전 장애 ➔ L0·L2 설계 환류)
+  26 central-docs-collector — 수집·정화 CLI (← 01~25 문서·프롬프트·Git ➔ 27 발행)
+  └─▶ 27 central-docs — 공개 발행 원장 (← 26 발행)
+  28 github-gardenning — 인과 분석 · 토폴로지 맵 (← 27·전 저장소 참조 ➔ 04·백로그 환류)
+```
 
 <details>
-<summary><strong>빠른 CLI · 저장소 색인표 (28개 저장소 한눈에 보기 — 클릭해 펼치기)</strong></summary>
+<summary><strong>빠른 CLI · 위계 · 종속 색인표 (28개 저장소 한눈에 보기 — 클릭해 펼치기)</strong></summary>
 
-| # · 저장소 | 영역 | CLI 도구 (`bin/` · 로컬 스크립트) |
-| :--- | :--- | :--- |
-| **01** [dev-toolchain](https://github.com/coralstay/dev-toolchain) | 기반 플랫폼 | `dev-toolchain`, `dev-toolchain-uninstall` |
-| **02** [bin](https://github.com/coralstay/bin) | 기반 플랫폼 | `~/githubs/bin/*` *(57종 통합 허브)* |
-| **03** [upkeep](https://github.com/coralstay/upkeep) | 기반 플랫폼 | `scripts/{reinit-preview,reinit,archive-transfer,install-antigravity-rules}.sh`, `scripts/identity/apply-identity.sh` |
-| **04** [coralstay](https://github.com/coralstay/coralstay) | 기반 플랫폼 | — *(정적 프로필 엔트리포인트)* |
-| **05** [freeride](https://github.com/coralstay/freeride) | 지식 인제스천 | — *(`layout.yaml` · `doctree` CLI 제어)* |
-| **06** [doctree](https://github.com/coralstay/doctree) | 지식 인제스천 | `doctree` *(19종 서브커맨드)* |
-| **07** [handcrafted-python](https://github.com/coralstay/handcrafted-python) | 지식 인제스천 | `./hc`, `./{run,test,reset,locate,snippets,help}.py` |
-| **08** [handcrafted-cpp](https://github.com/coralstay/handcrafted-cpp) | 지식 인제스천 | `./scripts/{run,test,reset,locate,snippets,help}.sh` |
-| **09** [handcrafted-java](https://github.com/coralstay/handcrafted-java) | 지식 인제스천 | `./scripts/{run,test,reset,locate,snippets,help}.sh`, `./gradlew` |
-| **10** [databases](https://github.com/coralstay/databases) | 지식 인제스천 | `./scripts/{run,test,reset,locate,snippets,help}.sh` |
-| **11** [devOps-LifeCycle](https://github.com/coralstay/devOps-LifeCycle) | 지식 인제스천 | `./scripts/{run,test,reset,locate,snippets,help}.sh` |
-| **12** [coding-style-refactoring-principles](https://github.com/coralstay/coding-style-refactoring-principles) | 지식 인제스천 | `./scripts/{run,test,reset,locate,snippets,help}.sh` |
-| **13** [omnivim](https://github.com/coralstay/omnivim) | 지식 인제스천 | `omnivim`, `omnivim-ai`, `practice`, `check`, `reset` |
-| **14** [requirements-engineering](https://github.com/coralstay/requirements-engineering) | 요구공학 · 기준 · Agent OS | `req-lint` *(`check`, `stats`, `--require-trace`, `--strict`)* |
-| **15** [engineering-standards](https://github.com/coralstay/engineering-standards) | 요구공학 · 기준 · Agent OS | — *(SWEBOK V4.0a · PMBOK 8th · Testing 3대 표준 원서 원장)* |
-| **16** [engineering-baselines](https://github.com/coralstay/engineering-baselines) | 요구공학 · 기준 · Agent OS | `cli-audit` *(`--strict`, `--json`, `--timeout`)* |
-| **17** [coralstay-software-factory](https://github.com/coralstay/coralstay-software-factory) | 요구공학 · 기준 · Agent OS | `build-diagrams`, `backlog` *(`@oss` 번들 CLI)* |
-| **18** [agent-orchestrator](https://github.com/coralstay/agent-orchestrator) | 요구공학 · 기준 · Agent OS | `agent-orchestrator` |
-| **19** [claude-code-agile-hooks](https://github.com/coralstay/claude-code-agile-hooks) | 요구공학 · 기준 · Agent OS | `agile-hooks-install`, `work-order` *(+ `hooks/*.py` 39종)* |
-| **20** [coding-agent-git-commit-tool](https://github.com/coralstay/coding-agent-git-commit-tool) | 요구공학 · 기준 · Agent OS | `git-commit-tool` *(+ `githooks/prepare-commit-msg`)* |
-| **21** [source-header](https://github.com/coralstay/source-header) | 요구공학 · 기준 · Agent OS | `source-header` |
-| **22** [react-next-spring-postgresql-terraform-aws](https://github.com/coralstay/react-next-spring-postgresql-terraform-aws) | 워크로드 · 관측 · 원장 | `./scripts/{dev-stack,vm,k8s,deploy-backend,deploy-frontend,cost,cost-guard,test,e2e}.sh` |
-| **23** [media-orchestrator](https://github.com/coralstay/media-orchestrator) | 워크로드 · 관측 · 원장 | — *(초기 스켈레톤 · `docker-compose` 구성 예정)* |
-| **24** [ebpf-wire-to-code-tracer](https://github.com/coralstay/ebpf-wire-to-code-tracer) | 워크로드 · 관측 · 원장 | `krayctl`, `tracer_daemon`, `tracer_agent.py` |
-| **25** [troubleshooting](https://github.com/coralstay/troubleshooting) | 워크로드 · 관측 · 원장 | `troubleshooting-1/secretive_repro.py`, `framing_demo` *(C 릴레이)* |
-| **26** [central-docs-collector](https://github.com/coralstay/central-docs-collector) | 워크로드 · 관측 · 원장 | `central-docs` *(`--git-snapshot`, `--test`, `-f`)* |
-| **27** [central-docs](https://github.com/coralstay/central-docs) | 워크로드 · 관측 · 원장 | — *(`central-docs` CLI가 발행·검증)* |
-| **28** [github-gardenning](https://github.com/coralstay/github-gardenning) | 워크로드 · 관측 · 원장 | — *(정적 분석 및 `trace_dashboard.html` 뷰어)* |
+| # · 저장소 | 계층 | 상위 · 종속 | CLI 도구 (`bin/` · 로컬 스크립트) |
+| :--- | :--- | :--- | :--- |
+| **01** [dev-toolchain](https://github.com/coralstay/dev-toolchain) | `L0` 기반 | 독립 SSOT ➔ `02`·전 저장소 검증 | `dev-toolchain`, `dev-toolchain-uninstall` |
+| **02** [bin](https://github.com/coralstay/bin) | `L0` 기반 | ← `01` 매니페스트 · 자체 CLI 18종 집약 | `~/githubs/bin/*` *(57종 통합 허브)* |
+| **03** [upkeep](https://github.com/coralstay/upkeep) | `L0` 기반 | 독립 거버넌스 ➔ 전 저장소 서명 · `19` 키 검증 | `scripts/{reinit-preview,reinit,archive-transfer,install-antigravity-rules}.sh`, `scripts/identity/apply-identity.sh` |
+| **04** [coralstay](https://github.com/coralstay/coralstay) | `L0` 기반 | ← `01~28` 명세 · `28` 분석 반영 | — *(정적 프로필 엔트리포인트)* |
+| **05** [freeride](https://github.com/coralstay/freeride) | `L1` 지식 | **상위 루트** (`← 01`) ➔ `06~12` + 9트랙 규약 | — *(`layout.yaml` · `doctree` CLI 제어)* |
+| ↳ **06** [doctree](https://github.com/coralstay/doctree) | `L1` 지식 | `05` 하위 컨트롤러 ➔ `07~12` + 9트랙 제어 | `doctree` *(19종 서브커맨드)* |
+| ↳ **07** [handcrafted-python](https://github.com/coralstay/handcrafted-python) | `L1` 지식 | `05` 하위 트랙 (`← 06`) ➔ `18` 코드 풀(예정) | `./hc`, `./{run,test,reset,locate,snippets,help}.py` |
+| ↳ **08** [handcrafted-cpp](https://github.com/coralstay/handcrafted-cpp) | `L1` 지식 | `05` 하위 트랙 (`← 06`) ➔ `18` 코드 풀(예정) | `./scripts/{run,test,reset,locate,snippets,help}.sh` |
+| ↳ **09** [handcrafted-java](https://github.com/coralstay/handcrafted-java) | `L1` 지식 | `05` 하위 트랙 (`← 06`) ➔ `18` 코드 풀(예정) | `./scripts/{run,test,reset,locate,snippets,help}.sh`, `./gradlew` |
+| ↳ **10** [databases](https://github.com/coralstay/databases) | `L1` 지식 | `05` 하위 트랙 (`← 06`) ➔ `18`·`22` 공급 | `./scripts/{run,test,reset,locate,snippets,help}.sh` |
+| ↳ **11** [devOps-LifeCycle](https://github.com/coralstay/devOps-LifeCycle) | `L1` 지식 | `05` 하위 트랙 (`← 06`) ➔ `22`·인프라 검증 | `./scripts/{run,test,reset,locate,snippets,help}.sh` |
+| ↳ **12** [coding-style-refactoring-principles](https://github.com/coralstay/coding-style-refactoring-principles) | `L1` 지식 | `05` 하위 트랙 (`← 06`) ➔ `19`·리뷰 규칙 | `./scripts/{run,test,reset,locate,snippets,help}.sh` |
+| **13** [omnivim](https://github.com/coralstay/omnivim) | `L1` 지식 | 독립 도구 ➔ `07~12` 및 전 저장소 편집 | `omnivim`, `omnivim-ai`, `practice`, `check`, `reset` |
+| **14** [requirements-engineering](https://github.com/coralstay/requirements-engineering) | `L2` 기준·OS | ← `15` 참고 ➔ `17~19`·전 저장소 명세 검증 | `req-lint` *(`check`, `stats`, `--require-trace`, `--strict`)* |
+| **15** [engineering-standards](https://github.com/coralstay/engineering-standards) | `L2` 기준·OS | 최상위 참고 원장 ➔ `14`·`17`·테스트 기준 | — *(SWEBOK V4.0a · PMBOK 8th · Testing 3대 표준 원서 원장)* |
+| **16** [engineering-baselines](https://github.com/coralstay/engineering-baselines) | `L2` 기준·OS | 독립 감사기 ➔ `02` 등록 자체 CLI 18종 감사 | `cli-audit` *(`--strict`, `--json`, `--timeout`)* |
+| **17** [coralstay-software-factory](https://github.com/coralstay/coralstay-software-factory) | `L2` 기준·OS | **Agent OS 상위 설계** (`← 14·15`) ➔ `18~20` | `build-diagrams`, `backlog` *(`@oss` 번들 CLI)* |
+| ↳ **18** [agent-orchestrator](https://github.com/coralstay/agent-orchestrator) | `L2` 기준·OS | `17` 하위 실행 (`← 05~12` 예정 · `19·20`) ➔ `22·23` | `agent-orchestrator` |
+| ↳ **19** [claude-code-agile-hooks](https://github.com/coralstay/claude-code-agile-hooks) | `L2` 기준·OS | `17` 하위 규율 (`← 03` 키 · `12` 규칙) ➔ 전 저장소 | `agile-hooks-install`, `work-order` *(+ `hooks/*.py` 39종)* |
+| ↳ **20** [coding-agent-git-commit-tool](https://github.com/coralstay/coding-agent-git-commit-tool) | `L2` 기준·OS | `17` 하위 커밋 (`← 18·19`) ➔ 전 저장소 트레일러 | `git-commit-tool` *(+ `githooks/prepare-commit-msg`)* |
+| **21** [source-header](https://github.com/coralstay/source-header) | `L2` 기준·OS | 독립 린터 ➔ 전 저장소 소스·테스트 헤더 검사 | `source-header` |
+| **22** [react-next-spring-postgresql-terraform-aws](https://github.com/coralstay/react-next-spring-postgresql-terraform-aws) | `L3` 워크로드 | ← `L2`(`17~21`) 적용 타겟 ➔ `24` 실측 대상 | `./scripts/{dev-stack,vm,k8s,deploy-backend,deploy-frontend,cost,cost-guard,test,e2e}.sh` |
+| **23** [media-orchestrator](https://github.com/coralstay/media-orchestrator) | `L3` 워크로드 | ← `L2`(`17~21`) 적용 타겟 ➔ `24` 실측 대상 | — *(초기 스켈레톤 · `docker-compose` 구성 예정)* |
+| **24** [ebpf-wire-to-code-tracer](https://github.com/coralstay/ebpf-wire-to-code-tracer) | `L3` 워크로드 | ← `22·23` 커널 실측 ➔ `L2` 병목 태스크 환류 | `krayctl`, `tracer_daemon`, `tracer_agent.py` |
+| **25** [troubleshooting](https://github.com/coralstay/troubleshooting) | `L3` 워크로드 | ← `03` 등 실전 장애 ➔ `L0·L2` 설계·가드 환류 | `troubleshooting-1/secretive_repro.py`, `framing_demo` *(C 릴레이)* |
+| **26** [central-docs-collector](https://github.com/coralstay/central-docs-collector) | `L3` 워크로드 | ← `01~25` 로그·프롬프트 수집 ➔ `27` 발행 | `central-docs` *(`--git-snapshot`, `--test`, `-f`)* |
+| └─▶ **27** [central-docs](https://github.com/coralstay/central-docs) | `L3` 워크로드 | `26` 발행 공개 원장 ➔ `28` 분석 입력 | — *(`central-docs` CLI가 발행·검증)* |
+| **28** [github-gardenning](https://github.com/coralstay/github-gardenning) | `L3` 워크로드 | ← `27`·전 저장소 참조 ➔ `04`·백로그 환류 | — *(정적 분석 및 `trace_dashboard.html` 뷰어)* |
 
 </details>
 
 ---
 
-### [기반 플랫폼] 런타임 고정 · 통합 CLI 허브 · 하드웨어 서명 분리 · 엔트리포인트 (`4개`)
+### [L0 · 기반 플랫폼] 런타임 고정 · 통합 CLI 허브 · 하드웨어 서명 분리 · 엔트리포인트 (`4개`)
 
 #### 01. [dev-toolchain](https://github.com/coralstay/dev-toolchain) · CLI: `dev-toolchain`, `dev-toolchain-uninstall`
+- **위계 · 종속**: `L0 기반 최상위 SSOT` · 독립 루트 ➔ **`02 bin` 링크 선언** 및 전 저장소(`05~26`) 런타임·배치 드리프트 검증 (`05 freeride`에서 심링크 참조)
 - **설계 배경**: 도구 자동 업데이트에 따른 환경 드리프트를 차단하고 동일한 로컬 런타임 기준선 재현
 - **핵심 책임**: 언어 런타임(`asdf`), 오픈소스 48종(`.bundle`), 저장소 심링크·주 담당(`Steward`) 단일 선언 및 드리프트 검증
 - **참조 · 트리거**: `.tool-versions`, `workspace/{repos,links,tools}.tsv`
 - **산출물**: 고정된 로컬 런타임·버전별 워크트리, 드리프트 감지 시 `exit 1`
 
 #### 02. [bin](https://github.com/coralstay/bin) · CLI: `~/githubs/bin/*` *(57종 통합 CLI 허브)*
+- **위계 · 종속**: `L0 기반 허브` · ← **`01 dev-toolchain`** 매니페스트(`links.tsv`·`tools.tsv`) ➔ 자체 CLI 저장소 `18종` + `@oss` `39종` 단일 `PATH` 집약 (`16 engineering-baselines`의 감사 대상)
 - **설계 배경**: 하위 20여 개 저장소별 실행 경로 파편화와 시스템 전역 바이너리 혼입 드리프트를 단일 허브로 통합
 - **핵심 책임**: 자체 제작 도구 `18종`과 핀 고정 `@oss` 오픈소스 도구 `39종`을 단일 POSIX 상대 심볼릭 링크(`57종`) 허브로 집약
 - **참조 · 트리거**: `dev-toolchain/workspace/{links,tools}.tsv` 매니페스트
 - **산출물**: 단일 `PATH` 실행 진입점 허브 및 57종 CLI 카탈로그
 
 #### 03. [upkeep](https://github.com/coralstay/upkeep) · CLI: `scripts/{reinit-preview,reinit,archive-transfer,install-antigravity-rules}.sh`, `scripts/identity/apply-identity.sh`
+- **위계 · 종속**: `L0 기반 거버넌스` · 독립 루트 ➔ 전 저장소 3신원 서명·운영 가드 제공, **`19 claude-code-agile-hooks`** 가 Touch ID 승인 서명 검증 (`25 troubleshooting`에 Secretive 장애 RCA 기록)
 - **설계 배경**: 사람의 최종 승인권(Touch ID)과 AI 에이전트 서명 신원을 암호학적으로 분리하고 운영 사고 예방
 - **핵심 책임**: Secure Enclave 기반 3신원(`human` / `ai-claude-code` / `ai-antigravity`) SSH 서명 분리, 저장소 재초기화·이관 가드 및 운영 마찰 기록
 - **참조 · 트리거**: 하드웨어 공개키, 운영 백로그 스펙, 사용자 Touch ID 서명 이벤트
 - **산출물**: 분리된 Git 서명 환경, 아카이브 이관·재초기화 스크립트 및 런북
 
 #### 04. [coralstay](https://github.com/coralstay/coralstay) · *(정적 프로필 엔트리포인트)*
+- **위계 · 종속**: `L0 진입점` · ← **`01~28` 전 저장소 명세** 및 **`28 github-gardenning`** 분석·설계 원본 참조 ➔ 프로필 대문 및 로컬 루트 `~/githubs/README.md` 제공
 - **설계 배경**: 28개 저장소의 출발 질문과 종단간 Agent OS 파이프라인 토폴로지를 단일 진입점에서 안내
 - **핵심 책임**: 자체 정적 SVG 배지, 전체 프로그램 동작 흐름도(프로토콜·LLM 배치 분기 포함) 및 28개 저장소 카탈로그 제공
 - **참조 · 트리거**: 파이프라인 토폴로지 다이어그램 및 저장소별 명세
@@ -182,57 +228,66 @@ flowchart TD
 
 ---
 
-### [지식 인제스천 · 검증 샌드박스] 텍스트 기반 파일의 코드화 및 다언어 실행 검증 (`9개`)
+### [L1 · 지식 인제스천 · 검증 샌드박스] 텍스트 기반 파일의 코드화 및 다언어 실행 검증 (`9개`)
 
-#### 05. [freeride](https://github.com/coralstay/freeride) · *(`layout.yaml` 매니페스트 · `doctree` CLI로 제어)*
+#### 05. [freeride](https://github.com/coralstay/freeride) · `[상위 루트]` · *(`layout.yaml` 매니페스트 · `doctree` CLI로 제어)*
+- **위계 · 종속**: `L1 상위 루트` · ← `01 dev-toolchain`(심링크) ➔ 하위 컨트롤러 **`06 doctree`** + 하위 실습 저장소 **`07~12`**(6종) + 확장 스캐폴딩 9트랙의 `layout.yaml` 규약 정의
 - **설계 배경**: 텍스트로 이루어진 모든 파일(234권 도서·논문·원문 데이터 등)의 개념과 요건을 열람에 그치지 않고 실행 코드·단위 테스트 패키지로 표준화
 - **핵심 책임**: 하위 실습 저장소 6종 및 확장 스캐폴딩 트랙 9종(순수 스켈레톤 직접 추적)의 공통 토폴로지(`layout.yaml`), 저작권 원본 3중 격리(`.gitignore`), 표준 카타 디렉터리 규격 정의
 - **참조 · 트리거**: `layout.yaml` 컴포넌트 매니페스트 및 카타 레이아웃 규약
 - **산출물**: 전 트랙 표준 검증 패키지(`main.*`, `test.*`, `PITFALLS.md`, `.skeleton/`)
 
-#### 06. [doctree](https://github.com/coralstay/doctree) · CLI: `doctree` *(19종 서브커맨드: `update`·`classify`·`sync`·`pull`·`organize`·`audit`·`scaffold`·`parse`·`ocr`·`vlm`·`practice`·`snippet`·`oss` 등)*
+#### ↳ 06. [doctree](https://github.com/coralstay/doctree) · `[05 freeride 하위 컨트롤러]` · CLI: `doctree` *(19종 서브커맨드: `update`·`classify`·`sync`·`pull`·`organize`·`audit`·`scaffold`·`parse`·`ocr`·`vlm`·`practice`·`snippet`·`oss` 등)*
+- **위계 · 종속**: `L1 하위 컨트롤러 (05 freeride 소속)` · ← `05 freeride`(`layout.yaml`) ➔ **`07~12`** 및 확장 9트랙 스캐폴딩·동기화·추출 제어 (`02 bin`에 `doctree` 등록)
 - **설계 배경**: 텍스트 기반 파일·PDF에서 서식 왜곡·악성 객체 없이 본문과 코드를 추출하고 트랙 스켈레톤 프로비저닝
 - **핵심 책임**: 234권 서재 `SHA-256` 3-Way 동기화·분류, 64B 슬라이딩 윈도 PDF 위협 감사, Apple Vision OCR·2단 VLM 추출, 15개 트랙 스캐폴딩·초기화 제어
 - **참조 · 트리거**: Google Drive 메타데이터(`readonly`), 로컬 텍스트 기반 파일·PDF 코퍼스, `category_tree.yaml`
 - **산출물**: 정적 도서 분류 트리, 페이지별 구조화 마크다운/섹션 IR, 트랙별 코드 스켈레톤
 
-#### 07. [handcrafted-python](https://github.com/coralstay/handcrafted-python) · CLI: `./hc`, `./{run,test,reset,locate,snippets,help}.py`
+#### ↳ 07. [handcrafted-python](https://github.com/coralstay/handcrafted-python) · `[05 freeride 하위 트랙]` · CLI: `./hc`, `./{run,test,reset,locate,snippets,help}.py`
+- **위계 · 종속**: `L1 하위 트랙 (05 freeride 소속)` · ← `05 freeride` 규약 · `06 doctree` 제어 (`13 omnivim` 편집) ➔ 검증 코드·스니펫을 **`18 agent-orchestrator`** 선별 풀(예정)로 공급
 - **설계 배경**: 문서 추출 파이프라인의 실패 경계를 통계로 실증하고 CPython 내부·ML/LLM 원리를 코드로 검증
 - **핵심 책임**: 13권(`7,344p`) 층화 표본 100쪽 대응표본 통제 실험(순수 파이썬 정확 통계 엔진 `stats.py`) 및 Python·ML 실행 모듈/스니펫 검증
 - **참조 · 트리거**: 100쪽 고정 표본, Python/ML 원서 예제 및 오픈소스 소스
 - **산출물**: 전사 통제 실험 프레임워크 *(기존 `EAR 0%` 실험 설계 결함 확인 ➔ 재설계·재수행 예정)*, 실행 검증 모듈 및 승인 스니펫
 
-#### 08. [handcrafted-cpp](https://github.com/coralstay/handcrafted-cpp) · CLI: `./scripts/{run,test,reset,locate,snippets,help}.sh`
+#### ↳ 08. [handcrafted-cpp](https://github.com/coralstay/handcrafted-cpp) · `[05 freeride 하위 트랙]` · CLI: `./scripts/{run,test,reset,locate,snippets,help}.sh`
+- **위계 · 종속**: `L1 하위 트랙 (05 freeride 소속)` · ← `05 freeride` 규약 · `06 doctree` 제어 (`13 omnivim` 편집) ➔ 검증 코드·스니펫을 **`18 agent-orchestrator`** 선별 풀(예정)로 공급
 - **설계 배경**: CMake 전체 재빌드 지연을 제거하고 C/C++17·알고리즘·리눅스 시스템 코드의 가짜 그린 테스트 차단
 - **핵심 책임**: `libgtest_main.a` 직접 링크 기반 `0.1초` 고속 테스트 러너 구동 및 C++/알고리즘/시스템 코드 검증 *(신규 추출 파이프라인 재적용 중)*
 - **참조 · 트리거**: C++17·알고리즘·TLPI 예제, `main.cpp`/`test.cpp`
 - **산출물**: 고속 단위 테스트 바이너리·판정 로그 및 공허한 단언(`EXPECT_TRUE(true)`) 반증 기록
 
-#### 09. [handcrafted-java](https://github.com/coralstay/handcrafted-java) · CLI: `./scripts/{run,test,reset,locate,snippets,help}.sh`, `./gradlew`
+#### ↳ 09. [handcrafted-java](https://github.com/coralstay/handcrafted-java) · `[05 freeride 하위 트랙]` · CLI: `./scripts/{run,test,reset,locate,snippets,help}.sh`, `./gradlew`
+- **위계 · 종속**: `L1 하위 트랙 (05 freeride 소속)` · ← `05 freeride` 규약 · `06 doctree` 제어 (`13 omnivim` 편집) ➔ 검증 코드·스니펫을 **`18 agent-orchestrator`** 선별 풀(예정)로 공급
 - **설계 배경**: AI 정답 대필을 차단한 빈 스켈레톤 위에서 Java 25 언어·JVM 명세(JLS/JVMS) 원전 동작 검증
 - **핵심 책임**: JLS 25 1~19장 챕터별 `TODO`·`@Disabled` 빈 스캐폴드 제공 및 JDK 25 `--enable-preview` + JUnit 6 실행 검증 *(스켈레톤 리셋 상태)*
 - **참조 · 트리거**: JLS 25 챕터 명세, 스켈레톤 기반 `*Demo.java` 구현체
 - **산출물**: JLS 규약별 컴파일·JUnit 검증 리포트 및 JVM 스니펫
 
-#### 10. [databases](https://github.com/coralstay/databases) · CLI: `./scripts/{run,test,reset,locate,snippets,help}.sh`
+#### ↳ 10. [databases](https://github.com/coralstay/databases) · `[05 freeride 하위 트랙]` · CLI: `./scripts/{run,test,reset,locate,snippets,help}.sh`
+- **위계 · 종속**: `L1 하위 트랙 (05 freeride 소속)` · ← `05 freeride` 규약 · `06 doctree` 제어 (`13 omnivim` 편집) ➔ DB 실행계획·안티패턴 경계를 **`18 agent-orchestrator`** · `22` 타겟 검증에 공급
 - **설계 배경**: 이론적 DB 모델과 실제 스토리지 엔진별 옵티마이저 실행계획·MVCC·락 경합 사이의 차이 실측
 - **핵심 책임**: 18권 DB 서적 기반 7종 DBMS 컨테이너(`PostgreSQL`, `MySQL`, `Oracle XE` 등) 구동 및 실행계획(`EXPLAIN`) 비교 *(실재 쿼리 전환 중)*
 - **참조 · 트리거**: `schema.sql`, `main.sql`·`test.sql` 쿼리 워크로드
 - **산출물**: 엔진별 `EXPLAIN` 실행계획·성능 실측치 및 SQL 안티패턴 경계
 
-#### 11. [devOps-LifeCycle](https://github.com/coralstay/devOps-LifeCycle) · CLI: `./scripts/{run,test,reset,locate,snippets,help}.sh`
+#### ↳ 11. [devOps-LifeCycle](https://github.com/coralstay/devOps-LifeCycle) · `[05 freeride 하위 트랙]` · CLI: `./scripts/{run,test,reset,locate,snippets,help}.sh`
+- **위계 · 종속**: `L1 하위 트랙 (05 freeride 소속)` · ← `05 freeride` 규약 · `06 doctree` 제어 ➔ 오프라인 IaC·`TLA+` 불변식 패턴을 하류 인프라(`22`)·검증에 공급
 - **설계 배경**: 클라우드 인프라의 상태 전이 결함과 아무것도 검증하지 않고 통과하는 공허한 형식 명세를 오프라인에서 검출
 - **핵심 책임**: 30개 AWS 시나리오의 Terraform `mock_provider` 테스트, OPA 정책 검증, 66개 `TLA+` 불변식(고의 버그 주입 반증 포함) 검증
 - **참조 · 트리거**: Terraform 모듈 36종, `spec.tla`/`.cfg`, OPA Rego 정책
 - **산출물**: 돌연변이 버그 주입을 포착한 상태 불변식 및 오프라인 IaC 검증 리포트
 
-#### 12. [coding-style-refactoring-principles](https://github.com/coralstay/coding-style-refactoring-principles) · CLI: `./scripts/{run,test,reset,locate,snippets,help}.sh`
+#### ↳ 12. [coding-style-refactoring-principles](https://github.com/coralstay/coding-style-refactoring-principles) · `[05 freeride 하위 트랙]` · CLI: `./scripts/{run,test,reset,locate,snippets,help}.sh`
+- **위계 · 종속**: `L1 하위 트랙 (05 freeride 소속)` · ← `05 freeride` 규약 · `06 doctree` 제어 ➔ 품질·리팩터링 규칙을 **`19 claude-code-agile-hooks`** 및 하류 독립 리뷰 기준에 환류
 - **설계 배경**: 9대 설계·리팩터링·테스트 고전의 원칙 적용 시 모듈 결합도와 회귀 테스트 안정성 변화 검증
 - **핵심 책임**: 명령-조회 분리(CQS) 상태 검증 테스트와 다언어(`Python`·`Java`·`C++`·`TS`) 동작 보존 리팩터링 샌드박스 *(원서 예제 기반 재구축 중)*
 - **참조 · 트리거**: 코드 스멜·강결합 레거시 예제 및 리팩터링 스펙
 - **산출물**: 하류 훅 게이트 및 독립 코드 리뷰 판정용 품질 규칙
 
 #### 13. [omnivim](https://github.com/coralstay/omnivim) · CLI: `omnivim`, `omnivim-ai`, `practice`, `check`, `reset`
+- **위계 · 종속**: `L1 독립 개발 도구 (dev-tools/)` · 독립 저장소 (`02 bin` 등록) ➔ **`07~12`** 및 전 저장소 코드 작성·바이트 채점 지원
 - **설계 배경**: 멀티 에디터 간 키맵 불일치 마찰을 제거하고 144개 텍스트 편집 연산을 바이트 단위 결과로 결정론적 채점
 - **핵심 책임**: 4개 환경(Neovim·Vim·IdeaVim·VS Code) 키바인딩 단일 원천 동기화 및 헤드리스 Neovim `0.1초` 바이트 `diff` 채점기 운영
 - **참조 · 트리거**: 단일 키맵 명세(`vimrc_practical.vim`), 키스트로크 시퀀스
@@ -244,51 +299,59 @@ flowchart TD
 
 ---
 
-### [요구사항 공학 · 엔지니어링 표준 · Agent OS 오케스트레이션 · 정책 게이트] 요구사항·표준 원서·CLI 감사 · 백로그 격리 실행 (`8개`)
+### [L2 · 요구사항 공학 · 엔지니어링 표준 · Agent OS · 정책 게이트] 요구사항·표준 원서·CLI 감사 · 백로그 격리 실행 (`8개`)
 
 #### 14. [requirements-engineering](https://github.com/coralstay/requirements-engineering) · CLI: `req-lint` *(`check` · `stats` · `--require-trace` · `--strict`)*
+- **위계 · 종속**: `L2 상류 요구공학 도구 (dev-tools/)` · ← **`15 engineering-standards`** 참고 (`02 bin`에 `req-lint` 등록) ➔ **`17 coralstay-software-factory`** · `18~19` 및 전 저장소 `SRS`/`RTM` 입력 검증
 - **설계 배경**: 상류 자연어 명세의 모호어·환경 가정(`D`) 누락·추적성 단절이 하류 코드 생성 결함을 증폭시키는 것을 사전 차단
 - **핵심 책임**: `P0·P1·P2` 요구공학 체계(`ISO/IEC/IEEE 29148` · `Zave & Jackson` · `EARS` · `GORE` · `Promptware RE`), 표준 템플릿 및 무의존성 요구사항·양방향 추적성(`RTM`) 린터
 - **참조 · 트리거**: 마크다운 `SRS` 표(`FR-*`·`NFR-*`·`ASM-*`) 및 `RTM` 추적 매트릭스
 - **산출물**: `R000~R008` 정적 진단 리포트(`exit 0/1`), `EARS` 구문·우선순위 통계 JSON
 
 #### 15. [engineering-standards](https://github.com/coralstay/engineering-standards) · *(3대 공학 표준 원서 참고 원장 · `raw/` 5종 PDF 격리 — 참고용)*
+- **위계 · 종속**: `L2 최상위 공학 참고 원장 (dev-tools/)` · 독립 원서 참고 저장소 ➔ **`14 requirements-engineering`** · **`17 coralstay-software-factory`** · 테스트 게이트의 기준 참고 *(참고용)*
 - **설계 배경**: 소프트웨어 공학(`SWEBOK`), 프로젝트 거버넌스(`PMBOK`), 소프트웨어 테스팅(`ISO 29119` · `ISTQB` · `IEEE 1012` · `OWASP ASVS`)을 실행 도구와 분리된 독립 참고 원장으로 체계화 *(이 문서는 참고용일 뿐이며, 아키텍처는 닐 포드·마틴 파울러의 정의를 따름)*
 - **핵심 책임**: 로컬 보유 5종 원서·공식 PDF(`SWEBOK V4.0a` 411p · `PMBOK 8th` 335p · `ISTQB CTFL v4.0.1` 78p · `ISTQB CT-AI v2.0 GA` 93p · `OWASP ASVS v5.0.0` 120p) 직접 대조 기반 18 KA·40 프로세스·`Appendix X3` AI·AI/결정론적 테스트 게이트·헌장/테스트 계획 템플릿 관리
 - **참조 · 트리거**: 로컬 `raw/` 5종 원서 PDF(`.gitignore` 영구 격리) 및 국제 표준 공식 원천
 - **산출물**: 원서 장·절·표 색인 기반 기준서(`docs/{swebok-v4,pmbok-8th,testing-standards}/`) 및 실무 템플릿(`templates/`)
 
 #### 16. [engineering-baselines](https://github.com/coralstay/engineering-baselines) · CLI: `cli-audit` *(`--strict` · `--json` · `--timeout`)*
+- **위계 · 종속**: `L2 CLI 기준·감사 도구 (dev-tools/)` · 독립 저장소 (`02 bin`에 `cli-audit` 등록) ➔ **`02 bin`** 에 등록된 18종 자체 CLI 및 하류 CLI 계약 블랙박스 감사
 - **설계 배경**: 다수 자체 CLI가 늘어날 때 `--help`·`--version`·`NO_COLOR`·종료 코드·비-TTY 계약이 도구마다 표류하는 문제를 자동 감사로 방지
 - **핵심 책임**: `CLI 표준 10선`(POSIX·GNU·`clig.dev`·`12-Factor`·`XDG`·`NO_COLOR`·`sysexits`·`RFC 2119`·`SemVer`·Agent-Ergonomic CLI 규격) 정의 및 무의존성 Python 3.9 블랙박스 CLI 계약 감사기(`cli-audit.py`)
 - **참조 · 트리거**: 대상 CLI 실행 파일(`PATH` 또는 경로), `CLI-01 ~ CLI-05` 계약 규칙
 - **산출물**: 결정론적 CLI 감사 리포트(사람용 표 · `--json`, `exit 0/1/2`) 및 CLI 릴리스 체크리스트
 
-#### 17. [coralstay-software-factory](https://github.com/coralstay/coralstay-software-factory) · CLI: `build-diagrams`, `backlog` *(`@oss` 번들 CLI)*
+#### 17. [coralstay-software-factory](https://github.com/coralstay/coralstay-software-factory) · `[Agent OS 상위 설계]` · CLI: `build-diagrams`, `backlog` *(`@oss` 번들 CLI)*
+- **위계 · 종속**: `L2 Agent OS 상위 SDD 설계 루트` · ← **`14 requirements-engineering`** · **`15 engineering-standards`** ➔ `components/` 하위 구현체 **`18 agent-orchestrator`** · **`19 claude-code-agile-hooks`** · **`20 coding-agent-git-commit-tool`** 설계 전파
 - **설계 배경**: 단일 세션이 구현과 검증을 겸할 때 발생하는 자기합리화와 문맥 오염을 프로세스 격리로 차단
 - **핵심 책임**: `Backlog.md` 태스크 분해 + ‘독립 프로세스 스폰 및 `kill -9` 회수’ 아키텍처(Sigkill Foundry) 5부작 SDD 설계서, 설계 전파 계약(`Refs:`), 아키텍처 반증·미결 질문 20종 정의
 - **참조 · 트리거**: 시스템 요구사항, 아키텍처 결정(ADR), Graphviz/Mermaid 원본
 - **산출물**: 상위 SDD 설계 계약서(`26문서`) 및 테마 적응형 SVG 아키텍처 도식(`21종`)
 
-#### 18. [agent-orchestrator](https://github.com/coralstay/agent-orchestrator) · CLI: `agent-orchestrator`
+#### ↳ 18. [agent-orchestrator](https://github.com/coralstay/agent-orchestrator) · `[17 하위 컴포넌트 · 실행]` · CLI: `agent-orchestrator`
+- **위계 · 종속**: `L2 하위 컴포넌트 (17 coralstay-software-factory 소속)` · ← `17` 설계 · `05~12` 검증 코드 선별(Apache Lucene 예정) · `19·20` 연동 ➔ **`22`·`23` 등 타겟 저장소** 격리 실행·독립 `Verdict` 판정
 - **설계 배경**: `Backlog.md` 태스크 스펙과 상류에서 선별한 참고 코드(Apache Lucene 역색인 연동 예정)를 문맥이 비워진 격리 워크트리 프로세스에 주입해 실행하고 독립 판정 수행
 - **핵심 책임**: 미병합 브랜치 락 검사, 임베디드 Apache Lucene 기반 참고 코드 역색인 선별(`DRAFT-9`), 태스크별 `git worktree` 격리 스폰(`$1` 상한·`push` 차단), `SIGTERM -> SIGKILL` 회수, 백로그 상태 기반 독립 `Verdict` 판정
 - **참조 · 트리거**: `Backlog.md` 태스크 카드(`task-ID.md`), 상류 검증 코드 색인, `AllocationPolicy`
 - **산출물**: 격리 태스크 브랜치 커밋, `Verdict` 판정 로그, 실패 시 디버깅용 보존 워크트리
 
-#### 19. [claude-code-agile-hooks](https://github.com/coralstay/claude-code-agile-hooks) · CLI: `agile-hooks-install`, `work-order` *(+ 런타임 훅 `hooks/*.py` 39종)*
+#### ↳ 19. [claude-code-agile-hooks](https://github.com/coralstay/claude-code-agile-hooks) · `[17 하위 컴포넌트 · 규율]` · CLI: `agile-hooks-install`, `work-order` *(+ 런타임 훅 `hooks/*.py` 39종)*
+- **위계 · 종속**: `L2 하위 컴포넌트 (17 coralstay-software-factory 소속)` · ← `17` 설계 · **`03 upkeep`** Touch ID 서명 키 · `12` 품질 규칙 ➔ `18` 실행 및 전 저장소 런타임 애자일·TDD 게이트 강제
 - **설계 배경**: 프롬프트 지시만으로는 우회·생략되는 애자일 절차와 테스트 규율을 밀리초 단위 런타임 훅으로 물리 강제
 - **핵심 책임**: 훅 간 `import 0건` 독립 스크립트 39종으로 계획 승인(Touch ID 서명 키 검증), 선행 테스트(TDD), 설정 변조 차단, `Backlog.md` 위상 정렬 순서 강제
 - **참조 · 트리거**: 에이전트 라이프사이클 훅 이벤트 JSON(`PreToolUse` 등), `backlog/` 상태
 - **산출물**: 실행 허용(`exit 0`) 또는 사유 피드백 차단(`exit 2`), 파이프라인 감사 트레이스
 
-#### 20. [coding-agent-git-commit-tool](https://github.com/coralstay/coding-agent-git-commit-tool) · CLI: `git-commit-tool` *(+ `githooks/prepare-commit-msg`)*
+#### ↳ 20. [coding-agent-git-commit-tool](https://github.com/coralstay/coding-agent-git-commit-tool) · `[17 하위 컴포넌트 · 커밋]` · CLI: `git-commit-tool` *(+ `githooks/prepare-commit-msg`)*
+- **위계 · 종속**: `L2 하위 컴포넌트 (17 coralstay-software-factory 소속)` · ← `17` 설계 · `18·19` 태스크 브랜치 ➔ 전 저장소 Git 커밋에 `Task-Id`·에이전트 출처 트레일러 기록
 - **설계 배경**: 태스크 카드(`Task-Id`)와 실제 코드 커밋·생성 모델 간의 프로비넌스(출처) 사슬을 우회 없이 기록
 - **핵심 책임**: `--no-verify` 우회 불가 `prepare-commit-msg` 단일 훅에서 커밋 포맷 검증 및 태스크·에이전트 귀속 트레일러 자동 주입
 - **참조 · 트리거**: `git commit -m/-F` 페이로드, `task/<ID>` 브랜치 컨텍스트, 에이전트 환경변수
 - **산출물**: `Task-Id`·`AI-Agent`·`Hooks-Commit`·`Signed-off-by` 트레일러가 기록된 Git 커밋
 
 #### 21. [source-header](https://github.com/coralstay/source-header) · CLI: `source-header`
+- **위계 · 종속**: `L2 독립 정책 린터 (dev-tools/)` · 독립 저장소 (`02 bin` 등록) ➔ 전 저장소 소스·테스트 파일의 YAML 헤더·4절 주석 검사 (`19` 게이트와 병행)
 - **설계 배경**: 프롬프트 기반 제어 환경에서 모든 소스 파일이 설계 이유·검증 근거·적용 한계를 파일 자체에 명시하도록 강제
 - **핵심 책임**: 외부 의존성 없는 23종 확장자 SPDX 라이선스 검증, `[왜·동작·확인·한계]` 4단 머리말 검사, 하단 번호 주석 매칭 린트
 - **참조 · 트리거**: 23종 확장자 소스·문서 파일 및 `.source-header.json` 정책
@@ -296,45 +359,52 @@ flowchart TD
 
 ---
 
-### [타겟 워크로드 · 커널 관측 · 감사 원장] 풀스택/폴리글랏 런타임 · eBPF 실측 · 아카이브 역추적 (`7개`)
+### [L3 · 타겟 워크로드 · 커널 관측 · 감사 원장] 풀스택/폴리글랏 런타임 · eBPF 실측 · 아카이브 역추적 (`7개`)
 
 #### 22. [react-next-spring-postgresql-terraform-aws](https://github.com/coralstay/react-next-spring-postgresql-terraform-aws) · CLI: `./scripts/{dev-stack,vm,k8s,deploy-backend,deploy-frontend,cost,cost-guard,test,e2e}.sh`
+- **위계 · 종속**: `L3 독립 검증 타겟 (toy-project/)` · ← **L2(`17~21`) Agent OS·게이트** 적용 대상 (`10·11` DB·IaC 패턴 활용) ➔ **`24 ebpf-wire-to-code-tracer`** 커널 실측 대상
 - **설계 배경**: 상위 정책 게이트와 오케스트레이션 파이프라인을 실제 풀스택 웹·DB·클라우드 인프라 워크로드에서 종단간 검증
 - **핵심 책임**: Next.js 16 · Spring Boot 4(Java 25) · PostgreSQL 18(`SQLState` 분리·비풀링 마이그레이션) · Rocky VM `k3s` · 월 `$30` Spot 비용 하드 게이트 통합 타겟
 - **참조 · 트리거**: HTTP/OAuth 트래픽, DB 트랜잭션, Terraform IaC·VM 매니페스트
 - **산출물**: 경계면 검증된 풀스택 애플리케이션 아티팩트 및 운영 마찰·비용 게이트 실측 데이터
 
 #### 23. [media-orchestrator](https://github.com/coralstay/media-orchestrator) · *(초기 스켈레톤 · `docker-compose` 구성 예정)*
+- **위계 · 종속**: `L3 독립 검증 타겟 (루트)` · ← **L2(`17~21`) Agent OS·게이트** 적용 대상 ➔ **`24 ebpf-wire-to-code-tracer`** 폴리글랏 gRPC 실측 대상
 - **설계 배경**: 다언어(Python 게이트웨이 ↔ Go 워커) 서비스 간 비정형 JSON 결합 대신 강타입 Protobuf/gRPC 경계 실험
 - **핵심 책임**: `proto/media.proto` 단일 인터페이스 계약 기반 `gateway-fastapi` ↔ `worker-gin` 폴리글랏 작업 오케스트레이션 토폴로지 *(초기 스켈레톤 단계)*
 - **참조 · 트리거**: `proto/media.proto` RPC 스키마 및 미디어 작업 요청
 - **산출물**: Protobuf v3 서비스 계약 및 게이트웨이·워커 분리 디렉터리 골격
 
 #### 24. [ebpf-wire-to-code-tracer](https://github.com/coralstay/ebpf-wire-to-code-tracer) · CLI: `krayctl`, `tracer_daemon`, `tracer_agent.py`
+- **위계 · 종속**: `L3 독립 커널 계측 도구 (dev-tools/)` · ← **`22`·`23`** 등 리눅스 실행 워크로드 실측 (`02 bin`에 `krayctl` 등록) ➔ 병목 `[VERDICT]`를 상류 태스크(`17~18`)로 환류
 - **설계 배경**: 애플리케이션 런타임 시계가 놓치는 커널 내부 유령 지연을 나노초 단위로 계측하고 유저스페이스 시뮬레이터 착시 반증
 - **핵심 책임**: C/Python 기반 `L2 XDP ~ L7 Uprobe` 커널 eBPF 트레이서 구동 및 Rocky Linux 실커널 대조 검증 *(무음 폴백·오프셋 불일치 적발 실험장)*
 - **참조 · 트리거**: 리눅스 커널 BTF·트레이스포인트 이벤트(`progs/*.bpf.c`), 실커널 네트워크 패킷
 - **산출물**: 단일 `req_id` 계층별 나노초 텔레메트리, 병목 판정(`[VERDICT]`) 및 시뮬레이터 괴리 감사 리포트
 
 #### 25. [troubleshooting](https://github.com/coralstay/troubleshooting) · CLI: `troubleshooting-1/secretive_repro.py`, `framing_demo` *(C 릴레이)*
+- **위계 · 종속**: `L3 독립 장애 재현 아카이브 (루트)` · ← **`03 upkeep`**(Secretive/OpenSSH) 등 실전 장애 사례 수집 ➔ 근본 원인(RCA)과 재현 코드를 L0·L2 설계·가드로 환류
 - **설계 배경**: 실전 런타임 장애 발생 시 추측을 배제하고 업스트림 원전 코드 대조와 결정론적 최소 재현 코드로 붕괴 조건 규명
 - **핵심 책임**: 장애별 RCA(근본 원인 분석서)와 100% 재현·복구 바이너리 보관 (사례 #1: OpenSSH·Secretive 원전 대조로 `SOCK_STREAM` 4B `short read` 붕괴 조건 `0/5 -> 5/5` 재현 및 C 프레임 재조립 실증)
 - **참조 · 트리거**: 장애 증상 로그, 업스트림 C/Swift 소스, 분할 바이트 스트림
 - **산출물**: 결정론적 장애 재현 스크립트, C 프레임 재조립 릴레이(`framing_demo.c`), RCA 리포트
 
 #### 26. [central-docs-collector](https://github.com/coralstay/central-docs-collector) · CLI: `central-docs` *(`--git-snapshot` · `--git-push` · `--test` · `-f`)*
+- **위계 · 종속**: `L3 수집·정화 파이프라인 (dev-tools/)` · ← **`01~25`** 전 저장소 문서·`Backlog.md`·Git 로그·프롬프트 수집 (`02 bin`에 `central-docs` 등록) ➔ **`27 central-docs`** 발행·갱신
 - **설계 배경**: 로컬 세션 만료(30일)로 휘발되는 프롬프트와 백로그 의사결정·커밋 이력을 민감정보 노출 없이 영구 수집
 - **핵심 책임**: 4대 AI 클라이언트 세션 로그 Append-only 병합, 다계층 PII·시크릿·저작권 정화 파이프라인, 권한·맥락 5계층(시스템 정책~실행 결과) 분류 및 수동 온디맨드 스냅샷 발행 *(알림 기본 OFF)*
 - **참조 · 트리거**: 전 저장소 문서·`Backlog.md` 아티팩트·Git 로그 및 로컬 에이전트 트랜스크립트
 - **산출물**: 정화 완료된 공개 중앙 아카이브([`central-docs`](https://github.com/coralstay/central-docs)) 스냅샷 및 수집 커버리지 감사표
 
-#### 27. [central-docs](https://github.com/coralstay/central-docs) · *(`central-docs` CLI가 발행·검증)*
+#### └─▶ 27. [central-docs](https://github.com/coralstay/central-docs) · `[26 발행 원장]` · *(`central-docs` CLI가 발행·검증)*
+- **위계 · 종속**: `L3 공개 발행 원장 (26 central-docs-collector 발행)` · ← **`26 central-docs-collector`** 수동 스냅샷 발행 ➔ **`28 github-gardenning`** 분석 입력 및 외부 공개 원장 호스팅
 - **설계 배경**: 참조 문헌·자연어 프롬프트·아키텍처 결정이 시스템 변화로 이어진 전 과정을 외부 검증 가능한 공개 원장으로 제공
 - **핵심 책임**: 설계·태스크·규칙 자산(5단계 맥락 계층), 정화 프롬프트 원장, `234`건(`111,056p`) 보유 도서·논문 전수 판권지 Vision OCR(`206권`)·`ISBN-13`(`211권` 체크섬 100%)·`DOI`/`arXiv`(`13편`) 및 구매·소장 추정 구간(전자책 열람증빙 `42건` 포함) 원장 호스팅
 - **참조 · 트리거**: `central-docs-collector` 정화 파이프라인 출력 및 전수 재검증 서지 메타데이터
 - **산출물**: 저장소별 `by-repo/`, 계층별 `prompt-hierarchy/`, [`ALL_PROMPTS_TIMELINE.md`](https://github.com/coralstay/central-docs/blob/main/prompt__EXTRACTED__ALL_PROMPTS_TIMELINE.md), [`verified-library-catalog.md`](https://github.com/coralstay/central-docs/blob/main/references/verified-library-catalog.md)
 
 #### 28. [github-gardenning](https://github.com/coralstay/github-gardenning) · *(정적 아키텍처 분석 및 `trace_dashboard.html` 뷰어)*
+- **위계 · 종속**: `L3 분석·역추적 저장소` · ← **`27 central-docs`** 및 전 저장소 소스·커밋 참조 ➔ **`04 coralstay`** 프로필 설계 반영 및 한계 원장(`PROJECT_LIMITS_AND_IDEAS.md`) ➔ 각 저장소 `backlog/drafts/` 승격
 - **설계 배경**: 자연어 프롬프트 코퍼스와 실제 코드 커밋·게이트 구현체 간의 인과 매핑 및 아키텍처 역추적 분석
 - **핵심 책임**: 전체 워크스페이스 토폴로지 맵(`maps/00~06`), 프롬프트 의도별 코드 결정·붕괴 방어 매핑(`prompt-methods/01~09`), 프로필 엔트리포인트 설계 원본 및 한계 원장 관리
 - **참조 · 트리거**: 전 저장소 소스 트리·커밋 히스토리·프롬프트 코퍼스 및 서지 원장
