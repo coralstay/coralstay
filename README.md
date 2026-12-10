@@ -138,7 +138,7 @@ flowchart TD
   ├── 07 handcrafted-python — 하위 실습 트랙 (← 05·06)
   ├── 08 handcrafted-cpp — 하위 실습 트랙 (← 05·06)
   ├── 09 handcrafted-java — 하위 실습 트랙 (← 05·06)
-  ├── 10 databases — 하위 실습 트랙 (← 05·06)
+  ├── 10 databases — 하위 트랙 · 개념·논리·물리 3계층 기반 다양한 DB 해석·실험 (← 05·06)
   ├── 11 devOps-LifeCycle — 하위 실습 트랙 (← 05·06)
   └── 12 coding-style-refactoring-principles — 하위 실습 트랙 (← 05·06 ➔ 19·리뷰 규칙 환류)
   13 omnivim — 독립 에디터·채점 도구 (➔ 07~12 및 전 저장소 편집)
@@ -177,7 +177,7 @@ flowchart TD
 | ↳ **07** [handcrafted-python](https://github.com/coralstay/handcrafted-python) | `L1` 지식 | `05` 하위 트랙 (`← 06`) ➔ `18` 코드 풀(예정) | `./hc`, `./{run,test,reset,locate,snippets,help}.py` |
 | ↳ **08** [handcrafted-cpp](https://github.com/coralstay/handcrafted-cpp) | `L1` 지식 | `05` 하위 트랙 (`← 06`) ➔ `18` 코드 풀(예정) | `./scripts/{run,test,reset,locate,snippets,help}.sh` |
 | ↳ **09** [handcrafted-java](https://github.com/coralstay/handcrafted-java) | `L1` 지식 | `05` 하위 트랙 (`← 06`) ➔ `18` 코드 풀(예정) | `./scripts/{run,test,reset,locate,snippets,help}.sh`, `./gradlew` |
-| ↳ **10** [databases](https://github.com/coralstay/databases) | `L1` 지식 | `05` 하위 트랙 (`← 06`) ➔ `18`·`22` 공급 | `./scripts/{run,test,reset,locate,snippets,help}.sh` |
+| ↳ **10** [databases](https://github.com/coralstay/databases) | `L1` 지식 | `05` 하위 트랙 (`← 06`) · 개념·논리·물리 3계층 DB 해석 | `./scripts/{run,test,reset,locate,snippets,help}.sh` |
 | ↳ **11** [devOps-LifeCycle](https://github.com/coralstay/devOps-LifeCycle) | `L1` 지식 | `05` 하위 트랙 (`← 06`) ➔ `22`·인프라 검증 | `./scripts/{run,test,reset,locate,snippets,help}.sh` |
 | ↳ **12** [coding-style-refactoring-principles](https://github.com/coralstay/coding-style-refactoring-principles) | `L1` 지식 | `05` 하위 트랙 (`← 06`) ➔ `19`·리뷰 규칙 | `./scripts/{run,test,reset,locate,snippets,help}.sh` |
 | **13** [omnivim](https://github.com/coralstay/omnivim) | `L1` 지식 | 독립 도구 ➔ `07~12` 및 전 저장소 편집 | `omnivim`, `omnivim-ai`, `practice`, `check`, `reset` |
@@ -271,11 +271,11 @@ flowchart TD
 - **산출물**: JLS 규약별 컴파일·JUnit 검증 리포트 및 JVM 스니펫
 
 #### ↳ 10. [databases](https://github.com/coralstay/databases) · `[05 freeride 하위 트랙]` · CLI: `./scripts/{run,test,reset,locate,snippets,help}.sh`
-- **위계 · 종속**: `L1 하위 트랙 (05 freeride 소속)` · ← `05 freeride` 규약 · `06 doctree` 제어 (`13 omnivim` 편집) ➔ DB 실행계획·안티패턴 경계를 **`18 agent-orchestrator`** · `22` 타겟 검증에 공급
-- **설계 배경**: 이론적 DB 모델과 실제 스토리지 엔진별 옵티마이저 실행계획·MVCC·락 경합 사이의 차이 실측
-- **핵심 책임**: 18권 DB 서적 기반 7종 DBMS 컨테이너(`PostgreSQL`, `MySQL`, `Oracle XE` 등) 구동 및 실행계획(`EXPLAIN`) 비교 *(실재 쿼리 전환 중)*
-- **참조 · 트리거**: `schema.sql`, `main.sql`·`test.sql` 쿼리 워크로드
-- **산출물**: 엔진별 `EXPLAIN` 실행계획·성능 실측치 및 SQL 안티패턴 경계
+- **위계 · 종속**: `L1 하위 트랙 (05 freeride 소속)` · ← `05 freeride` 규약 · `06 doctree` 제어 *(개념·논리·물리 3계층 관점의 독립 DB 해석·실험 트랙)*
+- **설계 배경**: 데이터베이스를 **개념(도메인·관계) · 논리(스키마·SQL·트랜잭션) · 물리(스토리지·인덱스·설정 `config`)** 3계층으로 나누어 다양한 DBMS의 동작과 기능을 일관된 틀로 해석·체득
+- **핵심 책임**: 18권 DB 서적 기반 다종 DBMS 환경에서 3계층 관점별 SQL 실험, 각종 내장 기능 검증 및 설정(`config`)값 조정에 따른 물리적 동작 변화 관찰
+- **참조 · 트리거**: 개념·논리 스키마, DB 설정(`config`) 파라미터, SQL 및 다중 세션 실험 스크립트
+- **산출물**: 개념·논리·물리 3계층별 다양한 DB 해석 노트 및 SQL·기능·설정 재현 실험 기록
 
 #### ↳ 11. [devOps-LifeCycle](https://github.com/coralstay/devOps-LifeCycle) · `[05 freeride 하위 트랙]` · CLI: `./scripts/{run,test,reset,locate,snippets,help}.sh`
 - **위계 · 종속**: `L1 하위 트랙 (05 freeride 소속)` · ← `05 freeride` 규약 · `06 doctree` 제어 ➔ 오프라인 IaC·`TLA+` 불변식 패턴을 하류 인프라(`22`)·검증에 공급
@@ -367,7 +367,7 @@ flowchart TD
 ### [L3 · 타겟 워크로드 · 커널 관측 · 감사 원장] 풀스택/폴리글랏 런타임 · eBPF 실측 · 아카이브 역추적 (`7개`)
 
 #### 22. [react-next-spring-postgresql-terraform-aws](https://github.com/coralstay/react-next-spring-postgresql-terraform-aws) · CLI: `./scripts/{dev-stack,vm,k8s,deploy-backend,deploy-frontend,cost,cost-guard,test,e2e}.sh`
-- **위계 · 종속**: `L3 독립 검증 타겟 (toy-project/)` · ← **L2(`17~21`) Agent OS·게이트** 적용 대상 (`10·11` DB·IaC 패턴 활용) ➔ **`24 ebpf-wire-to-code-tracer`** 커널 실측 대상
+- **위계 · 종속**: `L3 독립 검증 타겟 (toy-project/)` · ← **L2(`17~21`) Agent OS·게이트** 적용 대상 (`11` IaC 패턴 활용) ➔ **`24 ebpf-wire-to-code-tracer`** 커널 실측 대상
 - **설계 배경**: 상위 정책 게이트와 오케스트레이션 파이프라인을 실제 풀스택 웹·DB·클라우드 인프라 워크로드에서 종단간 검증
 - **핵심 책임**: Next.js 16 · Spring Boot 4(Java 25) · PostgreSQL 18(`SQLState` 분리·비풀링 마이그레이션) · Rocky VM `k3s` · 월 `$30` Spot 비용 하드 게이트 통합 타겟
 - **참조 · 트리거**: HTTP/OAuth 트래픽, DB 트랜잭션, Terraform IaC·VM 매니페스트
