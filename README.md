@@ -56,7 +56,7 @@ flowchart TD
     classDef proto fill:#eff6ff,stroke:#2563eb,stroke-width:2px,stroke-dasharray: 5 5,color:#1e3a8a;
 
     subgraph BASE["1. 기반 환경 · 통합 CLI 허브 · 서명 분리"]
-        ENV["dev-toolchain · bin · upkeep<br/>런타임·오프라인 오픈소스 48종·통합 CLI 57종 고정<br/>사람(Touch ID) / AI 서명 키 물리 분리"]
+        ENV["dev-toolchain · bin · upkeep<br/>런타임·오프라인 오픈소스 48종·횡단 통합 CLI 51종 고정<br/>사람(Touch ID) / AI 서명 키 물리 분리"]
     end
 
     subgraph STEP1["2. 지식 코드화(인제스천) · 검증 코드 축적 · 검색 선별 (freeride · doctree · Apache Lucene)"]
@@ -89,7 +89,7 @@ flowchart TD
 
         LLM_Q2{{"🤖❓ 여기에 LLM 에이전트를 꽂을까 말까? [태스크 분해·심판 경계]<br/>태스크 초안 분해 · 코드 정합성 검토 · 의미론적 리뷰에<br/>무-LLM 정적 게이트로 끝낼까 vs 격리 LLM 심판 에이전트를 심을까?"}}:::dilemma
 
-        PROTO_CLI{{"🔌❓ CLI ↔ CLI 파이프라인 프로토콜 무엇을 고를까?<br/>18종 자체 CLI(doctree ↔ req-lint ↔ cli-audit ↔ work-order ↔ agent-orchestrator ↔ source-header ↔ central-docs):<br/>파일 Record(Markdown·TSV·Git) vs stdio JSONL vs Unix Socket / JSON-RPC(MCP) · gRPC?"}}:::proto
+        PROTO_CLI{{"🔌❓ CLI ↔ CLI 파이프라인 프로토콜 무엇을 고를까?<br/>횡단 자체 CLI 12종(req-lint ↔ cli-audit ↔ work-order ↔ agent-orchestrator ↔ source-header ↔ central-docs) + 도메인 CLI(doctree):<br/>파일 Record(Markdown·TSV·Git) vs stdio JSONL vs Unix Socket / JSON-RPC(MCP) · gRPC?"}}:::proto
 
         PLAN --> KILL1 --> SIGN --> ORCH --> GATE --> KILL2
         PLAN -.- LLM_Q2
@@ -133,7 +133,7 @@ flowchart TD
 ```text
 [1계층 — 기반 플랫폼 · 역할: 전 저장소 공통 토대]
   01 dev-toolchain — 런타임·저장소 배치·링크 SSOT (➔ 02 · 로컬 전 저장소 28종 드리프트 검증)
-  02 bin — 57종 통합 CLI 허브 (← 01 매니페스트 · 자체 CLI 18종 + @oss 39종 링크 집약)
+  02 bin — 51종 횡단 공통 CLI 허브 (← 01 매니페스트 · 횡단 CLI 12종 + @oss 39종 집약)
   03 upkeep (비공개) — 3신원 하드웨어 서명·운영 가드 (➔ 전 저장소 서명 · 21 승인 키 제공)
   04 coralstay — GitHub 프로필 대문 (← 01~30 카탈로그 · 30 분석 반영)
 
@@ -153,7 +153,7 @@ flowchart TD
 [3계층 — 공학 기준 · 요구공학 · Agent OS · 역할: 설계 · 격리 실행 · 게이트]
   16 engineering-standards — 3대 공학 표준 참고 Record (➔ 17·19·테스트 게이트 참고)
   17 requirements-engineering — 상류 SRS·RTM 린터 · P0/P1/P2 기준 (← 16 참고 ➔ 19~21 입력 검증)
-  18 engineering-baselines — CLI 계약 감사기 (➔ 02 등록 자체 CLI 18종 감사)
+  18 engineering-baselines — CLI 계약 감사기 (➔ 02 등록 횡단 CLI 12종 감사)
   19 coralstay-software-factory — Agent OS 상위 SDD 설계 (← 16·17 · components/ 3종 명세)
   ├── 20 agent-orchestrator — 하위 컴포넌트 · 실행 (← 19 · 05~14 코드 선별 예정 · 21·22 연동)
   ├── 21 claude-code-agile-hooks — 하위 컴포넌트 · 규율 (← 19 · 03 서명 검증 · 절차 강제)
@@ -176,7 +176,7 @@ flowchart TD
 | # · 저장소 | 계층 | 상위 · 종속 | CLI 도구 (`bin/` · 로컬 스크립트) |
 | :--- | :--- | :--- | :--- |
 | **01** [dev-toolchain](https://github.com/coralstay/dev-toolchain) | `1계층` 기반 | 독립 SSOT ➔ `02`·로컬 28종 검증 | `dev-toolchain`, `dev-toolchain-uninstall` |
-| **02** [bin](https://github.com/coralstay/bin) | `1계층` 기반 | ← `01` 매니페스트 · 자체 CLI 18종 집약 | `~/githubs/bin/*` *(57종 통합 허브)* |
+| **02** [bin](https://github.com/coralstay/bin) | `1계층` 기반 | ← `01` 매니페스트 · 횡단 CLI 12종 + `@oss` 39종 | `~/githubs/bin/*` *(51종 횡단 허브)* |
 | **03** [upkeep](https://github.com/coralstay/upkeep) *(비공개)* | `1계층` 기반 | 독립 거버넌스 ➔ 전 저장소 서명 · `21` 키 검증 | `scripts/{reinit-preview,reinit,archive-transfer,install-antigravity-rules}.sh`, `scripts/identity/apply-identity.sh` |
 | **04** [coralstay](https://github.com/coralstay/coralstay) | `1계층` 기반 | ← `01~30` 명세 · `30` 분석 반영 | — *(정적 프로필 엔트리포인트)* |
 | **05** [freeride](https://github.com/coralstay/freeride) | `2계층` 지식 | **상위 루트** (`← 01`) ➔ `06~14` + 9트랙 규약 | — *(`layout.yaml` · `doctree` CLI 제어)* |
@@ -192,7 +192,7 @@ flowchart TD
 | **15** [omnivim](https://github.com/coralstay/omnivim) | `2계층` 지식 | 독립 도구 ➔ `07~14` 및 전 저장소 편집 | `omnivim`, `omnivim-ai`, `practice`, `check`, `reset` |
 | **16** [engineering-standards](https://github.com/coralstay/engineering-standards) | `3계층` 기준·OS | 최상위 참고 Record ➔ `17`·`19`·테스트 기준 | — *(SWEBOK V4.0a · PMBOK 8th · Testing 3대 표준 원서 Record)* |
 | **17** [requirements-engineering](https://github.com/coralstay/requirements-engineering) | `3계층` 기준·OS | ← `16` 참고 · `P0/P1/P2` 기준 ➔ `19~21` 명세 검증 | `req-lint` *(`check`, `stats`, `--require-trace`, `--strict`)* |
-| **18** [engineering-baselines](https://github.com/coralstay/engineering-baselines) | `3계층` 기준·OS | 독립 감사기 ➔ `02` 등록 자체 CLI 18종 감사 | `cli-audit` *(`--strict`, `--json`, `--timeout`)* |
+| **18** [engineering-baselines](https://github.com/coralstay/engineering-baselines) | `3계층` 기준·OS | 독립 감사기 ➔ `02` 등록 횡단 CLI 12종 감사 | `cli-audit` *(`--strict`, `--json`, `--timeout`)* |
 | **19** [coralstay-software-factory](https://github.com/coralstay/coralstay-software-factory) | `3계층` 기준·OS | **Agent OS 상위 설계** (`← 16·17`) ➔ `20~22` | `build-diagrams`, `backlog` *(`@oss` 번들 CLI)* |
 | ↳ **20** [agent-orchestrator](https://github.com/coralstay/agent-orchestrator) | `3계층` 기준·OS | `19` 하위 실행 (`← 05~14` 예정 · `21·22`) ➔ `24·25` | `agent-orchestrator` |
 | ↳ **21** [claude-code-agile-hooks](https://github.com/coralstay/claude-code-agile-hooks) | `3계층` 기준·OS | `19` 하위 규율 (`← 03` 키 · `14` 규칙) ➔ 전 저장소 | `agile-hooks-install`, `work-order` *(+ `hooks/*.py` 39종)* |
@@ -223,12 +223,12 @@ flowchart TD
 - **산출물**: 고정된 로컬 런타임·버전별 워크트리, 드리프트 감지 시 `exit 1`
 - **To-do (`P0·P1·P2`)**: [`backlog/drafts/`](https://github.com/coralstay/dev-toolchain/tree/main/backlog/drafts)
 
-#### 02. [bin](https://github.com/coralstay/bin) · CLI: `~/githubs/bin/*` *(57종 통합 CLI 허브)*
-- **위계 · 종속**: `1계층 기반 허브` · ← **`01 dev-toolchain`** 매니페스트(`links.tsv`·`tools.tsv`) ➔ 자체 CLI `18종` + `@oss` `39종` 단일 `PATH` 집약 (`18 engineering-baselines`의 감사 대상)
-- **설계 배경**: 여러 저장소별 실행 경로 파편화와 시스템 전역 바이너리 혼입 드리프트를 단일 허브로 통합
-- **핵심 책임**: 자체 제작 도구 `18종`과 핀 고정 `@oss` 오픈소스 도구 `39종`을 단일 POSIX 상대 심볼릭 링크(`57종`) 허브로 집약
-- **참조 · 트리거**: `dev-toolchain/workspace/{links,tools}.tsv` 매니페스트
-- **산출물**: 단일 `PATH` 실행 진입점 허브 및 57종 CLI 카탈로그
+#### 02. [bin](https://github.com/coralstay/bin) · CLI: `~/githubs/bin/*` *(51종 횡단 공통 CLI 허브)*
+- **위계 · 종속**: `1계층 기반 허브` · ← **`01 dev-toolchain`** 매니페스트(`links.tsv`·`tools.tsv`·`tools-ignore.tsv`) ➔ 횡단 자체 CLI `12종` + `@oss` `39종` 단일 `PATH` 집약 (`18 engineering-baselines`의 감사 대상; 도메인 전용 `doctree`·`omnivim`·`hc`는 제외)
+- **설계 배경**: 여러 저장소별 공통 실행 경로 파편화와 시스템 전역 바이너리 혼입·충돌(`/usr/bin/reset` 등) 드리프트를 단일 허브로 차단
+- **핵심 책임**: 워크스페이스 전역에서 가로질러 쓰는 자체 도구 `12종`과 핀 고정 `@oss` 오픈소스 도구 `39종`을 단일 POSIX 상대 심볼릭 링크(`51종`) 허브로 집약
+- **참조 · 트리거**: `dev-toolchain/workspace/{links,tools,tools-ignore}.tsv` 매니페스트
+- **산출물**: 단일 `PATH` 횡단 실행 진입점 허브 및 51종 CLI 카탈로그
 - **To-do (`P0·P1·P2`)**: [`PROJECT_LIMITS_AND_IDEAS.md #02-bin`](https://github.com/coralstay/github-gardenning/blob/main/PROJECT_LIMITS_AND_IDEAS.md#02-bin)
 
 #### 03. [upkeep](https://github.com/coralstay/upkeep) · *(비공개 저장소)* · CLI: `scripts/{reinit-preview,reinit,archive-transfer,install-antigravity-rules}.sh`, `scripts/identity/apply-identity.sh`
@@ -261,7 +261,7 @@ flowchart TD
 - **To-do (`P0·P1·P2`)**: [`PROJECT_LIMITS_AND_IDEAS.md #05-freeride`](https://github.com/coralstay/github-gardenning/blob/main/PROJECT_LIMITS_AND_IDEAS.md#05-freeride)
 
 #### ↳ 06. [doctree](https://github.com/coralstay/doctree) · `[05 freeride 하위 컨트롤러]` · CLI: `doctree` *(19종 서브커맨드: `update`·`classify`·`sync`·`pull`·`organize`·`audit`·`scaffold`·`parse`·`ocr`·`vlm`·`practice`·`snippet`·`oss` 등)*
-- **위계 · 종속**: `2계층 하위 컨트롤러 (05 freeride 소속)` · ← `05 freeride`(`layout.yaml`) ➔ **`07~14`** 및 확장 9트랙(총 17개 트랙) 스캐폴딩·동기화·추출 제어 (`02 bin`에 `doctree` 등록)
+- **위계 · 종속**: `2계층 하위 컨트롤러 (05 freeride 소속)` · ← `05 freeride`(`layout.yaml`) ➔ **`07~14`** 및 확장 9트랙(총 17개 트랙) 스캐폴딩·동기화·추출 제어 *(도메인 전용 앱으로 `freeride/doctree/.venv/bin/doctree`에서 실행, 전역 `02 bin` 제외)*
 - **설계 배경**: 텍스트 기반 파일·PDF에서 서식 왜곡·악성 객체 없이 본문과 코드를 추출하고 트랙 스켈레톤 프로비저닝
 - **핵심 책임**: 234권 서재 `SHA-256` 3-Way 동기화·분류, 64B 슬라이딩 윈도 PDF 위협 감사, Apple Vision OCR·2단 VLM 추출, 17개 트랙 스캐폴딩·초기화 제어
 - **참조 · 트리거**: Google Drive 메타데이터(`readonly`), 로컬 텍스트 기반 파일·PDF 코퍼스, `category_tree.yaml`
