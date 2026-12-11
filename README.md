@@ -42,7 +42,7 @@
 | **5계층 맥락 · 저장소별 프롬프트** | [`PROMPT_HIERARCHY.md`](https://github.com/coralstay/central-docs/blob/main/PROMPT_HIERARCHY.md) · [`by-repo/`](https://github.com/coralstay/central-docs/tree/main/by-repo) | 시스템 정책(`L0`)~실행 궤적(`L4`) 계층 분류 및 저장소별 프롬프트·ADR·커밋 로그 |
 | **프롬프트 ➔ 코드 인과 분석** | [`github-gardenning/prompt-methods/`](https://github.com/coralstay/github-gardenning/tree/main/prompt-methods) | 프롬프트 의도가 실제 코드 결정·테스트·게이트 구현으로 이어진 9편의 분석 보고서 |
 | **234권 서재 판권지 재검증 Record** | [`verified-library-catalog.md`](https://github.com/coralstay/central-docs/blob/main/references/verified-library-catalog.md) | 보유 도서·논문 234건(`111,056p`) 전수 판권지 Vision OCR(`206권`)·`ISBN-13`·소장 추정 구간 |
-| **doctree 공식문서 · 표준 · 최신 소스 허브** | [`OFFICIAL_DOCS_AND_SOURCES.md`](https://github.com/coralstay/freeride/blob/main/references/OFFICIAL_DOCS_AND_SOURCES.md) · [`index.json`](https://github.com/coralstay/freeride/blob/main/references/index.json) · [`registry.yaml`](https://github.com/coralstay/freeride/blob/main/references/registry.yaml) | `doctree` 라이브 SSOT 포인터(`81개 정준 category_id` · Drive 스냅샷 + 로컬 코퍼스 전수 동적 연동) × 업스트림 오픈소스(`70종`) · 공식문서 · 국제/국가 표준(`54종`) 및 `doctree oss find\|check\|sync` 허브 |
+| **doctree 2트랙 지식 · 참조 허브** | [`OFFICIAL_DOCS_AND_SOURCES.md`](https://github.com/coralstay/freeride/blob/main/references/OFFICIAL_DOCS_AND_SOURCES.md) · [`index.json`](https://github.com/coralstay/freeride/blob/main/references/index.json) · [`registry.yaml`](https://github.com/coralstay/freeride/blob/main/references/registry.yaml) | `doctree` 라이브 SSOT 포인터(`81개 정준 category_id` · Drive 스냅샷 + 로컬 코퍼스 전수 동적 연동) × **트랙 1 로컬 도서 부록(`7종`, `.book-sources/` 불변)** · **트랙 2 외부 OSS·공식문서(`63종`, `.opensource/` 릴리즈 추적)** · 국제/국가 표준(`54종`) 및 `doctree oss find\|check\|sync` 허브 |
 
 ---
 
@@ -56,7 +56,7 @@ flowchart TD
     classDef proto fill:#eff6ff,stroke:#2563eb,stroke-width:2px,stroke-dasharray: 5 5,color:#1e3a8a;
 
     subgraph BASE["1. 기반 환경 · 통합 CLI 허브 · 서명 분리"]
-        ENV["dev-toolchain · bin · upkeep<br/>런타임·오프라인 오픈소스 48종·횡단 통합 CLI 51종 고정<br/>사람(Touch ID) / AI 서명 키 물리 분리"]
+        ENV["dev-toolchain · bin · upkeep<br/>런타임·오프라인 오픈소스 46종·횡단 통합 CLI 51종 고정<br/>사람(Touch ID) / AI 서명 키 물리 분리"]
     end
 
     subgraph STEP1["2. 지식 코드화(인제스천) · 검증 코드 축적 · 검색 선별 (freeride · doctree · Apache Lucene)"]
@@ -218,7 +218,7 @@ flowchart TD
 #### 01. [dev-toolchain](https://github.com/coralstay/dev-toolchain) · CLI: `dev-toolchain`, `dev-toolchain-uninstall`
 - **위계 · 종속**: `1계층 기반 최상위 SSOT` · 독립 루트 ➔ **`02 bin` 링크 선언** 및 로컬 전 저장소(`28종`) 런타임·배치 드리프트 검증 (`05 freeride`에서 심링크 참조)
 - **설계 배경**: 도구 자동 업데이트에 따른 환경 드리프트를 차단하고 동일한 로컬 런타임 기준선 재현
-- **핵심 책임**: 언어 런타임(`asdf`), 오픈소스 48종(`.bundle`), 저장소 심링크·주 담당(`Steward`) 단일 선언 및 드리프트 검증
+- **핵심 책임**: 언어 런타임(`asdf`), 오픈소스 46종(`.bundle`), 저장소 심링크·주 담당(`Steward`) 단일 선언 및 드리프트 검증
 - **참조 · 트리거**: `.tool-versions`, `workspace/{repos,links,tools}.tsv`
 - **산출물**: 고정된 로컬 런타임·버전별 워크트리, 드리프트 감지 시 `exit 1`
 - **To-do (`P0·P1·P2`)**: [`backlog/drafts/`](https://github.com/coralstay/dev-toolchain/tree/main/backlog/drafts)
