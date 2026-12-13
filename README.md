@@ -15,6 +15,36 @@
 
 ---
 
+## 토이 프로젝트 · 실제 동작하는 웹 서비스 (2개)
+
+> 아래 본문의 **AI 개발 실험 · 30개 저장소 워크스페이스**와는 성격이 다른, **Google Cloud Platform에 실제 배포되어 동작 중인 독립 웹 서비스 2종**입니다.
+
+| 서비스 | 저장소 | 라이브 주소 (HTTPS) | 소개 | 핵심 스택 · 운영 배포 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Settlebook** | [coralstay/settlebook](https://github.com/coralstay/settlebook) | [settlebook.8-232-76-212.sslip.io](https://settlebook.8-232-76-212.sslip.io) | 배달 매출 통합 정산 · 불변 복식부기 회계 자동 전표화 웹 서비스 (운영 콘솔 포함) | `Java 25` · `Spring Boot 4.2` · `PostgreSQL 18` · `Next.js 16` · `Google Cloud Pub/Sub`<br>`Google Kubernetes Engine Autopilot` · `Cloud SQL` · `Cloud Armor` · `Terraform` · `Argo CD` |
+| **media-orchestrator** | [coralstay/media-orchestrator](https://github.com/coralstay/media-orchestrator) | [API 문서(`/docs`)](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/docs) · [진입점(`/v1`)](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/v1) · [상태(`/v1/health`)](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/v1/health) · [준비(`/readyz`)](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/readyz) | PDF 문서를 수집·검증·구조화해 포터블 마크다운(`.pmd.md`)·JSON·청크·품질 보고서로 변환하는 문서 인공지능 처리 백엔드 | `Python 3.14` · `FastAPI` · `Celery` · `RabbitMQ` · `Redis` · `PostgreSQL 17` · `PyMuPDF` · `vLLM`<br>`Google Cloud Run v2` (`HTTP/2·3`, 제로 트러스트 인증, 월 `$10 USD` 비용 게이트) · `Terraform` |
+
+<details>
+<summary><strong>두 웹 서비스 상세 요약 (아키텍처 · 검증 · 운영 게이트 — 클릭해 펼치기)</strong></summary>
+
+### 1. [Settlebook](https://github.com/coralstay/settlebook) — 배달 매출 통합 정산 · 복식부기 회계 자동 전표화 플랫폼
+- **라이브 서비스**: [`https://settlebook.8-232-76-212.sslip.io`](https://settlebook.8-232-76-212.sslip.io) (`Google` 관리형 `TLS 1.3` · `HTTP/2` · `HTTP/3(QUIC)` · `asia-northeast3`)
+- **주요 기능**: 복수 배달 플랫폼 주문·취소·쿠폰·배달비 콜백(`HMAC-SHA256`) 수집·정규화, 고객사별 버전 관리 정산 규칙 엔진, 불변 복식부기 원장(역분개 + 지연 균형 검증 트리거), `PostgreSQL 18` 행 수준 보안(`Row-Level Security`), 트랜잭션 아웃박스(`FOR UPDATE SKIP LOCKED`) → `Google Cloud Pub/Sub` 비동기 전표 발행 및 3자 차액 대사, `Next.js 16` + `React 19` 6개 업무 화면 운영 콘솔
+- **검증 · 보안 · 운영**: 9계층 테스트(`QuickTheories` 속성 기반 2,500건 · `ArchUnit` 16규칙 · `OpenAPI 3` 계약 스냅샷 · `Testcontainers` 동시성 11종 · `PIT` 변이 테스트 사멸률 `93%` · `JaCoCo` 줄 커버리지 `86.41%` · `k6` 부하 테스트), 24만 행 `PostgreSQL` 월별 `RANGE` 파티셔닝 + 키셋 페이지네이션 실측 `148.6배` 단축(`34.182 ms` → `0.230 ms`), `Cloud Armor` 웹 방화벽 · `Trivy HIGH/CRITICAL 0건` · 월 `15,000 KRW` 비용 게이트
+
+### 2. [media-orchestrator](https://github.com/coralstay/media-orchestrator) — 문서 인공지능(`Document AI`) 처리 백엔드
+- **라이브 서비스**: [`https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/docs`](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/docs) *(공개 엔드포인트: [`/v1`](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/v1) · [`/v1/health`](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/v1/health) · [`/readyz`](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/readyz), 문서 작업 경로 `/v1/documents/*`는 제로 트러스트 `client`/`admin` API 키 인증 필요)*
+- **주요 기능**: 웹·큐·데이터베이스 무의존 순수 문서 처리 코어(`document-core`), 2단계 전사 파이프라인 및 품질 규칙 `R1~R9`, 표준 산출물 4종(포터블 마크다운 `document.pmd.md` · `document.json` · `chunks.jsonl` · `report.json`), 실패 재현 번들(`repro_bundle.tar.gz`) + 오프라인 `doc-repro` 명령줄 인터페이스 도구, `StoragePort`(`MinIO` / `Google Cloud Storage`), `Celery` · `RabbitMQ`(실패 메시지 교환기·대기열 `DLX/DLQ`) · `Redis` · `PostgreSQL 17` 비동기 파이프라인
+- **검증 · 보안 · 운영**: Python 9계층 테스트(아키텍처 피트니스 · `OpenAPI 3.1` 계약 · 추상 구문 트리 변이 테스트 · 줄/분기 커버리지 80% 하한 · `k6` 부하 테스트), 분당 60회 슬라이딩 윈도우 요청 속도 제한(`RFC 9457 Problem Details`), `Trivy 0-CVE` · `CycloneDX` 소프트웨어 자재 명세서 · `SLSA v1.0` 빌드 출처 증명, `Google Cloud Run v2` 유휴 0원 + 월 `$10 USD`(`14,000 KRW`) 3계층 비용 게이트
+
+</details>
+
+> **정식 바이너리 릴리스 도구 (1종):** 웹 서비스는 아니지만 바로 설치·실행할 수 있는 시스템 도구로 [**ebpf-wire-to-code-tracer (`kray v2.0.3`)**](https://github.com/coralstay/ebpf-wire-to-code-tracer/releases/tag/v2.0.3) (리눅스 `amd64`·`arm64` 정적 `musl` 바이너리 · `macOS` 패키지 · `SHA-256` 검증 · `SLSA` 빌드 증명)을 함께 배포하고 있습니다.
+
+---
+
+## AI 개발 실험 · 30개 저장소 워크스페이스
+
 > **To-do:** 우선순위 기준([`P0 · P1 · P2` 판정 기준표](https://github.com/coralstay/requirements-engineering/blob/main/docs/01-p1-lifecycle-gore-prioritization-and-traceability.md#3-우선순위-결정-p0--p1--p2-triage--정량-산정--wiegers--beatty-2013)) · 통합 할 일·분기점·한계 Record([`PROJECT_LIMITS_AND_IDEAS.md`](https://github.com/coralstay/github-gardenning/blob/main/PROJECT_LIMITS_AND_IDEAS.md) — `3×3` 매트릭스 · `git log`/훅/`eBPF` 지표·계산식 · 횡단·종단 관심사) *(저장소별 `backlog/drafts/` 11종 · Record 앵커 19종 링크는 아래 카탈로그 참조)*
 >
 > **문서 정리 (우선):** `central-docs`와 각 저장소에 형식이 제각각 쌓인 마크다운 문서의 종류와 포맷 기준을 먼저 정하고 정리 중입니다.
@@ -102,7 +132,7 @@ flowchart TD
     end
 
     subgraph STEP3["4. 실환경 커널 측정 · 웹 관측 · 감사 역추적"]
-        TARGET["react-next-spring-postgresql-terraform-aws · media-orchestrator<br/>병합된 코드가 리눅스 서버(Rocky VM · k3s)·풀스택/폴리글랏 환경에서 구동"]
+        TARGET["react-next-spring-postgresql-terraform-aws · media-orchestrator<br/>병합된 코드가 리눅스 서버(Rocky VM · k3s)·풀스택/문서 처리 환경에서 구동"]
         EBPF["ebpf-wire-to-code-tracer (CLI: krayctl · tracer_daemon)<br/>패킷 수신 ➔ 커널·스케줄러 대기 ➔ 함수 실행 나노초 실측"]
         ARCHIVE["troubleshooting · central-docs-collector (CLI: central-docs)<br/>➔ central-docs · github-gardenning<br/>장애 최소 재현 및 프롬프트·결정·커밋·서지 정화 보관 ➔ 다음 태스크 환류"]
 
@@ -166,7 +196,7 @@ flowchart TD
 
 [4계층 — 타겟 워크로드 · 커널 관측 · 장애 · 공개 Record · 역할: 실행 ➔ 실측 ➔ 환류]
   24 react-next-spring-postgresql-terraform-aws — 풀스택 검증 타겟 (← 3계층 적용 대상)
-  25 media-orchestrator — 폴리글랏 gRPC 타겟 (← 3계층 적용 대상)
+  25 media-orchestrator — 문서 인공지능(Document AI) 처리 백엔드 · Cloud Run v2 실운영 (← 3계층 적용 대상)
   26 ebpf-wire-to-code-tracer — 커널 나노초 계측 (← 24·25 연동 예정 ➔ 3계층 태스크 환류)
   27 troubleshooting — 장애 재현 · RCA (← 03 등 실전 장애 ➔ 1·3계층 설계 환류)
   28 central-docs-collector — 수집·정화 CLI (← 01~27 문서·프롬프트·Git ➔ 29 발행)
@@ -203,8 +233,8 @@ flowchart TD
 | ↳ **22** [coding-agent-git-commit-tool](https://github.com/coralstay/coding-agent-git-commit-tool) | `3계층` 기준·OS | `19` 하위 커밋 (`← 20·21`) ➔ 전 저장소 트레일러 | `git-commit-tool` *(+ `githooks/prepare-commit-msg`)* |
 | **23** [source-header](https://github.com/coralstay/source-header) | `3계층` 기준·OS | 독립 린터 ➔ 전 저장소 소스·테스트 헤더 검사 | `source-header` |
 | **24** [react-next-spring-postgresql-terraform-aws](https://github.com/coralstay/react-next-spring-postgresql-terraform-aws) | `4계층` 워크로드 | ← `3계층`(`19~23`) 적용 타겟 ➔ `26` 실측 대상 | `./scripts/{dev-stack,vm,k8s,deploy-backend,deploy-frontend,cost,cost-guard,test,e2e}.sh` |
-| **25** [media-orchestrator](https://github.com/coralstay/media-orchestrator) | `4계층` 워크로드 | ← `3계층`(`19~23`) 적용 타겟 ➔ `26` 실측 대상 | — *(초기 스켈레톤 · `docker-compose` 구성 예정)* |
-| **26** [ebpf-wire-to-code-tracer](https://github.com/coralstay/ebpf-wire-to-code-tracer) | `4계층` 워크로드 | ← `24·25` 커널 실측(연동 예정) ➔ `3계층` 병목 태스크 환류 | `krayctl`, `tracer_daemon`, `tracer_agent.py` |
+| **25** [media-orchestrator](https://github.com/coralstay/media-orchestrator) | `4계층` 워크로드 | ← `3계층`(`19~23`) 적용 타겟 ➔ `26` 실측 대상 | `doc-repro`, `make {test,up,bench}` *(Cloud Run v2 실운영 중)* |
+| **26** [ebpf-wire-to-code-tracer](https://github.com/coralstay/ebpf-wire-to-code-tracer) | `4계층` 워크로드 | ← `24·25` 커널 실측(연동 예정) ➔ `3계층` 병목 태스크 환류 | `kray`, `krayctl`, `kray-daemon` *(`v2.0.3` 릴리스)* |
 | **27** [troubleshooting](https://github.com/coralstay/troubleshooting) | `4계층` 워크로드 | ← `03` 등 실전 장애 ➔ `1·3계층` 설계·가드 환류 | `troubleshooting-1/secretive_repro.py`, `framing_demo` *(C 릴레이)* |
 | **28** [central-docs-collector](https://github.com/coralstay/central-docs-collector) | `4계층` 워크로드 | ← `01~27` 로그·프롬프트 수집 ➔ `29` 발행 | `central-docs` *(`--git-snapshot`, `--test`, `-f`)* |
 | └─▶ **29** [central-docs](https://github.com/coralstay/central-docs) | `4계층` 워크로드 | `28` 발행 공개 Record ➔ `30` 분석 입력 | — *(`central-docs` CLI가 발행·검증)* |
@@ -419,7 +449,7 @@ flowchart TD
 </details>
 
 <details>
-<summary><strong>4계층 — 타겟 워크로드 · 커널 관측 · 장애 · 공개 Record · 역할: 풀스택/폴리글랏 검증, eBPF 나노초 실측, 장애 재현, 공개 아카이브 (7개)</strong></summary>
+<summary><strong>4계층 — 타겟 워크로드 · 커널 관측 · 장애 · 공개 Record · 역할: 풀스택/문서 처리 검증, eBPF 나노초 실측, 장애 재현, 공개 아카이브 (7개)</strong></summary>
 
 #### 24. [react-next-spring-postgresql-terraform-aws](https://github.com/coralstay/react-next-spring-postgresql-terraform-aws) · CLI: `./scripts/{dev-stack,vm,k8s,deploy-backend,deploy-frontend,cost,cost-guard,test,e2e}.sh`
 - **위계 · 종속**: `4계층 독립 검증 타겟 (toy-project/)` · ← **3계층(`19~23`) Agent OS·게이트** 적용 대상 (`11` 인프라·관찰성 참고) ➔ **`26 ebpf-wire-to-code-tracer`** 커널 실측 대상 *(현재 미연결 · 연동 예정)*
@@ -429,20 +459,20 @@ flowchart TD
 - **산출물**: 경계면 검증된 풀스택 애플리케이션 아티팩트 및 운영 마찰·비용 게이트 실측 데이터
 - **To-do (`P0·P1·P2`)**: [`backlog/drafts/`](https://github.com/coralstay/react-next-spring-postgresql-terraform-aws/tree/main/backlog/drafts)
 
-#### 25. [media-orchestrator](https://github.com/coralstay/media-orchestrator) · *(초기 스켈레톤 · `docker-compose` 구성 예정)*
-- **위계 · 종속**: `4계층 독립 검증 타겟 (루트)` · ← **3계층(`19~23`) Agent OS·게이트** 적용 대상 ➔ **`26 ebpf-wire-to-code-tracer`** 폴리글랏 gRPC 실측 대상 *(현재 미연결 · 연동 예정)*
-- **설계 배경**: 다언어(Python 게이트웨이 ↔ Go 워커) 서비스 간 비정형 JSON 결합 대신 강타입 Protobuf/gRPC 경계 실험
-- **핵심 책임**: `proto/media.proto` 단일 인터페이스 계약 기반 `gateway-fastapi` ↔ `worker-gin` 폴리글랏 작업 오케스트레이션 토폴로지 *(초기 스켈레톤 단계)*
-- **참조 · 트리거**: `proto/media.proto` RPC 스키마 및 미디어 작업 요청
-- **산출물**: Protobuf v3 서비스 계약 및 게이트웨이·워커 분리 디렉터리 골격
+#### 25. [media-orchestrator](https://github.com/coralstay/media-orchestrator) · CLI: `doc-repro`, `make {test,up,bench}` *(Google Cloud Run v2 실운영 중)*
+- **위계 · 종속**: `4계층 독립 검증 타겟 · 실운영 웹 서비스 (루트)` · ← **3계층(`19~23`) Agent OS·게이트** 적용 대상 · `06 doctree` 핵심 파이프라인 이식 ➔ **`26 ebpf-wire-to-code-tracer`** 실측 대상 *(현재 미연결 · 연동 예정)*
+- **설계 배경**: PDF 문서를 안전하게 수집·검증·추출·구조화해 포터블 마크다운(`.pmd.md`)과 기업용 JSON·청크·품질 보고서로 변환하는 운영 수준 문서 인공지능 처리 백엔드 구축
+- **핵심 책임**: 웹·큐·데이터베이스 무의존 `document-core`, `FastAPI` 공용 HTTP 게이트웨이(`/v1/documents/*`), `Celery·RabbitMQ·Redis·PostgreSQL 17` 비동기 파이프라인, `StoragePort`(`MinIO`/`Google Cloud Storage`), 9계층 테스트 및 `Google Cloud Run v2` 서버리스 배포(월 `$10 USD` 3계층 비용 게이트)
+- **참조 · 트리거**: PDF 업로드 요청(`POST /v1/documents/jobs`), `OpenAPI 3.1` 계약, 품질 규칙 `R1~R9`, `Prometheus` 7대 이상탐지 알림 규칙
+- **산출물**: 포터블 마크다운(`document.pmd.md`) 및 동반 3종(`document.json` · `chunks.jsonl` · `report.json`), 실패 재현 번들(`repro_bundle.tar.gz`), 라이브 `Cloud Run` 서비스
 - **To-do (`P0·P1·P2`)**: [`PROJECT_LIMITS_AND_IDEAS.md #25-media-orchestrator`](https://github.com/coralstay/github-gardenning/blob/main/PROJECT_LIMITS_AND_IDEAS.md#25-media-orchestrator)
 
-#### 26. [ebpf-wire-to-code-tracer](https://github.com/coralstay/ebpf-wire-to-code-tracer) · CLI: `krayctl`, `tracer_daemon`, `tracer_agent.py`
+#### 26. [ebpf-wire-to-code-tracer](https://github.com/coralstay/ebpf-wire-to-code-tracer) · CLI: `kray`, `krayctl`, `kray-daemon` *([`v2.0.3` 서명 정적 바이너리 릴리스](https://github.com/coralstay/ebpf-wire-to-code-tracer/releases/tag/v2.0.3))*
 - **위계 · 종속**: `4계층 독립 커널 계측 도구 (dev-tools/)` · ← **`24`·`25`** 등 리눅스 실행 워크로드 실측 *(현재 미연결 · 연동 예정, `02 bin`에 `krayctl` 등록 · `13` 프로토콜 원리 참고)* ➔ 병목 `[VERDICT]`를 상류 태스크(`19~20`)로 환류
 - **설계 배경**: 애플리케이션 런타임 시계가 놓치는 커널 내부 유령 지연을 나노초 단위로 계측하고 유저스페이스 시뮬레이터 착시 반증
-- **핵심 책임**: C/Python 기반 `L2 XDP ~ L7 Uprobe` 커널 eBPF 트레이서 구동 및 Rocky Linux 실커널 대조 검증 *(무음 폴백·오프셋 불일치 적발 검증 환경)*
+- **핵심 책임**: C(`libbpf` 정적 `musl` 바이너리) + Python 3.9+ 무의존성 제어 플레인 기반 `L2 XDP ~ L7 Uprobe` · `Always-On` 커널 `eBPF` 트레이서 구동, 실커널(`Linux 7.0.0` · `Rocky 9.8`) + 3대 배포판 CI 게이트 및 `SHA-256`·`SLSA` 서명 배포
 - **참조 · 트리거**: 리눅스 커널 BTF·트레이스포인트 이벤트(`progs/*.bpf.c`), 실커널 네트워크 패킷
-- **산출물**: 단일 `req_id` 계층별 나노초 텔레메트리, 병목 판정(`[VERDICT]`) 및 시뮬레이터 괴리 감사 리포트
+- **산출물**: 단일 `req_id` 계층별 나노초 텔레메트리, 병목 판정(`[VERDICT]`), `v2.0.3` 정적 바이너리 아카이브(`linux-amd64`/`arm64` · `darwin-universal`)
 - **To-do (`P0·P1·P2`)**: [`backlog/drafts/`](https://github.com/coralstay/ebpf-wire-to-code-tracer/tree/main/backlog/drafts)
 
 #### 27. [troubleshooting](https://github.com/coralstay/troubleshooting) · CLI: `troubleshooting-1/secretive_repro.py`, `framing_demo` *(C 릴레이)*
@@ -508,7 +538,7 @@ flowchart TD
 ├── coralstay-software-factory/  # [19~22] Agent OS 상위 SDD 설계 + components/ 3개 태스크 실행·훅·커밋 추적 저장소
 ├── dev-tools/                   # [01, 15~18, 23, 26, 28] 툴체인 · 요구공학 · 3대 공학 표준 · CLI 감사 · eBPF · 에디터 · 헤더 · 수집기
 ├── freeride/                    # [05~14] 텍스트 기반 파일의 실행 코드화 루트 + doctree + 독립 저장소 8종 + 스캐폴딩 9종
-├── media-orchestrator/          # [25] Python FastAPI 게이트웨이 <-> Protobuf/gRPC <-> Go 워커 폴리글랏 스켈레톤
+├── media-orchestrator/          # [25] 문서 인공지능(Document AI) 처리 백엔드 (FastAPI · Celery · Cloud Run v2 실운영)
 ├── opensource/                  # 46종 외부 오픈소스 Git Bundle (.bundle + 태그별 워크트리, Fork 0개)
 ├── toy-project/                 # [24] 풀스택 · 리눅스 VM · 클라우드 경계 검증 타겟
 ├── troubleshooting/             # [27] 실전 장애 붕괴 조건 규명 · 100% 재현 코드 아카이브
