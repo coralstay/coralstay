@@ -8,29 +8,15 @@
 
 ## 토이 프로젝트 · 실제 동작하는 웹 서비스
 
-> 아래 본문의 **AI 개발 실험 저장소**와는 성격이 다른, **Google Cloud Platform에 실제 배포되어 동작 중인 독립 웹 서비스**입니다.
+> 아래 **AI 개발 실험 저장소**와는 별개로, 직접 배포해 운영 중인 웹 서비스입니다.
 
-| 서비스 | 저장소 | 라이브 주소 (HTTPS) | 소개 | 핵심 스택 · 운영 배포 |
-| :--- | :--- | :--- | :--- | :--- |
-| **Settlebook** | [coralstay/settlebook](https://github.com/coralstay/settlebook) | [settlebook.8-232-76-212.sslip.io](https://settlebook.8-232-76-212.sslip.io) | 배달 매출 통합 정산 · 불변 복식부기 회계 자동 전표화 웹 서비스 (운영 콘솔 포함) | `Java 25` · `Spring Boot 4.2` · `PostgreSQL 18` · `Next.js 16` · `Google Cloud Pub/Sub`<br>`Google Kubernetes Engine Autopilot` · `Cloud SQL` · `Cloud Armor` · `Terraform` · `Argo CD` |
-| **media-orchestrator** | [coralstay/media-orchestrator](https://github.com/coralstay/media-orchestrator) | [API 문서(`/docs`)](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/docs) · [진입점(`/v1`)](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/v1) · [상태(`/v1/health`)](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/v1/health) · [준비(`/readyz`)](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/readyz) | PDF 문서를 수집·검증·구조화해 포터블 마크다운(`.pmd.md`)·JSON·청크·품질 보고서로 변환하는 문서 인공지능 처리 백엔드 | `Python 3.14` · `FastAPI` · `Celery` · `RabbitMQ` · `Redis` · `PostgreSQL 17` · `PyMuPDF` · `vLLM`<br>`Google Cloud Run v2` (`HTTP/2·3`, 제로 트러스트 인증, 월 `$10 USD` 비용 게이트) · `Terraform` |
+### 1. [Settlebook](https://github.com/coralstay/settlebook)
+- **라이브 서비스**: [https://settlebook.8-232-76-212.sslip.io](https://settlebook.8-232-76-212.sslip.io)
+- **설명**: 외식 프랜차이즈·다점포의 배달 매출을 통합 정산하고, 복식부기 원장과 회계 전표를 자동으로 발행·대사하는 웹 서비스입니다.
 
-<details>
-<summary><strong>웹 서비스 상세 요약 (아키텍처 · 검증 · 운영 게이트 — 클릭해 펼치기)</strong></summary>
-
-### 1. [Settlebook](https://github.com/coralstay/settlebook) — 배달 매출 통합 정산 · 복식부기 회계 자동 전표화 플랫폼
-- **라이브 서비스**: [`https://settlebook.8-232-76-212.sslip.io`](https://settlebook.8-232-76-212.sslip.io) (`Google` 관리형 `TLS 1.3` · `HTTP/2` · `HTTP/3(QUIC)` · `asia-northeast3`)
-- **주요 기능**: 복수 배달 플랫폼 주문·취소·쿠폰·배달비 콜백(`HMAC-SHA256`) 수집·정규화, 고객사별 버전 관리 정산 규칙 엔진, 불변 복식부기 원장(역분개 + 지연 균형 검증 트리거), `PostgreSQL 18` 행 수준 보안(`Row-Level Security`), 트랜잭션 아웃박스(`FOR UPDATE SKIP LOCKED`) → `Google Cloud Pub/Sub` 비동기 전표 발행 및 3자 차액 대사, `Next.js 16` + `React 19` 6개 업무 화면 운영 콘솔
-- **검증 · 보안 · 운영**: 9계층 테스트(`QuickTheories` 속성 기반 2,500건 · `ArchUnit` 16규칙 · `OpenAPI 3` 계약 스냅샷 · `Testcontainers` 동시성 11종 · `PIT` 변이 테스트 사멸률 `93%` · `JaCoCo` 줄 커버리지 `86.41%` · `k6` 부하 테스트), 24만 행 `PostgreSQL` 월별 `RANGE` 파티셔닝 + 키셋 페이지네이션 실측 `148.6배` 단축(`34.182 ms` → `0.230 ms`), `Cloud Armor` 웹 방화벽 · `Trivy HIGH/CRITICAL 0건` · 월 `15,000 KRW` 비용 게이트
-
-### 2. [media-orchestrator](https://github.com/coralstay/media-orchestrator) — 문서 인공지능(`Document AI`) 처리 백엔드
-- **라이브 서비스**: [`https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/docs`](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/docs) *(공개 엔드포인트: [`/v1`](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/v1) · [`/v1/health`](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/v1/health) · [`/readyz`](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/readyz), 문서 작업 경로 `/v1/documents/*`는 제로 트러스트 `client`/`admin` API 키 인증 필요)*
-- **주요 기능**: 웹·큐·데이터베이스 무의존 순수 문서 처리 코어(`document-core`), 2단계 전사 파이프라인 및 품질 규칙 `R1~R9`, 표준 산출물 4종(포터블 마크다운 `document.pmd.md` · `document.json` · `chunks.jsonl` · `report.json`), 실패 재현 번들(`repro_bundle.tar.gz`) + 오프라인 `doc-repro` 명령줄 인터페이스 도구, `StoragePort`(`MinIO` / `Google Cloud Storage`), `Celery` · `RabbitMQ`(실패 메시지 교환기·대기열 `DLX/DLQ`) · `Redis` · `PostgreSQL 17` 비동기 파이프라인
-- **검증 · 보안 · 운영**: Python 9계층 테스트(아키텍처 피트니스 · `OpenAPI 3.1` 계약 · 추상 구문 트리 변이 테스트 · 줄/분기 커버리지 80% 하한 · `k6` 부하 테스트), 분당 60회 슬라이딩 윈도우 요청 속도 제한(`RFC 9457 Problem Details`), `Trivy 0-CVE` · `CycloneDX` 소프트웨어 자재 명세서 · `SLSA v1.0` 빌드 출처 증명, `Google Cloud Run v2` 유휴 0원 + 월 `$10 USD`(`14,000 KRW`) 3계층 비용 게이트
-
-</details>
-
-> **정식 바이너리 릴리스 도구:** 웹 서비스는 아니지만 바로 설치·실행할 수 있는 시스템 도구로 [**ebpf-wire-to-code-tracer (`kray v2.0.3`)**](https://github.com/coralstay/ebpf-wire-to-code-tracer/releases/tag/v2.0.3) (리눅스 `amd64`·`arm64` 정적 `musl` 바이너리 · `macOS` 패키지 · `SHA-256` 검증 · `SLSA` 빌드 증명)을 함께 배포하고 있습니다.
+### 2. [media-orchestrator](https://github.com/coralstay/media-orchestrator)
+- **라이브 서비스**: [API 문서(`/docs`)](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/docs) · [상태 확인(`/v1/health`)](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/v1/health)
+- **설명**: PDF 문서를 검증·추출해 포터블 마크다운(`.pmd.md`)과 구조화 JSON으로 변환하는 문서 처리 백엔드입니다. *(문서 작업 요청은 인증 키 필요)*
 
 ---
 
