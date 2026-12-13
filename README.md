@@ -2,22 +2,13 @@
 
 # coralstay
 
-**문서·지식의 코드화 · 태스크-코드 추적 (`Backlog.md`) · 붕괴 지점 실측 · CLI·프롬프트 기반 AI 개발 실험**
-
-`CLI & Prompt Control` · `Agent Harness` · `Evolutionary Architecture` · `Deterministic Verification`
-
-[![저장소](./badges/repos.svg)](https://github.com/coralstay?tab=repositories)
-[![런타임 환경](./badges/runtime.svg)](https://github.com/coralstay/dev-toolchain)
-[![작업 방식](./badges/languages.svg)](https://github.com/coralstay/coralstay-software-factory)
-[![추적 기록](./badges/archive.svg)](https://github.com/coralstay/central-docs)
-
 </div>
 
 ---
 
-## 토이 프로젝트 · 실제 동작하는 웹 서비스 (2개)
+## 토이 프로젝트 · 실제 동작하는 웹 서비스
 
-> 아래 본문의 **AI 개발 실험 · 30개 저장소 워크스페이스**와는 성격이 다른, **Google Cloud Platform에 실제 배포되어 동작 중인 독립 웹 서비스 2종**입니다.
+> 아래 본문의 **AI 개발 실험 저장소**와는 성격이 다른, **Google Cloud Platform에 실제 배포되어 동작 중인 독립 웹 서비스**입니다.
 
 | 서비스 | 저장소 | 라이브 주소 (HTTPS) | 소개 | 핵심 스택 · 운영 배포 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -25,7 +16,7 @@
 | **media-orchestrator** | [coralstay/media-orchestrator](https://github.com/coralstay/media-orchestrator) | [API 문서(`/docs`)](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/docs) · [진입점(`/v1`)](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/v1) · [상태(`/v1/health`)](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/v1/health) · [준비(`/readyz`)](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/readyz) | PDF 문서를 수집·검증·구조화해 포터블 마크다운(`.pmd.md`)·JSON·청크·품질 보고서로 변환하는 문서 인공지능 처리 백엔드 | `Python 3.14` · `FastAPI` · `Celery` · `RabbitMQ` · `Redis` · `PostgreSQL 17` · `PyMuPDF` · `vLLM`<br>`Google Cloud Run v2` (`HTTP/2·3`, 제로 트러스트 인증, 월 `$10 USD` 비용 게이트) · `Terraform` |
 
 <details>
-<summary><strong>두 웹 서비스 상세 요약 (아키텍처 · 검증 · 운영 게이트 — 클릭해 펼치기)</strong></summary>
+<summary><strong>웹 서비스 상세 요약 (아키텍처 · 검증 · 운영 게이트 — 클릭해 펼치기)</strong></summary>
 
 ### 1. [Settlebook](https://github.com/coralstay/settlebook) — 배달 매출 통합 정산 · 복식부기 회계 자동 전표화 플랫폼
 - **라이브 서비스**: [`https://settlebook.8-232-76-212.sslip.io`](https://settlebook.8-232-76-212.sslip.io) (`Google` 관리형 `TLS 1.3` · `HTTP/2` · `HTTP/3(QUIC)` · `asia-northeast3`)
@@ -39,29 +30,40 @@
 
 </details>
 
-> **정식 바이너리 릴리스 도구 (1종):** 웹 서비스는 아니지만 바로 설치·실행할 수 있는 시스템 도구로 [**ebpf-wire-to-code-tracer (`kray v2.0.3`)**](https://github.com/coralstay/ebpf-wire-to-code-tracer/releases/tag/v2.0.3) (리눅스 `amd64`·`arm64` 정적 `musl` 바이너리 · `macOS` 패키지 · `SHA-256` 검증 · `SLSA` 빌드 증명)을 함께 배포하고 있습니다.
+> **정식 바이너리 릴리스 도구:** 웹 서비스는 아니지만 바로 설치·실행할 수 있는 시스템 도구로 [**ebpf-wire-to-code-tracer (`kray v2.0.3`)**](https://github.com/coralstay/ebpf-wire-to-code-tracer/releases/tag/v2.0.3) (리눅스 `amd64`·`arm64` 정적 `musl` 바이너리 · `macOS` 패키지 · `SHA-256` 검증 · `SLSA` 빌드 증명)을 함께 배포하고 있습니다.
 
 ---
 
-## AI 개발 실험 · 30개 저장소 워크스페이스
+<div align="center">
 
-> **To-do:** 우선순위 기준([`P0 · P1 · P2` 판정 기준표](https://github.com/coralstay/requirements-engineering/blob/main/docs/01-p1-lifecycle-gore-prioritization-and-traceability.md#3-우선순위-결정-p0--p1--p2-triage--정량-산정--wiegers--beatty-2013)) · 통합 할 일·분기점·한계 Record([`PROJECT_LIMITS_AND_IDEAS.md`](https://github.com/coralstay/github-gardenning/blob/main/PROJECT_LIMITS_AND_IDEAS.md) — `3×3` 매트릭스 · `git log`/훅/`eBPF` 지표·계산식 · 횡단·종단 관심사) *(저장소별 `backlog/drafts/` 11종 · Record 앵커 19종 링크는 아래 카탈로그 참조)*
+## AI 개발 실험 저장소
+
+**문서·지식의 코드화 · 태스크-코드 추적 (`Backlog.md`) · 붕괴 지점 실측 · CLI·프롬프트 기반 AI 개발 실험**
+
+`CLI & Prompt Control` · `Agent Harness` · `Evolutionary Architecture` · `Deterministic Verification`
+
+[![저장소](./badges/repos.svg)](https://github.com/coralstay?tab=repositories)
+[![런타임 환경](./badges/runtime.svg)](https://github.com/coralstay/dev-toolchain)
+[![작업 방식](./badges/languages.svg)](https://github.com/coralstay/coralstay-software-factory)
+[![추적 기록](./badges/archive.svg)](https://github.com/coralstay/central-docs)
+
+</div>
+
+> **To-do:** 우선순위 기준([`P0 · P1 · P2` 판정 기준표](https://github.com/coralstay/requirements-engineering/blob/main/docs/01-p1-lifecycle-gore-prioritization-and-traceability.md#3-우선순위-결정-p0--p1--p2-triage--정량-산정--wiegers--beatty-2013)) · 통합 할 일·분기점·한계 Record([`PROJECT_LIMITS_AND_IDEAS.md`](https://github.com/coralstay/github-gardenning/blob/main/PROJECT_LIMITS_AND_IDEAS.md)) *(저장소별 `backlog/drafts/` · Record 앵커 링크는 아래 카탈로그 참조)*
 >
 > **문서 정리 (우선):** `central-docs`와 각 저장소에 형식이 제각각 쌓인 마크다운 문서의 종류와 포맷 기준을 먼저 정하고 정리 중입니다.
->
-> **지표 설계 (진행 중):** 1인 + 멀티 AI 에이전트 환경에서 거짓 없는 신호를 줄 공학 지표 체계(`3×3 + C` 미정 상수 `C` 탐색 · 코리코프 `V_test` · DORA · 훅/`eBPF`)를 단일 총점으로 뭉개지 않고 다축으로 설계·실험 중입니다 ([`METRICS_DESIGN.md`](https://github.com/coralstay/github-gardenning/blob/main/METRICS_DESIGN.md)).
 
-이 공간의 30개 저장소는 대학 시절 만들던 **발화 의도 추론 시스템(당시 앞단 STT는 완성하지 못함)** 에서 품었던 질문—*“사람의 자연어 발화 속 의도를 어떻게 놓치지 않고 시스템 동작으로 옮길 것인가”*—의 연장선에 있습니다.
+이 공간의 저장소들은 대학 시절 만들던 **발화 의도 추론 시스템(당시 앞단 STT는 완성하지 못함)** 에서 품었던 질문—*“사람의 자연어 발화 속 의도를 어떻게 놓치지 않고 시스템 동작으로 옮길 것인가”*—의 연장선에 있습니다.
 
 전체 **큰 그림과 뼈대(스캐폴드 · 워킹 스켈레톤)를 먼저 세우고**, 저장소를 하나씩 훑으며 만들고·검증하고·다시 고치는 **반복적·점진적 애자일 방식**으로 완성도를 높여 가는 중입니다. 문제가 드러날 때마다 자동 검증 장치를 붙여 큰 그림 자체도 함께 다듬는 **진화적 아키텍처**를 적용해 가고 있습니다.
 
-프로젝트 전체의 관리 지표는 **[`github-gardenning`](https://github.com/coralstay/github-gardenning)** 저장소에서 실측·관리합니다 — **[`3×3` 운영 매트릭스(파급 범위 × 실질 변경 빈도), 코드 질 지표(`Q_fix` · 절차 비중), 에이전트 훅 마찰, 런타임 `eBPF` 장애 빈도](https://github.com/coralstay/github-gardenning/blob/main/PROJECT_LIMITS_AND_IDEAS.md#0-33-운영-매트릭스--학술-근거--계산식--3대-관측-실측)** 를 계산식과 함께 추적합니다.
+프로젝트 전체의 할 일·한계·관측 기록은 **[`github-gardenning`](https://github.com/coralstay/github-gardenning)** 저장소에서 관리합니다.
 
 상단에 **CLI · 프롬프트 제어**를 내건 이유:
 
 - **가장 단순한 도구부터 실험**: Claude Code · Antigravity 같은 AI 도구를 프로그래밍에 어떻게 쓰는 게 맞는지 아직 답을 몰라, 가장 다루기 쉬운 프롬프트와 CLI부터 하나씩 뜯어보며 실험하는 중입니다.
 - **통제 장치 vs 프롬프트 단독 제어 비교**: 코드는 쏟아지듯 나오지만, 훅·린트 같은 통제 장치를 겹겹이 거는 게 나은지, 프롬프트만으로 가볍게 제어하는 게 나은지 아직 결론을 내리지 못했습니다. 직접 부딪혀 보며 그 경계를 가늠하는 중입니다.
-- **이 도구들로 직접 구축**: 바로 이 도구들(Claude Code · Antigravity · CLI · 프롬프트)을 직접 써 가며 이 30개 저장소를 만들었습니다.
+- **이 도구들로 직접 구축**: 바로 이 도구들(Claude Code · Antigravity · CLI · 프롬프트)을 직접 써 가며 이 저장소들을 만들었습니다.
 
 ---
 
@@ -156,11 +158,11 @@ flowchart TD
 
 ---
 
-## 1. 30개 저장소 아키텍처 카탈로그
+## 1. 저장소 아키텍처 카탈로그
 
 > **위계 · 종속 트리(한눈에 보기)**, **접이식 CLI · 종속 색인표**, **계층별 접이식 상세 카드(`1계층 ~ 4계층`)** 3단계로 구성해 소속 위계(`상위 ➔ 하위`)와 의존 방향(`← / ➔`)을 부담 없이 따라갈 수 있게 정리했습니다.
 
-### 30개 저장소 위계 · 종속 트리
+### 저장소 위계 · 종속 트리
 
 > 기호 구분: `├── / └──` 직접 소속(상위 루트 → 하위 저장소) · `└─▶` 1:1 발행(수집기 → 공개 Record) · `← / ➔` 의존(입력·참조) · 제어 · 검증 · 환류
 
@@ -205,7 +207,7 @@ flowchart TD
 ```
 
 <details>
-<summary><strong>빠른 CLI · 위계 · 종속 색인표 (30개 저장소 한눈에 보기 — 클릭해 펼치기)</strong></summary>
+<summary><strong>빠른 CLI · 위계 · 종속 색인표 (한눈에 보기 — 클릭해 펼치기)</strong></summary>
 
 | # · 저장소 | 계층 | 상위 · 종속 | CLI 도구 (`bin/` · 로컬 스크립트) |
 | :--- | :--- | :--- | :--- |
@@ -275,8 +277,8 @@ flowchart TD
 
 #### 04. [coralstay](https://github.com/coralstay/coralstay) · *(정적 프로필 엔트리포인트)*
 - **위계 · 종속**: `1계층 진입점` · ← **`01~30` 전 저장소 명세** 및 **`30 github-gardenning`** 분석·설계 원본 참조 ➔ 프로필 대문 및 로컬 루트 `~/githubs/README.md` 제공
-- **설계 배경**: 30개 저장소의 출발 질문과 종단간 Agent OS 파이프라인 토폴로지를 단일 진입점에서 안내
-- **핵심 책임**: 자체 정적 SVG 배지, 전체 프로그램 동작 흐름도(프로토콜·LLM 배치 분기 포함) 및 30개 저장소 카탈로그 제공
+- **설계 배경**: 저장소들의 출발 질문과 종단간 Agent OS 파이프라인 토폴로지를 단일 진입점에서 안내
+- **핵심 책임**: 자체 정적 SVG 배지, 전체 프로그램 동작 흐름도(프로토콜·LLM 배치 분기 포함) 및 저장소 카탈로그 제공
 - **참조 · 트리거**: 파이프라인 토폴로지 다이어그램 및 저장소별 명세
 - **산출물**: `github.com/coralstay` 프로필 대문 및 로컬 루트(`~/githubs/README.md`) 가이드
 - **To-do (`P0·P1·P2`)**: [`PROJECT_LIMITS_AND_IDEAS.md #04-coralstay`](https://github.com/coralstay/github-gardenning/blob/main/PROJECT_LIMITS_AND_IDEAS.md#04-coralstay)
@@ -499,7 +501,7 @@ flowchart TD
 - **산출물**: 저장소별 `by-repo/`, 계층별 `prompt-hierarchy/`, [`ALL_PROMPTS_TIMELINE.md`](https://github.com/coralstay/central-docs/blob/main/prompt__EXTRACTED__ALL_PROMPTS_TIMELINE.md), [`verified-library-catalog.md`](https://github.com/coralstay/central-docs/blob/main/references/verified-library-catalog.md)
 - **To-do (`P0·P1·P2`)**: [`PROJECT_LIMITS_AND_IDEAS.md #29-central-docs`](https://github.com/coralstay/github-gardenning/blob/main/PROJECT_LIMITS_AND_IDEAS.md#29-central-docs)
 
-#### 30. [github-gardenning](https://github.com/coralstay/github-gardenning) · CLI: `python3 -m metrics` *(3×3·질 지표 계산기 + `trace_dashboard.html` 뷰어)*
+#### 30. [github-gardenning](https://github.com/coralstay/github-gardenning) · CLI: `python3 -m metrics` *(관측 지표 계산기 + `trace_dashboard.html` 뷰어)*
 - **위계 · 종속**: `4계층 분석·역추적 저장소` · ← **`29 central-docs`** 및 전 저장소 소스·커밋 참조 ➔ **`04 coralstay`** 프로필 설계 반영 및 한계 Record(`PROJECT_LIMITS_AND_IDEAS.md`) ➔ 각 저장소 `backlog/drafts/` 승격
 - **설계 배경**: 자연어 프롬프트 코퍼스와 실제 코드 커밋·게이트 구현체 간의 인과 매핑 및 아키텍처 역추적 분석
 - **핵심 책임**: 전체 워크스페이스 토폴로지 맵(`maps/00~06`), 프롬프트 의도별 코드 결정·붕괴 방어 매핑(`prompt-methods/01~09`), 프로필 엔트리포인트 설계 원본 및 한계 Record 관리
@@ -523,7 +525,7 @@ flowchart TD
 | 구분 | 전담 Record 문서 | 다루는 내용 |
 | :--- | :--- | :--- |
 | **`P0 · P1 · P2` 우선순위 기준** | [`requirements-engineering` · `P0/P1/P2` 판정 기준표](https://github.com/coralstay/requirements-engineering/blob/main/docs/01-p1-lifecycle-gore-prioritization-and-traceability.md#3-우선순위-결정-p0--p1--p2-triage--정량-산정--wiegers--beatty-2013) · [전체 체계 요약](https://github.com/coralstay/requirements-engineering#2-p0--p1--p2-요구사항-공학-체계-요약) | `P0`(필수 불변식·결함 차단) · `P1`(핵심 운영·가독성) · `P2`(확장·실험) 결정론적 분류 기준 및 Wiegers 트리아지 |
-| **통합 할 일 · 아키텍처 분기점 · 한계 Record** | [`github-gardenning/PROJECT_LIMITS_AND_IDEAS.md`](https://github.com/coralstay/github-gardenning/blob/main/PROJECT_LIMITS_AND_IDEAS.md) | `3×3` 매트릭스·논문 근거([`ref/`](https://github.com/coralstay/github-gardenning/blob/main/ref/README.md)) · 3대 지표 계산식(`git log`·`Q_fix`·Claude 훅·`eBPF` 미연결) · **횡단**(3대 표준·4대 분기점) · **종단**(30개 저장소 `[P0/P1/P2]`) 통합 정본(SSOT) |
+| **통합 할 일 · 아키텍처 분기점 · 한계 Record** | [`github-gardenning/PROJECT_LIMITS_AND_IDEAS.md`](https://github.com/coralstay/github-gardenning/blob/main/PROJECT_LIMITS_AND_IDEAS.md) | 참고 문헌([`ref/`](https://github.com/coralstay/github-gardenning/blob/main/ref/README.md)) · **횡단**(3대 표준·4대 분기점) · **종단**(저장소별 `[P0/P1/P2]`) 통합 정본(SSOT) |
 
 ---
 
