@@ -6,17 +6,19 @@
 
 ---
 
-## 토이 프로젝트 · 실제 동작하는 웹 서비스
+## 토이 프로젝트
 
-> 아래 **AI 개발 실험 저장소**와는 별개로, 직접 배포해 운영 중인 웹 서비스입니다.
+> 아래 **AI 개발 실험 저장소**와는 별개로 만든 토이 프로젝트입니다. 각 프로젝트의 화면·API·설계 문서를 함께 공개합니다.
 
 ### 1. [Settlebook](https://github.com/coralstay/settlebook)
-- **라이브 서비스**: [https://settlebook.8-232-76-212.sslip.io](https://settlebook.8-232-76-212.sslip.io)
-- **설명**: 외식 프랜차이즈·다점포의 배달 매출을 통합 정산하고, 복식부기 원장과 회계 전표를 자동으로 발행·대사하는 웹 서비스입니다.
+- **소개**: 외식 프랜차이즈·다점포의 배달 매출을 통합 정산하고, 복식부기 원장과 회계 전표를 자동으로 발행·대사합니다.
+- **화면 · API**: [웹 콘솔](https://settlebook.8-232-76-212.sslip.io) · [OpenAPI 계약(`contracts/openapi/`)](https://github.com/coralstay/settlebook/tree/main/contracts/openapi)
+- **설계 · 문서**: [아키텍처 결정·API 설계(`docs/adr/`)](https://github.com/coralstay/settlebook/tree/main/docs/adr) · [보안 감사(`owasp-audit-report.md`)](https://github.com/coralstay/settlebook/blob/main/docs/security/owasp-audit-report.md) · [전체 문서(`docs/`)](https://github.com/coralstay/settlebook/tree/main/docs)
 
 ### 2. [media-orchestrator](https://github.com/coralstay/media-orchestrator)
-- **라이브 서비스**: [API 문서(`/docs`)](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/docs) · [상태 확인(`/v1/health`)](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/v1/health)
-- **설명**: PDF 문서를 검증·추출해 포터블 마크다운(`.pmd.md`)과 구조화 JSON으로 변환하는 문서 처리 백엔드입니다. *(문서 작업 요청은 인증 키 필요)*
+- **소개**: PDF 문서를 검증·추출해 포터블 마크다운(`.pmd.md`)과 구조화 JSON으로 변환하는 문서 처리 백엔드입니다.
+- **API**: [Swagger API 문서(`/docs`)](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/docs) · [OpenAPI · Protobuf 계약(`contracts/`)](https://github.com/coralstay/media-orchestrator/tree/main/contracts) *(문서 작업 요청은 인증 키 필요)*
+- **설계 · 문서**: [아키텍처·데이터베이스·API 설계(`docs/architecture/`)](https://github.com/coralstay/media-orchestrator/tree/main/docs/architecture) · [운영 가이드(`docs/operations/`)](https://github.com/coralstay/media-orchestrator/tree/main/docs/operations) · [전체 문서(`docs/`)](https://github.com/coralstay/media-orchestrator/tree/main/docs)
 
 ---
 
