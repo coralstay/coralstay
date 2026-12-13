@@ -14,13 +14,13 @@
 - **소개**: 외식 프랜차이즈·다점포의 배달 매출을 통합 정산하고, 복식부기 원장과 회계 전표를 자동으로 발행·대사합니다.
 - **웹 화면**: [https://settlebook.8-232-76-212.sslip.io](https://settlebook.8-232-76-212.sslip.io)
 - **API**: [Swagger UI(`/swagger-ui/index.html`)](https://settlebook.8-232-76-212.sslip.io/swagger-ui/index.html) · [OpenAPI JSON(`/v3/api-docs`)](https://settlebook.8-232-76-212.sslip.io/v3/api-docs) · [계약(`contracts/openapi/`)](https://github.com/coralstay/settlebook/tree/main/contracts/openapi)
-- **설계 · 문서**: [아키텍처 결정·API 설계(`docs/adr/`)](https://github.com/coralstay/settlebook/tree/main/docs/adr) · [운영 가이드(`docs/runbooks/`)](https://github.com/coralstay/settlebook/tree/main/docs/runbooks) · [보안 감사(`owasp-audit-report.md`)](https://github.com/coralstay/settlebook/blob/main/docs/security/owasp-audit-report.md) · [전체 문서(`docs/`)](https://github.com/coralstay/settlebook/tree/main/docs)
+- **설계 문서**: [아키텍처](https://github.com/coralstay/settlebook/blob/main/docs/adr/0001-architecture-and-tech-stack.md) · [데이터베이스 설계](https://github.com/coralstay/settlebook/blob/main/docs/adr/0002-postgresql-partitioning-and-keyset-benchmark.md) · [API 설계](https://github.com/coralstay/settlebook/blob/main/docs/adr/0003-http-rfc-and-rest-api-design.md) · [운영 가이드](https://github.com/coralstay/settlebook/tree/main/docs/runbooks) · [보안 감사](https://github.com/coralstay/settlebook/blob/main/docs/security/owasp-audit-report.md) · [전체 문서(`docs/`)](https://github.com/coralstay/settlebook/tree/main/docs)
 
 ### 2. [media-orchestrator](https://github.com/coralstay/media-orchestrator)
 - **소개**: PDF 문서를 검증·추출해 포터블 마크다운(`.pmd.md`)과 구조화 JSON으로 변환하는 문서 처리 서비스입니다.
 - **웹 화면**: [https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/)
 - **API**: [Swagger UI(`/docs`)](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/docs) · [OpenAPI · Protobuf 계약(`contracts/`)](https://github.com/coralstay/media-orchestrator/tree/main/contracts) *(문서 작업 요청은 인증 키 필요)*
-- **설계 · 문서**: [아키텍처·데이터베이스·API 설계(`docs/architecture/`)](https://github.com/coralstay/media-orchestrator/tree/main/docs/architecture) · [운영 가이드(`docs/operations/`)](https://github.com/coralstay/media-orchestrator/tree/main/docs/operations) · [전체 문서(`docs/`)](https://github.com/coralstay/media-orchestrator/tree/main/docs)
+- **설계 문서**: [아키텍처](https://github.com/coralstay/media-orchestrator/blob/main/docs/architecture/ARCHITECTURE_DECISIONS.md) · [데이터베이스 설계](https://github.com/coralstay/media-orchestrator/blob/main/docs/architecture/DATABASE_3NF_DESIGN.md) · [API 설계](https://github.com/coralstay/media-orchestrator/blob/main/docs/architecture/API_STANDARDS_AND_STRIDE.md) · [운영 가이드](https://github.com/coralstay/media-orchestrator/tree/main/docs/operations) · [보안 감사](https://github.com/coralstay/media-orchestrator/blob/main/docs/security/OWASP_SECURITY_AUDIT.md) · [전체 문서(`docs/`)](https://github.com/coralstay/media-orchestrator/tree/main/docs)
 
 ---
 
