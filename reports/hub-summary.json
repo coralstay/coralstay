@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-14T02:40:57Z",
+  "generated_at_utc": "2026-12-14T15:08:01Z",
   "media_orchestrator": {
     "repository": "coralstay/media-orchestrator",
-    "git_commit_sha": "2ab1168d133366e5a5ad573bb5ff7c7afaed6bb4",
+    "git_commit_sha": "e41c4b8e38c7615bb7ba3545aaad23c62e4c9eeb",
     "overall_status": "PASS",
     "passed_tools": 12,
     "total_tools": 12,
@@ -13,15 +13,15 @@
         "title": "L1~L4 테스트 피라미드 (단위·ArchUnit·슬라이스·계약)",
         "status": "PASS",
         "metrics": {
-          "tests": 72,
-          "passed": 72,
+          "tests": 84,
+          "passed": 84,
           "failures": 0,
           "errors": 0,
           "skipped": 0,
-          "duration_s": 5.867
+          "duration_s": 12.853
         },
         "raw_file": "reports/raw/media-orchestrator/pytest-l1-l4.junit.xml",
-        "sha256": "12fc2311dfa1b346b385a45380cfa436f12bbfd07154b6d34ca5776094969c1b"
+        "sha256": "c9b08cdeb754479c9eeff0b1c534de2c2a34f94fca37a83f872af332ff811ae5"
       },
       {
         "id": "coverage_l9",
@@ -29,30 +29,31 @@
         "status": "PASS",
         "metrics": {
           "statements": 5387,
-          "covered_lines": 4747,
-          "line_percent": 88.12,
+          "covered_lines": 4758,
+          "line_percent": 88.32,
           "branches": 1352,
-          "covered_branches": 970,
-          "branch_percent": 71.75,
-          "combined_percent": 84.83
+          "covered_branches": 978,
+          "branch_percent": 72.34,
+          "combined_percent": 85.12
         },
         "raw_file": "reports/raw/media-orchestrator/coverage.json",
-        "sha256": "27cd9d102433436186a2c86a132dfd44507da8f9864f063f19ac7d209579ead2"
+        "sha256": "65d130de9264c4a4a8c000b109d358be3d0f1f8f933a8f62a279e3c919a31df5"
       },
       {
         "id": "mutation_l8",
-        "title": "L8 AST 변이 테스트 (preflight.py 보안 경계)",
+        "title": "L8 AST 변이 테스트 (코어 3종: preflight·portable_markdown·text_normalization)",
         "status": "PASS",
         "metrics": {
           "target": "document-core/src/document_core/ingestion/preflight.py",
-          "total_mutants": 16,
-          "killed": 16,
-          "survived": 0,
-          "score_percent": 100.0,
+          "target_count": 3,
+          "total_mutants": 122,
+          "killed": 105,
+          "survived": 17,
+          "score_percent": 86.07,
           "min_score_percent": 75.0
         },
         "raw_file": "reports/raw/media-orchestrator/mutation-preflight.json",
-        "sha256": "f43b78e66bfbc1bfe3e63316a77982ec2977ee5bc0118f52bff746e5e5008792"
+        "sha256": "0517f981110cfe123cfbb911d18f4286b5e624ef19e3f51022df28312273f98a"
       },
       {
         "id": "ruff",
@@ -80,27 +81,27 @@
         "title": "인프라·Dockerfile 설정 보안 감사 (Trivy config)",
         "status": "PASS",
         "metrics": {
-          "passed_checks": 186,
+          "passed_checks": 210,
           "critical": 0,
           "high": 0,
           "medium": 0,
           "low": 0
         },
         "raw_file": "reports/raw/media-orchestrator/trivy-config.json",
-        "sha256": "e3a498432a6678ae33a5e830d76bcd96e3780f7bcc9d1622fbf7ad782b65a9fd"
+        "sha256": "6b0998de751fb91ed36fba38c97c9cc914cc20c7b9426d539020487b66c129b3"
       },
       {
         "id": "kubeconform",
         "title": "Kubernetes 매니페스트 스키마 검증 (kubeconform)",
         "status": "PASS",
         "metrics": {
-          "resources": 9,
-          "valid": 8,
+          "resources": 11,
+          "valid": 10,
           "skipped": 1,
           "invalid": 0
         },
         "raw_file": "reports/raw/media-orchestrator/kubeconform.json",
-        "sha256": "b2f37eff3cfc6461410358dad1c101919a28b544f778009ed21b204d18a24ad1"
+        "sha256": "72bbc804cca34e807b20379d5844d69d5a230bfeec0914bac1857411212ba78d"
       },
       {
         "id": "terraform_test",
@@ -112,7 +113,7 @@
           "errored": 0
         },
         "raw_file": "reports/raw/media-orchestrator/terraform-test.jsonl",
-        "sha256": "bd3f4b19cc250e96abddf69ee2225f1fff1db61be96b0b58ffe3cb073c143ca3"
+        "sha256": "1e3b951f014575c5167c1f9ed880f4e41372063e17cbe38e0489a1077f257c77"
       },
       {
         "id": "cost_guardrails",
@@ -156,13 +157,13 @@
           "suites": 4
         },
         "raw_file": "reports/raw/media-orchestrator/frontend-vitest.json",
-        "sha256": "4dd98638e9b61b84cfd06b4a627a3df1980732ecee52c498eb86132f422a7fc3"
+        "sha256": "fe473dc053a47f983926b43082a918a910bf3285205254c62fbc14adc04d43c0"
       }
     ]
   },
   "settlebook": {
     "repository": "coralstay/settlebook",
-    "git_commit_sha": "8548e39c88aca434fb4f96d18bd81d7b6b84d8fe",
+    "git_commit_sha": "2826666d55a708c2c5331dfce6b59ec0f4a6aa88",
     "overall_status": "PASS",
     "passed_tools": 11,
     "total_tools": 11,
@@ -170,6 +171,85 @@
     "security_run_url": "https://github.com/coralstay/settlebook/actions/runs/49195375185",
     "cost_gate_url": "https://github.com/coralstay/settlebook/actions/runs/49195375162",
     "tools": [
+      {
+        "id": "gitleaks",
+        "title": "비밀 키 유출 감사 (gitleaks)",
+        "status": "PASS",
+        "metrics": {
+          "findings": 0
+        },
+        "raw_file": "reports/raw/settlebook/gitleaks.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      {
+        "id": "trivy_config",
+        "title": "인프라·Helm·Dockerfile 보안 감사 (Trivy config)",
+        "status": "PASS",
+        "metrics": {
+          "passed_checks": 309,
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "raw_file": "reports/raw/settlebook/trivy-config.json",
+        "sha256": "59c42c8050de17ddf0eb9140624d450aff9375fe3bf27e24cbb4c8f3d07a07c9"
+      },
+      {
+        "id": "terraform_validate",
+        "title": "GCP Terraform 구성 검증 (terraform validate)",
+        "status": "PASS",
+        "metrics": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 0
+        },
+        "raw_file": "reports/raw/settlebook/terraform-validate.json",
+        "sha256": "4cd9eddc4d07c5aff74dadb6b3544f98186f6705ac60e0d94d545fc42b45b9b6"
+      },
+      {
+        "id": "helm_lint",
+        "title": "Helm 프로덕션 차트 린트 (helm lint)",
+        "status": "PASS",
+        "metrics": {
+          "total": 3,
+          "passed": 3,
+          "failed": 0
+        },
+        "raw_file": "reports/raw/settlebook/helm-lint.json",
+        "sha256": "76ef0a55e431fff56fadb7b01b649ea3562bd9212da96d31f0232edb965b6698"
+      },
+      {
+        "id": "cost_guardrails",
+        "title": "오프라인 $10 실부담 비용 가드레일 (check_cost_guardrails.py)",
+        "status": "PASS",
+        "metrics": {
+          "exit_code": 0,
+          "message": "[COST GATE PASS] Terraform static guardrails verified (db-f1-micro, ZONAL, <=20GB, no GPU/node_pool, $10 net budget)."
+        },
+        "raw_file": "reports/raw/settlebook/cost-guardrails.json",
+        "sha256": "06fea0cad99e4896cac83d2cb7e76ba48f8e72dd7a428d197a1fbb097f23c6d4"
+      },
+      {
+        "id": "actionlint",
+        "title": "GitHub Actions 워크플로 검사 (actionlint)",
+        "status": "PASS",
+        "metrics": {
+          "errors": 0
+        },
+        "raw_file": "reports/raw/settlebook/actionlint.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      {
+        "id": "source_header",
+        "title": "소스·문서 4절 헤더 정합성 (source-header)",
+        "status": "PASS",
+        "metrics": {
+          "exit_code": 0
+        },
+        "raw_file": "reports/raw/settlebook/source-header.json",
+        "sha256": "0765c95806b10addb2925536a0666d0b35b8703c31ba49a46d8b52c83412f8be"
+      },
       {
         "id": "junit_backend",
         "title": "백엔드 9계층 JUnit·ArchUnit·Testcontainers 테스트",
@@ -228,85 +308,6 @@
         },
         "raw_file": "reports/raw/settlebook/frontend-vitest.json",
         "sha256": "3c4fc22ee7b72a5229335d8631d10ae1bffd9f1df3743dde5a0a489dd5ff0e02"
-      },
-      {
-        "id": "gitleaks",
-        "title": "비밀 키 유출 감사 (gitleaks)",
-        "status": "PASS",
-        "metrics": {
-          "findings": 0
-        },
-        "raw_file": "reports/raw/settlebook/gitleaks.json",
-        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
-      },
-      {
-        "id": "trivy_config",
-        "title": "인프라·Helm·Dockerfile 보안 감사 (Trivy config)",
-        "status": "PASS",
-        "metrics": {
-          "passed_checks": 309,
-          "critical": 0,
-          "high": 0,
-          "medium": 0,
-          "low": 0
-        },
-        "raw_file": "reports/raw/settlebook/trivy-config.json",
-        "sha256": "0960d96365bf4ed7b5f6461c70e31a4848e4fd74c50b94c8fa7b25a43fe7569e"
-      },
-      {
-        "id": "terraform_validate",
-        "title": "GCP Terraform 구성 검증 (terraform validate)",
-        "status": "PASS",
-        "metrics": {
-          "valid": true,
-          "errors": 0,
-          "warnings": 0
-        },
-        "raw_file": "reports/raw/settlebook/terraform-validate.json",
-        "sha256": "4cd9eddc4d07c5aff74dadb6b3544f98186f6705ac60e0d94d545fc42b45b9b6"
-      },
-      {
-        "id": "helm_lint",
-        "title": "Helm 프로덕션 차트 린트 (helm lint)",
-        "status": "PASS",
-        "metrics": {
-          "total": 3,
-          "passed": 3,
-          "failed": 0
-        },
-        "raw_file": "reports/raw/settlebook/helm-lint.json",
-        "sha256": "76ef0a55e431fff56fadb7b01b649ea3562bd9212da96d31f0232edb965b6698"
-      },
-      {
-        "id": "cost_guardrails",
-        "title": "오프라인 $10 실부담 비용 가드레일 (check_cost_guardrails.py)",
-        "status": "PASS",
-        "metrics": {
-          "exit_code": 0,
-          "message": "[COST GATE PASS] Terraform static guardrails verified (db-f1-micro, ZONAL, <=20GB, no GPU/node_pool, $10 net budget)."
-        },
-        "raw_file": "reports/raw/settlebook/cost-guardrails.json",
-        "sha256": "06fea0cad99e4896cac83d2cb7e76ba48f8e72dd7a428d197a1fbb097f23c6d4"
-      },
-      {
-        "id": "actionlint",
-        "title": "GitHub Actions 워크플로 검사 (actionlint)",
-        "status": "PASS",
-        "metrics": {
-          "errors": 0
-        },
-        "raw_file": "reports/raw/settlebook/actionlint.json",
-        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
-      },
-      {
-        "id": "source_header",
-        "title": "소스·문서 4절 헤더 정합성 (source-header)",
-        "status": "PASS",
-        "metrics": {
-          "exit_code": 0
-        },
-        "raw_file": "reports/raw/settlebook/source-header.json",
-        "sha256": "0765c95806b10addb2925536a0666d0b35b8703c31ba49a46d8b52c83412f8be"
       }
     ],
     "suites": [
@@ -629,7 +630,7 @@
     "settlebook": {
       "repository": "coralstay/settlebook",
       "service_url": "https://settlebook.8-232-76-212.sslip.io",
-      "generated_at_utc": "2026-12-14T02:39:21Z",
+      "generated_at_utc": "2026-12-14T15:04:30Z",
       "overall_status": "PASS",
       "passed_checks": 4,
       "total_checks": 4,
@@ -643,12 +644,12 @@
             "endpoints_passed": 4,
             "endpoints_total": 4,
             "hsts_present": true,
-            "max_latency_ms": 154.9,
+            "max_latency_ms": 57.9,
             "tls_days_remaining": 44,
             "tls_version": "TLSv1.3"
           },
           "raw_file": "reports/raw/settlebook/ops/live-probe.json",
-          "sha256": "84784e8aee3d800b1aec07fb283ea2cbd31832fa68a10b8b9e0e67e404efae56"
+          "sha256": "80db8713c1a47f6a5650ed7f295eaed97744854d4a5a12f7a75cab10fcc15e56"
         },
         {
           "id": "live_pricing",
@@ -663,7 +664,7 @@
             "sku_count": 11
           },
           "raw_file": "reports/raw/settlebook/ops/live-pricing.json",
-          "sha256": "d706715fea492c59b75652b526294eaa42bfe0ea203b862072bbdad1d6c705d7"
+          "sha256": "5d092587cee76b97e09fe0d2244b2799c98a2ffc66fa3bb8fae47d42e7d09610"
         },
         {
           "id": "supply_chain",
@@ -679,7 +680,7 @@
             "npm_high": 0
           },
           "raw_file": "reports/raw/settlebook/ops/supply-chain.json",
-          "sha256": "8e86ebf52dae1baec14cc3c9602ffad4bcd42a71ac4f0077f8008bacfc4a8c76"
+          "sha256": "5d8cf2249a9a539fffe4839d75c3c526520cfffa68fed781d3d777d12dde09b8"
         },
         {
           "id": "ops_activity",
@@ -687,15 +688,15 @@
           "status": "PASS",
           "source": "live",
           "metrics": {
-            "commits_last_30d": 24,
-            "commits_last_7d": 24,
+            "commits_last_30d": 27,
+            "commits_last_7d": 27,
             "open_weekly_prs_count": 0,
-            "recent_runs_success_rate": null,
-            "remote_collected": false,
+            "recent_runs_success_rate": 95.0,
+            "remote_collected": true,
             "weekly_review_files_count": 0
           },
           "raw_file": "reports/raw/settlebook/ops/ops-activity.json",
-          "sha256": "1a34c99e1d4438566551caaf36c050f6a2513943ebfd63360ce57159a1dfea45"
+          "sha256": "3f0bf126edc0fa5e33d758d2f880e9ef6bc1844b37aacc7f41cfac50e2f644ec"
         }
       ],
       "weekly_review_count": 0,
@@ -704,7 +705,7 @@
     "media-orchestrator": {
       "repository": "coralstay/media-orchestrator",
       "service_url": "https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app",
-      "generated_at_utc": "2026-12-14T02:39:03Z",
+      "generated_at_utc": "2026-12-14T15:06:20Z",
       "overall_status": "PASS",
       "passed_checks": 4,
       "total_checks": 4,
@@ -718,12 +719,12 @@
             "endpoints_passed": 4,
             "endpoints_total": 4,
             "hsts_present": true,
-            "max_latency_ms": 176.6,
-            "tls_days_remaining": 70,
+            "max_latency_ms": 184.6,
+            "tls_days_remaining": 69,
             "tls_version": "TLSv1.3"
           },
           "raw_file": "reports/raw/media-orchestrator/ops/live-probe.json",
-          "sha256": "2c35df1ca8b19f60207dda03ad93f5e4355f8e1f6e61cc6983ac7644b199dc04"
+          "sha256": "06a151d29f10fb73c5ee3c68c67d642ded71508c17f7f442db03932ce0cda9e1"
         },
         {
           "id": "live_pricing",
@@ -740,7 +741,7 @@
             "sku_count": 9
           },
           "raw_file": "reports/raw/media-orchestrator/ops/live-pricing.json",
-          "sha256": "2314c28117f827f794fb07010deea79fa007c83ee5e0715c56759835aae09092"
+          "sha256": "6b14831c6d3876109cbe9caec95df740c490734bb95ce0501086599642ec0662"
         },
         {
           "id": "supply_chain",
@@ -756,7 +757,7 @@
             "python_locked_packages": 96
           },
           "raw_file": "reports/raw/media-orchestrator/ops/supply-chain.json",
-          "sha256": "20cd9958a4a45b90496ec1ad938c9415f3e40d3e7eda0ca79a67715a2bee0e8c"
+          "sha256": "4344daa3c157181b0a7230d50cae12a4f460b106e54260a44a91572230579b83"
         },
         {
           "id": "ops_activity",
@@ -764,15 +765,15 @@
           "status": "PASS",
           "source": "live",
           "metrics": {
-            "commits_last_30d": 25,
-            "commits_last_7d": 25,
+            "commits_last_30d": 28,
+            "commits_last_7d": 28,
             "open_weekly_prs_count": 0,
-            "recent_runs_success_rate": null,
-            "remote_collected": false,
+            "recent_runs_success_rate": 95.0,
+            "remote_collected": true,
             "weekly_review_files_count": 0
           },
           "raw_file": "reports/raw/media-orchestrator/ops/ops-activity.json",
-          "sha256": "2f55e64af74d759e5333a7c9fe3560ec1b576066ec0752cb6d7dbfea84f8e2a3"
+          "sha256": "cb94dba94576c44f587ca28dff4ea99d4a37374364e472d3c641b48c802bead1"
         }
       ],
       "weekly_review_count": 0,

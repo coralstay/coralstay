@@ -41,7 +41,7 @@
 
 ### 2. [media-orchestrator](https://github.com/coralstay/media-orchestrator)
 - **소개**: PDF 문서를 검증·추출해 포터블 마크다운(`.pmd.md`)과 구조화 JSON으로 변환하는 문서 처리 서비스입니다.
-- **특징**: 웹·큐·데이터베이스 무의존 순수 문서 처리 코어, 악성 PDF·경로 탈출(`TarSlip`) 차단, 오프라인 실패 재현 번들(`doc-repro`), `pytest 72/72`·변이 `100%`·커버리지 `84.83%`·`Vitest 9/9`·월 `$10` 서버리스 및 오프라인 비용 가드레일·매주 월요일 자동 리포트를 적용했습니다.
+- **특징**: 웹·큐·데이터베이스 무의존 순수 문서 처리 코어, 악성 PDF·경로 탈출(`TarSlip`) 차단, 오프라인 실패 재현 번들(`doc-repro`), `pytest 84/84`·코어 3종 변이 `86.07%`(`105/122`)·커버리지 `85.12%`·`Vitest 9/9`·월 `$10` 서버리스 및 오프라인 비용 가드레일·매주 월요일 자동 리포트를 적용했습니다.
 - **웹 화면**: [https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/)
 - **API**: [Swagger UI](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/docs) · [OpenAPI JSON](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/openapi.json) · [계약(`contracts/openapi/`)](https://github.com/coralstay/media-orchestrator/tree/main/contracts/openapi)
 - **설계 · 운영 문서**: [아키텍처](https://github.com/coralstay/media-orchestrator/blob/main/docs/architecture/ARCHITECTURE_DECISIONS.md) · [데이터베이스 설계](https://github.com/coralstay/media-orchestrator/blob/main/docs/architecture/DATABASE_3NF_DESIGN.md) · [API 설계](https://github.com/coralstay/media-orchestrator/blob/main/docs/architecture/API_STANDARDS_AND_STRIDE.md) · [지속적 통합·배포 및 주간 코드 리뷰 운영 가이드](https://github.com/coralstay/media-orchestrator/blob/main/docs/operations/CICD_AND_CODE_REVIEW_GUIDE.md) · [온프레미스·클라우드 배포 가이드](https://github.com/coralstay/media-orchestrator/blob/main/docs/operations/DEPLOYMENT_AND_ONPREM_GUIDE.md) · [장애 대응 런북](https://github.com/coralstay/media-orchestrator/blob/main/docs/operations/INCIDENT_RUNBOOK.md) · [보안 감사](https://github.com/coralstay/media-orchestrator/blob/main/docs/security/OWASP_SECURITY_AUDIT.md) · [전체 문서(`docs/`)](https://github.com/coralstay/media-orchestrator/tree/main/docs)
@@ -52,11 +52,12 @@
 
 | 주기 (한국 표준시) | 워크플로 | 자동 검증 · 산출물 |
 | :--- | :--- | :--- |
-| **매 변경 시 (PR · `main`)** | `ci.yml` · `cost.yml` · `deploy.yml` | 9계층 테스트·아키텍처 경계(`ArchUnit` / 파이썬 추상 구문 트리)·오프라인 정적 비용 가드레일 + `Infracost v2` 월 `$10` 상한 게이트(`media-orchestrator` `$0.78/월`, `settlebook` 크레딧 차감 실부담 `$0.00/월`) · `Trivy`/`CycloneDX`/`SLSA v1.0` |
-| **매일 `03:00`** | `security.yml` | 전체 이력 `Gitleaks` · `npm audit` · `Checkov` · `Trivy` 코드형 인프라/컨테이너 `HIGH/CRITICAL` 차단 · `SARIF` · `CycloneDX` 소프트웨어 자재 명세서 |
+| **매 변경 시 (PR · `main`)** | `ci.yml` · `cost.yml` · `sonar.yml` · `deploy.yml` / `cd-image-release.yml` | 9계층 테스트·아키텍처 경계(`ArchUnit` / 파이썬 추상 구문 트리)·`SonarQube` 정적 품질 게이트·오프라인 정적 비용 가드레일 + `Infracost v2` 월 `$10` 상한 게이트(`Step Summary` · PR 코멘트) · `Trivy`/`CycloneDX`/`SLSA v1.0` |
+| **매일 `03:00`** | `security.yml` | 전체 이력 `Gitleaks` · `npm audit` · `Checkov`(`soft_fail: false`) · `Trivy` 코드형 인프라/컨테이너 `HIGH/CRITICAL` 차단 · `SARIF` · `CycloneDX` 소프트웨어 자재 명세서 |
 | **매주 월요일 `09:00`** | `dependabot.yml` · `weekly-report.yml` | 생태계별 의존성 그룹 업데이트 Pull Request · 11~12종 도구 기계 실측 리포트(`docs/reports/`) `SHA-256` 검증 및 Pull Request |
 | **매주 월요일 `09:15`** | `weekly-ops-report.yml` | 라이브 가용성 · `TLS` 만료 · 보안 헤더 · 서울 리전 실시간 단가 · 공급망 운영 리포트(`docs/ops-reports/`) Pull Request |
-| **매주 월요일 `09:30`** | `weekly-copilot-review.yml` · `weekly-hub.yml` | 직전 리뷰 이후 증분 변경분 읽기 전용 `GitHub Copilot` 코드 리뷰(`docs/reviews/`) Pull Request · 통합 검증 허브([VERIFICATION_HUB.md](./reports/VERIFICATION_HUB.md), 56개 원시 아티팩트 `SHA-256`) 동기화 |
+| **매주 월요일 `09:30`** | `weekly-copilot-review.yml` | 직전 리뷰 이후 증분 변경분 2단계 권한 분리 읽기 전용 `GitHub Copilot` 코드 리뷰(`docs/reviews/`) Pull Request |
+| **매주 월요일 `10:00`** | `weekly-hub.yml` | 두 공개 저장소 최신 리포트 수집 → 통합 검증 허브([VERIFICATION_HUB.md](./reports/VERIFICATION_HUB.md), 56개 원시 아티팩트 `SHA-256`) 동기화 Pull Request |
 
 ---
 

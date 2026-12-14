@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 # ---
 # title: test_verification_hub
-# description: build_verification_hub.py의 48개 원시 아티팩트 SHA-256 무결성 검증·변조 탐지 및 weekly-hub.yml 계약 단위 테스트
+# description: build_verification_hub.py의 56개 원시 아티팩트 SHA-256 무결성 검증·변조 탐지 및 ci/weekly-hub 워크플로 계약 단위 테스트
 # authors: [coralstay]
 # license: AGPL-3.0-only
 # status: draft
 # created_date: '2026-12-14'
 # updated_date: '2026-12-14'
 # ---
-# [왜] GitHub 프로필 통합 검증 허브의 원시 파일 해시 대조 및 매주 월요일 09:30 KST 자동 동기화 워크플로가
+# [왜] GitHub 프로필 통합 검증 허브의 원시 파일 해시 대조 및 매주 월요일 10:00 KST 자동 동기화 워크플로가
 #   수동 편집이나 설정 드리프트로 깨지지 않도록 표준 라이브러리 단위 테스트로 상시 검증한다.
-# [동작] 커밋된 reports/의 48개 원시 파일 무결성 통과, 임시 복사본에서 마크다운·원시 파일 변조 시 실패 반환,
-#   그리고 .github/workflows/weekly-hub.yml의 스케줄·러너·액션 고정 계약을 단언한다.
+# [동작] 커밋된 reports/의 56개 원시 파일 무결성 통과, 임시 복사본에서 마크다운·원시 파일 변조 시 실패 반환,
+#   그리고 .github/workflows/ci.yml 및 weekly-hub.yml의 스케줄·러너·PR 기반 동기화 계약을 단언한다.
 # [확인] python3 -m unittest discover -s scripts -p "test_*.py" -v 및 weekly-hub.yml 실행으로 검증한다.
 # [한계] 실제 GitHub 공개 저장소 클론 및 푸시 동작은 weekly-hub.yml 원격 실행으로 병행 검증한다.
 """GitHub 통합 실측 리포트 허브 및 주간 동기화 워크플로 단위 테스트."""
@@ -58,6 +58,12 @@ class VerificationHubUnitTest(unittest.TestCase):
                 hub_mod.PROFILE_ROOT = orig_root
 
     def test_weekly_hub_workflow_contract(self) -> None:
+        ci_path = PROFILE_ROOT / ".github" / "workflows" / "ci.yml"
+        self.assertTrue(ci_path.is_file())
+        ci_text = ci_path.read_text(encoding="utf-8")
+        for token in ("runs-on: ubuntu-24.04", "actions/checkout@v7.0.1", "build_verification_hub.py --check", "unittest discover"):
+            self.assertIn(token, ci_text, f"ci.yml missing {token}")
+
         wf_path = PROFILE_ROOT / ".github" / "workflows" / "weekly-hub.yml"
         self.assertTrue(wf_path.is_file())
         text = wf_path.read_text(encoding="utf-8")
@@ -70,6 +76,9 @@ class VerificationHubUnitTest(unittest.TestCase):
             "https://github.com/coralstay/settlebook.git",
             "build_verification_hub.py --check",
             "unittest discover",
+            "WEEKLY_PR_BOT_TOKEN",
+            "gh pr create",
+            "gh pr edit",
         ):
             self.assertIn(token, text, f"weekly-hub.yml missing {token}")
 
