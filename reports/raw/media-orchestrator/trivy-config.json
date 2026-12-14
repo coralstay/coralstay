@@ -3,16 +3,16 @@
   "Trivy": {
     "Version": "0.74.0"
   },
-  "ReportID": "01a27227-7894-7052-873a-f8988c601d5e",
-  "CreatedAt": "2026-12-14T10:25:19.124023+09:00",
-  "ArtifactID": "sha256:accbd7e2822f1f22ab455eda4bb9ed8c43f8414e7d735b61c7911b3c8a5ed99f",
+  "ReportID": "01a2724c-3fc3-72a7-b695-9607d3cb477c",
+  "CreatedAt": "2026-12-14T11:05:29.411176+09:00",
+  "ArtifactID": "sha256:0774318384dfa828831afb2b45296641381b780bd9c96459b0f5ab374b135447",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
     "RepoURL": "git@github.com:coralstay/media-orchestrator.git",
     "Branch": "main",
-    "Commit": "fffef0e4a6ae80c73c16002f1f129e3720c4dea2",
-    "CommitMsg": "feat(cost): Infracost v2 호환 cost_guard·Makefile·GCS 미완료 멀티파트 정리 및 cost.yml 수동 실행 지원",
+    "Commit": "2ab1168d133366e5a5ad573bb5ff7c7afaed6bb4",
+    "CommitMsg": "ci(unify): 오프라인 비용 가드레일·Infracost 듀얼 모드·액션 패치 고정 및 12종 기계 리포트 통일",
     "Author": "coralstay \u003c231006716+coralstay@users.noreply.github.com\u003e",
     "Committer": "coralstay \u003c231006716+coralstay@users.noreply.github.com\u003e"
   },

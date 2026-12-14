@@ -32,20 +32,20 @@
 
 ### 1. [Settlebook](https://github.com/coralstay/settlebook)
 - **소개**: 외식 프랜차이즈·다점포의 배달 매출을 통합 정산하고, 불변 복식부기 원장과 회계 전표를 자동으로 발행·대사합니다.
-- **특징**: 24만 행 원장 조회를 월별 파티셔닝·키셋 탐색으로 `34.18ms → 0.23ms`(`148.6배`) 단축·실측했고, 행 수준 보안(`Row-Level Security`)·`JUnit 87/87`·`ArchUnit 16/16`·`PIT` 변이 `91%`(`288/316`)를 CI로 검증했습니다.
+- **특징**: 24만 행 원장 조회를 월별 파티셔닝·키셋 탐색으로 `34.18ms → 0.23ms`(`148.6배`) 단축·실측했고, 행 수준 보안(`Row-Level Security`)·`JUnit 87/87`·`ArchUnit 16/16`·`JaCoCo 85.64%`·`PIT` 변이 `91.14%`(`288/316`)·`Vitest 9/9`·`Trivy`/`SBOM`/`SLSA`·매주 월요일 자동 리포트를 CI로 검증했습니다.
 - **웹 화면**: [https://settlebook.8-232-76-212.sslip.io](https://settlebook.8-232-76-212.sslip.io)
 - **API**: [Swagger UI](https://settlebook.8-232-76-212.sslip.io/swagger-ui/index.html) · [OpenAPI JSON](https://settlebook.8-232-76-212.sslip.io/v3/api-docs) · [계약(`contracts/openapi/`)](https://github.com/coralstay/settlebook/tree/main/contracts/openapi)
 - **설계 문서**: [아키텍처](https://github.com/coralstay/settlebook/blob/main/docs/adr/0001-architecture-and-tech-stack.md) · [데이터베이스 설계](https://github.com/coralstay/settlebook/blob/main/docs/adr/0002-postgresql-partitioning-and-keyset-benchmark.md) · [API 설계](https://github.com/coralstay/settlebook/blob/main/docs/adr/0003-http-rfc-and-rest-api-design.md) · [운영 가이드](https://github.com/coralstay/settlebook/tree/main/docs/runbooks) · [보안 감사](https://github.com/coralstay/settlebook/blob/main/docs/security/owasp-audit-report.md) · [전체 문서(`docs/`)](https://github.com/coralstay/settlebook/tree/main/docs)
-- **실측 리포트**: [원시 리포트 허브(`JUnit 19종 · Trivy · SARIF · CI`)](./reports/VERIFICATION_HUB.md#3-settlebook-github-actions-원시-리포트-8787-통과--커밋-9ce535c22e) · [저장소 리포트](https://github.com/coralstay/settlebook/blob/main/docs/reports/VERIFICATION_REPORT.md)
+- **실측 리포트**: [원시 리포트 허브(`11종 도구 PASS · JUnit 19종 · JaCoCo · PIT · Vitest · Trivy`)](./reports/VERIFICATION_HUB.md#3-settlebook-원시-리포트-1111-pass--커밋-8548e39c88) · [저장소 리포트](https://github.com/coralstay/settlebook/blob/main/docs/reports/VERIFICATION_REPORT.md)
 - **프롬프트 근거**: [참고 자료(`references/`)](https://github.com/coralstay/settlebook/blob/main/references/README.md) *(선별 도서·법령 · 공식 문서·표준 64건 · 오픈소스 38종)*
 
 ### 2. [media-orchestrator](https://github.com/coralstay/media-orchestrator)
 - **소개**: PDF 문서를 검증·추출해 포터블 마크다운(`.pmd.md`)과 구조화 JSON으로 변환하는 문서 처리 서비스입니다.
-- **특징**: 웹·큐·데이터베이스 무의존 순수 문서 처리 코어, 악성 PDF·경로 탈출(`TarSlip`) 차단, 오프라인 실패 재현 번들(`doc-repro`), `pytest 65/65`·변이 `100%`·커버리지 `84.83%`·월 `$10` 서버리스 비용 게이트를 적용했습니다.
+- **특징**: 웹·큐·데이터베이스 무의존 순수 문서 처리 코어, 악성 PDF·경로 탈출(`TarSlip`) 차단, 오프라인 실패 재현 번들(`doc-repro`), `pytest 72/72`·변이 `100%`·커버리지 `84.83%`·`Vitest 9/9`·월 `$10` 서버리스 및 오프라인 비용 가드레일·매주 월요일 자동 리포트를 적용했습니다.
 - **웹 화면**: [https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/)
 - **API**: [Swagger UI](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/docs) · [OpenAPI JSON](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/openapi.json) · [계약(`contracts/openapi/`)](https://github.com/coralstay/media-orchestrator/tree/main/contracts/openapi)
 - **설계 문서**: [아키텍처](https://github.com/coralstay/media-orchestrator/blob/main/docs/architecture/ARCHITECTURE_DECISIONS.md) · [데이터베이스 설계](https://github.com/coralstay/media-orchestrator/blob/main/docs/architecture/DATABASE_3NF_DESIGN.md) · [API 설계](https://github.com/coralstay/media-orchestrator/blob/main/docs/architecture/API_STANDARDS_AND_STRIDE.md) · [운영 가이드](https://github.com/coralstay/media-orchestrator/tree/main/docs/operations) · [보안 감사](https://github.com/coralstay/media-orchestrator/blob/main/docs/security/OWASP_SECURITY_AUDIT.md) · [전체 문서(`docs/`)](https://github.com/coralstay/media-orchestrator/tree/main/docs)
-- **실측 리포트**: [원시 리포트 허브(`11종 도구 PASS`)](./reports/VERIFICATION_HUB.md#2-media-orchestrator-원시-리포트-1111-pass--커밋-fffef0e4a6) · [저장소 리포트](https://github.com/coralstay/media-orchestrator/blob/main/docs/reports/VERIFICATION_REPORT.md)
+- **실측 리포트**: [원시 리포트 허브(`12종 도구 PASS`)](./reports/VERIFICATION_HUB.md#2-media-orchestrator-원시-리포트-1212-pass--커밋-2ab1168d13) · [저장소 리포트](https://github.com/coralstay/media-orchestrator/blob/main/docs/reports/VERIFICATION_REPORT.md)
 - **프롬프트 근거**: [참고 자료(`references/`)](https://github.com/coralstay/media-orchestrator/blob/main/references/MANIFEST.md) *(전문 도서 44권 · 공식 문서 35건 · 오픈소스 34종)*
 
 ---

@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "git_commit_sha": "fffef0e4a6ae80c73c16002f1f129e3720c4dea2",
-  "generated_at_utc": "2026-12-14T01:25:23Z",
+  "git_commit_sha": "2ab1168d133366e5a5ad573bb5ff7c7afaed6bb4",
+  "generated_at_utc": "2026-12-14T02:05:33Z",
   "overall_status": "PASS",
-  "passed_tools": 11,
-  "total_tools": 11,
+  "passed_tools": 12,
+  "total_tools": 12,
   "tools": [
     {
       "id": "pytest_l1_l4",
@@ -13,16 +13,16 @@
       "command": "pytest -m 'unit or arch or slice or contract' --junitxml=docs/reports/raw/pytest-l1-l4.junit.xml --cov=<5개 패키지> --cov-branch --cov-report=json:docs/reports/raw/coverage.json --cov-fail-under=80",
       "status": "PASS",
       "exit_code": 0,
-      "elapsed_s": 6.564,
+      "elapsed_s": 6.576,
       "raw_file": "docs/reports/raw/pytest-l1-l4.junit.xml",
-      "sha256": "6026df52de3711c2bb5c7d275993e1e35c1cb13f2abb572cf75392527e792445",
+      "sha256": "12fc2311dfa1b346b385a45380cfa436f12bbfd07154b6d34ca5776094969c1b",
       "metrics": {
-        "tests": 65,
-        "passed": 65,
+        "tests": 72,
+        "passed": 72,
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "duration_s": 5.797
+        "duration_s": 5.867
       }
     },
     {
@@ -32,9 +32,9 @@
       "command": "pytest -m 'unit or arch or slice or contract' --junitxml=docs/reports/raw/pytest-l1-l4.junit.xml --cov=<5개 패키지> --cov-branch --cov-report=json:docs/reports/raw/coverage.json --cov-fail-under=80",
       "status": "PASS",
       "exit_code": 0,
-      "elapsed_s": 6.564,
+      "elapsed_s": 6.576,
       "raw_file": "docs/reports/raw/coverage.json",
-      "sha256": "ebb329d08a7d3b03f4060b87e91d4baeee1f3203e0a58f170659f343fe1f4f9a",
+      "sha256": "27cd9d102433436186a2c86a132dfd44507da8f9864f063f19ac7d209579ead2",
       "metrics": {
         "statements": 5387,
         "covered_lines": 4747,
@@ -52,9 +52,9 @@
       "command": "python mut-audit.py document-core/src/document_core/ingestion/preflight.py --test-cmd '-m pytest -q document-core/tests/test_preflight_and_security.py' --min-score 75 --json",
       "status": "PASS",
       "exit_code": 0,
-      "elapsed_s": 23.319,
+      "elapsed_s": 23.636,
       "raw_file": "docs/reports/raw/mutation-preflight.json",
-      "sha256": "eff8c66aa39754b984a4ab627e30695bfea065efe1846d17b191f8290224bfc4",
+      "sha256": "f43b78e66bfbc1bfe3e63316a77982ec2977ee5bc0118f52bff746e5e5008792",
       "metrics": {
         "target": "document-core/src/document_core/ingestion/preflight.py",
         "total_mutants": 16,
@@ -71,7 +71,7 @@
       "command": "ruff check --output-format=json <전체 파이썬 패키지>",
       "status": "PASS",
       "exit_code": 0,
-      "elapsed_s": 0.069,
+      "elapsed_s": 0.067,
       "raw_file": "docs/reports/raw/ruff.json",
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
       "metrics": {
@@ -86,7 +86,7 @@
       "command": "gitleaks detect --source . --no-git --redact --config .gitleaks.toml --report-format json",
       "status": "PASS",
       "exit_code": 0,
-      "elapsed_s": 0.517,
+      "elapsed_s": 0.61,
       "raw_file": "docs/reports/raw/gitleaks.json",
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
       "metrics": {
@@ -100,9 +100,9 @@
       "command": "trivy config --format json --severity HIGH,CRITICAL --exit-code 1 .",
       "status": "PASS",
       "exit_code": 0,
-      "elapsed_s": 2.576,
+      "elapsed_s": 2.502,
       "raw_file": "docs/reports/raw/trivy-config.json",
-      "sha256": "5756c7118b2304afc3cb834d1539178a0a71cdeb5c59baaf3b58c2e176629aaf",
+      "sha256": "e3a498432a6678ae33a5e830d76bcd96e3780f7bcc9d1622fbf7ad782b65a9fd",
       "metrics": {
         "passed_checks": 186,
         "critical": 0,
@@ -118,9 +118,9 @@
       "command": "kubeconform -strict -verbose -summary -output json -skip Kustomization deploy/k8s",
       "status": "PASS",
       "exit_code": 0,
-      "elapsed_s": 0.27,
+      "elapsed_s": 0.232,
       "raw_file": "docs/reports/raw/kubeconform.json",
-      "sha256": "6cdc0a5f4e5e90137b9140e2c0aa4dca2bf1e7e8a74223be1af8755ab92b5a99",
+      "sha256": "b2f37eff3cfc6461410358dad1c101919a28b544f778009ed21b204d18a24ad1",
       "metrics": {
         "resources": 9,
         "valid": 8,
@@ -135,13 +135,28 @@
       "command": "terraform -chdir=deploy/gcp test -json",
       "status": "PASS",
       "exit_code": 0,
-      "elapsed_s": 0.511,
+      "elapsed_s": 0.563,
       "raw_file": "docs/reports/raw/terraform-test.jsonl",
-      "sha256": "1a5e6e9dcd8105e530dd2f0ab42de89b56786492fa0bae498cf00665d6dcd550",
+      "sha256": "bd3f4b19cc250e96abddf69ee2225f1fff1db61be96b0b58ffe3cb073c143ca3",
       "metrics": {
         "passed": 4,
         "failed": 0,
         "errored": 0
+      }
+    },
+    {
+      "id": "cost_guardrails",
+      "title": "오프라인 $10 비용 가드레일 (check_cost_guardrails.py)",
+      "version": "python3 stdlib",
+      "command": "python3 deploy/gcp/check_cost_guardrails.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 0.064,
+      "raw_file": "docs/reports/raw/cost-guardrails.json",
+      "sha256": "ee23a3f5805638dff70cfc9b87b292f6c053683c6aebbed782514cd12d689627",
+      "metrics": {
+        "exit_code": 0,
+        "message": "[COST GATE PASS] Terraform static guardrails verified (managed Cloud Run min=0/max=1/1vCPU/1Gi/cpu_idle=true, no SQL/GKE/GPU, 14,000 KRW budget, GCS/AR cleanup)."
       }
     },
     {
@@ -151,7 +166,7 @@
       "command": "actionlint -format '{{json .}}'",
       "status": "PASS",
       "exit_code": 0,
-      "elapsed_s": 0.178,
+      "elapsed_s": 0.244,
       "raw_file": "docs/reports/raw/actionlint.json",
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
       "metrics": {
@@ -165,7 +180,7 @@
       "command": "source-header lint --strict .",
       "status": "PASS",
       "exit_code": 0,
-      "elapsed_s": 0.412,
+      "elapsed_s": 0.385,
       "raw_file": "docs/reports/raw/source-header.json",
       "sha256": "0765c95806b10addb2925536a0666d0b35b8703c31ba49a46d8b52c83412f8be",
       "metrics": {
@@ -179,9 +194,9 @@
       "command": "cd frontend && npx vitest run --reporter=json --outputFile=../docs/reports/raw/frontend-vitest.json",
       "status": "PASS",
       "exit_code": 0,
-      "elapsed_s": 1.4,
+      "elapsed_s": 1.53,
       "raw_file": "docs/reports/raw/frontend-vitest.json",
-      "sha256": "58eadedf6e981bb7bf634ca794c081fe8aa0c0cf203418b96828c3c44644097e",
+      "sha256": "4dd98638e9b61b84cfd06b4a627a3df1980732ecee52c498eb86132f422a7fc3",
       "metrics": {
         "tests": 9,
         "passed": 9,

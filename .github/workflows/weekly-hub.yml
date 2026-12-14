@@ -1,0 +1,63 @@
+# ---
+# title: weekly-hub
+# description: 매주 월요일 오전 09:30 KST(00:30 UTC)에 공개 서비스 저장소의 최신 기계 리포트를 수집해 통합 검증 허브를 동기화하는 워크플로
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-12-14'
+# updated_date: '2026-12-14'
+# ---
+name: weekly-hub
+
+on:
+  schedule:
+    # 매주 월요일 00:30 UTC = 09:30 Asia/Seoul (서비스별 09:00 KST 주간 리포트 생성 직후 동기화)
+    - cron: "30 0 * * 1"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "허브 재생성 및 SHA-256 검증만 수행하고 커밋·푸시는 생략"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-hub-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sync-verification-hub:
+    name: Weekly Unified Verification Hub Sync
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Shallow-clone latest public service repositories
+        run: |
+          mkdir -p "$RUNNER_TEMP/workspace"
+          git clone --depth 1 https://github.com/coralstay/media-orchestrator.git "$RUNNER_TEMP/workspace/media-orchestrator"
+          git clone --depth 1 https://github.com/coralstay/settlebook.git "$RUNNER_TEMP/workspace/settlebook"
+
+      - name: Rebuild unified verification hub & verify SHA-256
+        run: |
+          python3 scripts/build_verification_hub.py --workspace-root "$RUNNER_TEMP/workspace"
+          python3 scripts/build_verification_hub.py --check
+          cat reports/VERIFICATION_HUB.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit & push updated verification hub if changed
+        if: inputs.dry_run != true
+        run: |
+          if git diff --quiet reports/ && [ -z "$(git ls-files --others --exclude-standard reports/)" ]; then
+            echo "No verification hub changes detected."
+            exit 0
+          fi
+          DATE_TAG="$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/
+          git commit -m "chore(reports): 주간 통합 기계 실측 리포트 허브 동기화 (${DATE_TAG})"
+          git push origin main

@@ -1,8 +1,9 @@
 # coralstay 통합 기계 실측 리포트 허브 (Verification Reports Hub)
 
-> 이 문서는 각 저장소의 검증 도구(`JUnit XML`, `coverage.py JSON`, `PIT`, `mut-audit AST JSON`, `Ruff JSON`, `gitleaks JSON/SARIF`, `Trivy JSON`, `kubeconform JSON`, `Terraform test JSONL`, `Vitest JSON`, `cli-audit JSON`)가 직접 생성한 **네이티브 원시 리포트(`reports/raw/`)를 한곳에 모아 기계적으로 파싱**한 검증 허브입니다.
+> 이 문서는 각 저장소의 검증 도구(`JUnit XML`, `JaCoCo XML`, `PIT mutations.xml`, `coverage.py JSON`, `mut-audit AST JSON`, `Ruff JSON`, `gitleaks JSON/SARIF`, `Trivy JSON`, `kubeconform JSON`, `Helm lint JSON`, `Terraform test/validate JSON`, `오프라인 $10 비용 가드레일`, `Vitest JSON`, `cli-audit JSON`)가 직접 생성한 **네이티브 원시 리포트(`reports/raw/`)를 한곳에 모아 기계적으로 파싱**한 검증 허브입니다.
 
-- **생성 시각 (`UTC`)**: `2026-12-14T01:37:13Z`
+- **생성 시각 (`UTC`)**: `2026-12-14T02:08:28Z`
+- **자동 갱신 주기**: 매주 월요일 오전 09:00 KST(서비스 2종 `weekly-report.yml`) · 09:30 KST(프로필 허브 `weekly-hub.yml`)
 - **재생성 · 무결성 검증**: `python3 scripts/build_verification_hub.py --check`
 
 ---
@@ -11,14 +12,15 @@
 
 | 저장소 | 인용 항목 | 기계 실측 결과 | GitHub 원시 리포트 / CI 근거 |
 | :--- | :--- | :--- | :--- |
-| **settlebook** | 백엔드 전체 테스트 · `ArchUnit` | **`87/87` 통과** (`ArchUnit` **`16/16`**) | [`raw/settlebook/junit/`](./raw/settlebook/junit) · [CI Run #49191143626](https://github.com/coralstay/settlebook/actions/runs/49191143626) |
-| **settlebook** | `PIT` 변이 테스트 (CI 실측) | **변이 `91%`** (`288/316` 사멸 · 변이 대상 줄 커버리지 `98%`) | [`ci-run-49191143626.json`](./raw/settlebook/ci-run-49191143626.json) · [CI Job](https://github.com/coralstay/settlebook/actions/runs/49191143626) |
-| **settlebook** | 보안·비용 (`gitleaks` · `Trivy` · 비용 가드) | `gitleaks` **`0`건** · `Trivy` 통과 **`309`건**(`HIGH/CRITICAL 0`) · `$10` 가드 `exit 0` | [`gitleaks-results.sarif`](./raw/settlebook/gitleaks-results.sarif) · [`trivy-config.json`](./raw/settlebook/trivy-config.json) · [`cost-guardrails.json`](./raw/settlebook/cost-guardrails.json) |
+| **settlebook** | 백엔드 9계층 테스트 · `ArchUnit` | **`87/87` 통과** (`ArchUnit` **`16/16`**) | [`raw/settlebook/junit/`](./raw/settlebook/junit) · [CI](https://github.com/coralstay/settlebook/actions/runs/49195375236) |
+| **settlebook** | `L9` 커버리지(`JaCoCo`) · `L8` 변이(`PIT`) | **줄 `85.64%` · 분기 `67.88%`** · **변이 `91.14%`** (`288/316` 사멸 · 미커버 `0`) | [`jacocoTestReport.xml`](./raw/settlebook/jacocoTestReport.xml) · [`pitest-mutations.xml`](./raw/settlebook/pitest-mutations.xml) |
+| **settlebook** | 프론트엔드 테스트 (`Vitest`) | **`9/9` 통과** (`6` 스위트) | [`frontend-vitest.json`](./raw/settlebook/frontend-vitest.json) |
+| **settlebook** | 보안·인프라·비용 (`gitleaks`·`Trivy`·`Terraform`·`Helm`·비용 가드) | `gitleaks` **`0`건** · `Trivy` 통과 **`309`건**(`HIGH/CRITICAL 0`) · `Helm` **`3/3`** · `$10` 가드 `exit 0` | [`trivy-config.json`](./raw/settlebook/trivy-config.json) · [`helm-lint.json`](./raw/settlebook/helm-lint.json) · [`cost-guardrails.json`](./raw/settlebook/cost-guardrails.json) · [Security](https://github.com/coralstay/settlebook/actions/runs/49195375185) |
 | **settlebook** | `PostgreSQL` 24만 행 최적화 | `34.182→0.230ms` (**`148.6배`**) · 블록 `99.67%` 절감 (`M4` 테스트 통과) | [`TEST-...M4ReconciliationAndQueryOptimizationTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.M4ReconciliationAndQueryOptimizationTest.xml) · [ADR-0002](https://github.com/coralstay/settlebook/blob/main/docs/adr/0002-postgresql-partitioning-and-keyset-benchmark.md) |
-| **media-orchestrator** | 파이썬 `L1~L4` 테스트 피라미드 | **`65/65` 통과** | [`pytest-l1-l4.junit.xml`](./raw/media-orchestrator/pytest-l1-l4.junit.xml) |
+| **media-orchestrator** | 파이썬 `L1~L4` 테스트 피라미드 | **`72/72` 통과** | [`pytest-l1-l4.junit.xml`](./raw/media-orchestrator/pytest-l1-l4.junit.xml) |
 | **media-orchestrator** | `L9` 줄·분기 커버리지 (`coverage.py`) | **줄 `88.12%` · 분기 `71.75%` · 종합 `84.83%`** | [`coverage.json`](./raw/media-orchestrator/coverage.json) |
 | **media-orchestrator** | `L8` AST 변이 테스트 (`preflight.py`) | **변이 `100.0%`** (`16/16` 사멸) | [`mutation-preflight.json`](./raw/media-orchestrator/mutation-preflight.json) |
-| **media-orchestrator** | 보안·인프라 (`Ruff`·`gitleaks`·`Trivy`·`Terraform`·`K8s`) | 위반/유출/취약 `0건` · `Trivy` 통과 `186`건 · `Terraform` `4`건 · `K8s` `8`건 | [`trivy-config.json`](./raw/media-orchestrator/trivy-config.json) · [`terraform-test.jsonl`](./raw/media-orchestrator/terraform-test.jsonl) · [`kubeconform.json`](./raw/media-orchestrator/kubeconform.json) |
+| **media-orchestrator** | 보안·인프라·비용 (`Ruff`·`gitleaks`·`Trivy`·`Terraform`·`K8s`·비용 가드) | 위반/유출/취약 `0건` · `Trivy` 통과 `186`건 · `Terraform` `4`건 · `K8s` `8`건 · `$10` 가드 `exit 0` | [`trivy-config.json`](./raw/media-orchestrator/trivy-config.json) · [`terraform-test.jsonl`](./raw/media-orchestrator/terraform-test.jsonl) · [`cost-guardrails.json`](./raw/media-orchestrator/cost-guardrails.json) |
 | **media-orchestrator** | 프론트엔드 테스트 (`Vitest`) | **`9/9` 통과** (`4` 스위트) | [`frontend-vitest.json`](./raw/media-orchestrator/frontend-vitest.json) |
 | **enclave-ssh-queue** | CLI 계약 감사 · 비밀 감사 · 헤더 | `cli-audit` **`PASS` (`5/5`)** · `gitleaks` `0`건 · `source-header` `exit 0` | [`cli-audit.json`](./raw/enclave-ssh-queue/cli-audit.json) · [`gitleaks.json`](./raw/enclave-ssh-queue/gitleaks.json) |
 | **ebpf-wire-to-code-tracer** | 커널 `BPF` SLA 벤치마크 원시 리포트 | 원시 벤치마크 JSON (`119,931` bytes) · 릴리스 `v2.0.3` `SLSA` | [`bpf_sla_benchmark_report.json`](./raw/ebpf-wire-to-code-tracer/bpf_sla_benchmark_report.json) · [Release v2.0.3](https://github.com/coralstay/ebpf-wire-to-code-tracer/releases/tag/v2.0.3) |
@@ -26,48 +28,65 @@
 
 ---
 
-## 2. `media-orchestrator` 원시 리포트 (`11/11` PASS · 커밋 `fffef0e4a6`)
+## 2. `media-orchestrator` 원시 리포트 (`12/12` PASS · 커밋 `2ab1168d13`)
 
 > 원본 저장소 리포트: [coralstay/media-orchestrator/docs/reports/VERIFICATION_REPORT.md](https://github.com/coralstay/media-orchestrator/blob/main/docs/reports/VERIFICATION_REPORT.md)
 
 | 도구 | 판정 | 기계 추출 수치 | 원시 파일 | `SHA-256` (앞 16자리) |
 | :--- | :---: | :--- | :--- | :--- |
-| **L1~L4 테스트 피라미드 (단위·ArchUnit·슬라이스·계약)** | `PASS` | 65/65 통과 (5.797s) | [`pytest-l1-l4.junit.xml`](./raw/media-orchestrator/pytest-l1-l4.junit.xml) | `6026df52de3711c2...` |
-| **L9 줄·분기 커버리지 (coverage.py)** | `PASS` | 줄 88.12% · 분기 71.75% · 종합 84.83% | [`coverage.json`](./raw/media-orchestrator/coverage.json) | `ebb329d08a7d3b03...` |
-| **L8 AST 변이 테스트 (preflight.py 보안 경계)** | `PASS` | 변이 점수 100.0% (16/16 사멸) | [`mutation-preflight.json`](./raw/media-orchestrator/mutation-preflight.json) | `eff8c66aa39754b9...` |
+| **L1~L4 테스트 피라미드 (단위·ArchUnit·슬라이스·계약)** | `PASS` | 72/72 통과 (5.867s) | [`pytest-l1-l4.junit.xml`](./raw/media-orchestrator/pytest-l1-l4.junit.xml) | `12fc2311dfa1b346...` |
+| **L9 줄·분기 커버리지 (coverage.py)** | `PASS` | 줄 88.12% · 분기 71.75% · 종합 84.83% | [`coverage.json`](./raw/media-orchestrator/coverage.json) | `27cd9d1024334361...` |
+| **L8 AST 변이 테스트 (preflight.py 보안 경계)** | `PASS` | 변이 점수 100.0% (16/16 사멸) | [`mutation-preflight.json`](./raw/media-orchestrator/mutation-preflight.json) | `f43b78e66bfbc1bf...` |
 | **정적 분석 · 보안 규칙 (Ruff + Bandit S)** | `PASS` | 위반 0건 (보안 S 0건) | [`ruff.json`](./raw/media-orchestrator/ruff.json) | `37517e5f3dc66819...` |
 | **비밀 키 유출 감사 (gitleaks)** | `PASS` | 비밀 유출 0건 | [`gitleaks.json`](./raw/media-orchestrator/gitleaks.json) | `37517e5f3dc66819...` |
-| **인프라·Dockerfile 설정 보안 감사 (Trivy config)** | `PASS` | 통과 186건 · CRITICAL/HIGH 0/0 | [`trivy-config.json`](./raw/media-orchestrator/trivy-config.json) | `5756c7118b2304af...` |
-| **Kubernetes 매니페스트 스키마 검증 (kubeconform)** | `PASS` | 유효 8건 · 오류 0건 | [`kubeconform.json`](./raw/media-orchestrator/kubeconform.json) | `6cdc0a5f4e5e9013...` |
-| **GCP Terraform 오프라인 단위 테스트 (terraform test)** | `PASS` | 통과 4건 (실패 0) | [`terraform-test.jsonl`](./raw/media-orchestrator/terraform-test.jsonl) | `1a5e6e9dcd8105e5...` |
+| **인프라·Dockerfile 설정 보안 감사 (Trivy config)** | `PASS` | 통과 186건 · CRITICAL/HIGH 0/0 | [`trivy-config.json`](./raw/media-orchestrator/trivy-config.json) | `e3a498432a6678ae...` |
+| **Kubernetes 매니페스트 스키마 검증 (kubeconform)** | `PASS` | 유효 8건 · 오류 0건 | [`kubeconform.json`](./raw/media-orchestrator/kubeconform.json) | `b2f37eff3cfc6461...` |
+| **GCP Terraform 오프라인 단위 테스트 (terraform test)** | `PASS` | 통과 4건 (실패 0) | [`terraform-test.jsonl`](./raw/media-orchestrator/terraform-test.jsonl) | `bd3f4b19cc250e96...` |
+| **오프라인 $10 비용 가드레일 (check_cost_guardrails.py)** | `PASS` | exit 0 ($10 오프라인 비용 가드레일 통과) | [`cost-guardrails.json`](./raw/media-orchestrator/cost-guardrails.json) | `ee23a3f5805638df...` |
 | **GitHub Actions 워크플로 검사 (actionlint)** | `PASS` | 오류 0건 | [`actionlint.json`](./raw/media-orchestrator/actionlint.json) | `37517e5f3dc66819...` |
 | **소스·문서 4절 헤더 정합성 (source-header)** | `PASS` | exit 0 (위반 0건) | [`source-header.json`](./raw/media-orchestrator/source-header.json) | `0765c95806b10add...` |
-| **프론트엔드 단위·슬라이스 테스트 (Vitest)** | `PASS` | 9/9 통과 (4 스위트) | [`frontend-vitest.json`](./raw/media-orchestrator/frontend-vitest.json) | `58eadedf6e981bb7...` |
+| **프론트엔드 단위·슬라이스 테스트 (Vitest)** | `PASS` | 9/9 통과 (4 스위트) | [`frontend-vitest.json`](./raw/media-orchestrator/frontend-vitest.json) | `4dd98638e9b61b84...` |
 
 ---
 
-## 3. `settlebook` GitHub Actions 원시 리포트 (`87/87` 통과 · 커밋 `9ce535c22e`)
+## 3. `settlebook` 원시 리포트 (`11/11` PASS · 커밋 `8548e39c88`)
 
-> 원본 저장소 리포트: [coralstay/settlebook/docs/reports/VERIFICATION_REPORT.md](https://github.com/coralstay/settlebook/blob/main/docs/reports/VERIFICATION_REPORT.md) · 공식 GitHub Actions 실행: [Continuous Integration #49191143626](https://github.com/coralstay/settlebook/actions/runs/49191143626) · [Cost Gate](https://github.com/coralstay/settlebook/actions/runs/49191143582)
+> 원본 저장소 리포트: [coralstay/settlebook/docs/reports/VERIFICATION_REPORT.md](https://github.com/coralstay/settlebook/blob/main/docs/reports/VERIFICATION_REPORT.md) · 공식 실행: [Continuous Integration](https://github.com/coralstay/settlebook/actions/runs/49195375236) · [Security & Supply Chain](https://github.com/coralstay/settlebook/actions/runs/49195375185) · [Cost Gate](https://github.com/coralstay/settlebook/actions/runs/49195375162)
 
-| JUnit 테스트 스위트 (`19개`) | 통과/전체 | 소요 | 원시 XML 파일 | `SHA-256` (앞 16자리) |
+| 도구 | 판정 | 기계 추출 수치 | 원시 파일 | `SHA-256` (앞 16자리) |
+| :--- | :---: | :--- | :--- | :--- |
+| **백엔드 9계층 JUnit·ArchUnit·Testcontainers 테스트** | `PASS` | 87/87 통과 (19 스위트, ArchUnit 16/16, 85.34s) | [`junit-summary.json`](./raw/settlebook/junit-summary.json) | `6721e98b0226c944...` |
+| **L9 줄·분기 커버리지 (JaCoCo XML)** | `PASS` | 줄 85.64% (2404/2807) · 분기 67.88% (486/716) | [`jacocoTestReport.xml`](./raw/settlebook/jacocoTestReport.xml) | `eb399d224492f15c...` |
+| **L8 변이 테스트 (PIT mutations.xml)** | `PASS` | 변이 91.14% (288/316 사멸, 미커버 0) | [`pitest-mutations.xml`](./raw/settlebook/pitest-mutations.xml) | `8a53c304d966135c...` |
+| **프론트엔드 단위·컴포넌트 테스트 (Vitest)** | `PASS` | 9/9 통과 (6 스위트) | [`frontend-vitest.json`](./raw/settlebook/frontend-vitest.json) | `3c4fc22ee7b72a52...` |
+| **비밀 키 유출 감사 (gitleaks)** | `PASS` | 비밀 유출 0건 | [`gitleaks.json`](./raw/settlebook/gitleaks.json) | `37517e5f3dc66819...` |
+| **인프라·Helm·Dockerfile 보안 감사 (Trivy config)** | `PASS` | 통과 309건 · CRITICAL/HIGH 0/0 | [`trivy-config.json`](./raw/settlebook/trivy-config.json) | `0960d96365bf4ed7...` |
+| **GCP Terraform 구성 검증 (terraform validate)** | `PASS` | valid=True (오류 0건, 경고 0건) | [`terraform-validate.json`](./raw/settlebook/terraform-validate.json) | `4cd9eddc4d07c5af...` |
+| **Helm 프로덕션 차트 린트 (helm lint)** | `PASS` | 3/3 차트 통과 (실패 0) | [`helm-lint.json`](./raw/settlebook/helm-lint.json) | `76ef0a55e431fff5...` |
+| **오프라인 $10 실부담 비용 가드레일 (check_cost_guardrails.py)** | `PASS` | exit 0 ($10 오프라인 비용 가드레일 통과) | [`cost-guardrails.json`](./raw/settlebook/cost-guardrails.json) | `06fea0cad99e4896...` |
+| **GitHub Actions 워크플로 검사 (actionlint)** | `PASS` | 오류 0건 | [`actionlint.json`](./raw/settlebook/actionlint.json) | `37517e5f3dc66819...` |
+| **소스·문서 4절 헤더 정합성 (source-header)** | `PASS` | exit 0 (위반 0건) | [`source-header.json`](./raw/settlebook/source-header.json) | `0765c95806b10add...` |
+
+### `settlebook` 백엔드 JUnit XML 테스트 스위트 (`19개`)
+
+| JUnit 테스트 스위트 | 통과/전체 | 소요 | 원시 XML 파일 | `SHA-256` (앞 16자리) |
 | :--- | :---: | ---: | :--- | :--- |
-| `AccountingErpSimulatorTests` | `4/4` | `3.344s` | [`TEST-com.settlebook.simulator.AccountingErpSimulatorTests.xml`](./raw/settlebook/junit/TEST-com.settlebook.simulator.AccountingErpSimulatorTests.xml) | `4c185103f6e98aef...` |
-| `ExternalSimulatorApplicationTests` | `1/1` | `0.295s` | [`TEST-com.settlebook.simulator.ExternalSimulatorApplicationTests.xml`](./raw/settlebook/junit/TEST-com.settlebook.simulator.ExternalSimulatorApplicationTests.xml) | `b090fc80b8c57d66...` |
-| `ArchitectureBoundaryTest` | `16/16` | `3.149s` | [`TEST-com.settlebook.api.ArchitectureBoundaryTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.ArchitectureBoundaryTest.xml) | `387c659a5e1b325a...` |
-| `ConcurrencyStressIntegrationTest` | `9/9` | `17.614s` | [`TEST-com.settlebook.api.ConcurrencyStressIntegrationTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.ConcurrencyStressIntegrationTest.xml) | `56eac092bc4f598f...` |
-| `DomainModelInvariantTest` | `8/8` | `0.028s` | [`TEST-com.settlebook.api.DomainModelInvariantTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.DomainModelInvariantTest.xml) | `01d5dd26f5863189...` |
-| `M1FoundationIntegrationTest` | `3/3` | `5.045s` | [`TEST-com.settlebook.api.M1FoundationIntegrationTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.M1FoundationIntegrationTest.xml) | `abb825bff37e8e06...` |
-| `M2SecurityAndRulesIntegrationTest` | `3/3` | `5.762s` | [`TEST-com.settlebook.api.M2SecurityAndRulesIntegrationTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.M2SecurityAndRulesIntegrationTest.xml) | `fe2ab484bcf610e4...` |
-| `M3EndToEndPipelineIntegrationTest` | `2/2` | `5.535s` | [`TEST-com.settlebook.api.M3EndToEndPipelineIntegrationTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.M3EndToEndPipelineIntegrationTest.xml) | `9668189634ee8941...` |
-| `M3HardeningAndEdgeCaseTest` | `3/3` | `5.337s` | [`TEST-com.settlebook.api.M3HardeningAndEdgeCaseTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.M3HardeningAndEdgeCaseTest.xml) | `bca13a6304e2a0c2...` |
-| `M3PubSubEmulatorIntegrationTest` | `1/1` | `24.037s` | [`TEST-com.settlebook.api.M3PubSubEmulatorIntegrationTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.M3PubSubEmulatorIntegrationTest.xml) | `10895a27b88c23de...` |
-| `M4ReconciliationAndQueryOptimizationTest` | `3/3` | `9.219s` | [`TEST-com.settlebook.api.M4ReconciliationAndQueryOptimizationTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.M4ReconciliationAndQueryOptimizationTest.xml) | `aa6ee3f1c2873cad...` |
-| `OpenApiContractSnapshotTest` | `1/1` | `0.173s` | [`TEST-com.settlebook.api.OpenApiContractSnapshotTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.OpenApiContractSnapshotTest.xml) | `f07562dcae59a89e...` |
-| `ProductionResilienceIntegrationTest` | `10/10` | `7.155s` | [`TEST-com.settlebook.api.ProductionResilienceIntegrationTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.ProductionResilienceIntegrationTest.xml) | `0e734eb92ce4b35b...` |
-| `SettlebookApiApplicationTests` | `1/1` | `0.011s` | [`TEST-com.settlebook.api.SettlebookApiApplicationTests.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.SettlebookApiApplicationTests.xml) | `3013301b4db8e0f3...` |
-| `WebMvcSliceTest` | `4/4` | `0.698s` | [`TEST-com.settlebook.api.WebMvcSliceTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.WebMvcSliceTest.xml) | `419a49eb2745ed6c...` |
-| `PubSubVoucherSubscriberTest` | `2/2` | `0.27s` | [`TEST-com.settlebook.api.outbox.PubSubVoucherSubscriberTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.outbox.PubSubVoucherSubscriberTest.xml) | `ea1194d2478380a5...` |
-| `SettlementCalculationEngineEdgeCaseTest` | `8/8` | `0.067s` | [`TEST-com.settlebook.api.settlement.engine.SettlementCalculationEngineEdgeCaseTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.settlement.engine.SettlementCalculationEngineEdgeCaseTest.xml) | `92edb52fd0e10b7b...` |
-| `SettlementCalculationEngineTest` | `3/3` | `0.005s` | [`TEST-com.settlebook.api.settlement.engine.SettlementCalculationEngineTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.settlement.engine.SettlementCalculationEngineTest.xml) | `b6957acafc26bc62...` |
-| `SettlementPropertyBasedTest` | `5/5` | `0.184s` | [`TEST-com.settlebook.api.settlement.engine.SettlementPropertyBasedTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.settlement.engine.SettlementPropertyBasedTest.xml) | `7cd8872109294ed9...` |
+| `ArchitectureBoundaryTest` | `16/16` | `3.289s` | [`TEST-com.settlebook.api.ArchitectureBoundaryTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.ArchitectureBoundaryTest.xml) | `29c5cf01b4b982ea...` |
+| `ConcurrencyStressIntegrationTest` | `9/9` | `16.845s` | [`TEST-com.settlebook.api.ConcurrencyStressIntegrationTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.ConcurrencyStressIntegrationTest.xml) | `3a6f545c68d1f9ee...` |
+| `DomainModelInvariantTest` | `8/8` | `0.049s` | [`TEST-com.settlebook.api.DomainModelInvariantTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.DomainModelInvariantTest.xml) | `fd6feb2bac0bf01c...` |
+| `M1FoundationIntegrationTest` | `3/3` | `4.72s` | [`TEST-com.settlebook.api.M1FoundationIntegrationTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.M1FoundationIntegrationTest.xml) | `d26ff19ec1cec7fc...` |
+| `M2SecurityAndRulesIntegrationTest` | `3/3` | `5.336s` | [`TEST-com.settlebook.api.M2SecurityAndRulesIntegrationTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.M2SecurityAndRulesIntegrationTest.xml) | `6a43f5052a5cb4f9...` |
+| `M3EndToEndPipelineIntegrationTest` | `2/2` | `5.61s` | [`TEST-com.settlebook.api.M3EndToEndPipelineIntegrationTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.M3EndToEndPipelineIntegrationTest.xml) | `ed6de2bc1b10159a...` |
+| `M3HardeningAndEdgeCaseTest` | `3/3` | `4.982s` | [`TEST-com.settlebook.api.M3HardeningAndEdgeCaseTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.M3HardeningAndEdgeCaseTest.xml) | `4dcbc342cbde6a78...` |
+| `M3PubSubEmulatorIntegrationTest` | `1/1` | `23.937s` | [`TEST-com.settlebook.api.M3PubSubEmulatorIntegrationTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.M3PubSubEmulatorIntegrationTest.xml) | `44168d64064b464b...` |
+| `M4ReconciliationAndQueryOptimizationTest` | `3/3` | `8.923s` | [`TEST-com.settlebook.api.M4ReconciliationAndQueryOptimizationTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.M4ReconciliationAndQueryOptimizationTest.xml) | `b8a646e433159ae8...` |
+| `OpenApiContractSnapshotTest` | `1/1` | `0.196s` | [`TEST-com.settlebook.api.OpenApiContractSnapshotTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.OpenApiContractSnapshotTest.xml) | `df880f1c3fa8f5c5...` |
+| `ProductionResilienceIntegrationTest` | `10/10` | `7.103s` | [`TEST-com.settlebook.api.ProductionResilienceIntegrationTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.ProductionResilienceIntegrationTest.xml) | `106654438cbbe5fa...` |
+| `SettlebookApiApplicationTests` | `1/1` | `0.01s` | [`TEST-com.settlebook.api.SettlebookApiApplicationTests.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.SettlebookApiApplicationTests.xml) | `92c908748df0fce0...` |
+| `WebMvcSliceTest` | `4/4` | `0.598s` | [`TEST-com.settlebook.api.WebMvcSliceTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.WebMvcSliceTest.xml) | `925b99a4ec20de4b...` |
+| `PubSubVoucherSubscriberTest` | `2/2` | `0.253s` | [`TEST-com.settlebook.api.outbox.PubSubVoucherSubscriberTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.outbox.PubSubVoucherSubscriberTest.xml) | `339215e3704966fe...` |
+| `SettlementCalculationEngineEdgeCaseTest` | `8/8` | `0.069s` | [`TEST-com.settlebook.api.settlement.engine.SettlementCalculationEngineEdgeCaseTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.settlement.engine.SettlementCalculationEngineEdgeCaseTest.xml) | `0d18ecf57dc59b57...` |
+| `SettlementCalculationEngineTest` | `3/3` | `0.004s` | [`TEST-com.settlebook.api.settlement.engine.SettlementCalculationEngineTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.settlement.engine.SettlementCalculationEngineTest.xml) | `6cafb50815bc8aa2...` |
+| `SettlementPropertyBasedTest` | `5/5` | `0.166s` | [`TEST-com.settlebook.api.settlement.engine.SettlementPropertyBasedTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.settlement.engine.SettlementPropertyBasedTest.xml) | `492215b95f5661c9...` |
+| `AccountingErpSimulatorTests` | `4/4` | `2.958s` | [`TEST-com.settlebook.simulator.AccountingErpSimulatorTests.xml`](./raw/settlebook/junit/TEST-com.settlebook.simulator.AccountingErpSimulatorTests.xml) | `8e8e28f32a980bf4...` |
+| `ExternalSimulatorApplicationTests` | `1/1` | `0.288s` | [`TEST-com.settlebook.simulator.ExternalSimulatorApplicationTests.xml`](./raw/settlebook/junit/TEST-com.settlebook.simulator.ExternalSimulatorApplicationTests.xml) | `0854dbc8072b7842...` |
