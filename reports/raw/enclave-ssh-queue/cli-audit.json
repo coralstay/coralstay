@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "tool": "cli-audit",
+  "version": "0.2.0",
+  "strict": true,
+  "verdict": "PASS",
+  "summary": {
+    "targets": 1,
+    "pass": 5,
+    "warn": 0,
+    "fail": 0,
+    "skip": 0
+  },
+  "results": [
+    {
+      "target": "dist/EnclaveSSHQueue.app/Contents/MacOS/enclave-ssh-queue",
+      "resolved_path": "dist/EnclaveSSHQueue.app/Contents/MacOS/enclave-ssh-queue",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule_id": "CLI-01",
+          "level": "MUST",
+          "status": "PASS",
+          "detail": "--help exit 0 (enclave-ssh-queue 0.1.0 — Apple Secure Enclave SSH 에이전트 (Touch ID 1회 잠금 해제 · 마우스)",
+          "returncode": 0
+        },
+        {
+          "rule_id": "CLI-02",
+          "level": "SHOULD",
+          "status": "PASS",
+          "detail": "--version exit 0 (enclave-ssh-queue 0.1.0)",
+          "returncode": 0
+        },
+        {
+          "rule_id": "CLI-03",
+          "level": "MUST",
+          "status": "PASS",
+          "detail": "Zero ANSI escape sequences under NO_COLOR=1",
+          "returncode": 0
+        },
+        {
+          "rule_id": "CLI-04",
+          "level": "MUST",
+          "status": "PASS",
+          "detail": "Unknown flag rejected with exit 2 (standard usage code)",
+          "returncode": 2
+        },
+        {
+          "rule_id": "CLI-05",
+          "level": "MUST",
+          "status": "PASS",
+          "detail": "Resolved executable: dist/EnclaveSSHQueue.app/Contents/MacOS/enclave-ssh-queue",
+          "returncode": null
+        }
+      ]
+    }
+  ]
+}

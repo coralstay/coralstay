@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "claude_code_agile_hooks": {
+    "source": "coralstay/claude-code-agile-hooks/settings.hooks.json",
+    "distinct_registered_hook_scripts": 39,
+    "scripts": [
+      "auto_stage.py",
+      "backlog_commit_scope.py",
+      "block_dangerous_commands.py",
+      "block_stop_if_dirty.py",
+      "bounty_board.py",
+      "case_insensitive_guard.py",
+      "config_guard.py",
+      "config_watch.py",
+      "context_flags.py",
+      "context_hogs.py",
+      "dead_end_registry.py",
+      "dead_rules_audit.py",
+      "dedup_drift_guard.py",
+      "instructions_audit.py",
+      "nerf_receipts.py",
+      "permission_auto_allow.py",
+      "pipeline_trace.py",
+      "pr_provenance_stamp.py",
+      "pre_commit_check.py",
+      "pre_compact_backup.py",
+      "pre_git_safety_check.py",
+      "pre_push_check.py",
+      "pre_push_coverage_check.py",
+      "protect_secrets.py",
+      "protect_tests.py",
+      "recap_archive.py",
+      "require_active_task.py",
+      "require_coverage_on_done.py",
+      "require_design_propagation.py",
+      "require_draft_first.py",
+      "require_implementation_plan.py",
+      "require_stage_committed.py",
+      "require_test_first.py",
+      "require_test_layout.py",
+      "require_work_order.py",
+      "reserved_tag_guard.py",
+      "session_logger.py",
+      "session_start.py",
+      "standup_autopilot.py"
+    ]
+  },
+  "central_docs_prompts": {
+    "source": "coralstay/central-docs/prompts/data/claude-and-antigravity.jsonl",
+    "prompt_records": 5184
+  },
+  "media_orchestrator_references": {
+    "source": "coralstay/media-orchestrator/references/MANIFEST.md",
+    "books": 44,
+    "official_docs": 35,
+    "oss_sources": 34
+  },
+  "settlebook_references": {
+    "source": "coralstay/settlebook/references/manifest.json",
+    "official_docs_and_standards": 64,
+    "oss_clones": 14,
+    "oss_local_links": 24,
+    "oss_total": 38
+  }
+}
