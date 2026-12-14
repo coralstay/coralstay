@@ -53,7 +53,7 @@
 | 주기 (한국 표준시) | 워크플로 | 자동 검증 · 산출물 |
 | :--- | :--- | :--- |
 | **매 변경 시 (PR · `main`)** | `ci.yml` · `cost.yml` · `sonar.yml` · `deploy.yml` / `cd-image-release.yml` | 9계층 테스트·아키텍처 경계(`ArchUnit` / 파이썬 추상 구문 트리)·`SonarQube` 정적 품질 게이트·오프라인 정적 비용 가드레일 + `Infracost v2` 월 `$10` 상한 게이트(`Step Summary` · PR 코멘트) · `Trivy`/`CycloneDX`/`SLSA v1.0` |
-| **매일 `03:00`** | `security.yml` | 전체 이력 `Gitleaks` · `npm audit` · `Checkov`(`soft_fail: false`) · `Trivy` 코드형 인프라/컨테이너 `HIGH/CRITICAL` 차단 · `SARIF` · `CycloneDX` 소프트웨어 자재 명세서 |
+| **매일 `03:00`** | `security.yml` | 전체 이력 `Gitleaks` · `npm audit` · `Checkov`(`media-orchestrator` 하드 게이트, `settlebook` 권고) · `Trivy` 코드형 인프라/컨테이너 `HIGH/CRITICAL` 차단 · `SARIF` · `CycloneDX` 소프트웨어 자재 명세서 |
 | **매주 월요일 `09:00`** | `dependabot.yml` · `weekly-report.yml` | 생태계별 의존성 그룹 업데이트 Pull Request · 11~12종 도구 기계 실측 리포트(`docs/reports/`) `SHA-256` 검증 및 Pull Request |
 | **매주 월요일 `09:15`** | `weekly-ops-report.yml` | 라이브 가용성 · `TLS` 만료 · 보안 헤더 · 서울 리전 실시간 단가 · 공급망 운영 리포트(`docs/ops-reports/`) Pull Request |
 | **매주 월요일 `09:30`** | `weekly-copilot-review.yml` | 직전 리뷰 이후 증분 변경분 2단계 권한 분리 읽기 전용 `GitHub Copilot` 코드 리뷰(`docs/reviews/`) Pull Request |
