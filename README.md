@@ -48,6 +48,16 @@
 - **주간 실측 · 운영 · 리뷰 (매주 월요일 자동 생성)**: [코드·보안 실측 리포트(`12종 PASS`)](https://github.com/coralstay/media-orchestrator/blob/main/docs/reports/VERIFICATION_REPORT.md) · [원시 리포트 허브](./reports/VERIFICATION_HUB.md#2-media-orchestrator-원시-리포트) · [서비스 운영 리포트(`라이브·TLS·단가·공급망`)](https://github.com/coralstay/media-orchestrator/blob/main/docs/ops-reports/OPS_REPORT.md) · [운영 허브](./reports/VERIFICATION_HUB.md#4-서비스-운영-기계-리포트-및-주간-코드-리뷰-현황) · [주간 코드 리뷰(`LATEST.md`)](https://github.com/coralstay/media-orchestrator/blob/main/docs/reviews/LATEST.md) ([안내](https://github.com/coralstay/media-orchestrator/blob/main/docs/reviews/README.md))
 - **프롬프트 근거**: [참고 자료(`references/`)](https://github.com/coralstay/media-orchestrator/blob/main/references/MANIFEST.md) *(전문 도서 44권 · 공식 문서 35건 · 오픈소스 34종)*
 
+### 공통 지속적 통합 · 비용 게이트 · 주간 자동화 스케줄 (`Settlebook` · `media-orchestrator`)
+
+| 주기 (한국 표준시) | 워크플로 | 자동 검증 · 산출물 |
+| :--- | :--- | :--- |
+| **매 변경 시 (PR · `main`)** | `ci.yml` · `cost.yml` · `deploy.yml` | 9계층 테스트·아키텍처 경계(`ArchUnit` / 파이썬 추상 구문 트리)·오프라인 정적 비용 가드레일 + `Infracost v2` 월 `$10` 상한 게이트(`media-orchestrator` `$0.78/월`, `settlebook` 크레딧 차감 실부담 `$0.00/월`) · `Trivy`/`CycloneDX`/`SLSA v1.0` |
+| **매일 `03:00`** | `security.yml` | 전체 이력 `Gitleaks` · `npm audit` · `Checkov` · `Trivy` 코드형 인프라/컨테이너 `HIGH/CRITICAL` 차단 · `SARIF` · `CycloneDX` 소프트웨어 자재 명세서 |
+| **매주 월요일 `09:00`** | `dependabot.yml` · `weekly-report.yml` | 생태계별 의존성 그룹 업데이트 Pull Request · 11~12종 도구 기계 실측 리포트(`docs/reports/`) `SHA-256` 검증 및 Pull Request |
+| **매주 월요일 `09:15`** | `weekly-ops-report.yml` | 라이브 가용성 · `TLS` 만료 · 보안 헤더 · 서울 리전 실시간 단가 · 공급망 운영 리포트(`docs/ops-reports/`) Pull Request |
+| **매주 월요일 `09:30`** | `weekly-copilot-review.yml` · `weekly-hub.yml` | 직전 리뷰 이후 증분 변경분 읽기 전용 `GitHub Copilot` 코드 리뷰(`docs/reviews/`) Pull Request · 통합 검증 허브([VERIFICATION_HUB.md](./reports/VERIFICATION_HUB.md), 56개 원시 아티팩트 `SHA-256`) 동기화 |
+
 ---
 
 <div align="center">
