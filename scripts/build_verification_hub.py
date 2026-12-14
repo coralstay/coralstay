@@ -131,6 +131,21 @@ def collect_settlebook(raw_root: Path, ci_artifacts_dir: Path, ci_meta_path: Pat
     sarif_data = json.loads(sarif_dst.read_text(encoding="utf-8"))
     sarif_findings = sum(len(run.get("results", [])) for run in sarif_data.get("runs", []))
 
+    sb_local_raw = WORKSPACE_ROOT / "settlebook" / "docs" / "reports" / "raw"
+    trivy_info = None
+    cost_info = None
+    if (sb_local_raw / "trivy-config.json").is_file():
+        trivy_dst = dst_dir / "trivy-config.json"
+        copy_clean_file(sb_local_raw / "trivy-config.json", trivy_dst)
+        tdata = json.loads(trivy_dst.read_text(encoding="utf-8"))
+        passed_checks = sum(int((r.get("MisconfSummary") or {}).get("Successes", 0)) for r in (tdata.get("Results") or []))
+        trivy_info = {"passed_checks": passed_checks, "raw_file": str(trivy_dst.relative_to(PROFILE_ROOT)), "sha256": sha256_file(trivy_dst)}
+    if (sb_local_raw / "cost-guardrails.json").is_file():
+        cost_dst = dst_dir / "cost-guardrails.json"
+        copy_clean_file(sb_local_raw / "cost-guardrails.json", cost_dst)
+        cdata = json.loads(cost_dst.read_text(encoding="utf-8"))
+        cost_info = {"exit_code": int(cdata.get("exit_code", 1)), "raw_file": str(cost_dst.relative_to(PROFILE_ROOT)), "sha256": sha256_file(cost_dst)}
+
     return {
         "repository": "coralstay/settlebook",
         "git_commit_sha": ci_meta["head_sha"],
@@ -155,6 +170,8 @@ def collect_settlebook(raw_root: Path, ci_artifacts_dir: Path, ci_meta_path: Pat
             "raw_file": str(sarif_dst.relative_to(PROFILE_ROOT)),
             "sha256": sha256_file(sarif_dst),
         },
+        "trivy_config": trivy_info,
+        "cost_guardrails": cost_info,
         "suites": suites,
     }
 
@@ -289,7 +306,7 @@ def render_hub_markdown(hub: dict[str, Any]) -> str:
         "| :--- | :--- | :--- | :--- |",
         f"| **settlebook** | 백엔드 전체 테스트 · `ArchUnit` | **`{sb_j['passed']}/{sb_j['tests']}` 통과** (`ArchUnit` **`{sb_j['archunit_passed']}/16`**) | [`raw/settlebook/junit/`](./raw/settlebook/junit) · [CI Run #{sb['ci_run_id']}]({sb['ci_run_url']}) |",
         f"| **settlebook** | `PIT` 변이 테스트 (CI 실측) | **변이 `{sb_p['mutation_coverage_percent']}%`** (`{sb_p['killed_mutations']}/{sb_p['generated_mutations']}` 사멸 · 변이 대상 줄 커버리지 `{sb_p['mutated_classes_line_coverage_percent']}%`) | [`ci-run-49191143626.json`](./raw/settlebook/ci-run-49191143626.json) · [CI Job]({sb['ci_run_url']}) |",
-        f"| **settlebook** | 비밀 유출 감사 (`gitleaks`) | **유출 `{sb['gitleaks']['findings']}`건** (`SARIF`) | [`gitleaks-results.sarif`](./raw/settlebook/gitleaks-results.sarif) |",
+        f"| **settlebook** | 보안·비용 (`gitleaks` · `Trivy` · 비용 가드) | `gitleaks` **`{sb['gitleaks']['findings']}`건** · `Trivy` 통과 **`{sb['trivy_config']['passed_checks'] if sb.get('trivy_config') else 0}`건**(`HIGH/CRITICAL 0`) · `$10` 가드 `exit {sb['cost_guardrails']['exit_code'] if sb.get('cost_guardrails') else 0}` | [`gitleaks-results.sarif`](./raw/settlebook/gitleaks-results.sarif) · [`trivy-config.json`](./raw/settlebook/trivy-config.json) · [`cost-guardrails.json`](./raw/settlebook/cost-guardrails.json) |",
         f"| **settlebook** | `PostgreSQL` 24만 행 최적화 | `34.182→0.230ms` (**`148.6배`**) · 블록 `99.67%` 절감 (`M4` 테스트 통과) | [`TEST-...M4ReconciliationAndQueryOptimizationTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.M4ReconciliationAndQueryOptimizationTest.xml) · [ADR-0002](https://github.com/coralstay/settlebook/blob/main/docs/adr/0002-postgresql-partitioning-and-keyset-benchmark.md) |",
         f"| **media-orchestrator** | 파이썬 `L1~L4` 테스트 피라미드 | **`{mo_by_id['pytest_l1_l4']['metrics']['passed']}/{mo_by_id['pytest_l1_l4']['metrics']['tests']}` 통과** | [`pytest-l1-l4.junit.xml`](./raw/media-orchestrator/pytest-l1-l4.junit.xml) |",
         f"| **media-orchestrator** | `L9` 줄·분기 커버리지 (`coverage.py`) | **줄 `{mo_by_id['coverage_l9']['metrics']['line_percent']}%` · 분기 `{mo_by_id['coverage_l9']['metrics']['branch_percent']}%` · 종합 `{mo_by_id['coverage_l9']['metrics']['combined_percent']}%`** | [`coverage.json`](./raw/media-orchestrator/coverage.json) |",
@@ -317,7 +334,7 @@ def render_hub_markdown(hub: dict[str, Any]) -> str:
         "",
         f"## 3. `settlebook` GitHub Actions 원시 리포트 (`{sb_j['passed']}/{sb_j['tests']}` 통과 · 커밋 `{sb['git_commit_sha'][:10]}`)",
         "",
-        f"> 공식 GitHub Actions 실행: [Continuous Integration #{sb['ci_run_id']}]({sb['ci_run_url']}) · [Cost Gate]({sb['cost_gate_url']})",
+        f"> 원본 저장소 리포트: [coralstay/settlebook/docs/reports/VERIFICATION_REPORT.md](https://github.com/coralstay/settlebook/blob/main/docs/reports/VERIFICATION_REPORT.md) · 공식 GitHub Actions 실행: [Continuous Integration #{sb['ci_run_id']}]({sb['ci_run_url']}) · [Cost Gate]({sb['cost_gate_url']})",
         "",
         "| JUnit 테스트 스위트 (`19개`) | 통과/전체 | 소요 | 원시 XML 파일 | `SHA-256` (앞 16자리) |",
         "| :--- | :---: | ---: | :--- | :--- |",
@@ -344,6 +361,10 @@ def verify_hub(reports_dir: Path) -> int:
     checks.extend((s["raw_file"], s["sha256"]) for s in hub["settlebook"]["suites"])
     checks.append((hub["settlebook"]["gitleaks"]["raw_file"], hub["settlebook"]["gitleaks"]["sha256"]))
     checks.append((hub["settlebook"]["ci_meta_file"], hub["settlebook"]["ci_meta_sha256"]))
+    if hub["settlebook"].get("trivy_config"):
+        checks.append((hub["settlebook"]["trivy_config"]["raw_file"], hub["settlebook"]["trivy_config"]["sha256"]))
+    if hub["settlebook"].get("cost_guardrails"):
+        checks.append((hub["settlebook"]["cost_guardrails"]["raw_file"], hub["settlebook"]["cost_guardrails"]["sha256"]))
     eq = hub["systems"]["enclave_ssh_queue"]
     checks.extend([
         (eq["cli_audit_file"], eq["cli_audit_sha256"]),

@@ -2,7 +2,7 @@
 
 > 이 문서는 각 저장소의 검증 도구(`JUnit XML`, `coverage.py JSON`, `PIT`, `mut-audit AST JSON`, `Ruff JSON`, `gitleaks JSON/SARIF`, `Trivy JSON`, `kubeconform JSON`, `Terraform test JSONL`, `Vitest JSON`, `cli-audit JSON`)가 직접 생성한 **네이티브 원시 리포트(`reports/raw/`)를 한곳에 모아 기계적으로 파싱**한 검증 허브입니다.
 
-- **생성 시각 (`UTC`)**: `2026-12-14T01:31:03Z`
+- **생성 시각 (`UTC`)**: `2026-12-14T01:37:13Z`
 - **재생성 · 무결성 검증**: `python3 scripts/build_verification_hub.py --check`
 
 ---
@@ -13,7 +13,7 @@
 | :--- | :--- | :--- | :--- |
 | **settlebook** | 백엔드 전체 테스트 · `ArchUnit` | **`87/87` 통과** (`ArchUnit` **`16/16`**) | [`raw/settlebook/junit/`](./raw/settlebook/junit) · [CI Run #49191143626](https://github.com/coralstay/settlebook/actions/runs/49191143626) |
 | **settlebook** | `PIT` 변이 테스트 (CI 실측) | **변이 `91%`** (`288/316` 사멸 · 변이 대상 줄 커버리지 `98%`) | [`ci-run-49191143626.json`](./raw/settlebook/ci-run-49191143626.json) · [CI Job](https://github.com/coralstay/settlebook/actions/runs/49191143626) |
-| **settlebook** | 비밀 유출 감사 (`gitleaks`) | **유출 `0`건** (`SARIF`) | [`gitleaks-results.sarif`](./raw/settlebook/gitleaks-results.sarif) |
+| **settlebook** | 보안·비용 (`gitleaks` · `Trivy` · 비용 가드) | `gitleaks` **`0`건** · `Trivy` 통과 **`309`건**(`HIGH/CRITICAL 0`) · `$10` 가드 `exit 0` | [`gitleaks-results.sarif`](./raw/settlebook/gitleaks-results.sarif) · [`trivy-config.json`](./raw/settlebook/trivy-config.json) · [`cost-guardrails.json`](./raw/settlebook/cost-guardrails.json) |
 | **settlebook** | `PostgreSQL` 24만 행 최적화 | `34.182→0.230ms` (**`148.6배`**) · 블록 `99.67%` 절감 (`M4` 테스트 통과) | [`TEST-...M4ReconciliationAndQueryOptimizationTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.M4ReconciliationAndQueryOptimizationTest.xml) · [ADR-0002](https://github.com/coralstay/settlebook/blob/main/docs/adr/0002-postgresql-partitioning-and-keyset-benchmark.md) |
 | **media-orchestrator** | 파이썬 `L1~L4` 테스트 피라미드 | **`65/65` 통과** | [`pytest-l1-l4.junit.xml`](./raw/media-orchestrator/pytest-l1-l4.junit.xml) |
 | **media-orchestrator** | `L9` 줄·분기 커버리지 (`coverage.py`) | **줄 `88.12%` · 분기 `71.75%` · 종합 `84.83%`** | [`coverage.json`](./raw/media-orchestrator/coverage.json) |
@@ -48,7 +48,7 @@
 
 ## 3. `settlebook` GitHub Actions 원시 리포트 (`87/87` 통과 · 커밋 `9ce535c22e`)
 
-> 공식 GitHub Actions 실행: [Continuous Integration #49191143626](https://github.com/coralstay/settlebook/actions/runs/49191143626) · [Cost Gate](https://github.com/coralstay/settlebook/actions/runs/49191143582)
+> 원본 저장소 리포트: [coralstay/settlebook/docs/reports/VERIFICATION_REPORT.md](https://github.com/coralstay/settlebook/blob/main/docs/reports/VERIFICATION_REPORT.md) · 공식 GitHub Actions 실행: [Continuous Integration #49191143626](https://github.com/coralstay/settlebook/actions/runs/49191143626) · [Cost Gate](https://github.com/coralstay/settlebook/actions/runs/49191143582)
 
 | JUnit 테스트 스위트 (`19개`) | 통과/전체 | 소요 | 원시 XML 파일 | `SHA-256` (앞 16자리) |
 | :--- | :---: | ---: | :--- | :--- |

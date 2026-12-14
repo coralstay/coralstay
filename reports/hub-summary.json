@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-14T01:31:03Z",
+  "generated_at_utc": "2026-12-14T01:37:13Z",
   "media_orchestrator": {
     "repository": "coralstay/media-orchestrator",
     "git_commit_sha": "fffef0e4a6ae80c73c16002f1f129e3720c4dea2",
@@ -182,6 +182,16 @@
       "findings": 0,
       "raw_file": "reports/raw/settlebook/gitleaks-results.sarif",
       "sha256": "f1cc1fc5bf34d5e9643655ac6480ff4681e27aa9c2c639f03067fc7ea8595e3d"
+    },
+    "trivy_config": {
+      "passed_checks": 309,
+      "raw_file": "reports/raw/settlebook/trivy-config.json",
+      "sha256": "43d2b0c9c771f8cad2107af84b74bd26cec2f5e7296d6ed19cfead345ad42697"
+    },
+    "cost_guardrails": {
+      "exit_code": 0,
+      "raw_file": "reports/raw/settlebook/cost-guardrails.json",
+      "sha256": "06fea0cad99e4896cac83d2cb7e76ba48f8e72dd7a428d197a1fbb097f23c6d4"
     },
     "suites": [
       {

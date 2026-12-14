@@ -36,7 +36,7 @@
 - **웹 화면**: [https://settlebook.8-232-76-212.sslip.io](https://settlebook.8-232-76-212.sslip.io)
 - **API**: [Swagger UI](https://settlebook.8-232-76-212.sslip.io/swagger-ui/index.html) · [OpenAPI JSON](https://settlebook.8-232-76-212.sslip.io/v3/api-docs) · [계약(`contracts/openapi/`)](https://github.com/coralstay/settlebook/tree/main/contracts/openapi)
 - **설계 문서**: [아키텍처](https://github.com/coralstay/settlebook/blob/main/docs/adr/0001-architecture-and-tech-stack.md) · [데이터베이스 설계](https://github.com/coralstay/settlebook/blob/main/docs/adr/0002-postgresql-partitioning-and-keyset-benchmark.md) · [API 설계](https://github.com/coralstay/settlebook/blob/main/docs/adr/0003-http-rfc-and-rest-api-design.md) · [운영 가이드](https://github.com/coralstay/settlebook/tree/main/docs/runbooks) · [보안 감사](https://github.com/coralstay/settlebook/blob/main/docs/security/owasp-audit-report.md) · [전체 문서(`docs/`)](https://github.com/coralstay/settlebook/tree/main/docs)
-- **실측 리포트**: [원시 리포트 허브(`JUnit 19종 · SARIF · CI`)](./reports/VERIFICATION_HUB.md#3-settlebook-github-actions-원시-리포트-8787-통과--커밋-9ce535c22e)
+- **실측 리포트**: [원시 리포트 허브(`JUnit 19종 · Trivy · SARIF · CI`)](./reports/VERIFICATION_HUB.md#3-settlebook-github-actions-원시-리포트-8787-통과--커밋-9ce535c22e) · [저장소 리포트](https://github.com/coralstay/settlebook/blob/main/docs/reports/VERIFICATION_REPORT.md)
 - **프롬프트 근거**: [참고 자료(`references/`)](https://github.com/coralstay/settlebook/blob/main/references/README.md) *(선별 도서·법령 · 공식 문서·표준 64건 · 오픈소스 38종)*
 
 ### 2. [media-orchestrator](https://github.com/coralstay/media-orchestrator)
