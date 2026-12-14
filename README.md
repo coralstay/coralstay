@@ -23,7 +23,7 @@
 
 > 아래 **AI 개발 실험 저장소**와는 별개로 만든 토이 프로젝트입니다. 감에 의존해 코드를 생성하지 않고, **보유 전문 도서·확정 기술 스택 공식 문서·국제 표준(`HTTP RFC`·`OWASP`)·오픈소스 원천 코드를 저장소에 직접 연결(`references/`)해 근거 기반으로 프롬프팅**한 결과물입니다.
 >
-> **기계 실측 원시 리포트 통합 허브**: [reports/VERIFICATION_HUB.md](./reports/VERIFICATION_HUB.md) *(각 도구가 직접 생성한 `JUnit XML` · `coverage.py JSON` · `PIT` · `AST 변이 JSON` · `gitleaks SARIF/JSON` · `Trivy` · `Terraform test` · `Vitest` 원시 파일 및 `SHA-256` 한곳 공개)*
+> **기계 실측 · 운영 · 주간 리뷰 통합 허브**: [reports/VERIFICATION_HUB.md](./reports/VERIFICATION_HUB.md) *(각 도구가 직접 생성한 `JUnit XML` · `coverage.py JSON` · `PIT` · `AST 변이 JSON` · `gitleaks SARIF/JSON` · `Trivy` · `Terraform test` · `Vitest` · 라이브 `TLS`/단가/공급망 운영 원시 파일 및 `SHA-256` 한곳 공개)*
 
 - **근거 기반 프롬프팅**: 각 저장소에 도서 목록·공식 문서 스냅샷·오픈소스 참고 코드를 묶어 두고 설계 결정과 구현을 원문에 근거해 검증했습니다.
 - **9계층 자동 검증과 아키텍처 경계 강제**: 단위·속성 테스트, 정적 아키텍처 규칙 검사(`ArchUnit` / 파이썬 추상 구문 트리), 계약 스냅샷(`OpenAPI`), 실제 컨테이너 통합·종단간 테스트, 변이 테스트, 줄·분기 커버리지(80% 이상)까지 자동으로 검증합니다.
@@ -35,8 +35,8 @@
 - **특징**: 24만 행 원장 조회를 월별 파티셔닝·키셋 탐색으로 `34.18ms → 0.23ms`(`148.6배`) 단축·실측했고, 행 수준 보안(`Row-Level Security`)·`JUnit 87/87`·`ArchUnit 16/16`·`JaCoCo 85.64%`·`PIT` 변이 `91.14%`(`288/316`)·`Vitest 9/9`·`Trivy`/`SBOM`/`SLSA`·매주 월요일 자동 리포트를 CI로 검증했습니다.
 - **웹 화면**: [https://settlebook.8-232-76-212.sslip.io](https://settlebook.8-232-76-212.sslip.io)
 - **API**: [Swagger UI](https://settlebook.8-232-76-212.sslip.io/swagger-ui/index.html) · [OpenAPI JSON](https://settlebook.8-232-76-212.sslip.io/v3/api-docs) · [계약(`contracts/openapi/`)](https://github.com/coralstay/settlebook/tree/main/contracts/openapi)
-- **설계 문서**: [아키텍처](https://github.com/coralstay/settlebook/blob/main/docs/adr/0001-architecture-and-tech-stack.md) · [데이터베이스 설계](https://github.com/coralstay/settlebook/blob/main/docs/adr/0002-postgresql-partitioning-and-keyset-benchmark.md) · [API 설계](https://github.com/coralstay/settlebook/blob/main/docs/adr/0003-http-rfc-and-rest-api-design.md) · [운영 가이드](https://github.com/coralstay/settlebook/tree/main/docs/runbooks) · [보안 감사](https://github.com/coralstay/settlebook/blob/main/docs/security/owasp-audit-report.md) · [전체 문서(`docs/`)](https://github.com/coralstay/settlebook/tree/main/docs)
-- **실측 리포트**: [원시 리포트 허브(`11종 도구 PASS · JUnit 19종 · JaCoCo · PIT · Vitest · Trivy`)](./reports/VERIFICATION_HUB.md#3-settlebook-원시-리포트-1111-pass--커밋-8548e39c88) · [저장소 리포트](https://github.com/coralstay/settlebook/blob/main/docs/reports/VERIFICATION_REPORT.md)
+- **설계 · 운영 문서**: [아키텍처](https://github.com/coralstay/settlebook/blob/main/docs/adr/0001-architecture-and-tech-stack.md) · [데이터베이스 설계](https://github.com/coralstay/settlebook/blob/main/docs/adr/0002-postgresql-partitioning-and-keyset-benchmark.md) · [API 설계](https://github.com/coralstay/settlebook/blob/main/docs/adr/0003-http-rfc-and-rest-api-design.md) · [지속적 통합·배포 및 주간 코드 리뷰 운영 가이드](https://github.com/coralstay/settlebook/blob/main/docs/runbooks/cicd-and-code-review.md) · [장애 대응 런북](https://github.com/coralstay/settlebook/blob/main/docs/runbooks/incident-response.md) · [보안 감사](https://github.com/coralstay/settlebook/blob/main/docs/security/owasp-audit-report.md) · [전체 문서(`docs/`)](https://github.com/coralstay/settlebook/tree/main/docs)
+- **주간 실측 · 운영 · 리뷰 (매주 월요일 자동 생성)**: [코드·보안 실측 리포트(`11종 PASS`)](https://github.com/coralstay/settlebook/blob/main/docs/reports/VERIFICATION_REPORT.md) · [원시 리포트 허브](./reports/VERIFICATION_HUB.md#3-settlebook-원시-리포트) · [서비스 운영 리포트(`라이브·TLS·단가·공급망`)](https://github.com/coralstay/settlebook/blob/main/docs/ops-reports/OPS_REPORT.md) · [운영 허브](./reports/VERIFICATION_HUB.md#4-서비스-운영-기계-리포트-및-주간-코드-리뷰-현황) · [주간 코드 리뷰(`LATEST.md`)](https://github.com/coralstay/settlebook/blob/main/docs/reviews/LATEST.md) ([안내](https://github.com/coralstay/settlebook/blob/main/docs/reviews/README.md))
 - **프롬프트 근거**: [참고 자료(`references/`)](https://github.com/coralstay/settlebook/blob/main/references/README.md) *(선별 도서·법령 · 공식 문서·표준 64건 · 오픈소스 38종)*
 
 ### 2. [media-orchestrator](https://github.com/coralstay/media-orchestrator)
@@ -44,8 +44,8 @@
 - **특징**: 웹·큐·데이터베이스 무의존 순수 문서 처리 코어, 악성 PDF·경로 탈출(`TarSlip`) 차단, 오프라인 실패 재현 번들(`doc-repro`), `pytest 72/72`·변이 `100%`·커버리지 `84.83%`·`Vitest 9/9`·월 `$10` 서버리스 및 오프라인 비용 가드레일·매주 월요일 자동 리포트를 적용했습니다.
 - **웹 화면**: [https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/)
 - **API**: [Swagger UI](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/docs) · [OpenAPI JSON](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/openapi.json) · [계약(`contracts/openapi/`)](https://github.com/coralstay/media-orchestrator/tree/main/contracts/openapi)
-- **설계 문서**: [아키텍처](https://github.com/coralstay/media-orchestrator/blob/main/docs/architecture/ARCHITECTURE_DECISIONS.md) · [데이터베이스 설계](https://github.com/coralstay/media-orchestrator/blob/main/docs/architecture/DATABASE_3NF_DESIGN.md) · [API 설계](https://github.com/coralstay/media-orchestrator/blob/main/docs/architecture/API_STANDARDS_AND_STRIDE.md) · [운영 가이드](https://github.com/coralstay/media-orchestrator/tree/main/docs/operations) · [보안 감사](https://github.com/coralstay/media-orchestrator/blob/main/docs/security/OWASP_SECURITY_AUDIT.md) · [전체 문서(`docs/`)](https://github.com/coralstay/media-orchestrator/tree/main/docs)
-- **실측 리포트**: [원시 리포트 허브(`12종 도구 PASS`)](./reports/VERIFICATION_HUB.md#2-media-orchestrator-원시-리포트-1212-pass--커밋-2ab1168d13) · [저장소 리포트](https://github.com/coralstay/media-orchestrator/blob/main/docs/reports/VERIFICATION_REPORT.md)
+- **설계 · 운영 문서**: [아키텍처](https://github.com/coralstay/media-orchestrator/blob/main/docs/architecture/ARCHITECTURE_DECISIONS.md) · [데이터베이스 설계](https://github.com/coralstay/media-orchestrator/blob/main/docs/architecture/DATABASE_3NF_DESIGN.md) · [API 설계](https://github.com/coralstay/media-orchestrator/blob/main/docs/architecture/API_STANDARDS_AND_STRIDE.md) · [지속적 통합·배포 및 주간 코드 리뷰 운영 가이드](https://github.com/coralstay/media-orchestrator/blob/main/docs/operations/CICD_AND_CODE_REVIEW_GUIDE.md) · [온프레미스·클라우드 배포 가이드](https://github.com/coralstay/media-orchestrator/blob/main/docs/operations/DEPLOYMENT_AND_ONPREM_GUIDE.md) · [장애 대응 런북](https://github.com/coralstay/media-orchestrator/blob/main/docs/operations/INCIDENT_RUNBOOK.md) · [보안 감사](https://github.com/coralstay/media-orchestrator/blob/main/docs/security/OWASP_SECURITY_AUDIT.md) · [전체 문서(`docs/`)](https://github.com/coralstay/media-orchestrator/tree/main/docs)
+- **주간 실측 · 운영 · 리뷰 (매주 월요일 자동 생성)**: [코드·보안 실측 리포트(`12종 PASS`)](https://github.com/coralstay/media-orchestrator/blob/main/docs/reports/VERIFICATION_REPORT.md) · [원시 리포트 허브](./reports/VERIFICATION_HUB.md#2-media-orchestrator-원시-리포트) · [서비스 운영 리포트(`라이브·TLS·단가·공급망`)](https://github.com/coralstay/media-orchestrator/blob/main/docs/ops-reports/OPS_REPORT.md) · [운영 허브](./reports/VERIFICATION_HUB.md#4-서비스-운영-기계-리포트-및-주간-코드-리뷰-현황) · [주간 코드 리뷰(`LATEST.md`)](https://github.com/coralstay/media-orchestrator/blob/main/docs/reviews/LATEST.md) ([안내](https://github.com/coralstay/media-orchestrator/blob/main/docs/reviews/README.md))
 - **프롬프트 근거**: [참고 자료(`references/`)](https://github.com/coralstay/media-orchestrator/blob/main/references/MANIFEST.md) *(전문 도서 44권 · 공식 문서 35건 · 오픈소스 34종)*
 
 ---
@@ -184,7 +184,7 @@ flowchart TD
 
 ```text
 [1계층 — 기반 플랫폼 · 역할: 전 저장소 공통 토대]
-  01 dev-toolchain — 런타임·저장소 배치·링크 SSOT (➔ 02 · 로컬 전 저장소 28종 드리프트 검증)
+  01 dev-toolchain — 런타임·저장소 배치·링크 SSOT (➔ 02 · 로컬 전 저장소 30종 드리프트 검증)
   02 bin — 51종 횡단 공통 CLI 허브 (← 01 매니페스트 · 횡단 CLI 12종 + @oss 39종 집약)
   03 upkeep (비공개) — 3신원 하드웨어 서명·운영 가드 (➔ 전 저장소 서명 · 21 승인 키 제공)
   04 coralstay — GitHub 프로필 대문 (← 01~30 카탈로그 · 30 분석 반영)
@@ -227,7 +227,7 @@ flowchart TD
 
 | # · 저장소 | 계층 | 상위 · 종속 | CLI 도구 (`bin/` · 로컬 스크립트) |
 | :--- | :--- | :--- | :--- |
-| **01** [dev-toolchain](https://github.com/coralstay/dev-toolchain) | `1계층` 기반 | 독립 SSOT ➔ `02`·로컬 28종 검증 | `dev-toolchain`, `dev-toolchain-uninstall` |
+| **01** [dev-toolchain](https://github.com/coralstay/dev-toolchain) | `1계층` 기반 | 독립 SSOT ➔ `02`·로컬 30종 검증 | `dev-toolchain`, `dev-toolchain-uninstall` |
 | **02** [bin](https://github.com/coralstay/bin) | `1계층` 기반 | ← `01` 매니페스트 · 횡단 CLI 12종 + `@oss` 39종 | `~/githubs/bin/*` *(51종 횡단 허브)* |
 | **03** [upkeep](https://github.com/coralstay/upkeep) *(비공개)* | `1계층` 기반 | 독립 거버넌스 ➔ 전 저장소 서명 · `21` 키 검증 | `scripts/{reinit-preview,reinit,archive-transfer,install-antigravity-rules}.sh`, `scripts/identity/apply-identity.sh` |
 | **04** [coralstay](https://github.com/coralstay/coralstay) | `1계층` 기반 | ← `01~30` 명세 · `30` 분석 반영 | — *(정적 프로필 엔트리포인트)* |
@@ -268,7 +268,7 @@ flowchart TD
 <summary><strong>1계층 — 기반 플랫폼 · 역할: 런타임 고정, 통합 CLI 허브, 하드웨어 서명 분리, 프로필 대문 (4개)</strong></summary>
 
 #### 01. [dev-toolchain](https://github.com/coralstay/dev-toolchain) · CLI: `dev-toolchain`, `dev-toolchain-uninstall`
-- **위계 · 종속**: `1계층 기반 최상위 SSOT` · 독립 루트 ➔ **`02 bin` 링크 선언** 및 로컬 전 저장소(`28종`) 런타임·배치 드리프트 검증 (`05 freeride`에서 심링크 참조)
+- **위계 · 종속**: `1계층 기반 최상위 SSOT` · 독립 루트 ➔ **`02 bin` 링크 선언** 및 로컬 전 저장소(`30종`) 런타임·배치 드리프트 검증 (`05 freeride`에서 심링크 참조)
 - **설계 배경**: 도구 자동 업데이트에 따른 환경 드리프트를 차단하고 동일한 로컬 런타임 기준선 재현
 - **핵심 책임**: 언어 런타임(`asdf`), 오픈소스 46종(`.bundle`), 저장소 심링크·주 담당(`Steward`) 단일 선언 및 드리프트 검증
 - **참조 · 트리거**: `.tool-versions`, `workspace/{repos,links,tools}.tsv`

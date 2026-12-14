@@ -2,8 +2,8 @@
 
 > 이 문서는 각 저장소의 검증 도구(`JUnit XML`, `JaCoCo XML`, `PIT mutations.xml`, `coverage.py JSON`, `mut-audit AST JSON`, `Ruff JSON`, `gitleaks JSON/SARIF`, `Trivy JSON`, `kubeconform JSON`, `Helm lint JSON`, `Terraform test/validate JSON`, `오프라인 $10 비용 가드레일`, `Vitest JSON`, `cli-audit JSON`)가 직접 생성한 **네이티브 원시 리포트(`reports/raw/`)를 한곳에 모아 기계적으로 파싱**한 검증 허브입니다.
 
-- **생성 시각 (`UTC`)**: `2026-12-14T02:08:28Z`
-- **자동 갱신 주기**: 매주 월요일 오전 09:00 KST(서비스 2종 `weekly-report.yml`) · 09:30 KST(프로필 허브 `weekly-hub.yml`)
+- **생성 시각 (`UTC`)**: `2026-12-14T02:40:57Z`
+- **자동 갱신 주기**: 매주 월요일 09:00(기계 검증 `weekly-report.yml`) · 09:15(서비스 운영 `weekly-ops-report.yml`) · 09:30(코파일럿 코드 리뷰 `weekly-copilot-review.yml`) · 10:00(프로필 허브 `weekly-hub.yml`) 한국 표준시
 - **재생성 · 무결성 검증**: `python3 scripts/build_verification_hub.py --check`
 
 ---
@@ -28,9 +28,9 @@
 
 ---
 
-## 2. `media-orchestrator` 원시 리포트 (`12/12` PASS · 커밋 `2ab1168d13`)
+## 2. `media-orchestrator` 원시 리포트
 
-> 원본 저장소 리포트: [coralstay/media-orchestrator/docs/reports/VERIFICATION_REPORT.md](https://github.com/coralstay/media-orchestrator/blob/main/docs/reports/VERIFICATION_REPORT.md)
+> 판정: **`12/12` PASS** · 기준 커밋: `2ab1168d13` · 원본 저장소 리포트: [coralstay/media-orchestrator/docs/reports/VERIFICATION_REPORT.md](https://github.com/coralstay/media-orchestrator/blob/main/docs/reports/VERIFICATION_REPORT.md)
 
 | 도구 | 판정 | 기계 추출 수치 | 원시 파일 | `SHA-256` (앞 16자리) |
 | :--- | :---: | :--- | :--- | :--- |
@@ -49,9 +49,9 @@
 
 ---
 
-## 3. `settlebook` 원시 리포트 (`11/11` PASS · 커밋 `8548e39c88`)
+## 3. `settlebook` 원시 리포트
 
-> 원본 저장소 리포트: [coralstay/settlebook/docs/reports/VERIFICATION_REPORT.md](https://github.com/coralstay/settlebook/blob/main/docs/reports/VERIFICATION_REPORT.md) · 공식 실행: [Continuous Integration](https://github.com/coralstay/settlebook/actions/runs/49195375236) · [Security & Supply Chain](https://github.com/coralstay/settlebook/actions/runs/49195375185) · [Cost Gate](https://github.com/coralstay/settlebook/actions/runs/49195375162)
+> 판정: **`11/11` PASS** · 기준 커밋: `8548e39c88` · 원본 저장소 리포트: [coralstay/settlebook/docs/reports/VERIFICATION_REPORT.md](https://github.com/coralstay/settlebook/blob/main/docs/reports/VERIFICATION_REPORT.md) · 공식 실행: [Continuous Integration](https://github.com/coralstay/settlebook/actions/runs/49195375236) · [Security & Supply Chain](https://github.com/coralstay/settlebook/actions/runs/49195375185) · [Cost Gate](https://github.com/coralstay/settlebook/actions/runs/49195375162)
 
 | 도구 | 판정 | 기계 추출 수치 | 원시 파일 | `SHA-256` (앞 16자리) |
 | :--- | :---: | :--- | :--- | :--- |
@@ -90,3 +90,14 @@
 | `SettlementPropertyBasedTest` | `5/5` | `0.166s` | [`TEST-com.settlebook.api.settlement.engine.SettlementPropertyBasedTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.settlement.engine.SettlementPropertyBasedTest.xml) | `492215b95f5661c9...` |
 | `AccountingErpSimulatorTests` | `4/4` | `2.958s` | [`TEST-com.settlebook.simulator.AccountingErpSimulatorTests.xml`](./raw/settlebook/junit/TEST-com.settlebook.simulator.AccountingErpSimulatorTests.xml) | `8e8e28f32a980bf4...` |
 | `ExternalSimulatorApplicationTests` | `1/1` | `0.288s` | [`TEST-com.settlebook.simulator.ExternalSimulatorApplicationTests.xml`](./raw/settlebook/junit/TEST-com.settlebook.simulator.ExternalSimulatorApplicationTests.xml) | `0854dbc8072b7842...` |
+
+---
+
+## 4. 서비스 운영 기계 리포트 및 주간 코드 리뷰 현황
+
+> 매주 월요일 09:15(`weekly-ops-report.yml`)에 수집된 라이브 가용성·`TLS` 인증서·실시간 서울 리전 단가·의존성 공급망 원시 JSON(`reports/raw/<저장소>/ops/`)과 09:30(`weekly-copilot-review.yml`) 주간 증분 코드 리뷰 현황입니다(`main` 병합 기준 동기화).
+
+| 저장소 | 운영 판정 | 라이브 · TLS · 지연 | 서울 리전 실시간 단가 | 공급망 · Dependabot | 리포트 · 주간 리뷰 |
+| :--- | :---: | :--- | :--- | :--- | :--- |
+| **settlebook** | `PASS` (4/4) | 4/4 정상 · `TLSv1.3` 44일 남음 · `154.9ms` | 월 정가 `$148.9` · 실부담 `$0.0` | npm CRITICAL `0` / HIGH `0` · Dependabot `5`생태계 | [OPS_REPORT](https://github.com/coralstay/settlebook/blob/main/docs/ops-reports/OPS_REPORT.md) · [주간 리뷰 초기 대기 (`LATEST.md`)](https://github.com/coralstay/settlebook/blob/main/docs/reviews/LATEST.md) |
+| **media-orchestrator** | `PASS` (4/4) | 4/4 정상 · `TLSv1.3` 70일 남음 · `176.6ms` | 월 `$1.2975` · 1만 건 `$2.265` | npm CRITICAL `0` / HIGH `0` · Dependabot `5`생태계 | [OPS_REPORT](https://github.com/coralstay/media-orchestrator/blob/main/docs/ops-reports/OPS_REPORT.md) · [주간 리뷰 초기 대기 (`LATEST.md`)](https://github.com/coralstay/media-orchestrator/blob/main/docs/reviews/LATEST.md) |

@@ -289,6 +289,70 @@ def _format_tool_metric(tool_id: str, m: dict[str, Any]) -> str:
     return fmt[tool_id](m) if tool_id in fmt else json.dumps(m, ensure_ascii=False)
 
 
+def _collect_service_ops(raw_root: Path, workspace_root: Path, repo_slug: str) -> dict[str, Any] | None:
+    """각 서비스 저장소의 docs/ops-reports/ 원시 JSON과 주간 리뷰 인덱스를 수집한다."""
+    repo_dir = workspace_root / repo_slug
+    ops_dir = repo_dir / "docs" / "ops-reports"
+    summary_path = ops_dir / "summary.json"
+    if not summary_path.is_file():
+        return None
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    dst_ops = raw_root / repo_slug / "ops"
+    if dst_ops.exists():
+        shutil.rmtree(dst_ops)
+    dst_ops.mkdir(parents=True, exist_ok=True)
+    copy_clean_file(summary_path, dst_ops / "summary.json")
+
+    checks_out: list[dict[str, Any]] = []
+    for item in summary.get("checks") or []:
+        src_raw = repo_dir / item["raw_file"]
+        dst_raw = dst_ops / src_raw.name
+        copy_clean_file(src_raw, dst_raw, strip_prefixes=[str(repo_dir.resolve()) + "/"])
+        checks_out.append({
+            "id": item["id"],
+            "title": item["title"],
+            "status": item["status"],
+            "source": item.get("source", "live"),
+            "metrics": item["metrics"],
+            "raw_file": str(dst_raw.relative_to(PROFILE_ROOT)),
+            "sha256": sha256_file(dst_raw),
+        })
+    weekly_dir = repo_dir / "docs" / "reviews" / "weekly"
+    review_files = sorted(p.name for p in weekly_dir.glob("*.md")) if weekly_dir.is_dir() else []
+    return {
+        "repository": summary.get("repository", f"coralstay/{repo_slug}"),
+        "service_url": summary.get("service_url", ""),
+        "generated_at_utc": summary.get("generated_at_utc", ""),
+        "overall_status": summary.get("overall_status", "PASS"),
+        "passed_checks": summary.get("passed_checks", len(checks_out)),
+        "total_checks": summary.get("total_checks", len(checks_out)),
+        "checks": checks_out,
+        "weekly_review_count": len(review_files),
+        "latest_review_file": review_files[-1] if review_files else "",
+    }
+
+
+def _format_ops_summary_row(repo_slug: str, ops: dict[str, Any]) -> str:
+    by_id = {c["id"]: c["metrics"] for c in ops.get("checks") or []}
+    lp = by_id.get("live_probe") or {}
+    pr = by_id.get("live_pricing") or {}
+    sc = by_id.get("supply_chain") or {}
+    if repo_slug == "settlebook":
+        pricing_str = f"월 정가 `${pr.get('baseline_monthly_gross_usd', '-')}` · 실부담 `${pr.get('baseline_monthly_net_usd', '-')}`"
+    else:
+        pricing_str = f"월 `${pr.get('monthly_total_usd', '-')}` · 1만 건 `${pr.get('marginal_cost_per_10k_documents_usd', '-')}`"
+    live_str = f"{lp.get('endpoints_passed', '-')}/{lp.get('endpoints_total', '-')} 정상 · `{lp.get('tls_version', '-')}` {lp.get('tls_days_remaining', '-')}일 남음 · `{lp.get('max_latency_ms', '-')}ms`"
+    sc_str = f"npm CRITICAL `{sc.get('npm_critical', '-')}` / HIGH `{sc.get('npm_high', '-')}` · Dependabot `{sc.get('dependabot_ecosystems', '-')}`생태계"
+    review_label = f"`{ops['latest_review_file']}`" if ops.get("latest_review_file") else "초기 대기 (`LATEST.md`)"
+    repo_url = f"https://github.com/coralstay/{repo_slug}"
+    return (
+        f"| **{repo_slug}** | `{ops['overall_status']}` ({ops['passed_checks']}/{ops['total_checks']}) | "
+        f"{live_str} | {pricing_str} | {sc_str} | "
+        f"[OPS_REPORT]({repo_url}/blob/main/docs/ops-reports/OPS_REPORT.md) · "
+        f"[주간 리뷰 {review_label}]({repo_url}/blob/main/docs/reviews/LATEST.md) |"
+    )
+
+
 def render_hub_markdown(hub: dict[str, Any]) -> str:
     """통합 실측 리포트 허브 마크다운을 렌더링한다."""
     mo = hub["media_orchestrator"]
@@ -310,7 +374,7 @@ def render_hub_markdown(hub: dict[str, Any]) -> str:
         "> 이 문서는 각 저장소의 검증 도구(`JUnit XML`, `JaCoCo XML`, `PIT mutations.xml`, `coverage.py JSON`, `mut-audit AST JSON`, `Ruff JSON`, `gitleaks JSON/SARIF`, `Trivy JSON`, `kubeconform JSON`, `Helm lint JSON`, `Terraform test/validate JSON`, `오프라인 $10 비용 가드레일`, `Vitest JSON`, `cli-audit JSON`)가 직접 생성한 **네이티브 원시 리포트(`reports/raw/`)를 한곳에 모아 기계적으로 파싱**한 검증 허브입니다.",
         "",
         f"- **생성 시각 (`UTC`)**: `{hub['generated_at_utc']}`",
-        "- **자동 갱신 주기**: 매주 월요일 오전 09:00 KST(서비스 2종 `weekly-report.yml`) · 09:30 KST(프로필 허브 `weekly-hub.yml`)",
+        "- **자동 갱신 주기**: 매주 월요일 09:00(기계 검증 `weekly-report.yml`) · 09:15(서비스 운영 `weekly-ops-report.yml`) · 09:30(코파일럿 코드 리뷰 `weekly-copilot-review.yml`) · 10:00(프로필 허브 `weekly-hub.yml`) 한국 표준시",
         "- **재생성 · 무결성 검증**: `python3 scripts/build_verification_hub.py --check`",
         "",
         "---",
@@ -335,9 +399,9 @@ def render_hub_markdown(hub: dict[str, Any]) -> str:
         "",
         "---",
         "",
-        f"## 2. `media-orchestrator` 원시 리포트 (`{mo['passed_tools']}/{mo['total_tools']}` PASS · 커밋 `{mo['git_commit_sha'][:10]}`)",
+        "## 2. `media-orchestrator` 원시 리포트",
         "",
-        "> 원본 저장소 리포트: [coralstay/media-orchestrator/docs/reports/VERIFICATION_REPORT.md](https://github.com/coralstay/media-orchestrator/blob/main/docs/reports/VERIFICATION_REPORT.md)",
+        f"> 판정: **`{mo['passed_tools']}/{mo['total_tools']}` PASS** · 기준 커밋: `{mo['git_commit_sha'][:10]}` · 원본 저장소 리포트: [coralstay/media-orchestrator/docs/reports/VERIFICATION_REPORT.md](https://github.com/coralstay/media-orchestrator/blob/main/docs/reports/VERIFICATION_REPORT.md)",
         "",
         "| 도구 | 판정 | 기계 추출 수치 | 원시 파일 | `SHA-256` (앞 16자리) |",
         "| :--- | :---: | :--- | :--- | :--- |",
@@ -348,9 +412,9 @@ def render_hub_markdown(hub: dict[str, Any]) -> str:
         "",
         "---",
         "",
-        f"## 3. `settlebook` 원시 리포트 (`{sb['passed_tools']}/{sb['total_tools']}` PASS · 커밋 `{sb['git_commit_sha'][:10]}`)",
+        "## 3. `settlebook` 원시 리포트",
         "",
-        f"> 원본 저장소 리포트: [coralstay/settlebook/docs/reports/VERIFICATION_REPORT.md](https://github.com/coralstay/settlebook/blob/main/docs/reports/VERIFICATION_REPORT.md) · 공식 실행: [Continuous Integration]({sb['ci_run_url']}) · [Security & Supply Chain]({sb['security_run_url']}) · [Cost Gate]({sb['cost_gate_url']})",
+        f"> 판정: **`{sb['passed_tools']}/{sb['total_tools']}` PASS** · 기준 커밋: `{sb['git_commit_sha'][:10]}` · 원본 저장소 리포트: [coralstay/settlebook/docs/reports/VERIFICATION_REPORT.md](https://github.com/coralstay/settlebook/blob/main/docs/reports/VERIFICATION_REPORT.md) · 공식 실행: [Continuous Integration]({sb['ci_run_url']}) · [Security & Supply Chain]({sb['security_run_url']}) · [Cost Gate]({sb['cost_gate_url']})",
         "",
         "| 도구 | 판정 | 기계 추출 수치 | 원시 파일 | `SHA-256` (앞 16자리) |",
         "| :--- | :---: | :--- | :--- | :--- |",
@@ -366,6 +430,20 @@ def render_hub_markdown(hub: dict[str, Any]) -> str:
         *[
             f"| `{s['suite']}` | `{s['passed']}/{s['tests']}` | `{s['time_s']}s` | [`{Path(s['raw_file']).name}`](./raw/settlebook/junit/{Path(s['raw_file']).name}) | `{s['sha256'][:16]}...` |"
             for s in sb["suites"]
+        ],
+        "",
+        "---",
+        "",
+        "## 4. 서비스 운영 기계 리포트 및 주간 코드 리뷰 현황",
+        "",
+        "> 매주 월요일 09:15(`weekly-ops-report.yml`)에 수집된 라이브 가용성·`TLS` 인증서·실시간 서울 리전 단가·의존성 공급망 원시 JSON(`reports/raw/<저장소>/ops/`)과 09:30(`weekly-copilot-review.yml`) 주간 증분 코드 리뷰 현황입니다(`main` 병합 기준 동기화).",
+        "",
+        "| 저장소 | 운영 판정 | 라이브 · TLS · 지연 | 서울 리전 실시간 단가 | 공급망 · Dependabot | 리포트 · 주간 리뷰 |",
+        "| :--- | :---: | :--- | :--- | :--- | :--- |",
+        *[
+            _format_ops_summary_row(slug, (hub.get("service_ops") or {})[slug])
+            for slug in ("settlebook", "media-orchestrator")
+            if slug in (hub.get("service_ops") or {})
         ],
         "",
     ]
@@ -395,6 +473,8 @@ def verify_hub(reports_dir: Path) -> int:
         (hub["systems"]["ebpf_tracer"]["raw_file"], hub["systems"]["ebpf_tracer"]["sha256"]),
         (hub["ecosystem"]["raw_file"], hub["ecosystem"]["sha256"]),
     ])
+    for ops in (hub.get("service_ops") or {}).values():
+        checks.extend((c["raw_file"], c["sha256"]) for c in ops.get("checks") or [])
     for rel, expected in checks:
         target = PROFILE_ROOT / rel
         if not target.is_file() or sha256_file(target) != expected:
@@ -434,6 +514,11 @@ def main(argv: list[str] | None = None) -> int:
         ),
         "systems": collect_enclave_and_ebpf(RAW_DIR, args.enclave_staging, args.workspace_root),
         "ecosystem": collect_ecosystem_metrics(RAW_DIR, args.workspace_root, args.prompt_lines),
+        "service_ops": {
+            slug: ops
+            for slug in ("settlebook", "media-orchestrator")
+            if (ops := _collect_service_ops(RAW_DIR, args.workspace_root, slug)) is not None
+        },
     }
     (REPORTS_DIR / "hub-summary.json").write_text(json.dumps(hub, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (REPORTS_DIR / "VERIFICATION_HUB.md").write_text(render_hub_markdown(hub), encoding="utf-8")

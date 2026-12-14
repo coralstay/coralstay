@@ -62,7 +62,7 @@ class VerificationHubUnitTest(unittest.TestCase):
         self.assertTrue(wf_path.is_file())
         text = wf_path.read_text(encoding="utf-8")
         for token in (
-            'cron: "30 0 * * 1"',
+            'cron: "0 1 * * 1"',
             "dry_run",
             "runs-on: ubuntu-24.04",
             "actions/checkout@v7.0.1",
@@ -72,6 +72,14 @@ class VerificationHubUnitTest(unittest.TestCase):
             "unittest discover",
         ):
             self.assertIn(token, text, f"weekly-hub.yml missing {token}")
+
+        hub_md = (PROFILE_ROOT / "reports" / "VERIFICATION_HUB.md").read_text(encoding="utf-8")
+        for heading in (
+            "## 2. `media-orchestrator` 원시 리포트",
+            "## 3. `settlebook` 원시 리포트",
+            "## 4. 서비스 운영 기계 리포트 및 주간 코드 리뷰 현황",
+        ):
+            self.assertIn(heading, hub_md, f"VERIFICATION_HUB.md missing fixed anchor heading: {heading}")
 
 
 if __name__ == "__main__":
