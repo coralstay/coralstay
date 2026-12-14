@@ -42,10 +42,11 @@ jobs:
           git clone --depth 1 https://github.com/coralstay/media-orchestrator.git "$RUNNER_TEMP/workspace/media-orchestrator"
           git clone --depth 1 https://github.com/coralstay/settlebook.git "$RUNNER_TEMP/workspace/settlebook"
 
-      - name: Rebuild unified verification hub & verify SHA-256
+      - name: Rebuild unified verification hub, run unit tests & verify SHA-256
         run: |
           python3 scripts/build_verification_hub.py --workspace-root "$RUNNER_TEMP/workspace"
           python3 scripts/build_verification_hub.py --check
+          python3 -m unittest discover -s scripts -p "test_*.py" -v
           cat reports/VERIFICATION_HUB.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commit & push updated verification hub if changed

@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+# ---
+# title: test_verification_hub
+# description: build_verification_hub.py의 48개 원시 아티팩트 SHA-256 무결성 검증·변조 탐지 및 weekly-hub.yml 계약 단위 테스트
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-12-14'
+# updated_date: '2026-12-14'
+# ---
+# [왜] GitHub 프로필 통합 검증 허브의 원시 파일 해시 대조 및 매주 월요일 09:30 KST 자동 동기화 워크플로가
+#   수동 편집이나 설정 드리프트로 깨지지 않도록 표준 라이브러리 단위 테스트로 상시 검증한다.
+# [동작] 커밋된 reports/의 48개 원시 파일 무결성 통과, 임시 복사본에서 마크다운·원시 파일 변조 시 실패 반환,
+#   그리고 .github/workflows/weekly-hub.yml의 스케줄·러너·액션 고정 계약을 단언한다.
+# [확인] python3 -m unittest discover -s scripts -p "test_*.py" -v 및 weekly-hub.yml 실행으로 검증한다.
+# [한계] 실제 GitHub 공개 저장소 클론 및 푸시 동작은 weekly-hub.yml 원격 실행으로 병행 검증한다.
+"""GitHub 통합 실측 리포트 허브 및 주간 동기화 워크플로 단위 테스트."""
+from __future__ import annotations
+
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+PROFILE_ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = PROFILE_ROOT / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import build_verification_hub as hub_mod  # noqa: E402
+
+
+class VerificationHubUnitTest(unittest.TestCase):
+    def test_committed_hub_passes_integrity_check(self) -> None:
+        self.assertEqual(hub_mod.verify_hub(PROFILE_ROOT / "reports"), 0)
+
+    def test_hub_verify_detects_markdown_and_raw_tampering(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_profile = Path(tmp)
+            shutil.copytree(PROFILE_ROOT / "reports", fake_profile / "reports")
+            orig_root = hub_mod.PROFILE_ROOT
+            try:
+                hub_mod.PROFILE_ROOT = fake_profile
+                reports_dir = fake_profile / "reports"
+                self.assertEqual(hub_mod.verify_hub(reports_dir), 0)
+
+                hub_md = reports_dir / "VERIFICATION_HUB.md"
+                original_md = hub_md.read_text(encoding="utf-8")
+                hub_md.write_text(original_md + "\nmanual edit\n", encoding="utf-8")
+                self.assertEqual(hub_mod.verify_hub(reports_dir), 1)
+
+                hub_md.write_text(original_md, encoding="utf-8")
+                target_raw = reports_dir / "raw" / "media-orchestrator" / "ruff.json"
+                target_raw.write_text('[{"code":"E999"}]\n', encoding="utf-8")
+                self.assertEqual(hub_mod.verify_hub(reports_dir), 1)
+            finally:
+                hub_mod.PROFILE_ROOT = orig_root
+
+    def test_weekly_hub_workflow_contract(self) -> None:
+        wf_path = PROFILE_ROOT / ".github" / "workflows" / "weekly-hub.yml"
+        self.assertTrue(wf_path.is_file())
+        text = wf_path.read_text(encoding="utf-8")
+        for token in (
+            'cron: "30 0 * * 1"',
+            "dry_run",
+            "runs-on: ubuntu-24.04",
+            "actions/checkout@v7.0.1",
+            "https://github.com/coralstay/media-orchestrator.git",
+            "https://github.com/coralstay/settlebook.git",
+            "build_verification_hub.py --check",
+            "unittest discover",
+        ):
+            self.assertIn(token, text, f"weekly-hub.yml missing {token}")
+
+
+if __name__ == "__main__":
+    unittest.main()
