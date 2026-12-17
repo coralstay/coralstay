@@ -80,6 +80,8 @@
 > **To-do:** 우선순위 기준([`P0 · P1 · P2` 판정 기준표](https://github.com/coralstay/requirements-engineering/blob/main/docs/01-p1-lifecycle-gore-prioritization-and-traceability.md#3-우선순위-결정-p0--p1--p2-triage--정량-산정--wiegers--beatty-2013)) · 통합 할 일·분기점·한계 Record([`PROJECT_LIMITS_AND_IDEAS.md`](https://github.com/coralstay/github-gardenning/blob/main/PROJECT_LIMITS_AND_IDEAS.md)) *(저장소별 `backlog/drafts/` · Record 앵커 링크는 아래 카탈로그 참조)*
 >
 > **문서 정리 (우선):** `central-docs`와 각 저장소에 형식이 제각각 쌓인 마크다운 문서의 종류와 포맷 기준을 먼저 정하고 정리 중입니다.
+>
+> **실행 중인 CLI 도구 쇼케이스:** 우선은 이러한 명령줄 인터페이스(Command-Line Interface) 도구들을 직접 동작시키며 소프트웨어를 만들고 있습니다 → **[CLI 자동화 실행 화면 · 파이프 경로 쇼케이스 (`cli-showcase`)](https://coralstay.github.io/cli-showcase/)** ([저장소](https://github.com/coralstay/cli-showcase) · 자체 제작 `17종` · 외부 고정 `39종` · 운영체제 기본 `20종` · 실측 실행 GIF `16종` · 비트마스크 동적 계획법 유효 파이프 `1,570`경로)
 
 이 공간의 저장소들은 대학 시절 만들던 **발화 의도 추론 시스템(당시 앞단 STT는 완성하지 못함)** 에서 품었던 질문—*“사람의 자연어 발화 속 의도를 어떻게 놓치지 않고 시스템 동작으로 옮길 것인가”*—의 연장선에 있습니다.
 
