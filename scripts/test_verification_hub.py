@@ -6,7 +6,7 @@
 # license: AGPL-3.0-only
 # status: draft
 # created_date: '2026-12-14'
-# updated_date: '2026-12-14'
+# updated_date: '2026-12-17'
 # ---
 # [왜] GitHub 프로필 통합 검증 허브의 원시 파일 해시 대조 및 매주 월요일 10:00 KST 자동 동기화 워크플로가
 #   수동 편집이나 설정 드리프트로 깨지지 않도록 표준 라이브러리 단위 테스트로 상시 검증한다.
@@ -17,6 +17,7 @@
 """GitHub 통합 실측 리포트 허브 및 주간 동기화 워크플로 단위 테스트."""
 from __future__ import annotations
 
+import re
 import shutil
 import sys
 import tempfile
@@ -58,10 +59,27 @@ class VerificationHubUnitTest(unittest.TestCase):
                 hub_mod.PROFILE_ROOT = orig_root
 
     def test_weekly_hub_workflow_contract(self) -> None:
+        sha_re = re.compile(r"^[0-9a-f]{40}$")
+        for wf_path in sorted((PROFILE_ROOT / ".github" / "workflows").glob("*.yml")):
+            wf_text = wf_path.read_text(encoding="utf-8")
+            for used in re.findall(r"uses:\s*([^\s#]+)", wf_text):
+                if used.startswith("./"):
+                    continue
+                self.assertIn("@", used, f"{wf_path.name}: missing ref ({used})")
+                _, ref = used.rsplit("@", 1)
+                self.assertRegex(ref, sha_re, f"{wf_path.name}: must pin immutable 40-char SHA ({used})")
+
         ci_path = PROFILE_ROOT / ".github" / "workflows" / "ci.yml"
         self.assertTrue(ci_path.is_file())
         ci_text = ci_path.read_text(encoding="utf-8")
-        for token in ("runs-on: ubuntu-24.04", "actions/checkout@v7.0.1", "build_verification_hub.py --check", "unittest discover"):
+        for token in (
+            "runs-on: ubuntu-24.04",
+            "actions/checkout@",
+            "gitleaks/gitleaks-action@",
+            "actionlint",
+            "build_verification_hub.py --check",
+            "unittest discover",
+        ):
             self.assertIn(token, ci_text, f"ci.yml missing {token}")
 
         wf_path = PROFILE_ROOT / ".github" / "workflows" / "weekly-hub.yml"
@@ -71,8 +89,8 @@ class VerificationHubUnitTest(unittest.TestCase):
             'cron: "0 1 * * 1"',
             "dry_run",
             "runs-on: ubuntu-24.04",
-            "actions/checkout@v7.0.1",
-            "actions/create-github-app-token@v3.4.0",
+            "actions/checkout@",
+            "actions/create-github-app-token@",
             "PR_APP_CLIENT_ID",
             "PR_APP_PRIVATE_KEY",
             "scripts/create_verified_pr_commit.py",
