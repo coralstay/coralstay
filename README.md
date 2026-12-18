@@ -27,8 +27,8 @@
 
 - **근거 기반 프롬프팅**: 각 저장소에 도서 목록·공식 문서 스냅샷·오픈소스 참고 코드를 묶어 두고 설계 결정과 구현을 원문에 근거해 검증했습니다.
 - **9계층 자동 검증과 아키텍처 경계 강제**: 단위·속성 테스트, 정적 아키텍처 규칙 검사(`ArchUnit` / 파이썬 추상 구문 트리), 계약 스냅샷(`OpenAPI`), 실제 컨테이너 통합·종단간 테스트, 변이 테스트, 줄·분기 커버리지(80% 이상)까지 자동으로 검증합니다.
-- **실운영 배포 · 보안 · 비용 통제**: 두 서비스 모두 `Google Cloud Platform`에 HTTPS로 실제 배포해 웹 화면과 대화형 API를 공개했으며, 무키(`OpenID Connect`) 배포·취약점 차단(`Trivy`)·보안 감사·월 비용 상한 게이트까지 코드로 고정했습니다.
-- **실제 코드와 맞춘 6대 설계 문서**: 아키텍처·데이터베이스 설계·API 설계·운영 가이드·보안 감사·전체 문서 구성을 동일하게 갖추고, 구현 변경 시 문서 정합성을 대조합니다.
+- **실운영 배포 · 보안 · 비용 통제**: 클라우드 서비스 2종(`Settlebook` · `media-orchestrator`)은 `Google Cloud Platform`에 HTTPS로 실제 배포해 웹 화면과 대화형 API를 공개했으며(무키 `OpenID Connect` 배포·`Trivy` 차단·월 비용 상한 게이트), macOS 네이티브 도구(`enclave-ssh-queue`)는 `Homebrew Tap`과 GitHub Release(`SLSA v1` 빌드 출처 증명·`SPDX 2.3` 자재 명세서·강화 런타임 서명)로 배포했습니다.
+- **실제 코드와 맞춘 6대 설계 문서**: 세 프로젝트 모두 아키텍처·데이터/상태 설계·인터페이스/프로토콜·운영·장애 런북·보안 감사의 6대 문서 구성을 동일하게 갖추고, 구현 변경 시 문서 정합성을 대조합니다.
 
 ### 1. [Settlebook](https://github.com/coralstay/settlebook)
 - **소개**: 외식 프랜차이즈·다점포의 배달 매출을 통합 정산하고, 불변 복식부기 원장과 회계 전표를 자동으로 발행·대사합니다.
@@ -47,6 +47,14 @@
 - **설계 · 운영 문서**: [아키텍처](https://github.com/coralstay/media-orchestrator/blob/main/docs/architecture/ARCHITECTURE_DECISIONS.md) · [데이터베이스 설계](https://github.com/coralstay/media-orchestrator/blob/main/docs/architecture/DATABASE_3NF_DESIGN.md) · [API 설계](https://github.com/coralstay/media-orchestrator/blob/main/docs/architecture/API_STANDARDS_AND_STRIDE.md) · [지속적 통합·배포 및 주간 코드 리뷰 운영 가이드](https://github.com/coralstay/media-orchestrator/blob/main/docs/operations/CICD_AND_CODE_REVIEW_GUIDE.md) · [온프레미스·클라우드 배포 가이드](https://github.com/coralstay/media-orchestrator/blob/main/docs/operations/DEPLOYMENT_AND_ONPREM_GUIDE.md) · [장애 대응 런북](https://github.com/coralstay/media-orchestrator/blob/main/docs/operations/INCIDENT_RUNBOOK.md) · [보안 감사](https://github.com/coralstay/media-orchestrator/blob/main/docs/security/OWASP_SECURITY_AUDIT.md) · [전체 문서(`docs/`)](https://github.com/coralstay/media-orchestrator/tree/main/docs)
 - **주간 실측 · 운영 · 리뷰 (매주 월요일 자동 생성)**: [코드·보안 실측 리포트(`12종 PASS`)](https://github.com/coralstay/media-orchestrator/blob/main/docs/reports/VERIFICATION_REPORT.md) · [원시 리포트 허브](./reports/VERIFICATION_HUB.md#2-media-orchestrator-원시-리포트) · [서비스 운영 리포트(`라이브·TLS·단가·공급망`)](https://github.com/coralstay/media-orchestrator/blob/main/docs/ops-reports/OPS_REPORT.md) · [운영 허브](./reports/VERIFICATION_HUB.md#4-서비스-운영-기계-리포트-및-주간-코드-리뷰-현황) · [주간 코드 리뷰(`LATEST.md`)](https://github.com/coralstay/media-orchestrator/blob/main/docs/reviews/LATEST.md) ([안내](https://github.com/coralstay/media-orchestrator/blob/main/docs/reviews/README.md))
 - **프롬프트 근거**: [참고 자료(`references/`)](https://github.com/coralstay/media-orchestrator/blob/main/references/MANIFEST.md) *(전문 도서 44권 · 공식 문서 35건 · 오픈소스 34종)*
+
+### 3. [enclave-ssh-queue](https://github.com/coralstay/enclave-ssh-queue)
+- **소개**: Apple Secure Enclave 하드웨어 키를 직접 제어하며, Touch ID 1회 ON/OFF 토글(OFF 시 승인·거절 전면 잠금 가드) · 연결 전 승인 대기 게이트(`ssh-gate`, GitHub 120초 유휴 만료 `0`건) · `SQLite3` 트랜잭션 아웃박스 클릭 승인(세션 거대 언어 모델 한 줄 사유 + 함수 단위 1-depth 폭발 반경 추적 + 팝오버 리프레시 + 저장소/세션 클릭 링크) · 사람/기계(AI) GitHub 인증·서명 키 전 생애주기 모듈(`identity`)을 통합한 macOS 네이티브 메뉴바 SSH 에이전트입니다.
+- **특징**: 제3자 Swift 패키지 의존성 `0`개(Apple `CryptoKit` · `LocalAuthentication` · `Security` · `SQLite3`만 링크), `SQLite3` 선행 쓰기 로그(`outbox.db`) `BEGIN IMMEDIATE` 단일 점유 상태 머신 및 `pending-summary.md` 대기 스냅샷, 연결 전 승인 대기 게이트(`gate.sock` · `core.sshCommand` · 단일 사용 프로세스 식별자 바인딩 티켓 · `execv` 교체 실행으로 유휴 만료 `0`건), `self-pipe` + `poll` 이벤트 소켓(대기 중앙 처리 장치 `0%` · 4바이트 분할 읽기 복구), 커널 프로세스 검사(`KERN_PROCARGS2`)·세션 한 줄 사유·`git diff -U0` 함수 단위 1-depth 폭발 반경 역추적(`BlastRadiusAnalyzer` · `blast` 사전 점검 명령)·팝오버 리프레시·저장소/세션 클릭 링크·`iTerm2` 창 제목 표시, 5종 자리 비움 자동 잠금·순수 정책 엔진(`QueueActionPolicy`)·`Hardened Runtime (강화 런타임)` 서명, 선언적 신원 모듈(`identity init|apply|verify|status`, `human-signers` AI 키 혼입 차단), 4계층 테스트 피라미드(단위·정책·10중 동시성·실제 컴파일 바이너리 `ssh-gate` `execv`·실제 OpenSSH 종단간 `26/26` + 호스트 물리 하드웨어 스모크 `make smoke-host 8/8`) · `cli-audit 5/5` · `SLSA v1` 빌드 출처 증명 · `SPDX 2.3` 무인 릴리스를 검증했습니다.
+- **배포 · 설치**: [GitHub Release (`v0.5.2`)](https://github.com/coralstay/enclave-ssh-queue/releases/tag/v0.5.2) · [Homebrew Tap (`coralstay/homebrew-tap`)](https://github.com/coralstay/homebrew-tap) (`brew tap coralstay/tap && brew trust --cask coralstay/tap/enclave-ssh-queue && brew install --cask coralstay/tap/enclave-ssh-queue`)
+- **설계 · 운영 · 보안 문서**: [아키텍처](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/architecture/ARCHITECTURE.md) · [트랜잭션 아웃박스·동시성 설계](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/architecture/OUTBOX_AND_CONCURRENCY_DESIGN.md) · [OpenSSH 프로토콜·명령줄 규격](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/architecture/SSH_AGENT_PROTOCOL_AND_CLI.md) · [2단계 릴리스·Homebrew 운영 가이드](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/operations/RELEASE_AND_HOMEBREW_GUIDE.md) · [4종 키 이전·장애 런북](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/operations/MIGRATION_AND_RUNBOOK.md) · [STRIDE 위협 모델·보안 감사](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/security/THREAT_MODEL_AND_AUDIT.md) · [보안 정책(`SECURITY.md`)](https://github.com/coralstay/enclave-ssh-queue/blob/main/SECURITY.md) · [전체 문서(`docs/`)](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/README.md)
+- **지속적 통합 · 무인 릴리스**: [ci.yml](https://github.com/coralstay/enclave-ssh-queue/blob/main/.github/workflows/ci.yml) (`macos-15` 테스트·릴리스 빌드) · [release.yml](https://github.com/coralstay/enclave-ssh-queue/blob/main/.github/workflows/release.yml) (`v*` 태그 무인 릴리스 · `SLSA v1` 출처 증명 · `SPDX 2.3` · `Homebrew Tap` 자동 동기화)
+- **독립성 · 종속 경계**: `dev-toolchain` · `Secretive` · 외부 패키지와 **결합 `0`인 완전 독립 모듈**입니다. 사람·기계(AI) GitHub 인증·서명 키 관리 책임을 자체 `identity` 모듈로 응집하고 [`coralstay/homebrew-tap`](https://github.com/coralstay/homebrew-tap)으로 단독 배포합니다.
 
 ### 공통 지속적 통합 · 비용 게이트 · 주간 자동화 스케줄 (`Settlebook` · `media-orchestrator`)
 
@@ -126,7 +134,7 @@ flowchart TD
     classDef proto fill:#eff6ff,stroke:#2563eb,stroke-width:2px,stroke-dasharray: 5 5,color:#1e3a8a;
 
     subgraph BASE["1. 기반 환경 · 통합 CLI 허브 · 서명 분리"]
-        ENV["dev-toolchain · bin · upkeep<br/>런타임·오프라인 오픈소스 46종·횡단 통합 CLI 56종 고정<br/>사람(Touch ID) / AI 서명 키 물리 분리"]
+        ENV["dev-toolchain · bin · upkeep<br/>런타임·오프라인 오픈소스 46종·횡단 통합 CLI 56종 고정<br/>독립 모듈 enclave-ssh-queue(결합 0, homebrew-tap 배포)가<br/>사람(Touch ID 토글+클릭) / AI(자동 서명) 하드웨어 키 전담"]
     end
 
     subgraph STEP1["2. 지식 코드화(인제스천) · 검증 코드 축적 · 검색 선별 (freeride · doctree · Apache Lucene)"]
@@ -202,8 +210,10 @@ flowchart TD
 
 ```text
 [1계층 — 기반 플랫폼 · 역할: 전 저장소 공통 토대]
-  01 dev-toolchain — 런타임·저장소 배치·링크 SSOT (➔ 02 · 로컬 전 저장소 30종 드리프트 검증)
-  02 bin — 51종 횡단 공통 CLI 허브 (← 01 매니페스트 · 횡단 CLI 12종 + @oss 39종 집약)
+  01 dev-toolchain — 런타임·저장소 배치·링크 SSOT (➔ 02 · 로컬 전 저장소 33종 드리프트 검증 · SSH 키 결합 0)
+  (독립 산출물) enclave-ssh-queue — 사람·AI GitHub 하드웨어 키 모듈 & 아웃박스 SSH 에이전트 (결합 0 · homebrew-tap 배포)
+  (배포 탭) homebrew-tap — coralstay Homebrew Cask 탭 (➔ enclave-ssh-queue 단독 배포)
+  02 bin — 56종 횡단 공통 CLI 허브 (← 01 매니페스트 · 횡단 CLI 17종 + @oss 39종 집약)
   03 upkeep (비공개) — 3신원 하드웨어 서명·운영 가드 (➔ 전 저장소 서명 · 21 승인 키 제공)
   04 coralstay — GitHub 프로필 대문 (← 01~30 카탈로그 · 30 분석 반영)
 
@@ -286,7 +296,7 @@ flowchart TD
 <summary><strong>1계층 — 기반 플랫폼 · 역할: 런타임 고정, 통합 CLI 허브, 하드웨어 서명 분리, 프로필 대문 (4개)</strong></summary>
 
 #### 01. [dev-toolchain](https://github.com/coralstay/dev-toolchain) · CLI: `dev-toolchain`, `dev-toolchain-uninstall`
-- **위계 · 종속**: `1계층 기반 최상위 SSOT` · 독립 루트 ➔ **`02 bin` 링크 선언** 및 로컬 전 저장소(`30종`) 런타임·배치 드리프트 검증 (`05 freeride`에서 심링크 참조)
+- **위계 · 종속**: `1계층 기반 최상위 SSOT` · 독립 루트 ➔ **`02 bin` 링크 선언** 및 로컬 전 저장소(`33종`) 런타임·배치 드리프트 검증 (`05 freeride`에서 심링크 참조 · SSH/서명 키 관리는 독립 `enclave-ssh-queue`에 분리해 결합 `0`)
 - **설계 배경**: 도구 자동 업데이트에 따른 환경 드리프트를 차단하고 동일한 로컬 런타임 기준선 재현
 - **핵심 책임**: 언어 런타임(`asdf`), 오픈소스 46종(`.bundle`), 저장소 심링크·주 담당(`Steward`) 단일 선언 및 드리프트 검증
 - **참조 · 트리거**: `.tool-versions`, `workspace/{repos,links,tools}.tsv`
