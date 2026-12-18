@@ -32,7 +32,7 @@
 - **설계 · 운영 문서**: [아키텍처](https://github.com/coralstay/settlebook/blob/main/docs/adr/0001-architecture-and-tech-stack.md) · [데이터베이스 설계](https://github.com/coralstay/settlebook/blob/main/docs/adr/0002-postgresql-partitioning-and-keyset-benchmark.md) · [API 설계](https://github.com/coralstay/settlebook/blob/main/docs/adr/0003-http-rfc-and-rest-api-design.md) · [CI/CD·리뷰 가이드](https://github.com/coralstay/settlebook/blob/main/docs/runbooks/cicd-and-code-review.md) · [장애 런북](https://github.com/coralstay/settlebook/blob/main/docs/runbooks/incident-response.md) · [보안 감사](https://github.com/coralstay/settlebook/blob/main/docs/security/owasp-audit-report.md) · [전체 문서](https://github.com/coralstay/settlebook/tree/main/docs)
 - **주간 실측 · 근거**: [실측 리포트(`11종 PASS`)](https://github.com/coralstay/settlebook/blob/main/docs/reports/VERIFICATION_REPORT.md) · [원시 허브](./reports/VERIFICATION_HUB.md#3-settlebook-원시-리포트) · [운영 리포트](https://github.com/coralstay/settlebook/blob/main/docs/ops-reports/OPS_REPORT.md) · [주간 리뷰](https://github.com/coralstay/settlebook/blob/main/docs/reviews/LATEST.md) · [참고 자료(`references/`)](https://github.com/coralstay/settlebook/blob/main/references/README.md)
 
-### 2. [media-orchestrator](https://github.com/coralstay/media-orchestrator)
+### 2. [media-orchestrator](https://github.com/coralstay/media-orchestrator) (진행중)
 - **소개**: PDF 문서를 검증·추출해 포터블 마크다운(`.pmd.md`)과 구조화 `JSON`으로 변환하는 문서 처리 서비스입니다.
 - **실측 · 특징**: 웹·큐·DB 무의존 순수 코어, 악성 PDF·`TarSlip` 차단, 오프라인 재현 번들(`doc-repro`), `pytest 93/93`, 변이 `86.07%`(`105/122`), 커버리지 `85.38%`, `Vitest 11/11`, 월 `$10` 비용 가드레일, 수동 배포(`dev`/`prod`) 및 주간 자동 리포트.
 - **웹 · API**: [라이브 웹](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/) · [Swagger UI](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/docs) · [OpenAPI JSON](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/openapi.json) · [계약(`contracts/openapi/`)](https://github.com/coralstay/media-orchestrator/tree/main/contracts/openapi)
@@ -51,7 +51,7 @@
 
 - **핵심 질문**: *“사람의 자연어 발화 속 의도를 어떻게 놓치지 않고 결정론적인 시스템 동작으로 옮길 것인가 — 그리고 확률적 대형 언어 모델(Large Language Model)에게 코딩을 맡길 때, 통제 장치(훅·린트)·프롬프트·표준 명령줄 인터페이스(Command-Line Interface) 중 어디까지를 결정론적으로 강제해야 실제 품질과 효율이 극대화되는가?”*
 - **출발점 (대학 졸업 · 캡스톤 연장선)**: 대학 졸업·캡스톤 프로젝트로 만들던 **발화 의도 추론 시스템**(당시 앞단 음성 인식(`Speech-to-Text`)은 완성하지 못함)에서 품었던 질문의 연장선에서 아래 두 실험을 진행 중입니다.
-- **현재 진행 단계**: 두 실험 모두 계속 진행 중이나, 현재는 **절반은 실제 실험·관측 진행 중**, **나머지 절반은 실험 기구(장치) 제작 단계**입니다 *(상단의 토이 프로젝트 `Settlebook`·`media-orchestrator`가 실제 구현·배포된 결과물)*.
+- **현재 진행 단계**: 두 실험 모두 계속 진행 중이나, 현재는 **절반은 실제 실험·관측 진행 중**, **나머지 절반은 실험 기구(장치) 제작 단계**입니다.
 - **공통 우선 작업 (문서 정리)**: `central-docs`와 각 저장소에 형식이 제각각 쌓인 마크다운 문서의 종류와 포맷 기준을 먼저 정하고 정리 중입니다.
 - **공통 To-do · 우선순위 (`P0 · P1 · P2`)**: [`P0 · P1 · P2` 판정 기준표](https://github.com/coralstay/requirements-engineering/blob/main/docs/01-p1-lifecycle-gore-prioritization-and-traceability.md#3-우선순위-결정-p0--p1--p2-triage--정량-산정--wiegers--beatty-2013) · [통합 할 일·분기점·한계 Record (`PROJECT_LIMITS_AND_IDEAS.md`)](https://github.com/coralstay/github-gardenning/blob/main/PROJECT_LIMITS_AND_IDEAS.md)
 - **공통 단일 평가 루브릭 (실험 1·2 동일 6대 축 적용)**: **[실험 1·2 공통 평가 루브릭 (`experiment-rubric.md`)](https://github.com/coralstay/engineering-baselines/blob/main/docs/experiment-rubric.md)** *(참고 원전 명세: Brookhart 2013 · 행동 기준 평정 척도(Behaviorally Anchored Rating Scales, 1963) · ISO/IEC 25010:2023 · NIST AI 100-1 · SWE-bench · τ-bench `pass^k` · AI Agents That Matter · SPACE 2021)* · [`cli-matrix`](https://github.com/coralstay/engineering-baselines/blob/main/cli-matrix.py) 매 턴 실행 스냅샷 계측
