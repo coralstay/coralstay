@@ -21,7 +21,7 @@
 
 </div>
 
-> 아래 **AI 개발 실험 저장소**와는 별개로 만든 토이 프로젝트입니다. 감에 의존해 코드를 생성하지 않고, **보유 전문 도서·확정 기술 스택 공식 문서·국제 표준(`HTTP RFC`·`OWASP`)·오픈소스 원천 코드를 저장소에 직접 연결(`references/`)해 근거 기반으로 프롬프팅**한 결과물입니다.
+> 아래 **AI 개발 실험 저장소**에서 실험·구축 중인 방식(근거 기반 프롬프팅 · 자동 검증)을 실제 서비스에 끝까지 적용해 배포한 **결과물(Outcome)**입니다. 감에 의존해 코드를 생성하지 않고, **보유 전문 도서·확정 기술 스택 공식 문서·국제 표준(`HTTP RFC`·`OWASP`)·오픈소스 원천 코드를 저장소에 직접 연결(`references/`)해 근거 기반으로 프롬프팅**한 결과물입니다.
 >
 > **기계 실측 · 운영 · 주간 리뷰 통합 허브**: [reports/VERIFICATION_HUB.md](./reports/VERIFICATION_HUB.md) *(각 도구가 직접 생성한 `JUnit XML` · `coverage.py JSON` · `PIT` · `AST 변이 JSON` · `gitleaks SARIF/JSON` · `Trivy` · `Terraform test` · `Vitest` · 라이브 `TLS`/단가/공급망 운영 원시 파일 및 `SHA-256` 한곳 공개)*
 
@@ -77,16 +77,18 @@
 
 </div>
 
+> **현재 진행 단계 (실험 vs 실험 기구 제작 구분):** 가설과 방향을 세우고 두 실험을 이어가고 있지만, 현재 상태는 **절반은 '실제 실험·관측 진행 중'**(프롬프트 `5,000+`건 누적 · 인과 분석 9편 · 실전 적용)이고 **나머지 절반은 '실험 기구(장치) 제작 단계'**(하네스 · 76종 표준 명령줄 도구 · 타입 그래프·비트마스크 제어 평면 · 쇼케이스 · 평가 루브릭 및 매 턴 명령어 실행 매트릭스)에 머물러 있습니다. 상단의 **토이 프로젝트(`Settlebook` · `Media Orchestrator`)**가 실제 구현·배포된 **결과물**이며, 아래 두 실험은 기구 고정을 마친 뒤 공통 평가 루브릭과 매 턴 실행 매트릭스 스냅샷을 붙여 대조 측정으로 이어가는 중입니다.
+>
 > **To-do:** 우선순위 기준([`P0 · P1 · P2` 판정 기준표](https://github.com/coralstay/requirements-engineering/blob/main/docs/01-p1-lifecycle-gore-prioritization-and-traceability.md#3-우선순위-결정-p0--p1--p2-triage--정량-산정--wiegers--beatty-2013)) · 통합 할 일·분기점·한계 Record([`PROJECT_LIMITS_AND_IDEAS.md`](https://github.com/coralstay/github-gardenning/blob/main/PROJECT_LIMITS_AND_IDEAS.md)) *(저장소별 `backlog/drafts/` · Record 앵커 링크는 아래 카탈로그 참조)*
 >
 > **문서 정리 (우선):** `central-docs`와 각 저장소에 형식이 제각각 쌓인 마크다운 문서의 종류와 포맷 기준을 먼저 정하고 정리 중입니다.
 
 ### 진행 중인 두 가지 AI 개발 실험
 
-| 실험 | 상태 | 핵심 질문과 방식 | 대표 저장소 · 실측 공개 면 |
+| 실험 | 현재 단계 | 핵심 질문과 방식 | 대표 저장소 · 실측 공개 면 |
 | :--- | :--- | :--- | :--- |
-| **실험 1 · 문서·지식 코드화 및 프롬프트·통제 장치 경계 실험** | **진행 중** *(탐색적 실증)* | 보유 도서·공식 문서·표준을 실행 가능한 코드·검증 테스트로 변환하고, 실제 주고받은 프롬프트(`5,000+건`)·5계층 맥락·의사결정 계보를 기록하면서 **훅·린트·격리 프로세스 통제 장치 vs 프롬프트 단독 제어**의 적정 경계를 검증 | [`freeride`](https://github.com/coralstay/freeride) · [`central-docs`](https://github.com/coralstay/central-docs) · [`coralstay-software-factory`](https://github.com/coralstay/coralstay-software-factory) · [`github-gardenning`](https://github.com/coralstay/github-gardenning) |
-| **실험 2 · 대형 언어 모델의 결정론적 명령줄 인터페이스(`CLI`) 전용 작업 수행 및 제어 평면 실험** | **진행 중** *(하네스 구축 완료 → 실전 태스크 검증)* | 대형 언어 모델(Large Language Model)이 추측으로 파일을 고치거나 비정형 셸을 쓰지 않고, **오직 `CLI-01 ~ CLI-09` 계약·표준 6키 `JSON` 봉투·유닉스 파이프를 지키는 76종 명령줄 도구만 조합해 작업을 끝내는 방식**을 검증. 단일 정본 카탈로그·35종 전선 포맷 타입 그래프·비트마스크 동적 계획법(`1,565` 경로)을 **제어 평면(Control Plane)**으로 배치 | **[`cli-showcase` 라이브 쇼케이스](https://coralstay.github.io/cli-showcase/)** ([저장소](https://github.com/coralstay/cli-showcase) · 자체 `17종` · 외부 고정 `39종` · 운영체제 기본 `20종` · 실측 `GIF` `16종` · 4대 패턴·벡터 다이어그램·선행 근거) · [`bin`](https://github.com/coralstay/bin) · [`engineering-baselines`](https://github.com/coralstay/engineering-baselines) |
+| **실험 1 · 문서·지식 코드화 및 프롬프트·통제 장치 경계 실험** | **진행 중** *(탐색적 실증 · 대조 루브릭 보강 중)* | 보유 도서·공식 문서·표준을 실행 가능한 코드·검증 테스트로 변환하고, 실제 주고받은 프롬프트(`5,000+건`)·5계층 맥락·의사결정 계보를 기록하면서 **훅·린트·격리 프로세스 통제 장치 vs 프롬프트 단독 제어**의 적정 경계를 검증 | [`freeride`](https://github.com/coralstay/freeride) · [`central-docs`](https://github.com/coralstay/central-docs) · [`coralstay-software-factory`](https://github.com/coralstay/coralstay-software-factory) · [`github-gardenning`](https://github.com/coralstay/github-gardenning) |
+| **실험 2 · 대형 언어 모델의 결정론적 명령줄 인터페이스(`CLI`) 전용 작업 수행 및 제어 평면 실험** | **기구 제작 완료 → 본 실험 진입 중** *(매 턴 실행 매트릭스 · 루브릭 계측 예정)* | 대형 언어 모델(Large Language Model)이 추측으로 파일을 고치거나 비정형 셸을 쓰지 않고, **오직 `CLI-01 ~ CLI-09` 계약·표준 6키 `JSON` 봉투·유닉스 파이프를 지키는 76종 명령줄 도구만 조합해 작업을 끝내는 방식**을 검증. 단일 정본 카탈로그·35종 전선 포맷 타입 그래프·비트마스크 동적 계획법(`1,565` 경로)을 **제어 평면(Control Plane)**으로 배치 | **[`cli-showcase` 라이브 쇼케이스](https://coralstay.github.io/cli-showcase/)** ([저장소](https://github.com/coralstay/cli-showcase) · 자체 `17종` · 외부 고정 `39종` · 운영체제 기본 `20종` · 실측 `GIF` `16종` · 4대 패턴·벡터 다이어그램·선행 근거) · [`bin`](https://github.com/coralstay/bin) · [`engineering-baselines`](https://github.com/coralstay/engineering-baselines) |
 
 - **두 실험의 공통 출발점**: 대학 시절 만들던 **발화 의도 추론 시스템(당시 앞단 STT는 완성하지 못함)** 에서 품었던 질문—*“사람의 자연어 발화 속 의도를 어떻게 놓치지 않고 결정론적인 시스템 동작으로 옮길 것인가”*—의 연장선에 있습니다.
 - **두 실험의 진행 방식**: 전체 **큰 그림과 뼈대(스캐폴드 · 워킹 스켈레톤)를 먼저 세우고**, 저장소를 하나씩 훑으며 만들고·검증하고·다시 고치는 **반복적·점진적 애자일 방식**으로 진행 중입니다. 문제가 드러날 때마다 자동 검증 장치를 붙여 큰 그림 자체도 함께 다듬는 **진화적 아키텍처**를 적용하며, 할 일·한계·관측 기록은 **[`github-gardenning`](https://github.com/coralstay/github-gardenning)** 저장소에서 관리합니다.
