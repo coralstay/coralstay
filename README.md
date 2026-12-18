@@ -64,11 +64,11 @@
 
 <div align="center">
 
-## AI 개발 실험 저장소
+## AI 개발 실험 저장소 (2가지 실험 진행 중)
 
-**문서·지식의 코드화 · 태스크-코드 추적 (`Backlog.md`) · 붕괴 지점 실측 · CLI·프롬프트 기반 AI 개발 실험**
+**실험 1: 문서·지식의 코드화 및 프롬프트·통제 장치 경계 실험 · 실험 2: 대형 언어 모델의 결정론적 명령줄 인터페이스(`CLI`) 전용 작업 수행 및 제어 평면 실험**
 
-`CLI & Prompt Control` · `Agent Harness` · `Evolutionary Architecture` · `Deterministic Verification`
+`CLI & Prompt Control` · `Typed Control Plane` · `Agent Harness` · `Deterministic Verification`
 
 [![저장소](./badges/repos.svg)](https://github.com/coralstay?tab=repositories)
 [![런타임 환경](./badges/runtime.svg)](https://github.com/coralstay/dev-toolchain)
@@ -80,20 +80,22 @@
 > **To-do:** 우선순위 기준([`P0 · P1 · P2` 판정 기준표](https://github.com/coralstay/requirements-engineering/blob/main/docs/01-p1-lifecycle-gore-prioritization-and-traceability.md#3-우선순위-결정-p0--p1--p2-triage--정량-산정--wiegers--beatty-2013)) · 통합 할 일·분기점·한계 Record([`PROJECT_LIMITS_AND_IDEAS.md`](https://github.com/coralstay/github-gardenning/blob/main/PROJECT_LIMITS_AND_IDEAS.md)) *(저장소별 `backlog/drafts/` · Record 앵커 링크는 아래 카탈로그 참조)*
 >
 > **문서 정리 (우선):** `central-docs`와 각 저장소에 형식이 제각각 쌓인 마크다운 문서의 종류와 포맷 기준을 먼저 정하고 정리 중입니다.
->
-> **실행 중인 CLI 도구 쇼케이스:** 소프트웨어 공학을 결정론적(Deterministic)으로 만들기 위한 명령줄 인터페이스(Command-Line Interface) 도구들을 4대 아키텍처 패턴(파이프 앤 필터·유닉스 철학·6키 JSON 봉투 계약·타입 검증 도구 합성)으로 조립해 동작시키고 있습니다 → **[결정론적 CLI 자동화 · 아키텍처 다이어그램 · 파이프 경로 쇼케이스 (`cli-showcase`)](https://coralstay.github.io/cli-showcase/)** ([저장소](https://github.com/coralstay/cli-showcase) · 자체 제작 `17종` · 외부 고정 `39종` · 운영체제 기본 `20종` · 실측 실행 GIF `16종` · 비트마스크 동적 계획법 유효 파이프 `1,565`경로)
 
-이 공간의 저장소들은 대학 시절 만들던 **발화 의도 추론 시스템(당시 앞단 STT는 완성하지 못함)** 에서 품었던 질문—*“사람의 자연어 발화 속 의도를 어떻게 놓치지 않고 시스템 동작으로 옮길 것인가”*—의 연장선에 있습니다.
+### 진행 중인 두 가지 AI 개발 실험
 
-전체 **큰 그림과 뼈대(스캐폴드 · 워킹 스켈레톤)를 먼저 세우고**, 저장소를 하나씩 훑으며 만들고·검증하고·다시 고치는 **반복적·점진적 애자일 방식**으로 완성도를 높여 가는 중입니다. 문제가 드러날 때마다 자동 검증 장치를 붙여 큰 그림 자체도 함께 다듬는 **진화적 아키텍처**를 적용해 가고 있습니다.
+| 실험 | 상태 | 핵심 질문과 방식 | 대표 저장소 · 실측 공개 면 |
+| :--- | :--- | :--- | :--- |
+| **실험 1 · 문서·지식 코드화 및 프롬프트·통제 장치 경계 실험** | **진행 중** *(탐색적 실증)* | 보유 도서·공식 문서·표준을 실행 가능한 코드·검증 테스트로 변환하고, 실제 주고받은 프롬프트(`5,000+건`)·5계층 맥락·의사결정 계보를 기록하면서 **훅·린트·격리 프로세스 통제 장치 vs 프롬프트 단독 제어**의 적정 경계를 검증 | [`freeride`](https://github.com/coralstay/freeride) · [`central-docs`](https://github.com/coralstay/central-docs) · [`coralstay-software-factory`](https://github.com/coralstay/coralstay-software-factory) · [`github-gardenning`](https://github.com/coralstay/github-gardenning) |
+| **실험 2 · 대형 언어 모델의 결정론적 명령줄 인터페이스(`CLI`) 전용 작업 수행 및 제어 평면 실험** | **진행 중** *(하네스 구축 완료 → 실전 태스크 검증)* | 대형 언어 모델(Large Language Model)이 추측으로 파일을 고치거나 비정형 셸을 쓰지 않고, **오직 `CLI-01 ~ CLI-09` 계약·표준 6키 `JSON` 봉투·유닉스 파이프를 지키는 76종 명령줄 도구만 조합해 작업을 끝내는 방식**을 검증. 단일 정본 카탈로그·35종 전선 포맷 타입 그래프·비트마스크 동적 계획법(`1,565` 경로)을 **제어 평면(Control Plane)**으로 배치 | **[`cli-showcase` 라이브 쇼케이스](https://coralstay.github.io/cli-showcase/)** ([저장소](https://github.com/coralstay/cli-showcase) · 자체 `17종` · 외부 고정 `39종` · 운영체제 기본 `20종` · 실측 `GIF` `16종` · 4대 패턴·벡터 다이어그램·선행 근거) · [`bin`](https://github.com/coralstay/bin) · [`engineering-baselines`](https://github.com/coralstay/engineering-baselines) |
 
-프로젝트 전체의 할 일·한계·관측 기록은 **[`github-gardenning`](https://github.com/coralstay/github-gardenning)** 저장소에서 관리합니다.
+- **두 실험의 공통 출발점**: 대학 시절 만들던 **발화 의도 추론 시스템(당시 앞단 STT는 완성하지 못함)** 에서 품었던 질문—*“사람의 자연어 발화 속 의도를 어떻게 놓치지 않고 결정론적인 시스템 동작으로 옮길 것인가”*—의 연장선에 있습니다.
+- **두 실험의 진행 방식**: 전체 **큰 그림과 뼈대(스캐폴드 · 워킹 스켈레톤)를 먼저 세우고**, 저장소를 하나씩 훑으며 만들고·검증하고·다시 고치는 **반복적·점진적 애자일 방식**으로 진행 중입니다. 문제가 드러날 때마다 자동 검증 장치를 붙여 큰 그림 자체도 함께 다듬는 **진화적 아키텍처**를 적용하며, 할 일·한계·관측 기록은 **[`github-gardenning`](https://github.com/coralstay/github-gardenning)** 저장소에서 관리합니다.
 
 상단에 **CLI · 프롬프트 제어**를 내건 이유:
 
-- **가장 단순한 도구부터 실험**: Claude Code · Antigravity 같은 AI 도구를 프로그래밍에 어떻게 쓰는 게 맞는지 아직 답을 몰라, 가장 다루기 쉬운 프롬프트와 CLI부터 하나씩 뜯어보며 실험하는 중입니다.
-- **통제 장치 vs 프롬프트 단독 제어 비교**: 코드는 쏟아지듯 나오지만, 훅·린트 같은 통제 장치를 겹겹이 거는 게 나은지, 프롬프트만으로 가볍게 제어하는 게 나은지 아직 결론을 내리지 못했습니다. 직접 부딪혀 보며 그 경계를 가늠하는 중입니다.
-- **이 도구들로 직접 구축**: 바로 이 도구들(Claude Code · Antigravity · CLI · 프롬프트)을 직접 써 가며 이 저장소들을 만들었습니다.
+- **가장 단순한 도구부터 실험 (실험 1·2 공통)**: Claude Code · Antigravity 같은 AI 도구를 프로그래밍에 어떻게 쓰는 게 맞는지 아직 답을 몰라, 가장 다루기 쉬운 프롬프트와 명령줄 인터페이스(`CLI`)부터 하나씩 뜯어보며 실험하는 중입니다.
+- **통제 장치 vs 프롬프트 단독 제어 비교 (실험 1)**: 코드는 쏟아지듯 나오지만, 훅·린트 같은 통제 장치를 겹겹이 거는 게 나은지, 프롬프트만으로 가볍게 제어하는 게 나은지 아직 결론을 내리지 못했습니다. 직접 부딪혀 보며 그 경계를 가늠하는 중입니다.
+- **표준 명령줄 도구 전용 실행의 유효성 검증 (실험 2)**: 대형 언어 모델에게 자유 셸 대신 단일 정본 카탈로그·타입 그래프·표준 파이프 도구(`cli-showcase` 76종)만 쥐여 주었을 때, 추측 오류와 문맥 낭비가 실제로 얼마나 줄고 어디서 깨지는지를 직접 구축·실행하며 검증하는 중입니다.
 
 ---
 
@@ -122,7 +124,7 @@ flowchart TD
     classDef proto fill:#eff6ff,stroke:#2563eb,stroke-width:2px,stroke-dasharray: 5 5,color:#1e3a8a;
 
     subgraph BASE["1. 기반 환경 · 통합 CLI 허브 · 서명 분리"]
-        ENV["dev-toolchain · bin · upkeep<br/>런타임·오프라인 오픈소스 46종·횡단 통합 CLI 51종 고정<br/>사람(Touch ID) / AI 서명 키 물리 분리"]
+        ENV["dev-toolchain · bin · upkeep<br/>런타임·오프라인 오픈소스 46종·횡단 통합 CLI 56종 고정<br/>사람(Touch ID) / AI 서명 키 물리 분리"]
     end
 
     subgraph STEP1["2. 지식 코드화(인제스천) · 검증 코드 축적 · 검색 선별 (freeride · doctree · Apache Lucene)"]
