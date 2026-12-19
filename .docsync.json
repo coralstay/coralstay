@@ -1,12 +1,22 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "repository": "coralstay/coralstay",
-  "mode": "hub",
+  "project_type": "profile_hub",
   "legacy_dir": "reports/.legacy",
   "legacy_sources": [
     "reports/VERIFICATION_HUB.md",
     "reports/hub-summary.json"
   ],
+  "documents": {
+    "verification_hub": "docs/docsync/HUB.md",
+    "docs_index": "docs/"
+  },
+  "readme_format": {
+    "files": ["README.md"],
+    "check_summary_card": false,
+    "check_relative_links": true,
+    "check_tables": true
+  },
   "hub": {
     "output_doc": "docs/docsync/HUB.md",
     "summary_output": "docs/docsync/hub-summary.v1.json",
@@ -37,15 +47,15 @@
       "bindings": {
         "hub.summary": {
           "kind": "block",
-          "template": "> **단일 지점 문서일치 검증 허브 (`docsync v1`)**: 종합 판정 **`{overall_status}`** · `{repository_count}개` 저장소 · `{passed_snapshots}/{total_snapshots}` 기계 실측 스냅샷 통과 — [통합 표준 허브 (`docs/docsync/HUB.md`)](./docs/docsync/HUB.md) · [구 허브 아카이브 (`reports/.legacy`)](./reports/.legacy/README.md)"
+          "template": "> **단일 지점 문서일치 검증 허브 (`docsync v2`)**: 종합 판정 **`{overall_status}`** · `{repository_count}개` 저장소 · `{passed_snapshots}/{total_snapshots}` 기계 실측 스냅샷 통과 — [통합 표준 허브 (`docs/docsync/HUB.md`)](./docs/docsync/HUB.md) · [구 허브 아카이브 (`reports/.legacy`)](./reports/.legacy/README.md)"
         },
         "settlebook.metrics": {
           "kind": "inline",
-          "template": "`JUnit {repositories.settlebook.snapshots.junit_backend.metrics.passed}/{repositories.settlebook.snapshots.junit_backend.metrics.tests}`, 현행 `ArchUnit {repositories.settlebook.live_code.archunit_rule_count}규칙`, `JaCoCo {repositories.settlebook.snapshots.jacoco.metrics.line_percent}%`, `PIT` 변이 `{repositories.settlebook.snapshots.pitest.metrics.score_percent}%`(`{repositories.settlebook.snapshots.pitest.metrics.killed}/{repositories.settlebook.snapshots.pitest.metrics.total_mutants}`), `Vitest {repositories.settlebook.snapshots.vitest_frontend.metrics.passed}/{repositories.settlebook.snapshots.vitest_frontend.metrics.tests}`"
+          "template": "`JUnit {repositories.settlebook.snapshots.junit_backend.metrics.passed}/{repositories.settlebook.snapshots.junit_backend.metrics.tests}`, `ArchUnit {repositories.settlebook.snapshots.junit_backend.metrics.archunit_passed}/{repositories.settlebook.snapshots.junit_backend.metrics.archunit_total}`, `JaCoCo {repositories.settlebook.snapshots.jacoco.metrics.line_percent}%`, `PIT` 변이 `{repositories.settlebook.snapshots.pitest.metrics.score_percent}%`(`{repositories.settlebook.snapshots.pitest.metrics.killed}/{repositories.settlebook.snapshots.pitest.metrics.total_mutants}`), `Vitest {repositories.settlebook.snapshots.vitest_frontend.metrics.passed}/{repositories.settlebook.snapshots.vitest_frontend.metrics.tests}`"
         },
         "pdf_flow_server.metrics": {
           "kind": "inline",
-          "template": "`pytest {repositories.pdf-flow-server.snapshots.pytest_l1_l4.metrics.passed}/{repositories.pdf-flow-server.snapshots.pytest_l1_l4.metrics.tests}`, 변이 `{repositories.pdf-flow-server.snapshots.mutation_l8.metrics.score_percent}%`(`{repositories.pdf-flow-server.snapshots.mutation_l8.metrics.killed}/{repositories.pdf-flow-server.snapshots.mutation_l8.metrics.total_mutants}`), 커버리지 `{repositories.pdf-flow-server.snapshots.coverage_l9.metrics.combined_percent}%`, `Vitest {repositories.pdf-flow-server.snapshots.vitest_frontend.metrics.passed}/{repositories.pdf-flow-server.snapshots.vitest_frontend.metrics.tests}`"
+          "template": "`pytest {repositories.pdf-flow-server.snapshots.pytest_l1_l4.metrics.passed}/{repositories.pdf-flow-server.snapshots.pytest_l1_l4.metrics.tests}`, 변이 `{repositories.pdf-flow-server.snapshots.mutation_l8.metrics.score_percent}%`(`{repositories.pdf-flow-server.snapshots.mutation_l8.metrics.killed}/{repositories.pdf-flow-server.snapshots.mutation_l8.metrics.total_mutants}`), 종합 커버리지 `{repositories.pdf-flow-server.snapshots.coverage_l9.metrics.combined_percent}%` *(분기 `{repositories.pdf-flow-server.snapshots.coverage_l9.metrics.branch_percent}%`)*, `Vitest {repositories.pdf-flow-server.snapshots.vitest_frontend.metrics.passed}/{repositories.pdf-flow-server.snapshots.vitest_frontend.metrics.tests}`"
         }
       }
     }
@@ -57,10 +67,5 @@
       "value_template": "{overall_status} · {repository_count} repos · {passed_snapshots}/{total_snapshots} PASS",
       "color": "#1f883d"
     }
-  ],
-  "claim_lint": {
-    "files": ["README.md"],
-    "check_relative_links": true,
-    "check_format_spec": true
-  }
+  ]
 }

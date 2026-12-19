@@ -54,9 +54,9 @@ jobs:
             echo "docsync_ready=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Sync zero-trust docsync v1 hub and README slots (when downstream facts are merged)
+      - name: Sync zero-trust docsync v2 hub and README slots (when downstream facts are merged)
         if: steps.clone-downstream.outputs.docsync_ready == 'true'
-        uses: coralstay/docsync/actions/hub@4988408391cbbab2b49b7a5d0297f81b1262a35f # v1.0.2
+        uses: coralstay/docsync/actions/hub@17c7ab6b540e650c17834e5ed2c6cdbbc7c23752 # v2.0.0
         with:
           target_path: "."
           workspace_root: ${{ runner.temp }}/workspace

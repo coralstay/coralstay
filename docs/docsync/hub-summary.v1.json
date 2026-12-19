@@ -4,27 +4,9 @@
   "passed_snapshots": 25,
   "repositories": [
     {
-      "facts_sha256": "93fb4bc9e7ba3f5ddedbd1bbc614e472e7eb06ba0d644aef0366b0c3faed0537",
+      "facts_sha256": "e5f963ac69fb223f764bd43b3d58d4fd21ff3017faab5472b5b2668e86466404",
       "license": "AGPL-3.0-only",
-      "live_code": {
-        "makefile_targets": [
-          "audit",
-          "check",
-          "fitness",
-          "help",
-          "lint",
-          "test",
-          "test-py39"
-        ],
-        "workflow_pins": {
-          "actions/checkout": [
-            "3d3c42e5aac5ba805825da76410c181273ba90b1"
-          ],
-          "actions/setup-python": [
-            "a309ff8b426b58ec0e2a45f0f869d46889d02405"
-          ]
-        }
-      },
+      "live_code": {},
       "overall_status": "PASS",
       "passed_snapshots": 0,
       "repository": "coralstay/docsync",
@@ -33,129 +15,9 @@
       "snapshots": []
     },
     {
-      "facts_sha256": "3eae7fdaf4abc1b664445ed1ce705600712d9cba49bb84d90752d98cd90ad70c",
+      "facts_sha256": "fdb6dc6d162dca46aba79ba1dc7790bc5d67817edc36a55901ed98797b904692",
       "license": "AGPL-3.0-only",
-      "live_code": {
-        "makefile_targets": [
-          "bench",
-          "branch-protection-check",
-          "contract-update",
-          "cost",
-          "deploy-status",
-          "docsync-check",
-          "docsync-sync",
-          "down",
-          "frontend-build",
-          "frontend-test",
-          "gcp-validate",
-          "help",
-          "hooks",
-          "k8s-validate",
-          "lint",
-          "onprem-check",
-          "ops-report",
-          "ops-report-check",
-          "pricing",
-          "proto-gen",
-          "report",
-          "report-check",
-          "rollout-advance",
-          "rollout-rollback",
-          "rollout-status",
-          "sbom",
-          "security",
-          "sonar-down",
-          "sonar-up",
-          "tech-links-check",
-          "tech-stack",
-          "tech-stack-check",
-          "test",
-          "test-arch",
-          "test-contract",
-          "test-coverage",
-          "test-e2e",
-          "test-integration",
-          "test-mutation",
-          "test-nfr",
-          "test-slice",
-          "test-unit",
-          "up",
-          "verify-cost"
-        ],
-        "npm": {
-          "@testing-library/jest-dom": "6.6.3",
-          "@testing-library/react": "16.3.0",
-          "@types/react": "19.1.2",
-          "@types/react-dom": "19.1.2",
-          "@vitejs/plugin-react": "4.4.1",
-          "jsdom": "26.1.0",
-          "react": "19.1.0",
-          "react-dom": "19.1.0",
-          "typescript": "6.0.3",
-          "vite": "6.3.5",
-          "vitest": "5.1.2"
-        },
-        "python": {
-          "requires_python": ">=3.14"
-        },
-        "tech_stack": {
-          "domain_count": 5,
-          "tech_count": 47
-        },
-        "workflow_pins": {
-          "actions/attest-build-provenance": [
-            "4d101475d8b20a2381f78447822ac1eab6504dd8"
-          ],
-          "actions/checkout": [
-            "3d3c42e5aac5ba805825da76410c181273ba90b1"
-          ],
-          "actions/create-github-app-token": [
-            "f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc"
-          ],
-          "actions/download-artifact": [
-            "9000827ccba6bdab643e8b6fd33ac0654aef8333"
-          ],
-          "actions/setup-node": [
-            "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce"
-          ],
-          "actions/upload-artifact": [
-            "cf430e030ddbb5b0abf93d22962f4752f3646cd9"
-          ],
-          "aquasecurity/trivy-action": [
-            "ed142fd0673e97e23eac54620cfb913e5ce36c25"
-          ],
-          "astral-sh/setup-uv": [
-            "37802adc94f370d6bfd71619e3f0bf239e1f3b78"
-          ],
-          "bridgecrewio/checkov-action": [
-            "172e92467db810283fc976574dcdd08a704bc432"
-          ],
-          "coralstay/docsync/actions/check": [
-            "4988408391cbbab2b49b7a5d0297f81b1262a35f"
-          ],
-          "github/codeql-action/upload-sarif": [
-            "536ab0cf61cdc964bbc218ac93b5274e7c297b2c"
-          ],
-          "gitleaks/gitleaks-action": [
-            "e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e"
-          ],
-          "google-github-actions/auth": [
-            "7c6bc770dae815cd3e89ee6cdf493a5fab2cc093"
-          ],
-          "google-github-actions/setup-gcloud": [
-            "aa5489c8933f4cc7a4f7d45035b3b1440c9c10db"
-          ],
-          "hashicorp/setup-terraform": [
-            "dfe3c3f87815947d99a8997f908cb6525fc44e9e"
-          ],
-          "infracost/actions/setup": [
-            "57439dfedd082925ec2ea437469312b772518f17"
-          ],
-          "terraform-linters/setup-tflint": [
-            "6ffdbaa3be476b3431f7275c26966ef32ff60337"
-          ]
-        }
-      },
+      "live_code": {},
       "overall_status": "PASS",
       "passed_snapshots": 13,
       "repository": "coralstay/pdf-flow-server",
