@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 # ---
 # title: build_verification_hub
-# description: 여러 저장소(media-orchestrator·settlebook·enclave-ssh-queue·ebpf·생태계)의 기계 생성 원시 리포트를 한곳에 모아 검증 허브를 생성하는 CLI
+# description: 여러 저장소(pdf-flow-server·settlebook·enclave-ssh-queue·ebpf·생태계)의 기계 생성 원시 리포트를 한곳에 모아 검증 허브를 생성하는 CLI
 # authors: [coralstay]
 # license: AGPL-3.0-only
 # status: draft
 # created_date: '2026-12-14'
-# updated_date: '2026-12-14'
+# updated_date: '2026-12-19'
 # ---
 # [왜] 이력서와 GitHub 프로필에 인용된 코드·테스트·보안 실측 수치를 수동 전사 없이 GitHub 안 한곳에서 원시 XML/JSON/SARIF로 대조할 수 있게 한다.
-# [동작] media-orchestrator(12종)·settlebook(11종+JUnit 19종) 및 시스템 저장소의 원시 리포트를 reports/raw/<저장소>/에 동기화하고 SHA-256과 파싱 수치를 계산해 VERIFICATION_HUB.md를 생성한다.
+# [동작] pdf-flow-server(12종)·settlebook(11종+JUnit 19종) 및 시스템 저장소의 원시 리포트를 reports/raw/<저장소>/에 동기화하고 SHA-256과 파싱 수치를 계산해 VERIFICATION_HUB.md를 생성한다.
 # [확인] python3 scripts/build_verification_hub.py 실행 후 --check 모드로 원시 파일 SHA-256 및 마크다운 1:1 일치를 검증한다.
-# [한계] GitHub Actions 주간 동기화에서는 공개 서비스 저장소(media-orchestrator·settlebook)를 최신 갱신하고 로컬 전용 시스템 지표는 기존 SHA-256 보존본을 유지한다.
+# [한계] GitHub Actions 주간 동기화에서는 공개 서비스 저장소(pdf-flow-server·settlebook)를 최신 갱신하고 로컬 전용 시스템 지표는 기존 SHA-256 보존본을 유지한다.
 """GitHub 통합 실측 리포트 허브 생성·무결성 검증 CLI."""
 from __future__ import annotations
 
@@ -49,11 +49,14 @@ def copy_clean_file(src: Path, dst: Path, *, strip_prefixes: list[str] | None = 
         shutil.copy2(src, dst)
 
 
-def collect_media_orchestrator(raw_root: Path, workspace_root: Path) -> dict[str, Any]:
-    """media-orchestrator/docs/reports/의 전체 원시 리포트와 요약을 그대로 수집한다."""
-    repo_dir = workspace_root / "media-orchestrator"
+def collect_pdf_flow_server(raw_root: Path, workspace_root: Path) -> dict[str, Any]:
+    """pdf-flow-server/docs/reports/의 전체 원시 리포트와 요약을 그대로 수집한다."""
+    repo_dir = workspace_root / "pdf-flow-server"
     src_dir = repo_dir / "docs" / "reports"
-    dst_dir = raw_root / "media-orchestrator"
+    dst_dir = raw_root / "pdf-flow-server"
+    legacy_dir = raw_root / "media-orchestrator"
+    if legacy_dir.exists():
+        shutil.rmtree(legacy_dir)
     if dst_dir.exists():
         shutil.rmtree(dst_dir)
     dst_dir.mkdir(parents=True, exist_ok=True)
@@ -74,7 +77,7 @@ def collect_media_orchestrator(raw_root: Path, workspace_root: Path) -> dict[str
             "sha256": sha256_file(dst_raw),
         })
     return {
-        "repository": "coralstay/media-orchestrator",
+        "repository": "coralstay/pdf-flow-server",
         "git_commit_sha": summary["git_commit_sha"],
         "overall_status": summary["overall_status"],
         "passed_tools": summary["passed_tools"],
@@ -241,8 +244,8 @@ def collect_ecosystem_metrics(raw_root: Path, workspace_root: Path, prompt_lines
                 "source": "coralstay/central-docs/prompts/data/claude-and-antigravity.jsonl",
                 "prompt_records": prompt_lines,
             },
-            "media_orchestrator_references": {
-                "source": "coralstay/media-orchestrator/references/MANIFEST.md",
+            "pdf_flow_server_references": {
+                "source": "coralstay/pdf-flow-server/references/MANIFEST.md",
                 "books": 44,
                 "official_docs": 35,
                 "oss_sources": 34,
@@ -355,12 +358,13 @@ def _format_ops_summary_row(repo_slug: str, ops: dict[str, Any]) -> str:
 
 def render_hub_markdown(hub: dict[str, Any]) -> str:
     """통합 실측 리포트 허브 마크다운을 렌더링한다."""
-    mo = hub["media_orchestrator"]
+    mo = hub.get("pdf_flow_server") or hub["media_orchestrator"]
     sb = hub["settlebook"]
     eq = hub["systems"]["enclave_ssh_queue"]
     eb = hub["systems"]["ebpf_tracer"]
     eco = hub["ecosystem"]
     eco_m = eco["metrics"]
+    mo_refs = eco_m.get("pdf_flow_server_references") or eco_m["media_orchestrator_references"]
     mo_by_id = {t["id"]: t for t in mo["tools"]}
     sb_by_id = {t["id"]: t for t in sb["tools"]}
     sb_j = sb_by_id["junit_backend"]["metrics"]
@@ -388,25 +392,25 @@ def render_hub_markdown(hub: dict[str, Any]) -> str:
         f"| **settlebook** | 프론트엔드 테스트 (`Vitest`) | **`{sb_vt['passed']}/{sb_vt['tests']}` 통과** (`{sb_vt['suites']}` 스위트) | [`frontend-vitest.json`](./raw/settlebook/frontend-vitest.json) |",
         f"| **settlebook** | 보안·인프라·비용 (`gitleaks`·`Trivy`·`Terraform`·`Helm`·비용 가드) | `gitleaks` **`{sb_by_id['gitleaks']['metrics']['findings']}`건** · `Trivy` 통과 **`{sb_by_id['trivy_config']['metrics']['passed_checks']}`건**(`HIGH/CRITICAL 0`) · `Helm` **`{sb_by_id['helm_lint']['metrics']['passed']}/{sb_by_id['helm_lint']['metrics']['total']}`** · `$10` 가드 `exit {sb_by_id['cost_guardrails']['metrics']['exit_code']}` | [`trivy-config.json`](./raw/settlebook/trivy-config.json) · [`helm-lint.json`](./raw/settlebook/helm-lint.json) · [`cost-guardrails.json`](./raw/settlebook/cost-guardrails.json) · [Security]({sb['security_run_url']}) |",
         f"| **settlebook** | `PostgreSQL` 24만 행 최적화 | `34.182→0.230ms` (**`148.6배`**) · 블록 `99.67%` 절감 (`M4` 테스트 통과) | [`TEST-...M4ReconciliationAndQueryOptimizationTest.xml`](./raw/settlebook/junit/TEST-com.settlebook.api.M4ReconciliationAndQueryOptimizationTest.xml) · [ADR-0002](https://github.com/coralstay/settlebook/blob/main/docs/adr/0002-postgresql-partitioning-and-keyset-benchmark.md) |",
-        f"| **media-orchestrator** | 파이썬 `L1~L4` 테스트 피라미드 | **`{mo_by_id['pytest_l1_l4']['metrics']['passed']}/{mo_by_id['pytest_l1_l4']['metrics']['tests']}` 통과** | [`pytest-l1-l4.junit.xml`](./raw/media-orchestrator/pytest-l1-l4.junit.xml) |",
-        f"| **media-orchestrator** | `L9` 줄·분기 커버리지 (`coverage.py`) | **줄 `{mo_by_id['coverage_l9']['metrics']['line_percent']}%` · 분기 `{mo_by_id['coverage_l9']['metrics']['branch_percent']}%` · 종합 `{mo_by_id['coverage_l9']['metrics']['combined_percent']}%`** | [`coverage.json`](./raw/media-orchestrator/coverage.json) |",
-        f"| **media-orchestrator** | `L8` AST 변이 테스트 (`preflight.py`) | **변이 `{mo_by_id['mutation_l8']['metrics']['score_percent']}%`** (`{mo_by_id['mutation_l8']['metrics']['killed']}/{mo_by_id['mutation_l8']['metrics']['total_mutants']}` 사멸) | [`mutation-preflight.json`](./raw/media-orchestrator/mutation-preflight.json) |",
-        f"| **media-orchestrator** | 보안·인프라·비용 (`Ruff`·`gitleaks`·`Trivy`·`Terraform`·`K8s`·비용 가드) | 위반/유출/취약 `0건` · `Trivy` 통과 `{mo_by_id['trivy_config']['metrics']['passed_checks']}`건 · `Terraform` `{mo_by_id['terraform_test']['metrics']['passed']}`건 · `K8s` `{mo_by_id['kubeconform']['metrics']['valid']}`건 · `$10` 가드 `exit {mo_by_id['cost_guardrails']['metrics']['exit_code']}` | [`trivy-config.json`](./raw/media-orchestrator/trivy-config.json) · [`terraform-test.jsonl`](./raw/media-orchestrator/terraform-test.jsonl) · [`cost-guardrails.json`](./raw/media-orchestrator/cost-guardrails.json) |",
-        f"| **media-orchestrator** | 프론트엔드 테스트 (`Vitest`) | **`{mo_by_id['vitest_frontend']['metrics']['passed']}/{mo_by_id['vitest_frontend']['metrics']['tests']}` 통과** (`{mo_by_id['vitest_frontend']['metrics']['suites']}` 스위트) | [`frontend-vitest.json`](./raw/media-orchestrator/frontend-vitest.json) |",
+        f"| **pdf-flow-server** | 파이썬 `L1~L4` 테스트 피라미드 | **`{mo_by_id['pytest_l1_l4']['metrics']['passed']}/{mo_by_id['pytest_l1_l4']['metrics']['tests']}` 통과** | [`pytest-l1-l4.junit.xml`](./raw/pdf-flow-server/pytest-l1-l4.junit.xml) |",
+        f"| **pdf-flow-server** | `L9` 줄·분기 커버리지 (`coverage.py`) | **줄 `{mo_by_id['coverage_l9']['metrics']['line_percent']}%` · 분기 `{mo_by_id['coverage_l9']['metrics']['branch_percent']}%` · 종합 `{mo_by_id['coverage_l9']['metrics']['combined_percent']}%`** | [`coverage.json`](./raw/pdf-flow-server/coverage.json) |",
+        f"| **pdf-flow-server** | `L8` AST 변이 테스트 (`preflight.py`) | **변이 `{mo_by_id['mutation_l8']['metrics']['score_percent']}%`** (`{mo_by_id['mutation_l8']['metrics']['killed']}/{mo_by_id['mutation_l8']['metrics']['total_mutants']}` 사멸) | [`mutation-preflight.json`](./raw/pdf-flow-server/mutation-preflight.json) |",
+        f"| **pdf-flow-server** | 보안·인프라·비용 (`Ruff`·`gitleaks`·`Trivy`·`Terraform`·`K8s`·비용 가드) | 위반/유출/취약 `0건` · `Trivy` 통과 `{mo_by_id['trivy_config']['metrics']['passed_checks']}`건 · `Terraform` `{mo_by_id['terraform_test']['metrics']['passed']}`건 · `K8s` `{mo_by_id['kubeconform']['metrics']['valid']}`건 · `$10` 가드 `exit {mo_by_id['cost_guardrails']['metrics']['exit_code']}` | [`trivy-config.json`](./raw/pdf-flow-server/trivy-config.json) · [`terraform-test.jsonl`](./raw/pdf-flow-server/terraform-test.jsonl) · [`cost-guardrails.json`](./raw/pdf-flow-server/cost-guardrails.json) |",
+        f"| **pdf-flow-server** | 프론트엔드 테스트 (`Vitest`) | **`{mo_by_id['vitest_frontend']['metrics']['passed']}/{mo_by_id['vitest_frontend']['metrics']['tests']}` 통과** (`{mo_by_id['vitest_frontend']['metrics']['suites']}` 스위트) | [`frontend-vitest.json`](./raw/pdf-flow-server/frontend-vitest.json) |",
         f"| **enclave-ssh-queue** | CLI 계약 감사 · 비밀 감사 · 헤더 | `cli-audit` **`{eq['cli_audit_verdict']}` (`{eq['cli_audit_pass']}/5`)** · `gitleaks` `{eq['gitleaks_findings']}`건 · `source-header` `exit {eq['source_header_exit_code']}` | [`cli-audit.json`](./raw/enclave-ssh-queue/cli-audit.json) · [`gitleaks.json`](./raw/enclave-ssh-queue/gitleaks.json) |",
         f"| **ebpf-wire-to-code-tracer** | 커널 `BPF` SLA 벤치마크 원시 리포트 | 원시 벤치마크 JSON (`{eb['size_bytes']:,}` bytes) · 릴리스 `v2.0.3` `SLSA` | [`bpf_sla_benchmark_report.json`](./raw/ebpf-wire-to-code-tracer/bpf_sla_benchmark_report.json) · [Release v2.0.3](https://github.com/coralstay/ebpf-wire-to-code-tracer/releases/tag/v2.0.3) |",
-        f"| **생태계 공통** | 등록 훅 · 프롬프트 원장 · 참고 자료 | 훅 **`{eco_m['claude_code_agile_hooks']['distinct_registered_hook_scripts']}`종** · 프롬프트 **`{eco_m['central_docs_prompts']['prompt_records']:,}`건** · 근거 자료(`settlebook` 공식문서 `{eco_m['settlebook_references']['official_docs_and_standards']}`건/OSS `{eco_m['settlebook_references']['oss_total']}`종 · `media-orchestrator` 도서 `{eco_m['media_orchestrator_references']['books']}`권/공식문서 `{eco_m['media_orchestrator_references']['official_docs']}`건/OSS `{eco_m['media_orchestrator_references']['oss_sources']}`종) | [`workspace-metrics.json`](./raw/ecosystem/workspace-metrics.json) |",
+        f"| **생태계 공통** | 등록 훅 · 프롬프트 원장 · 참고 자료 | 훅 **`{eco_m['claude_code_agile_hooks']['distinct_registered_hook_scripts']}`종** · 프롬프트 **`{eco_m['central_docs_prompts']['prompt_records']:,}`건** · 근거 자료(`settlebook` 공식문서 `{eco_m['settlebook_references']['official_docs_and_standards']}`건/OSS `{eco_m['settlebook_references']['oss_total']}`종 · `pdf-flow-server` 도서 `{mo_refs['books']}`권/공식문서 `{mo_refs['official_docs']}`건/OSS `{mo_refs['oss_sources']}`종) | [`workspace-metrics.json`](./raw/ecosystem/workspace-metrics.json) |",
         "",
         "---",
         "",
-        "## 2. `media-orchestrator` 원시 리포트",
+        "## 2. `pdf-flow-server` 원시 리포트",
         "",
-        f"> 판정: **`{mo['passed_tools']}/{mo['total_tools']}` PASS** · 기준 커밋: `{mo['git_commit_sha'][:10]}` · 원본 저장소 리포트: [coralstay/media-orchestrator/docs/reports/VERIFICATION_REPORT.md](https://github.com/coralstay/media-orchestrator/blob/main/docs/reports/VERIFICATION_REPORT.md)",
+        f"> 판정: **`{mo['passed_tools']}/{mo['total_tools']}` PASS** · 기준 커밋: `{mo['git_commit_sha'][:10]}` · 원본 저장소 리포트: [coralstay/pdf-flow-server/docs/reports/VERIFICATION_REPORT.md](https://github.com/coralstay/pdf-flow-server/blob/main/docs/reports/VERIFICATION_REPORT.md)",
         "",
         "| 도구 | 판정 | 기계 추출 수치 | 원시 파일 | `SHA-256` (앞 16자리) |",
         "| :--- | :---: | :--- | :--- | :--- |",
         *[
-            f"| **{t['title']}** | `{t['status']}` | {_format_tool_metric(t['id'], t['metrics'])} | [`{Path(t['raw_file']).name}`](./raw/media-orchestrator/{Path(t['raw_file']).name}) | `{t['sha256'][:16]}...` |"
+            f"| **{t['title']}** | `{t['status']}` | {_format_tool_metric(t['id'], t['metrics'])} | [`{Path(t['raw_file']).name}`](./raw/pdf-flow-server/{Path(t['raw_file']).name}) | `{t['sha256'][:16]}...` |"
             for t in mo["tools"]
         ],
         "",
@@ -442,7 +446,7 @@ def render_hub_markdown(hub: dict[str, Any]) -> str:
         "| :--- | :---: | :--- | :--- | :--- | :--- |",
         *[
             _format_ops_summary_row(slug, (hub.get("service_ops") or {})[slug])
-            for slug in ("settlebook", "media-orchestrator")
+            for slug in ("settlebook", "pdf-flow-server")
             if slug in (hub.get("service_ops") or {})
         ],
         "",
@@ -458,8 +462,9 @@ def verify_hub(reports_dir: Path) -> int:
         print("[hub-check] FAIL: hub-summary.json 또는 VERIFICATION_HUB.md 누락")
         return 1
     hub = json.loads(summary_path.read_text(encoding="utf-8"))
+    primary_service = hub.get("pdf_flow_server") or hub["media_orchestrator"]
     checks: list[tuple[str, str]] = [
-        (t["raw_file"], t["sha256"]) for t in hub["media_orchestrator"]["tools"]
+        (t["raw_file"], t["sha256"]) for t in primary_service["tools"]
     ]
     checks.extend((t["raw_file"], t["sha256"]) for t in hub["settlebook"]["tools"])
     checks.extend((s["raw_file"], s["sha256"]) for s in hub["settlebook"]["suites"])
@@ -490,7 +495,7 @@ def verify_hub(reports_dir: Path) -> int:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="GitHub 통합 실측 리포트 허브 생성·검증 CLI")
     parser.add_argument("--check", action="store_true", help="기존 허브의 원시 파일 SHA-256과 마크다운 일치 여부만 검증")
-    parser.add_argument("--workspace-root", type=Path, default=WORKSPACE_ROOT, help="media-orchestrator·settlebook 상위 디렉터리")
+    parser.add_argument("--workspace-root", type=Path, default=WORKSPACE_ROOT, help="pdf-flow-server·settlebook 상위 디렉터리")
     parser.add_argument("--enclave-staging", type=Path, default=Path("/tmp/hub-staging/enclave-ssh-queue"))
     parser.add_argument("--prompt-lines", type=int, default=5184)
     parser.add_argument("--settlebook-ci-url", default="https://github.com/coralstay/settlebook/actions/runs/49195375236")
@@ -504,7 +509,7 @@ def main(argv: list[str] | None = None) -> int:
     hub = {
         "schema_version": 1,
         "generated_at_utc": datetime.now(_UTC_TZ).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "media_orchestrator": collect_media_orchestrator(RAW_DIR, args.workspace_root),
+        "pdf_flow_server": collect_pdf_flow_server(RAW_DIR, args.workspace_root),
         "settlebook": collect_settlebook(
             RAW_DIR,
             args.workspace_root,
@@ -516,7 +521,7 @@ def main(argv: list[str] | None = None) -> int:
         "ecosystem": collect_ecosystem_metrics(RAW_DIR, args.workspace_root, args.prompt_lines),
         "service_ops": {
             slug: ops
-            for slug in ("settlebook", "media-orchestrator")
+            for slug in ("settlebook", "pdf-flow-server")
             if (ops := _collect_service_ops(RAW_DIR, args.workspace_root, slug)) is not None
         },
     }

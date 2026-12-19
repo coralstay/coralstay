@@ -49,8 +49,8 @@
     "source": "coralstay/central-docs/prompts/data/claude-and-antigravity.jsonl",
     "prompt_records": 5184
   },
-  "media_orchestrator_references": {
-    "source": "coralstay/media-orchestrator/references/MANIFEST.md",
+  "pdf_flow_server_references": {
+    "source": "coralstay/pdf-flow-server/references/MANIFEST.md",
     "books": 44,
     "official_docs": 35,
     "oss_sources": 34

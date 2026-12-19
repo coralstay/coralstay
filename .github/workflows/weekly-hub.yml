@@ -45,10 +45,10 @@ jobs:
         id: clone-downstream
         run: |
           mkdir -p "$RUNNER_TEMP/workspace"
-          git clone --depth 1 https://github.com/coralstay/media-orchestrator.git "$RUNNER_TEMP/workspace/media-orchestrator"
+          git clone --depth 1 https://github.com/coralstay/pdf-flow-server.git "$RUNNER_TEMP/workspace/pdf-flow-server"
           git clone --depth 1 https://github.com/coralstay/settlebook.git "$RUNNER_TEMP/workspace/settlebook"
           git clone --depth 1 https://github.com/coralstay/docsync.git "$RUNNER_TEMP/workspace/docsync"
-          if [ -f "$RUNNER_TEMP/workspace/media-orchestrator/docs/docsync/facts.v1.json" ] && [ -f "$RUNNER_TEMP/workspace/settlebook/docs/docsync/facts.v1.json" ] && [ -f "$RUNNER_TEMP/workspace/docsync/docs/docsync/facts.v1.json" ]; then
+          if [ -f "$RUNNER_TEMP/workspace/pdf-flow-server/docs/docsync/facts.v1.json" ] && [ -f "$RUNNER_TEMP/workspace/settlebook/docs/docsync/facts.v1.json" ] && [ -f "$RUNNER_TEMP/workspace/docsync/docs/docsync/facts.v1.json" ]; then
             echo "docsync_ready=true" >> "$GITHUB_OUTPUT"
           else
             echo "docsync_ready=false" >> "$GITHUB_OUTPUT"
