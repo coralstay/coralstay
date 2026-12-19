@@ -114,7 +114,7 @@
 
 ## 5. 전체 저장소 목록
 
-**관련 주제별로 정리한 `coralstay` 공개 저장소 전체 목록 (40개)**
+**관련 주제별로 정리한 `coralstay` 공개 저장소 전체 목록 (41개)**
 
 </div>
 
@@ -138,7 +138,7 @@
 - [**`central-docs-collector`**](https://github.com/coralstay/central-docs-collector): 워크스페이스 전반에 흩어진 설계·보안·운영 문서와 에이전트 지침·프롬프트 이력을 수집해 `central-docs`로 정리하는 명령줄 도구입니다. 반복 가능한 오프라인 수집 파이프라인을 제공합니다.
 - [**`github-gardenning`**](https://github.com/coralstay/github-gardenning): 다중 저장소를 읽기 전용으로 관측해 3×3 운영 매트릭스, 프롬프트→코드 인과 분석, 통합 한계 기록을 정리하는 관측 저장소입니다. 프로젝트 전반의 미해결 과제와 회귀 지점을 추적합니다.
 
-### AI 개발 실험 2 — 명령줄 제어 평면 · 개발·품질·운영 도구 (13개)
+### AI 개발 실험 2 — 명령줄 제어 평면 · 개발·품질·운영 도구 (14개)
 - [**`cli-showcase`**](https://github.com/coralstay/cli-showcase): 결정론적 명령줄 도구 제어 평면의 4대 아키텍처 패턴, 17종 실측 `GIF`, 오프라인 타입 파이프 경로 탐색 시제품을 공개하는 쇼케이스 저장소입니다. GitHub Pages로 라이브 문서를 함께 제공합니다.
 - [**`docsync`**](https://github.com/coralstay/docsync): 프로젝트 유형별 필수 문서 매트릭스, 통일 5절 `README.md` 가독성 규격, 원시 검증 산출물 재파싱을 오프라인으로 강제하는 문서 일관성 엔진입니다. 다중 저장소 통합 검증 허브 생성과 GitHub Actions 오프라인 검사 액션을 제공합니다.
 - [**`engineering-baselines`**](https://github.com/coralstay/engineering-baselines): 에이전트 친화 명령줄 도구 표준, 워크스페이스 단일 정본 카탈로그(`bin-cli-catalog.json`), 블랙박스 계약 감사기(`cli-audit`)와 매 턴 계측기(`cli-matrix`)를 관리하는 저장소입니다. 실험 1·2 공통 6대 축 평가 루브릭의 정본을 보관합니다.
@@ -152,6 +152,7 @@
 - [**`omnivim`**](https://github.com/coralstay/omnivim): JetBrains, VS Code, 터미널 환경에서 일관된 Vim 키바인딩을 유지하고 123개 실습 드릴을 제공하는 구성·훈련 저장소입니다. 설정 감사기와 회귀 테스트를 포함합니다.
 - [**`troubleshooting`**](https://github.com/coralstay/troubleshooting): 실제 시스템·네트워크 개발 과정에서 겪은 장애의 원인 분석, 최소 재현 코드, 해결 절차를 기록하는 저장소입니다. 재현 가능한 테스트로 동일한 오류 재발을 방지합니다.
 - [**`coralstay`**](https://github.com/coralstay/coralstay): GitHub 프로필 대문(`README.md`)과 다중 저장소 통합 문서일치 검증 허브(`docs/docsync/HUB.md`), 주간 자동 동기화 워크플로를 관리하는 메타 저장소입니다.
+- [**`.github`**](https://github.com/coralstay/.github): `coralstay` 계정 전역 기본 커뮤니티 건강 파일(`SECURITY.md`, `CONTRIBUTING.md`, `pull_request_template.md`)과 GitHub 표준 거버넌스 아키텍처 결정 기록(`ADR`), 3계층 저장소 규칙 집합 정본 및 원격 드리프트 감사 도구를 관리하는 특수 저장소입니다.
 
 ### 학습 · 실습 트랙 (`freeride`, 10개)
 - [**`freeride`**](https://github.com/coralstay/freeride): 보유 원서와 공식 문서를 기반으로 실습 카타와 출처 색인을 통합 관리하는 마스터 워크스페이스입니다. 하위 9개 도메인 트랙의 공통 레이아웃과 스크립트 규격을 정의합니다.
