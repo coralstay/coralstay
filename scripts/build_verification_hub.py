@@ -51,7 +51,8 @@ def copy_clean_file(src: Path, dst: Path, *, strip_prefixes: list[str] | None = 
 
 def collect_pdf_flow_server(raw_root: Path, workspace_root: Path) -> dict[str, Any]:
     """pdf-flow-server/docs/reports/의 전체 원시 리포트와 요약을 그대로 수집한다."""
-    repo_dir = workspace_root / "pdf-flow-server"
+    candidate = workspace_root / "toy-project" / "pdf-flow-server"
+    repo_dir = candidate if candidate.is_dir() else workspace_root / "pdf-flow-server"
     src_dir = repo_dir / "docs" / "reports"
     dst_dir = raw_root / "pdf-flow-server"
     legacy_dir = raw_root / "media-orchestrator"
@@ -95,7 +96,8 @@ def collect_settlebook(
     cost_gate_url: str,
 ) -> dict[str, Any]:
     """settlebook/docs/reports/의 전체 원시 리포트(JUnit 19종·JaCoCo·PIT·Vitest·Trivy·Terraform·Helm·비용 가드)를 수집한다."""
-    repo_dir = workspace_root / "settlebook"
+    candidate = workspace_root / "toy-project" / "settlebook"
+    repo_dir = candidate if candidate.is_dir() else workspace_root / "settlebook"
     src_dir = repo_dir / "docs" / "reports"
     dst_dir = raw_root / "settlebook"
 
