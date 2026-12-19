@@ -41,6 +41,8 @@
 
 ---
 
+> **이 실험들의 기반이 되는 근거**: **[`coralstay/must-read-papers`](https://github.com/coralstay/must-read-papers)** — 36개 저장소의 출발 질문·기인용 문헌 454건(`canary-rollout-lab` 7건 · `pg-orm-boundary-lab` 9건 포함)과 3-깊이 독립 검증 필독 논문·원전 123편·이론 수식을 정리한 공통 근거 저장소입니다.
+
 <div align="center">
 
 ## 점진적 배포 · 데이터베이스 경계 검증
@@ -61,7 +63,7 @@
 
 ### 2. [pg-orm-boundary-lab](https://github.com/coralstay/pg-orm-boundary-lab) — PostgreSQL 18 대 Hibernate 7 영속성 경계 비교 (클라우드 비용 중단 · 아카이브)
 - **목적 · 소개**: `Java 25` + `Spring Boot 4.2` + `Hibernate 7` + `PostgreSQL 18` 환경에서 모호한 이분법(`Java Persistence API 우선 대 데이터베이스 스키마 우선`)을 폐기하고, 연산 배치·접근 추상화·대량 적재·물리 저장소·무결성 강제·행 수준 보안 6개 단일 변인 축(`EXP-01~EXP-06`)의 경계를 분리 비교하기 위해 구성한 저장소(`V5`)입니다.
-- **중단 사유 · 검증 범위**: 전용 리눅스 클라우드 벤치마크(`Google Compute Engine c2-standard-16`)의 **클라우드 비용 부담으로 1계층 성능 실측을 공식 중단(`$0.00/월` 상시 과금 유지)했으며, 6축 성능·통계 가설은 100% 미검증 상태**입니다. 9개 독립 에이전트 포렌식 감사 결과와 확인된 코드-설계 간극(1계층 오케스트레이터 미구현·일부 축 교란 포함)을 숨김없이 공개했습니다. (`0계층` 로컬 `PostgreSQL 18` 기능 스모크 `11/11` · 합성 통계 단위 검증 `7/7` · 가드 `6/6` · `SQLFluff`/`Gitleaks`/`Trivy` `0건` 통과)
+- **중단 사유 · 검증 범위**: 전용 리눅스 클라우드 벤치마크(`Google Compute Engine c2-standard-16`)의 **클라우드 비용 부담으로 1계층 성능 실측을 공식 중단(`$0.00/월` 상시 과금 유지)했으며, 6축 성능·통계 가설은 100% 미검증 상태**입니다. 9개 독립 에이전트 포렌식 감사 결과와 확인된 코드-설계 간극(1계층 오케스트레이터 미구현·일부 축 교란 포함)을 숨김없이 공개했습니다. (`0계층` 로컬 `PostgreSQL 18` 기능 스모크 `11/11` [`EXP-06`은 단일 테이블 부분 스모크] · 합성 통계 단위 검증 `7/7` · 가드 `6/6` · `SQLFluff`/`Gitleaks`/`Trivy` `0건` 통과)
 - **3대 표준 리포트 · 설계**: [실험 중단·무결성 검증 리포트(`VERIFICATION_REPORT.md`)](https://github.com/coralstay/pg-orm-boundary-lab/blob/main/docs/reports/VERIFICATION_REPORT.md) · [비용 중단·`$0.00/월` 운영 감사(`OPS_REPORT.md`)](https://github.com/coralstay/pg-orm-boundary-lab/blob/main/docs/ops-reports/OPS_REPORT.md) · [CI·보안·푸시 잠금 및 0계층 가이드(`CICD_AND_EXPERIMENT_GUIDE.md`)](https://github.com/coralstay/pg-orm-boundary-lab/blob/main/docs/operations/CICD_AND_EXPERIMENT_GUIDE.md) · [아키텍처 결정(`ADR-0001`)](https://github.com/coralstay/pg-orm-boundary-lab/blob/main/docs/adr/0001-six-axis-persistence-boundary-design.md)
 
 ---
