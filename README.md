@@ -28,7 +28,7 @@
 ### 1. [Settlebook](https://github.com/coralstay/settlebook)
 - **소개**: 외식 프랜차이즈·다점포의 배달 매출을 통합 정산하고, 불변 복식부기 원장과 회계 전표를 자동으로 발행·대사합니다.
 - **실측 · 특징**: 24만 행 원장 조회 `34.18ms → 0.23ms`(`148.6배`) 단축, 행 수준 보안(`Row-Level Security`), `JUnit 89/89`, `ArchUnit 16/16`, `JaCoCo 86.06%`, `PIT` 변이 `91.14%`(`288/316`), `Vitest 72/72`, `Trivy`/`SBOM`/`SLSA`, 수동 배포 및 주간 자동 리포트.
-- **웹 · API**: [라이브 웹](https://settlebook.8-232-76-212.sslip.io) · [Swagger UI](https://settlebook.8-232-76-212.sslip.io/swagger-ui/index.html) · [OpenAPI JSON](https://settlebook.8-232-76-212.sslip.io/v3/api-docs) · [계약(`contracts/openapi/`)](https://github.com/coralstay/settlebook/tree/main/contracts/openapi)
+- **웹 · API**: [라이브 웹(`Cloud Run v2` 서버리스)](https://settlebook-web-nwdgfa6bwq-du.a.run.app) *(API 본체 `ingress=internal` 내부 격리)* · [OpenAPI 3.1 계약(`contracts/openapi/`)](https://github.com/coralstay/settlebook/tree/main/contracts/openapi) · [서버리스 카나리·A/B 배포 전략](https://github.com/coralstay/settlebook/blob/main/docs/DEPLOYMENT_STRATEGY.md)
 - **설계 · 운영 문서**: [아키텍처](https://github.com/coralstay/settlebook/blob/main/docs/adr/0001-architecture-and-tech-stack.md) · [데이터베이스 설계](https://github.com/coralstay/settlebook/blob/main/docs/adr/0002-postgresql-partitioning-and-keyset-benchmark.md) · [API 설계](https://github.com/coralstay/settlebook/blob/main/docs/adr/0003-http-rfc-and-rest-api-design.md) · [CI/CD·리뷰 가이드](https://github.com/coralstay/settlebook/blob/main/docs/runbooks/cicd-and-code-review.md) · [장애 런북](https://github.com/coralstay/settlebook/blob/main/docs/runbooks/incident-response.md) · [보안 감사](https://github.com/coralstay/settlebook/blob/main/docs/security/owasp-audit-report.md) · [전체 문서](https://github.com/coralstay/settlebook/tree/main/docs)
 - **주간 실측 · 근거**: [실측 리포트(`11종 PASS`)](https://github.com/coralstay/settlebook/blob/main/docs/reports/VERIFICATION_REPORT.md) · [원시 허브](./reports/VERIFICATION_HUB.md#3-settlebook-원시-리포트) · [운영 리포트](https://github.com/coralstay/settlebook/blob/main/docs/ops-reports/OPS_REPORT.md) · [주간 리뷰](https://github.com/coralstay/settlebook/blob/main/docs/reviews/LATEST.md) · [참고 자료(`references/`)](https://github.com/coralstay/settlebook/blob/main/references/README.md)
 
@@ -38,6 +38,31 @@
 - **웹 · API**: [라이브 웹](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/) · [Swagger UI](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/docs) · [OpenAPI JSON](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/openapi.json) · [계약(`contracts/openapi/`)](https://github.com/coralstay/media-orchestrator/tree/main/contracts/openapi)
 - **설계 · 운영 문서**: [아키텍처](https://github.com/coralstay/media-orchestrator/blob/main/docs/architecture/ARCHITECTURE_DECISIONS.md) · [데이터베이스 설계](https://github.com/coralstay/media-orchestrator/blob/main/docs/architecture/DATABASE_3NF_DESIGN.md) · [API 설계](https://github.com/coralstay/media-orchestrator/blob/main/docs/architecture/API_STANDARDS_AND_STRIDE.md) · [CI/CD·리뷰 가이드](https://github.com/coralstay/media-orchestrator/blob/main/docs/operations/CICD_AND_CODE_REVIEW_GUIDE.md) · [배포 가이드](https://github.com/coralstay/media-orchestrator/blob/main/docs/operations/DEPLOYMENT_AND_ONPREM_GUIDE.md) · [장애 런북](https://github.com/coralstay/media-orchestrator/blob/main/docs/operations/INCIDENT_RUNBOOK.md) · [보안 감사](https://github.com/coralstay/media-orchestrator/blob/main/docs/security/OWASP_SECURITY_AUDIT.md) · [전체 문서](https://github.com/coralstay/media-orchestrator/tree/main/docs)
 - **주간 실측 · 근거**: [실측 리포트(`12종 PASS`)](https://github.com/coralstay/media-orchestrator/blob/main/docs/reports/VERIFICATION_REPORT.md) · [원시 허브](./reports/VERIFICATION_HUB.md#2-media-orchestrator-원시-리포트) · [운영 리포트](https://github.com/coralstay/media-orchestrator/blob/main/docs/ops-reports/OPS_REPORT.md) · [주간 리뷰](https://github.com/coralstay/media-orchestrator/blob/main/docs/reviews/LATEST.md) · [참고 자료(`references/`)](https://github.com/coralstay/media-orchestrator/blob/main/references/MANIFEST.md)
+
+---
+
+<div align="center">
+
+## 점진적 배포 · 데이터베이스 경계 검증
+
+**토이 프로젝트에서 부딪힌 점진적 배포 안전성(운영 연동)과 데이터베이스 대 객체-관계 매핑 경계(클라우드 비용 중단 · 아카이브)를 독립 저장소로 분리 검증**
+
+`Progressive Canary Rollout` · `14 Deployment Scenarios` · `PostgreSQL 18 vs Hibernate 7 Boundaries` · `Zero-Standing-Cost Honesty`
+
+</div>
+
+> 상단 토이 프로젝트(`Settlebook` · `media-orchestrator`)를 설계·운영하며 부딪힌 두 가지 구체적인 질문 — **① 트래픽 분할 배포 중 장애가 나면 어떻게 자동으로 되돌릴 것인가**, **② `PostgreSQL 18`과 `Hibernate 7`의 역할 경계를 어디에 그어야 하는가** — 를 독립 저장소로 분리해 검증한 기록입니다. 운영 연동 중인 항목과 클라우드 비용 부담으로 중단한 항목 모두 검증 범위와 한계를 숨김없이 공개합니다.
+
+### 1. [canary-rollout-lab](https://github.com/coralstay/canary-rollout-lab) — 서버리스 점진적 카나리 배포 · 자동 롤백 (운영 연동)
+- **목적 · 소개**: `Google Cloud Run v2` 서버리스 환경에서 트래픽을 단계적으로 열면서 이상 징후를 감지·자동 복구하기 위한 순수 `Python 3` 표준 라이브러리(외부 패키지 0개) 카나리 제어 엔진 및 14대 배포·장애 시나리오(`S01~S14`) 정본 저장소입니다.
+- **검증 · 특징**: `Settlebook`·`media-orchestrator` 양 저장소에서 40자리 불변 커밋 해시로 고정 연동(`1% → 5% → 25% → 50%` 단계 전진, `50:50` A/B 테스트 정지 창, 30분 감시 자동 롤백, 파괴적 데이터 정의 언어·`Flyway` 정적 차단, 추가 고정비 `$0.00/월`), `S01~S14` 결정적 장애 주입 시뮬레이션 및 모델 C 푸시 잠금 거버넌스.
+- **설계 · 시나리오 문서**: [14대 배포 시나리오 지도](https://github.com/coralstay/canary-rollout-lab/blob/main/docs/scenarios/README.md) · [통계·관찰(`S01~S04`)](https://github.com/coralstay/canary-rollout-lab/blob/main/docs/scenarios/S01_S04_STATISTICAL_AND_SOAK.md) · [상태·데이터(`S05~S09`)](https://github.com/coralstay/canary-rollout-lab/blob/main/docs/scenarios/S05_S09_STATE_DATA_AND_TIERS.md) · [파이프라인·복구(`S10~S14`)](https://github.com/coralstay/canary-rollout-lab/blob/main/docs/scenarios/S10_S14_PIPELINE_INFRA_AND_RECOVERY.md) · [에이전트 푸시·배포 거버넌스](https://github.com/coralstay/canary-rollout-lab/blob/main/docs/AGENTIC_PUSH_CI_CD_GOVERNANCE.md) · [CNCF OpenFeature 객체지향 설계](https://github.com/coralstay/canary-rollout-lab/blob/main/docs/OPENFEATURE_OOP_ARCHITECTURE.md)
+- **핵심 코드 · 적용 사례**: [카나리 제어 엔진(`canary_rollout.py`)](https://github.com/coralstay/canary-rollout-lab/blob/main/engine/canary_rollout.py) · [SQL 마이그레이션 가드](https://github.com/coralstay/canary-rollout-lab/blob/main/engine/sql_migration_guard.py) · [Settlebook 적용 명세](https://github.com/coralstay/settlebook/blob/main/docs/DEPLOYMENT_STRATEGY.md) · [media-orchestrator 적용 명세](https://github.com/coralstay/media-orchestrator/blob/main/docs/DEPLOYMENT_STRATEGY.md)
+
+### 2. [pg-orm-boundary-lab](https://github.com/coralstay/pg-orm-boundary-lab) — PostgreSQL 18 대 Hibernate 7 영속성 경계 비교 (클라우드 비용 중단 · 아카이브)
+- **목적 · 소개**: `Java 25` + `Spring Boot 4.2` + `Hibernate 7` + `PostgreSQL 18` 환경에서 모호한 이분법(`Java Persistence API 우선 대 데이터베이스 스키마 우선`)을 폐기하고, 연산 배치·접근 추상화·대량 적재·물리 저장소·무결성 강제·행 수준 보안 6개 단일 변인 축(`EXP-01~EXP-06`)의 경계를 분리 비교하기 위해 구성한 저장소(`V5`)입니다.
+- **중단 사유 · 검증 범위**: 전용 리눅스 클라우드 벤치마크(`Google Compute Engine c2-standard-16`)의 **클라우드 비용 부담으로 1계층 성능 실측을 공식 중단(`$0.00/월` 상시 과금 유지)했으며, 6축 성능·통계 가설은 100% 미검증 상태**입니다. 9개 독립 에이전트 포렌식 감사 결과와 확인된 코드-설계 간극(1계층 오케스트레이터 미구현·일부 축 교란 포함)을 숨김없이 공개했습니다. (`0계층` 로컬 `PostgreSQL 18` 기능 스모크 `11/11` · 합성 통계 단위 검증 `7/7` · 가드 `6/6` · `SQLFluff`/`Gitleaks`/`Trivy` `0건` 통과)
+- **3대 표준 리포트 · 설계**: [실험 중단·무결성 검증 리포트(`VERIFICATION_REPORT.md`)](https://github.com/coralstay/pg-orm-boundary-lab/blob/main/docs/reports/VERIFICATION_REPORT.md) · [비용 중단·`$0.00/월` 운영 감사(`OPS_REPORT.md`)](https://github.com/coralstay/pg-orm-boundary-lab/blob/main/docs/ops-reports/OPS_REPORT.md) · [CI·보안·푸시 잠금 및 0계층 가이드(`CICD_AND_EXPERIMENT_GUIDE.md`)](https://github.com/coralstay/pg-orm-boundary-lab/blob/main/docs/operations/CICD_AND_EXPERIMENT_GUIDE.md) · [아키텍처 결정(`ADR-0001`)](https://github.com/coralstay/pg-orm-boundary-lab/blob/main/docs/adr/0001-six-axis-persistence-boundary-design.md)
 
 ---
 
