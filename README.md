@@ -4,7 +4,7 @@
 
 **확률적 대형 언어 모델(Large Language Model)에게 코딩을 맡길 때, 어디까지를 결정론적으로 통제해야 실제 품질과 효율이 높아지는가?**
 
-[토이 프로젝트](#1-토이-프로젝트) · [배포 및 DB 경계 검증](#2-배포-및-데이터베이스-경계-검증) · [AI로 개발하기 (실험 1 · 2)](#3-ai로-개발하기) · [학습 · 실습 트랙](#4-학습--실습-트랙-freeride) · [읽어야 할 문서](#5-읽어야-할-문서) · [통합 검증 허브](./docs/docsync/HUB.md)
+[토이 프로젝트](#1-토이-프로젝트) · [배포 및 DB 경계 검증](#2-배포-및-데이터베이스-경계-검증) · [AI로 개발하기](#3-ai로-개발하기) · [읽어야 할 문서](#4-읽어야-할-문서) · [전체 저장소 목록](#5-전체-저장소-목록) · [통합 검증 허브](./docs/docsync/HUB.md)
 
 </div>
 
@@ -56,7 +56,7 @@
 - **실측 · 근거**: [BPF 프로파일링 · SLA 벤치마크](https://github.com/coralstay/ebpf-wire-to-code-tracer/blob/main/docs/audit_and_verification/03_bpf_profiling_and_zero_drop_sla_benchmark.md) · [실측 리포트(`VERIFICATION.md`)](https://github.com/coralstay/ebpf-wire-to-code-tracer/blob/main/docs/docsync/VERIFICATION.md) · [외부 원전·오픈소스 정본(`116건`)](https://github.com/coralstay/ebpf-wire-to-code-tracer/blob/main/ref/README.md)
 
 ### 5. [enclave-ssh-queue](https://github.com/coralstay/enclave-ssh-queue) *(파일럿 프로젝트)*
-- **소개**: *"어떻게 하면 에이전트와 함께 변경 지점들을 잘 확인하면서 프로그래밍할까?"*라는 질문에서 시작한 파일럿 프로젝트입니다. Apple Secure Enclave 하드웨어 키를 직접 제어하면서, 푸시·서명 직전에 불변 Git 스냅샷 기반 **1-depth 폭발 반경·3~5파일 슬라이스·내장 Diff 뷰어**로 변경 지점을 확인하고 영속 `SQLite3 WAL` 아웃박스에서 Touch ID 1회 토글과 마우스 클릭으로 승인하는 macOS 메뉴바 SSH 에이전트입니다.
+- **소개**: AI 코딩 에이전트와 협업하는 과정에서 변경 범위가 한꺼번에 커지거나 원격 푸시·서명 직전에 수정 파일과 호출 영향을 놓치기 쉬운 문제를 풀기 위해 시작한 파일럿 프로젝트입니다. Apple Secure Enclave 하드웨어 키를 직접 제어하면서, 불변 Git 스냅샷 기반 **1-depth 폭발 반경·3~5파일 슬라이스·내장 Diff 뷰어**로 변경 지점을 먼저 검토하고 영속 `SQLite3 WAL` 아웃박스에서 Touch ID 1회 토글과 마우스 클릭으로 승인하는 macOS 메뉴바 SSH 에이전트입니다.
 - **실측 · 특징**: 제3자 Swift 패키지 의존성 `0`개(macOS 시스템 프레임워크 전용), `self-pipe` 소켓 대기 CPU `0%` · 동시 연결 상한 `64`, `BEGIN IMMEDIATE` 원자 단일 점유 및 `gate.sock` 연결 전 무제한 대기, 불변 스냅샷 TOCTOU·심볼릭 링크·옵션 주입 차단, 기술 스택 `20`종 자동 추적(`--check`), `SLSA v1.0`/`SPDX 2.3` 릴리스.
 - **설치 · CLI**: `brew tap coralstay/tap && brew install --cask coralstay/tap/enclave-ssh-queue` · [상세 사용 가이드 (`GUIDE.md`)](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/GUIDE.md) · [릴리스·Homebrew 가이드](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/operations/RELEASE_AND_HOMEBREW_GUIDE.md)
 - **설계 · 운영 문서**: [아키텍처](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/architecture/ARCHITECTURE.md) · [아웃박스·동시성](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/architecture/OUTBOX_AND_CONCURRENCY_DESIGN.md) · [프로토콜·CLI](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/architecture/SSH_AGENT_PROTOCOL_AND_CLI.md) · [CI/CD·검증 가이드](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/operations/CICD_AND_VERIFICATION_GUIDE.md) · [이전·장애 런북](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/operations/MIGRATION_AND_RUNBOOK.md) · [보안 감사·위협 모델](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/security/THREAT_MODEL_AND_AUDIT.md) · [지원 환경·한계](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/compatibility.md) · [기술 스택 추적 (20종)](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/tech-stack/README.md) · [전체 문서](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/README.md)
@@ -86,79 +86,84 @@
 
 ## 3. AI로 개발하기
 
-**대학 졸업·캡스톤(발화 의도 추론 시스템)에서 출발한 질문 — 실험 1(통제 장치 대 프롬프트) · 실험 2(명령줄 제어 평면) 및 관련 저장소 전체 목록**
+**대학 졸업·캡스톤(발화 의도 추론 시스템)에서 출발한 질문 — 실험 1(통제 장치 대 프롬프트) · 실험 2(명령줄 제어 평면)**
 
 </div>
 
 > **출발 질문**: *"자연어 발화 속 의도를 놓치지 않고 결정론적 시스템 동작으로 옮기는 방법"*에서 출발해 두 실험을 진행 중입니다. 현재 절반은 관측 중, 절반은 실험 기구 제작 중이며 공통 6대 축 평가 루브릭([`experiment-rubric.md`](https://github.com/coralstay/engineering-baselines/blob/main/docs/experiment-rubric.md))으로 측정합니다.
 
-### 실험 1 — 통제 장치(훅·린트·격리) 대 프롬프트 단독 제어 & 소프트웨어 팩토리 (8개 저장소)
-
-| 저장소 | 역할 |
-| :--- | :--- |
-| [**`coralstay-software-factory`**](https://github.com/coralstay/coralstay-software-factory) | Sigkill Foundry 소프트웨어 팩토리 아키텍처 및 명세 주도 설계(SDD) 저장소 |
-| [**`agent-orchestrator`**](https://github.com/coralstay/agent-orchestrator) | 역할형 에이전트 스폰·회수 JVM 오케스트레이터 |
-| [**`claude-code-agile-hooks`**](https://github.com/coralstay/claude-code-agile-hooks) | Claude Code 규율 레이어 (훅 · 테스트 게이트 · 상태 전이 정책) |
-| [**`coding-agent-git-commit-tool`**](https://github.com/coralstay/coding-agent-git-commit-tool) | 코딩 에이전트 커밋 메시지 형식 검사 및 모델·태스크 트레일러 자동 기록 훅 |
-| [**`Backlog.md`**](https://github.com/coralstay/Backlog.md) | 사람과 AI 에이전트 간 Git 기반 백로그·태스크 협업 관리 도구 |
-| [**`central-docs`**](https://github.com/coralstay/central-docs) | 소프트웨어 공학 의사결정 · 프롬프트 시계열(`5,000+`건) · 도서 서지 아카이브 |
-| [**`central-docs-collector`**](https://github.com/coralstay/central-docs-collector) | 워크스페이스 설계·보안·운영 문서 및 에이전트 지침·프롬프트 중앙 수집기 |
-| [**`github-gardenning`**](https://github.com/coralstay/github-gardenning) | 다중 저장소 읽기 전용 관측 · 3×3 운영 매트릭스 · 프롬프트→코드 인과 분석 · 한계 기록 |
-
-- 상세 설계 및 아카이브 문서: [실험 1 동작 흐름 · 저장소 카탈로그](./docs/EXPERIMENT_1_ARCHIVE_AND_CATALOG.md)
-
-### 실험 2 — 결정론적 명령줄 인터페이스(Command-Line Interface) 제어 평면 · 개발·품질·운영 도구 (12개 저장소)
-
-| 저장소 | 역할 |
-| :--- | :--- |
-| [**`cli-showcase`**](https://github.com/coralstay/cli-showcase) | 명령줄 도구 제어 평면 · 17종 실측 `GIF` · 오프라인 타입 파이프 경로 쇼케이스 ([라이브 페이지](https://coralstay.github.io/cli-showcase/)) |
-| [**`docsync`**](https://github.com/coralstay/docsync) | 오프라인 다중 저장소 문서 일관성 · 프로젝트 유형별 필수 문서 매트릭스 · 통일 `README.md` 검증 엔진 |
-| [**`engineering-baselines`**](https://github.com/coralstay/engineering-baselines) | CLI 표준 10선 · 단일 정본 카탈로그(`bin-cli-catalog.json`) · 블랙박스 감사기(`cli-audit`) · 매 턴 계측기(`cli-matrix`) |
-| [**`bin`**](https://github.com/coralstay/bin) | 워크스페이스 횡단 명령줄 도구 심볼릭 링크 허브(자체 `19`종 · 외부 핀 고정 `39`종) |
-| [**`dev-toolchain`**](https://github.com/coralstay/dev-toolchain) | `macOS` 언어 런타임(`asdf`) · 오픈소스 툴체인(`@oss`) · 저장소 배치 및 소유권(`repos.tsv`) 통합 관리자 |
-| [**`requirements-engineering`**](https://github.com/coralstay/requirements-engineering) | `P0·P1·P2` 요구사항 공학(`ISO/IEC/IEEE 29148`, `EARS`, `GORE`) 및 결정론적 `SRS`/`RTM` 린터(`req-lint`) |
-| [**`source-header`**](https://github.com/coralstay/source-header) | 모든 소스·문서의 YAML 머리말 및 4절 주석(`[왜][동작][확인][한계]`) 검사·유지 도구 |
-| [**`session-checkpoints`**](https://github.com/coralstay/session-checkpoints) | 다중 저장소 코딩 에이전트 세션 체크포인트 CLI(`ck`) 및 Python SDK |
-| [**`engineering-standards`**](https://github.com/coralstay/engineering-standards) | `SWEBOK V4.0a` · `PMBOK 8th` · `ISO 29119` / `ISTQB` / `IEEE 1012` / `OWASP ASVS` 3대 공학 표준 저장소 |
-| [**`homebrew-tap`**](https://github.com/coralstay/homebrew-tap) | `coralstay` macOS 앱 및 CLI 배포용 Homebrew Tap (`enclave-ssh-queue` Cask) |
-| [**`omnivim`**](https://github.com/coralstay/omnivim) | JetBrains · VS Code · CLI 통합 Vim 키바인딩 및 123개 실습 드릴 |
-| [**`troubleshooting`**](https://github.com/coralstay/troubleshooting) | 실제 시스템·네트워크 장애 원인 분석, 재현 코드 및 해결 기록 |
-
-- 상세 설계 문서: [실험 2 명령줄 제어 평면 설계 및 선행 근거](./docs/EXPERIMENT_2_CLI_CONTROL_PLANE.md) · [프로필 전체 상세 문서 (`docs/`)](./docs/)
+- **실험 1 — 통제 장치(훅·린트·격리) 대 프롬프트 단독 제어 & 지식 코드화**: Claude Code · Antigravity 개발에서 훅·린트·격리 프로세스 같은 결정론적 통제 장치를 겹겹이 거는 편이 나은지, 프롬프트만으로 제어하는 편이 나은지 실전 관측과 대조 실험으로 경계를 측정합니다. ([실험 1 동작 흐름 · 저장소 카탈로그](./docs/EXPERIMENT_1_ARCHIVE_AND_CATALOG.md))
+- **실험 2 — 결정론적 명령줄 인터페이스(Command-Line Interface) 제어 평면**: 대형 언어 모델에게 자유 셸 대신 단일 정본 카탈로그·타입 그래프·표준 JSON 봉투·유닉스 파이프를 지키는 표준 명령줄 도구만 조합해 맡겼을 때 추측 오류와 문맥 낭비가 얼마나 줄어드는지 매 턴 스냅샷으로 계측합니다. ([실험 2 상세 설계 및 선행 근거](./docs/EXPERIMENT_2_CLI_CONTROL_PLANE.md) · [cli-showcase 라이브 페이지](https://coralstay.github.io/cli-showcase/) · [프로필 상세 문서 (`docs/`)](./docs/))
 
 ---
 
 <div align="center">
 
-## 4. 학습 · 실습 트랙 (`freeride`)
-
-**보유 원서·공식 문서 기반 지식 코드화 및 다국어 카타 수련 저장소 (10개 저장소)**
-
-</div>
-
-| 저장소 | 역할 |
-| :--- | :--- |
-| [**`freeride`**](https://github.com/coralstay/freeride) | 원서 기반 카타 수련 마스터 워크스페이스 및 공식 문서·출처 색인 |
-| [**`doctree`**](https://github.com/coralstay/doctree) | 도서 PDF 대장 · 3-Way 동기화 · 스니펫 관리 CLI |
-| [**`handcrafted-python`**](https://github.com/coralstay/handcrafted-python) | Python 데이터과학 · 알고리즘 · AI 실습 트랙 |
-| [**`handcrafted-java`**](https://github.com/coralstay/handcrafted-java) | Java Language Specification 및 JVM 생태계 실습 트랙 |
-| [**`handcrafted-cpp`**](https://github.com/coralstay/handcrafted-cpp) | C/C++ 및 Linux 시스템 프로그래밍 · 알고리즘 실습 트랙 |
-| [**`databases`**](https://github.com/coralstay/databases) | SQL · 스키마 설계 · 실행 계획 튜닝 실습 트랙 |
-| [**`networking`**](https://github.com/coralstay/networking) | 컴퓨터 네트워크 · HTTP · 프로토콜 실습 트랙 |
-| [**`cloud-devops`**](https://github.com/coralstay/cloud-devops) | 클라우드 · 컨테이너(Docker/Kubernetes/Podman) · DevOps · 관측성 실습 트랙 |
-| [**`software-architecture`**](https://github.com/coralstay/software-architecture) | 소프트웨어 아키텍처 · 분산 시스템 · 확장성 · API 설계 실습 트랙 |
-| [**`coding-style-refactoring-principles`**](https://github.com/coralstay/coding-style-refactoring-principles) | 클린 코드 · 리팩터링 · 단위 테스트 다국어 실습 트랙 |
-
----
-
-<div align="center">
-
-## 5. 읽어야 할 문서
+## 4. 읽어야 할 문서
 
 </div>
 
 실험 1·2와 토이 프로젝트를 진행하면서 함께 읽어 두어야 할 논문, 고전 원전, 소프트웨어 공학 방법론, 실무 사례 및 인용 감사 기록을 한곳에 정리했습니다.
 
-| 저장소 | 내용 | 바로가기 |
-| :--- | :--- | :--- |
-| [**`must-read-papers`**](https://github.com/coralstay/must-read-papers) | 8대 주제 무중복 문헌 48편(동료 심사·원전 32 · 프리프린트 16), 19대 소프트웨어 공학 방법론, 실무 하네스([`affaan-m/ECC`](https://github.com/affaan-m/ECC)), 11개 기업 사례, 20개 저장소 42건 인용·방법론 감사 원장 및 실험 가설 | [핵심 읽어야 할 문서 48편](https://github.com/coralstay/must-read-papers/blob/main/docs/01-ESSENTIAL_CANON_TOP_TIER.md) · [방법론·기업 사례](https://github.com/coralstay/must-read-papers/blob/main/docs/02-SE_METHODOLOGIES_AND_INDUSTRY_PLAYBOOK.md) · [인용 감사 원장](https://github.com/coralstay/must-read-papers/blob/main/docs/03-ADVERSARIAL_AUDIT_AND_CLEANUP_LEDGER.md) · [이론·실험 가설](https://github.com/coralstay/must-read-papers/blob/main/docs/04-THEORY_HYPOTHESES_AND_OPEN_PROBLEMS.md) |
+- [**`must-read-papers`**](https://github.com/coralstay/must-read-papers): 8대 주제 무중복 문헌 48편(동료 심사·원전 32 · 프리프린트 16), 19대 소프트웨어 공학 방법론, 실무 하네스([`affaan-m/ECC`](https://github.com/affaan-m/ECC)), 11개 기업 사례, 20개 저장소 42건 인용·방법론 감사 원장 및 반증 가능한 실험 가설을 정리했습니다.
+  - 바로가기: [핵심 읽어야 할 문서 48편](https://github.com/coralstay/must-read-papers/blob/main/docs/01-ESSENTIAL_CANON_TOP_TIER.md) · [방법론·기업 사례](https://github.com/coralstay/must-read-papers/blob/main/docs/02-SE_METHODOLOGIES_AND_INDUSTRY_PLAYBOOK.md) · [인용 감사 원장](https://github.com/coralstay/must-read-papers/blob/main/docs/03-ADVERSARIAL_AUDIT_AND_CLEANUP_LEDGER.md) · [이론·실험 가설](https://github.com/coralstay/must-read-papers/blob/main/docs/04-THEORY_HYPOTHESES_AND_OPEN_PROBLEMS.md)
+
+---
+
+<div align="center">
+
+## 5. 전체 저장소 목록
+
+**관련 주제별로 정리한 `coralstay` 공개 저장소 전체 목록 (40개)**
+
+</div>
+
+### 토이 프로젝트 · 파일럿 · 경계 검증 (8개)
+- [**`settlebook`**](https://github.com/coralstay/settlebook): 외식 프랜차이즈·다점포의 배달 매출을 통합 정산하고 불변 복식부기 원장과 회계 전표를 발행·대사하는 백엔드·웹 플랫폼입니다. `Java 25`, `Spring Boot 4.2`, `PostgreSQL 18` 행 수준 보안, `Next.js` 운영 콘솔 및 `Cloud Run v2` 서버리스 배포 구성을 포함합니다.
+- [**`pdf-flow-server`**](https://github.com/coralstay/pdf-flow-server): PDF 문서를 검증·추출해 포터블 마크다운(`.pmd.md`)과 구조화 JSON으로 변환하는 비동기 문서 처리 서버입니다. `FastAPI`, `Celery`, `RabbitMQ`, `PostgreSQL` 파이프라인과 9계층 자동 검증 및 월 `$10` 비용 가드레일을 제공합니다.
+- [**`pdf-flow-markdown`**](https://github.com/coralstay/pdf-flow-markdown): 이미지 기반 PDF에서 사람 기준 읽기 흐름을 보존하는 표준 중간 표현(`flow.ir.v1`)과 포터블 마크다운(`pmd.v2`) 규격 저장소입니다. 통제 비교 실험 설계(`ADR-0002`), JSON Schema 검증기 및 `OmniDocBench` 정렬 무의존 채점 하네스를 포함합니다.
+- [**`ebpf-wire-to-code-tracer`**](https://github.com/coralstay/ebpf-wire-to-code-tracer): 리눅스 네트워크 카드 수신(`L2 XDP`)부터 커널 스택과 사용자 함수(`L7 Uprobe`)까지 단일 64비트 요청 식별자로 나노초 지연을 추적하는 커널 관측 도구(`kray`)입니다. 정적 `musl` C 데몬, 무의존 Python 제어 평면, 실커널 검증과 3단계 학습 쇼케이스를 함께 공개합니다.
+- [**`enclave-ssh-queue`**](https://github.com/coralstay/enclave-ssh-queue): AI 코딩 에이전트와 협업할 때 커밋·푸시 직전의 변경 지점과 1-depth 폭발 반경을 확인한 뒤 승인하기 위해 만든 macOS 메뉴바 SSH 에이전트 파일럿 프로젝트입니다. Apple Secure Enclave 하드웨어 키, `SQLite3 WAL` 영속 아웃박스, 내장 Diff 뷰어와 Touch ID 1회 토글 승인 흐름을 외부 패키지 0개로 구현했습니다.
+- [**`react-next-spring-postgresql-terraform-aws`**](https://github.com/coralstay/react-next-spring-postgresql-terraform-aws): `Next.js`, `Spring Boot`, `PostgreSQL`, `Terraform`, `AWS` 스택으로 구성한 풀스택 게시판 웹 애플리케이션입니다. 프론트엔드·백엔드·인프라 계층 분리와 단위·접근성·변이 테스트 구성을 다룹니다.
+- [**`canary-rollout-lab`**](https://github.com/coralstay/canary-rollout-lab): `Google Cloud Run v2` 서버리스 서비스를 대상으로 점진적 카나리 배포와 30분 감시 자동 롤백을 수행하는 순수 Python 제어 엔진입니다. 14대 배포·장애 시나리오(`S01~S14`)와 파괴적 SQL 마이그레이션 정적 차단을 포함하며 `Settlebook`과 `pdf-flow-server`에 고정 연동되어 있습니다.
+- [**`pg-orm-boundary-lab`**](https://github.com/coralstay/pg-orm-boundary-lab): `PostgreSQL 18`과 `Hibernate 7` 간 영속성 경계를 6개 단일 변인 축(`EXP-01~EXP-06`)으로 설계한 비교 랩 저장소입니다. 전용 클라우드 벤치마크 비용 부담으로 1계층 성능 실측은 중단했으며 0계층 기능 스모크와 무결성 감사를 투명하게 공개합니다.
+
+### AI 개발 실험 1 — 소프트웨어 팩토리 · 에이전트 제어 · 아카이브 (8개)
+- [**`coralstay-software-factory`**](https://github.com/coralstay/coralstay-software-factory): 역할 격리 기반 소프트웨어 팩토리(`Sigkill Foundry`)의 아키텍처와 명세 주도 설계 문서를 관리하는 상위 저장소입니다. 에이전트 오케스트레이션, 훅 규율, 커밋 도구 등 하위 컴포넌트 간 계약을 정의합니다.
+- [**`agent-orchestrator`**](https://github.com/coralstay/agent-orchestrator): 작업 단위별로 역할형 코딩 에이전트 프로세스를 생성하고 회수하는 JVM 기반 오케스트레이터입니다. 문맥 오염을 막기 위해 프로세스 경계에서 세션을 격리·관리하는 구조를 검증합니다.
+- [**`claude-code-agile-hooks`**](https://github.com/coralstay/claude-code-agile-hooks): Claude Code 세션에 테스트 게이트, 상태 전이 정책, 커밋 범위 검사를 강제하는 결정론적 훅 규율 레이어입니다. 보안 우회 차단과 650건 이상의 회귀·속성 테스트를 포함합니다.
+- [**`coding-agent-git-commit-tool`**](https://github.com/coralstay/coding-agent-git-commit-tool): 코딩 에이전트가 작성하는 Git 커밋 메시지의 형식을 검사하고 모델·태스크 트레일러를 자동 기록하는 훅 도구입니다. 커밋 범위 일관성과 개행·트레일러 주입 차단을 강제합니다.
+- [**`Backlog.md`**](https://github.com/coralstay/Backlog.md): 사람과 AI 에이전트가 Git 저장소 안에서 태스크와 드래프트를 공유·추적하기 위한 백로그 관리 도구입니다. 저장소별 담당 에이전트 간 작업 인계 단위로 활용합니다.
+- [**`central-docs`**](https://github.com/coralstay/central-docs): 소프트웨어 공학 의사결정 기록, `5,000+`건의 에이전트 프롬프트 시계열, 보유 도서 234권 서지 검증 결과를 모은 중앙 아카이브입니다. 실험 1·2의 원시 관측 데이터를 공개합니다.
+- [**`central-docs-collector`**](https://github.com/coralstay/central-docs-collector): 워크스페이스 전반에 흩어진 설계·보안·운영 문서와 에이전트 지침·프롬프트 이력을 수집해 `central-docs`로 정리하는 명령줄 도구입니다. 반복 가능한 오프라인 수집 파이프라인을 제공합니다.
+- [**`github-gardenning`**](https://github.com/coralstay/github-gardenning): 다중 저장소를 읽기 전용으로 관측해 3×3 운영 매트릭스, 프롬프트→코드 인과 분석, 통합 한계 기록을 정리하는 관측 저장소입니다. 프로젝트 전반의 미해결 과제와 회귀 지점을 추적합니다.
+
+### AI 개발 실험 2 — 명령줄 제어 평면 · 개발·품질·운영 도구 (13개)
+- [**`cli-showcase`**](https://github.com/coralstay/cli-showcase): 결정론적 명령줄 도구 제어 평면의 4대 아키텍처 패턴, 17종 실측 `GIF`, 오프라인 타입 파이프 경로 탐색 시제품을 공개하는 쇼케이스 저장소입니다. GitHub Pages로 라이브 문서를 함께 제공합니다.
+- [**`docsync`**](https://github.com/coralstay/docsync): 프로젝트 유형별 필수 문서 매트릭스, 통일 5절 `README.md` 가독성 규격, 원시 검증 산출물 재파싱을 오프라인으로 강제하는 문서 일관성 엔진입니다. 다중 저장소 통합 검증 허브 생성과 GitHub Actions 오프라인 검사 액션을 제공합니다.
+- [**`engineering-baselines`**](https://github.com/coralstay/engineering-baselines): 에이전트 친화 명령줄 도구 표준, 워크스페이스 단일 정본 카탈로그(`bin-cli-catalog.json`), 블랙박스 계약 감사기(`cli-audit`)와 매 턴 계측기(`cli-matrix`)를 관리하는 저장소입니다. 실험 1·2 공통 6대 축 평가 루브릭의 정본을 보관합니다.
+- [**`bin`**](https://github.com/coralstay/bin): 워크스페이스 전역에서 사용하는 자체 제작 CLI 19종과 버전 고정 오픈소스 도구 39종을 한곳에 연결하는 심볼릭 링크 허브입니다. `cli-catalog` 및 `dev-toolchain` 감사와 연동해 도구 누락·드리프트를 차단합니다.
+- [**`dev-toolchain`**](https://github.com/coralstay/dev-toolchain): macOS 개발 환경의 언어 런타임(`asdf`), 오픈소스 툴체인(`@oss`), 저장소 배치와 에이전트 담당 표(`repos.tsv`)를 단일 정본으로 관리하는 도구입니다. 도구 감사(`workspace tools audit`)와 소유권 조회(`workspace owner`) 기능을 제공합니다.
+- [**`requirements-engineering`**](https://github.com/coralstay/requirements-engineering): `ISO/IEC/IEEE 29148`, `EARS`, `GORE` 기반 `P0·P1·P2` 요구사항 공학 기준과 결정론적 명세·추적성 린터(`req-lint`)를 제공하는 저장소입니다. 요구사항 누락과 우선순위 혼선을 정적으로 점검합니다.
+- [**`source-header`**](https://github.com/coralstay/source-header): 모든 소스·테스트·설정 파일의 YAML 머리말과 `[왜][동작][확인][한계]` 4절 주석을 단일 정본으로 검사·유지하는 린터입니다. Git `pre-commit` 훅과 원격 CI에서 문서화 누락을 차단합니다.
+- [**`session-checkpoints`**](https://github.com/coralstay/session-checkpoints): 다중 저장소에서 작업 중인 코딩 에이전트 세션의 상태를 결정론적으로 저장·복원하는 체크포인트 CLI(`ck`) 및 Python SDK입니다. 장기 작업 중단 후 컨텍스트 복구를 지원합니다.
+- [**`engineering-standards`**](https://github.com/coralstay/engineering-standards): `SWEBOK V4.0a`, `PMBOK 8th`, `ISO 29119` · `ISTQB` · `IEEE 1012` · `OWASP ASVS` 등 3대 공학 표준을 정리하고 검증하는 저장소입니다. 토이 프로젝트와 도구 설계의 공통 표준 참조점으로 사용합니다.
+- [**`homebrew-tap`**](https://github.com/coralstay/homebrew-tap): `enclave-ssh-queue`를 포함한 `coralstay` macOS 앱과 명령줄 도구를 배포하는 공식 Homebrew Tap 저장소입니다. 릴리스 파이프라인에서 버전과 `SHA-256` 해시를 자동 동기화합니다.
+- [**`omnivim`**](https://github.com/coralstay/omnivim): JetBrains, VS Code, 터미널 환경에서 일관된 Vim 키바인딩을 유지하고 123개 실습 드릴을 제공하는 구성·훈련 저장소입니다. 설정 감사기와 회귀 테스트를 포함합니다.
+- [**`troubleshooting`**](https://github.com/coralstay/troubleshooting): 실제 시스템·네트워크 개발 과정에서 겪은 장애의 원인 분석, 최소 재현 코드, 해결 절차를 기록하는 저장소입니다. 재현 가능한 테스트로 동일한 오류 재발을 방지합니다.
+- [**`coralstay`**](https://github.com/coralstay/coralstay): GitHub 프로필 대문(`README.md`)과 다중 저장소 통합 문서일치 검증 허브(`docs/docsync/HUB.md`), 주간 자동 동기화 워크플로를 관리하는 메타 저장소입니다.
+
+### 학습 · 실습 트랙 (`freeride`, 10개)
+- [**`freeride`**](https://github.com/coralstay/freeride): 보유 원서와 공식 문서를 기반으로 실습 카타와 출처 색인을 통합 관리하는 마스터 워크스페이스입니다. 하위 9개 도메인 트랙의 공통 레이아웃과 스크립트 규격을 정의합니다.
+- [**`doctree`**](https://github.com/coralstay/doctree): 도서 PDF 대장, 구글 드라이브 3-Way 동기화, 검증된 `@snippet` 관리 및 트랙 무결성 감사를 수행하는 명령줄 도구입니다. `freeride` 전 트랙의 스캐폴딩과 문서 색인을 지원합니다.
+- [**`handcrafted-python`**](https://github.com/coralstay/handcrafted-python): Python 언어 내부 동작, 데이터과학, 알고리즘, AI 응용 실습과 OCR·VLM 벤치마크를 다루는 수련 트랙입니다.
+- [**`handcrafted-java`**](https://github.com/coralstay/handcrafted-java): Java Language Specification과 JVM 동시성·가비지 컬렉션·백엔드 생태계 원리를 직접 구현하며 익히는 실습 트랙입니다.
+- [**`handcrafted-cpp`**](https://github.com/coralstay/handcrafted-cpp): C/C++ 메모리 모델, Linux 시스템 프로그래밍, 자료구조·알고리즘을 직접 구현해 검증하는 실습 트랙입니다.
+- [**`databases`**](https://github.com/coralstay/databases): 관계형 데이터베이스 모델링, SQL 튜닝, 인덱스·조인 실행 계획, 트랜잭션 격리 수준을 실습하는 트랙입니다.
+- [**`networking`**](https://github.com/coralstay/networking): TCP/IP, HTTP, 데이터 통신과 네트워크 프로토콜 동작 원리를 패킷·소켓 수준에서 실습하는 트랙입니다.
+- [**`cloud-devops`**](https://github.com/coralstay/cloud-devops): AWS 클라우드, Docker·Podman·Kubernetes 컨테이너 오케스트레이션, CI/CD 및 관측성 구성을 실습하는 트랙입니다.
+- [**`software-architecture`**](https://github.com/coralstay/software-architecture): 분산 시스템, 확장성, 데이터 중심 설계, API 아키텍처 패턴을 카타와 설계 문서로 수련하는 트랙입니다.
+- [**`coding-style-refactoring-principles`**](https://github.com/coralstay/coding-style-refactoring-principles): 클린 코드, 리팩터링, 단위 테스트, 도메인 주도 설계 원칙을 다국어 예제와 테스트 스위트로 훈련하는 트랙입니다.
+
+### 읽어야 할 문서 (1개)
+- [**`must-read-papers`**](https://github.com/coralstay/must-read-papers): 실험 1·2와 에이전트 공학 작업을 진행하며 함께 읽어 두어야 할 논문·고전 원전 48편, 19대 소프트웨어 공학 방법론, 실무 하네스 및 11개 기업 사례를 정리한 문서 저장소입니다. 20개 저장소 42건의 인용·방법론 감사 원장과 반증 가능한 실험 가설을 함께 관리합니다.
