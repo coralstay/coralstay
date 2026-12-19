@@ -5,7 +5,7 @@
 # license: AGPL-3.0-only
 # status: draft
 # created_date: '2026-12-14'
-# updated_date: '2026-12-17'
+# updated_date: '2026-12-19'
 # ---
 name: ci
 
@@ -50,3 +50,6 @@ jobs:
         run: |
           python3 scripts/build_verification_hub.py --check
           python3 -m unittest discover -s scripts -p "test_*.py" -v
+
+      - name: Enforce offline docsync v1 hub, README slots, and SVG badge consistency
+        uses: coralstay/docsync/actions/check@4988408391cbbab2b49b7a5d0297f81b1262a35f # v1.0.2

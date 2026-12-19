@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "repository": "coralstay/coralstay",
+  "mode": "hub",
+  "legacy_dir": "reports/.legacy",
+  "legacy_sources": [
+    "reports/VERIFICATION_HUB.md",
+    "reports/hub-summary.json"
+  ],
+  "hub": {
+    "output_doc": "docs/docsync/HUB.md",
+    "summary_output": "docs/docsync/hub-summary.v1.json",
+    "sources": [
+      {
+        "slug": "settlebook",
+        "repository": "coralstay/settlebook",
+        "local_relpath": "settlebook",
+        "facts_relpath": "docs/docsync/facts.v1.json"
+      },
+      {
+        "slug": "media-orchestrator",
+        "repository": "coralstay/media-orchestrator",
+        "local_relpath": "media-orchestrator",
+        "facts_relpath": "docs/docsync/facts.v1.json"
+      },
+      {
+        "slug": "docsync",
+        "repository": "coralstay/docsync",
+        "local_relpath": "docsync",
+        "facts_relpath": "docs/docsync/facts.v1.json"
+      }
+    ]
+  },
+  "slots": [
+    {
+      "file": "README.md",
+      "bindings": {
+        "hub.summary": {
+          "kind": "block",
+          "template": "> **단일 지점 문서일치 검증 허브 (`docsync v1`)**: 종합 판정 **`{overall_status}`** · `{repository_count}개` 저장소 · `{passed_snapshots}/{total_snapshots}` 기계 실측 스냅샷 통과 — [통합 표준 허브 (`docs/docsync/HUB.md`)](./docs/docsync/HUB.md) · [구 허브 아카이브 (`reports/.legacy`)](./reports/.legacy/README.md)"
+        },
+        "settlebook.metrics": {
+          "kind": "inline",
+          "template": "`JUnit {repositories.settlebook.snapshots.junit_backend.metrics.passed}/{repositories.settlebook.snapshots.junit_backend.metrics.tests}`, 현행 `ArchUnit {repositories.settlebook.live_code.archunit_rule_count}규칙`, `JaCoCo {repositories.settlebook.snapshots.jacoco.metrics.line_percent}%`, `PIT` 변이 `{repositories.settlebook.snapshots.pitest.metrics.score_percent}%`(`{repositories.settlebook.snapshots.pitest.metrics.killed}/{repositories.settlebook.snapshots.pitest.metrics.total_mutants}`), `Vitest {repositories.settlebook.snapshots.vitest_frontend.metrics.passed}/{repositories.settlebook.snapshots.vitest_frontend.metrics.tests}`"
+        },
+        "media_orchestrator.metrics": {
+          "kind": "inline",
+          "template": "`pytest {repositories.media-orchestrator.snapshots.pytest_l1_l4.metrics.passed}/{repositories.media-orchestrator.snapshots.pytest_l1_l4.metrics.tests}`, 변이 `{repositories.media-orchestrator.snapshots.mutation_l8.metrics.score_percent}%`(`{repositories.media-orchestrator.snapshots.mutation_l8.metrics.killed}/{repositories.media-orchestrator.snapshots.mutation_l8.metrics.total_mutants}`), 커버리지 `{repositories.media-orchestrator.snapshots.coverage_l9.metrics.combined_percent}%`, `Vitest {repositories.media-orchestrator.snapshots.vitest_frontend.metrics.passed}/{repositories.media-orchestrator.snapshots.vitest_frontend.metrics.tests}`"
+        }
+      }
+    }
+  ],
+  "badges": [
+    {
+      "output": "docs/badges/docsync-hub.svg",
+      "label": "문서일치 허브",
+      "value_template": "{overall_status} · {repository_count} repos · {passed_snapshots}/{total_snapshots} PASS",
+      "color": "#1f883d"
+    }
+  ],
+  "claim_lint": {
+    "files": ["README.md"],
+    "check_relative_links": true,
+    "check_format_spec": true
+  }
+}

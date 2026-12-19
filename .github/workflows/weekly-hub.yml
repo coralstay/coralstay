@@ -5,7 +5,7 @@
 # license: AGPL-3.0-only
 # status: draft
 # created_date: '2026-12-14'
-# updated_date: '2026-12-17'
+# updated_date: '2026-12-19'
 # ---
 name: weekly-hub
 
@@ -42,10 +42,26 @@ jobs:
           fetch-depth: 0
 
       - name: Shallow-clone latest public service repositories
+        id: clone-downstream
         run: |
           mkdir -p "$RUNNER_TEMP/workspace"
           git clone --depth 1 https://github.com/coralstay/media-orchestrator.git "$RUNNER_TEMP/workspace/media-orchestrator"
           git clone --depth 1 https://github.com/coralstay/settlebook.git "$RUNNER_TEMP/workspace/settlebook"
+          git clone --depth 1 https://github.com/coralstay/docsync.git "$RUNNER_TEMP/workspace/docsync"
+          if [ -f "$RUNNER_TEMP/workspace/media-orchestrator/docs/docsync/facts.v1.json" ] && [ -f "$RUNNER_TEMP/workspace/settlebook/docs/docsync/facts.v1.json" ] && [ -f "$RUNNER_TEMP/workspace/docsync/docs/docsync/facts.v1.json" ]; then
+            echo "docsync_ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "docsync_ready=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Sync zero-trust docsync v1 hub and README slots (when downstream facts are merged)
+        if: steps.clone-downstream.outputs.docsync_ready == 'true'
+        uses: coralstay/docsync/actions/hub@4988408391cbbab2b49b7a5d0297f81b1262a35f # v1.0.2
+        with:
+          target_path: "."
+          workspace_root: ${{ runner.temp }}/workspace
+          check_only: ${{ inputs.dry_run == true && 'true' || 'false' }}
+          git_show: "true"
 
       - name: Rebuild unified verification hub, run unit tests & verify SHA-256
         run: |
@@ -86,7 +102,7 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_RUN_ID: ${{ github.run_id }}
         run: |
-          if git diff --quiet reports/ && [ -z "$(git ls-files --others --exclude-standard reports/)" ]; then
+          if git diff --quiet reports/ docs/docsync/ docs/badges/ README.md && [ -z "$(git ls-files --others --exclude-standard reports/ docs/docsync/ docs/badges/ README.md)" ]; then
             echo "No verification hub changes detected."
             exit 0
           fi
@@ -96,11 +112,14 @@ jobs:
           BRANCH="chore/weekly-verification-hub"
           DATE_TAG="$(date -u +%Y-%m-%d)"
           PR_TITLE="chore(reports): 주간 통합 기계 실측 리포트 허브 동기화 (${DATE_TAG})"
-          PR_BODY="매주 월요일 오전 10:00 KST 자동 실행으로 갱신된 통합 검증 허브(\`reports/VERIFICATION_HUB.md\` 및 원시 아티팩트 \`SHA-256\`)입니다."
+          PR_BODY="매주 월요일 오전 10:00 KST 자동 실행으로 갱신된 통합 검증 허브(\`docs/docsync/HUB.md\`, \`reports/VERIFICATION_HUB.md\` 및 원시 아티팩트 \`SHA-256\`)입니다."
           python3 scripts/create_verified_pr_commit.py \
             --branch "$BRANCH" \
             --headline "chore(reports): 주간 통합 기계 실측 리포트 허브 동기화 (${DATE_TAG})" \
-            --allowed-prefix "reports/"
+            --allowed-prefix "reports/" \
+            --allowed-prefix "docs/docsync/" \
+            --allowed-prefix "docs/badges/" \
+            --allowed-prefix "README.md"
           EXISTING="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
           if [ -z "$EXISTING" ]; then
             gh pr create \
