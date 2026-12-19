@@ -41,7 +41,7 @@
 
 ---
 
-> **이 실험들의 기반이 되는 근거**: **[`coralstay/must-read-papers`](https://github.com/coralstay/must-read-papers)** — 36개 저장소의 출발 질문·기인용 문헌 454건(`canary-rollout-lab` 7건 · `pg-orm-boundary-lab` 9건 포함)과 3-깊이 독립 검증 필독 논문·원전 123편·이론 수식을 정리한 공통 근거 저장소입니다.
+> **이 실험들의 기반이 되는 근거**: **[`coralstay/must-read-papers`](https://github.com/coralstay/must-read-papers)** — 세계 최상위 연구 세미나 기준 8대 기둥 무중복 핵심 필독 문헌 48편(동료 심사·원전 32편 + 최전선 프리프린트 16편), 19대 소프트웨어 공학 개발 방법론 · 실무 하네스([`affaan-m/ECC`](https://github.com/affaan-m/ECC) 포함) · 11개 기업 프로덕션 사례, 그리고 20개 저장소 42건 적대적 감사 원장 및 반증 가능한 실험 가설을 정리한 공통 근거 저장소입니다.
 
 <div align="center">
 
@@ -82,7 +82,7 @@
 - **공통 우선 작업 (문서 정리)**: `central-docs`와 각 저장소에 형식이 제각각 쌓인 마크다운 문서의 종류와 포맷 기준을 먼저 정하고 정리 중입니다.
 - **공통 To-do · 우선순위 (`P0 · P1 · P2`)**: [`P0 · P1 · P2` 판정 기준표](https://github.com/coralstay/requirements-engineering/blob/main/docs/01-p1-lifecycle-gore-prioritization-and-traceability.md#3-우선순위-결정-p0--p1--p2-triage--정량-산정--wiegers--beatty-2013) · [통합 할 일·분기점·한계 Record (`PROJECT_LIMITS_AND_IDEAS.md`)](https://github.com/coralstay/github-gardenning/blob/main/PROJECT_LIMITS_AND_IDEAS.md)
 - **공통 단일 평가 루브릭 (실험 1·2 동일 6대 축 적용)**: **[실험 1·2 공통 평가 루브릭 (`experiment-rubric.md`)](https://github.com/coralstay/engineering-baselines/blob/main/docs/experiment-rubric.md)** *(참고 원전 명세: Brookhart 2013 · 행동 기준 평정 척도(Behaviorally Anchored Rating Scales, 1963) · ISO/IEC 25010:2023 · NIST AI 100-1 · SWE-bench · τ-bench `pass^k` · AI Agents That Matter · SPACE 2021)* · [`cli-matrix`](https://github.com/coralstay/engineering-baselines/blob/main/cli-matrix.py) 매 턴 실행 스냅샷 계측
-- **공통 필독 논문 · 고전 원전 · 이론 연구 (`must-read-papers`)**: **[내가 반드시 읽어야 할 페이퍼들 (`must-read-papers`)](https://github.com/coralstay/must-read-papers)** *(로컬 36개 저장소 근거 지도 · 저장소별 출발 질문↔기인용 문헌 454건·열린 질문 86건 출처 맥락 · 8개 트랙 3-깊이 독립 검증 고유 문헌 123편 · 김유빈 외 Nature Machine Intelligence 2026 다중 에이전트 한계 및 소프트웨어 공학 기반 에이전트 제어 이론·수식 연구)* — [36개 저장소 근거 지도](https://github.com/coralstay/must-read-papers/blob/main/docs/01-WORKSPACE_36_REPOS_EVIDENCE_MAP.md) · [저장소별 질문↔논문 맥락](https://github.com/coralstay/must-read-papers/blob/main/docs/02-REPO_QUESTIONS_TO_PAPERS_PROVENANCE.md) · [3-깊이 필독 카탈로그](https://github.com/coralstay/must-read-papers/blob/main/docs/03-MUST_READ_PAPERS_3DEPTH_CATALOG.md) · [독립 검증 감사 대장](https://github.com/coralstay/must-read-papers/blob/main/docs/04-CITATION_VERIFICATION_AUDIT.md) · [이론·수식 연구 초고](https://github.com/coralstay/must-read-papers/blob/main/docs/05-THEORETICAL_RESEARCH_SE_CONTROLLED_AGENTS.md) · [Antigravity 기능 분석](https://github.com/coralstay/must-read-papers/blob/main/docs/06-ANTIGRAVITY_CAPABILITIES_FOR_RESEARCH.md)
+- **공통 필독 논문 · 고전 원전 · 방법론 · 적대적 감사 (`must-read-papers`)**: **[내가 반드시 읽어야 할 페이퍼들 (`must-read-papers`)](https://github.com/coralstay/must-read-papers)** *(세계 최상위 연구 세미나 기준 8대 기둥 48편 무중복 핵심 정본 · 에이전트 운영체제(`Agent OS`) · 19대 소프트웨어 공학 개발 방법론 · 실무 하네스([`affaan-m/ECC`](https://github.com/affaan-m/ECC) 포함) · 11개 글로벌 기업 사례 · 20개 저장소 42건 적대적 감사 원장 · 반증 가능한 이론·가설)* — [핵심 필독 정본 48편](https://github.com/coralstay/must-read-papers/blob/main/docs/01-ESSENTIAL_CANON_TOP_TIER.md) · [19대 SE 방법론 · 실무 · 11개 기업 사례](https://github.com/coralstay/must-read-papers/blob/main/docs/02-SE_METHODOLOGIES_AND_INDUSTRY_PLAYBOOK.md) · [적대적 감사 · 문서 정리 원장](https://github.com/coralstay/must-read-papers/blob/main/docs/03-ADVERSARIAL_AUDIT_AND_CLEANUP_LEDGER.md) · [이론 토대 · 실험 가설 · 6대 미해결 과제](https://github.com/coralstay/must-read-papers/blob/main/docs/04-THEORY_HYPOTHESES_AND_OPEN_PROBLEMS.md)
 
 ---
 
