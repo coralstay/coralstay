@@ -51,5 +51,5 @@ jobs:
           python3 scripts/build_verification_hub.py --check
           python3 -m unittest discover -s scripts -p "test_*.py" -v
 
-      - name: Enforce offline docsync v2 hub, README format, slots, and SVG badge consistency
-        uses: coralstay/docsync/actions/check@17c7ab6b540e650c17834e5ed2c6cdbbc7c23752 # v2.0.0
+      - name: Enforce offline docsync v2.1 hub, README format, slots, and SVG badge consistency
+        uses: coralstay/docsync/actions/check@72af3e40225236dafcda09ea668db8650ca8585f # v2.1.0

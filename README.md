@@ -37,7 +37,7 @@
 > 기계 실측 통합 허브는 [docs/docsync/HUB.md](./docs/docsync/HUB.md)(`docsync v2`)와 [reports/VERIFICATION_HUB.md](./reports/VERIFICATION_HUB.md)(구 57개 원시 아티팩트 허브 · [`.legacy`](./reports/.legacy/README.md))에서 함께 공개합니다.
 
 <!-- docsync:start id="hub.summary" -->
-> **단일 지점 문서일치 검증 허브 (`docsync v2`)**: 종합 판정 **`PASS`** · `3개` 저장소 · `25/25` 기계 실측 스냅샷 통과 — [통합 표준 허브 (`docs/docsync/HUB.md`)](./docs/docsync/HUB.md) · [구 허브 아카이브 (`reports/.legacy`)](./reports/.legacy/README.md)
+> **단일 지점 문서일치 검증 허브 (`docsync v2`)**: 종합 판정 **`PASS`** · `5개` 저장소 · `26/26` 기계 실측 스냅샷 통과 — [통합 표준 허브 (`docs/docsync/HUB.md`)](./docs/docsync/HUB.md) · [구 허브 아카이브 (`reports/.legacy`)](./reports/.legacy/README.md)
 <!-- docsync:end id="hub.summary" -->
 
 ### 1. [Settlebook](https://github.com/coralstay/settlebook)
