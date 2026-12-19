@@ -16,6 +16,7 @@
 
 [![프롬프트 근거](./badges/toy-references.svg)](https://github.com/coralstay/settlebook/blob/main/references/README.md)
 [![검증 체계](./badges/toy-verification.svg)](./reports/VERIFICATION_HUB.md)
+[![문서일치 허브](./docs/badges/docsync-hub.svg)](./docs/docsync/HUB.md)
 [![운영 환경](./badges/toy-live.svg)](https://github.com/coralstay/media-orchestrator/blob/main/docs/operations/DEPLOYMENT_AND_ONPREM_GUIDE.md)
 [![공개 범위](./badges/toy-docs.svg)](https://github.com/coralstay/settlebook/tree/main/docs)
 
@@ -23,18 +24,22 @@
 
 > 아래 **AI로 개발하기 실험 1 · 실험 2**에서 구축·검증 중인 방식(근거 기반 프롬프팅 · 자동 검증)을 실제 서비스에 끝까지 적용해 배포한 **결과물(Outcome)**입니다.
 >
-> **기계 실측 · 운영 · 주간 리뷰 통합 허브**: [reports/VERIFICATION_HUB.md](./reports/VERIFICATION_HUB.md) *(57개 원시 아티팩트 `SHA-256` 매주 월요일 자동 동기화)*
+> **기계 실측 · 운영 · 주간 리뷰 통합 허브**: [docs/docsync/HUB.md](./docs/docsync/HUB.md) (`docsync v1` 제로 트러스트 허브) · [reports/VERIFICATION_HUB.md](./reports/VERIFICATION_HUB.md) *(구 57개 원시 아티팩트 허브 · [`.legacy` 아카이브](./reports/.legacy/README.md))*
+
+<!-- docsync:start id="hub.summary" -->
+> **단일 지점 문서일치 검증 허브 (`docsync v1`)**: 종합 판정 **`PASS`** · `3개` 저장소 · `25/25` 기계 실측 스냅샷 통과 — [통합 표준 허브 (`docs/docsync/HUB.md`)](./docs/docsync/HUB.md) · [구 허브 아카이브 (`reports/.legacy`)](./reports/.legacy/README.md)
+<!-- docsync:end id="hub.summary" -->
 
 ### 1. [Settlebook](https://github.com/coralstay/settlebook)
 - **소개**: 외식 프랜차이즈·다점포의 배달 매출을 통합 정산하고, 불변 복식부기 원장과 회계 전표를 자동으로 발행·대사합니다.
-- **실측 · 특징**: 24만 행 원장 조회 `34.18ms → 0.23ms`(`148.6배`) 단축, 행 수준 보안(`Row-Level Security`), `JUnit 89/89`, `ArchUnit 16/16`, `JaCoCo 86.06%`, `PIT` 변이 `91.14%`(`288/316`), `Vitest 72/72`, `Trivy`/`SBOM`/`SLSA`, 수동 배포 및 주간 자동 리포트.
+- **실측 · 특징**: 24만 행 원장 조회 `34.18ms → 0.23ms`(`148.6배`) 단축, 행 수준 보안(`Row-Level Security`), <!-- ds:settlebook.metrics -->`JUnit 89/89`, 현행 `ArchUnit 23규칙`, `JaCoCo 86.06%`, `PIT` 변이 `91.14%`(`288/316`), `Vitest 72/72`<!-- /ds:settlebook.metrics -->, `Trivy`/`SBOM`/`SLSA`, 수동 배포 및 주간 자동 리포트.
 - **웹 · API**: [라이브 웹(`Cloud Run v2` 서버리스)](https://settlebook-web-nwdgfa6bwq-du.a.run.app) *(API 본체 `ingress=internal` 내부 격리)* · [OpenAPI 3.1 계약(`contracts/openapi/`)](https://github.com/coralstay/settlebook/tree/main/contracts/openapi) · [서버리스 카나리·A/B 배포 전략](https://github.com/coralstay/settlebook/blob/main/docs/DEPLOYMENT_STRATEGY.md)
 - **설계 · 운영 문서**: [아키텍처](https://github.com/coralstay/settlebook/blob/main/docs/adr/0001-architecture-and-tech-stack.md) · [데이터베이스 설계](https://github.com/coralstay/settlebook/blob/main/docs/adr/0002-postgresql-partitioning-and-keyset-benchmark.md) · [API 설계](https://github.com/coralstay/settlebook/blob/main/docs/adr/0003-http-rfc-and-rest-api-design.md) · [CI/CD·리뷰 가이드](https://github.com/coralstay/settlebook/blob/main/docs/runbooks/cicd-and-code-review.md) · [장애 런북](https://github.com/coralstay/settlebook/blob/main/docs/runbooks/incident-response.md) · [보안 감사](https://github.com/coralstay/settlebook/blob/main/docs/security/owasp-audit-report.md) · [기술 스택 추적](https://github.com/coralstay/settlebook/blob/main/docs/tech-stack/README.md) · [전체 문서](https://github.com/coralstay/settlebook/tree/main/docs)
 - **주간 실측 · 근거**: [실측 리포트(`11종 PASS`)](https://github.com/coralstay/settlebook/blob/main/docs/reports/VERIFICATION_REPORT.md) · [원시 허브](./reports/VERIFICATION_HUB.md#3-settlebook-원시-리포트) · [운영 리포트](https://github.com/coralstay/settlebook/blob/main/docs/ops-reports/OPS_REPORT.md) · [주간 리뷰](https://github.com/coralstay/settlebook/blob/main/docs/reviews/LATEST.md) · [참고 자료(`references/`)](https://github.com/coralstay/settlebook/blob/main/references/README.md)
 
 ### 2. [media-orchestrator](https://github.com/coralstay/media-orchestrator) (진행중)
 - **소개**: PDF 문서를 검증·추출해 포터블 마크다운(`.pmd.md`)과 구조화 `JSON`으로 변환하는 문서 처리 서비스입니다.
-- **실측 · 특징**: 웹·큐·DB 무의존 순수 코어, 악성 PDF·`TarSlip` 차단, 오프라인 재현 번들(`doc-repro`), `pytest 93/93`, 변이 `86.07%`(`105/122`), 커버리지 `85.38%`, `Vitest 11/11`, 월 `$10` 비용 가드레일, 수동 배포(`dev`/`prod`) 및 주간 자동 리포트.
+- **실측 · 특징**: 웹·큐·DB 무의존 순수 코어, 악성 PDF·`TarSlip` 차단, 오프라인 재현 번들(`doc-repro`), <!-- ds:media_orchestrator.metrics -->`pytest 93/93`, 변이 `86.07%`(`105/122`), 커버리지 `85.38%`, `Vitest 11/11`<!-- /ds:media_orchestrator.metrics -->, 월 `$10` 비용 가드레일, 수동 배포(`dev`/`prod`) 및 주간 자동 리포트.
 - **웹 · API**: [라이브 웹](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/) · [Swagger UI](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/docs) · [OpenAPI JSON](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/openapi.json) · [계약(`contracts/openapi/`)](https://github.com/coralstay/media-orchestrator/tree/main/contracts/openapi)
 - **설계 · 운영 문서**: [아키텍처](https://github.com/coralstay/media-orchestrator/blob/main/docs/architecture/ARCHITECTURE_DECISIONS.md) · [데이터베이스 설계](https://github.com/coralstay/media-orchestrator/blob/main/docs/architecture/DATABASE_3NF_DESIGN.md) · [API 설계](https://github.com/coralstay/media-orchestrator/blob/main/docs/architecture/API_STANDARDS_AND_STRIDE.md) · [CI/CD·리뷰 가이드](https://github.com/coralstay/media-orchestrator/blob/main/docs/operations/CICD_AND_CODE_REVIEW_GUIDE.md) · [배포 가이드](https://github.com/coralstay/media-orchestrator/blob/main/docs/operations/DEPLOYMENT_AND_ONPREM_GUIDE.md) · [장애 런북](https://github.com/coralstay/media-orchestrator/blob/main/docs/operations/INCIDENT_RUNBOOK.md) · [보안 감사](https://github.com/coralstay/media-orchestrator/blob/main/docs/security/OWASP_SECURITY_AUDIT.md) · [기술 스택 추적](https://github.com/coralstay/media-orchestrator/blob/main/docs/tech-stack/README.md) · [전체 문서](https://github.com/coralstay/media-orchestrator/tree/main/docs)
 - **주간 실측 · 근거**: [실측 리포트(`12종 PASS`)](https://github.com/coralstay/media-orchestrator/blob/main/docs/reports/VERIFICATION_REPORT.md) · [원시 허브](./reports/VERIFICATION_HUB.md#2-media-orchestrator-원시-리포트) · [운영 리포트](https://github.com/coralstay/media-orchestrator/blob/main/docs/ops-reports/OPS_REPORT.md) · [주간 리뷰](https://github.com/coralstay/media-orchestrator/blob/main/docs/reviews/LATEST.md) · [참고 자료(`references/`)](https://github.com/coralstay/media-orchestrator/blob/main/references/MANIFEST.md)

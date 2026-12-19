@@ -1,0 +1,794 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-17T05:29:20Z",
+  "media_orchestrator": {
+    "repository": "coralstay/media-orchestrator",
+    "git_commit_sha": "0638fb927eb9c47543300e64c8e70efb5755f5b5",
+    "overall_status": "PASS",
+    "passed_tools": 12,
+    "total_tools": 12,
+    "tools": [
+      {
+        "id": "pytest_l1_l4",
+        "title": "L1~L4 테스트 피라미드 (단위·ArchUnit·슬라이스·계약)",
+        "status": "PASS",
+        "metrics": {
+          "tests": 93,
+          "passed": 93,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "duration_s": 14.535
+        },
+        "raw_file": "reports/raw/media-orchestrator/pytest-l1-l4.junit.xml",
+        "sha256": "a7e685d86b245fbfb3552cfc6d6860aad966483e082537bd1bbca32007ca73c5"
+      },
+      {
+        "id": "coverage_l9",
+        "title": "L9 줄·분기 커버리지 (coverage.py)",
+        "status": "PASS",
+        "metrics": {
+          "statements": 5512,
+          "covered_lines": 4881,
+          "line_percent": 88.55,
+          "branches": 1396,
+          "covered_branches": 1017,
+          "branch_percent": 72.85,
+          "combined_percent": 85.38
+        },
+        "raw_file": "reports/raw/media-orchestrator/coverage.json",
+        "sha256": "45d8bea840db3d78310b8936aa2ec8cb3734717e4087281a7d694fa66e6a8c02"
+      },
+      {
+        "id": "mutation_l8",
+        "title": "L8 AST 변이 테스트 (코어 3종: preflight·portable_markdown·text_normalization)",
+        "status": "PASS",
+        "metrics": {
+          "target": "document-core/src/document_core/ingestion/preflight.py",
+          "target_count": 3,
+          "total_mutants": 122,
+          "killed": 105,
+          "survived": 17,
+          "score_percent": 86.07,
+          "min_score_percent": 75.0
+        },
+        "raw_file": "reports/raw/media-orchestrator/mutation-preflight.json",
+        "sha256": "c3caa23f382877e497983fb365701e52cf4c4befc10f532e76cc4dc07392305c"
+      },
+      {
+        "id": "ruff",
+        "title": "정적 분석 · 보안 규칙 (Ruff + Bandit S)",
+        "status": "PASS",
+        "metrics": {
+          "violations": 0,
+          "security_s_violations": 0
+        },
+        "raw_file": "reports/raw/media-orchestrator/ruff.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      {
+        "id": "gitleaks",
+        "title": "비밀 키 유출 감사 (gitleaks)",
+        "status": "PASS",
+        "metrics": {
+          "findings": 0
+        },
+        "raw_file": "reports/raw/media-orchestrator/gitleaks.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      {
+        "id": "trivy_config",
+        "title": "인프라·Dockerfile 설정 보안 감사 (Trivy config)",
+        "status": "PASS",
+        "metrics": {
+          "passed_checks": 210,
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "raw_file": "reports/raw/media-orchestrator/trivy-config.json",
+        "sha256": "290113448bc093d4b3edb3825fdc3a85f1e4cac5bb071f56db6451102b710c7a"
+      },
+      {
+        "id": "kubeconform",
+        "title": "Kubernetes 매니페스트 스키마 검증 (kubeconform)",
+        "status": "PASS",
+        "metrics": {
+          "resources": 11,
+          "valid": 10,
+          "skipped": 1,
+          "invalid": 0
+        },
+        "raw_file": "reports/raw/media-orchestrator/kubeconform.json",
+        "sha256": "410d770e880043cdc5244fdc76c0dbe0f0b978fe32cd7c5512dfbbeccb8af22b"
+      },
+      {
+        "id": "terraform_test",
+        "title": "GCP Terraform 오프라인 단위 테스트 (terraform test)",
+        "status": "PASS",
+        "metrics": {
+          "passed": 4,
+          "failed": 0,
+          "errored": 0
+        },
+        "raw_file": "reports/raw/media-orchestrator/terraform-test.jsonl",
+        "sha256": "0f519bd78eed9e47e17e744220e893ea764bf0eca051a2d856e3b9bc6462de75"
+      },
+      {
+        "id": "cost_guardrails",
+        "title": "오프라인 $10 비용 가드레일 (check_cost_guardrails.py)",
+        "status": "PASS",
+        "metrics": {
+          "exit_code": 0,
+          "message": "[COST GATE PASS] Terraform static guardrails verified (managed Cloud Run min=0/max=1/1vCPU/1Gi/cpu_idle=true, no SQL/GKE/GPU, 14,000 KRW budget, GCS/AR cleanup)."
+        },
+        "raw_file": "reports/raw/media-orchestrator/cost-guardrails.json",
+        "sha256": "ee23a3f5805638dff70cfc9b87b292f6c053683c6aebbed782514cd12d689627"
+      },
+      {
+        "id": "actionlint",
+        "title": "GitHub Actions 워크플로 검사 (actionlint)",
+        "status": "PASS",
+        "metrics": {
+          "errors": 0
+        },
+        "raw_file": "reports/raw/media-orchestrator/actionlint.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      {
+        "id": "source_header",
+        "title": "소스·문서 4절 헤더 정합성 (source-header)",
+        "status": "PASS",
+        "metrics": {
+          "exit_code": 0
+        },
+        "raw_file": "reports/raw/media-orchestrator/source-header.json",
+        "sha256": "0765c95806b10addb2925536a0666d0b35b8703c31ba49a46d8b52c83412f8be"
+      },
+      {
+        "id": "vitest_frontend",
+        "title": "프론트엔드 단위·슬라이스 테스트 (Vitest)",
+        "status": "PASS",
+        "metrics": {
+          "tests": 11,
+          "passed": 11,
+          "failed": 0,
+          "suites": 6
+        },
+        "raw_file": "reports/raw/media-orchestrator/frontend-vitest.json",
+        "sha256": "3cdee6e84b89ccef8a2eb118d4e3da58b229a26dec18eafb0056521664ba6ee9"
+      }
+    ]
+  },
+  "settlebook": {
+    "repository": "coralstay/settlebook",
+    "git_commit_sha": "9e3743a1e7a8446ff7f655562639fb138fae4307",
+    "overall_status": "PASS",
+    "passed_tools": 11,
+    "total_tools": 11,
+    "ci_run_url": "https://github.com/coralstay/settlebook/actions/runs/49195375236",
+    "security_run_url": "https://github.com/coralstay/settlebook/actions/runs/49195375185",
+    "cost_gate_url": "https://github.com/coralstay/settlebook/actions/runs/49195375162",
+    "tools": [
+      {
+        "id": "junit_backend",
+        "title": "백엔드 9계층 JUnit·ArchUnit·Testcontainers 테스트",
+        "status": "PASS",
+        "metrics": {
+          "suites": 20,
+          "tests": 89,
+          "passed": 89,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "duration_s": 111.18,
+          "archunit_passed": 16
+        },
+        "raw_file": "reports/raw/settlebook/junit-summary.json",
+        "sha256": "973286dce844a291a0954a2cff80e8d4155339258fdc4d053d47a76cdb8a058e"
+      },
+      {
+        "id": "jacoco",
+        "title": "L9 줄·분기 커버리지 (JaCoCo XML)",
+        "status": "PASS",
+        "metrics": {
+          "lines_covered": 2526,
+          "lines_total": 2935,
+          "line_percent": 86.06,
+          "branches_covered": 534,
+          "branches_total": 782,
+          "branch_percent": 68.29
+        },
+        "raw_file": "reports/raw/settlebook/jacocoTestReport.xml",
+        "sha256": "5e1460c39ea0fa8888bef096f3960bdf55199e8534ba3987e9dd30d1c4e8660f"
+      },
+      {
+        "id": "pitest",
+        "title": "L8 변이 테스트 (PIT mutations.xml)",
+        "status": "PASS",
+        "metrics": {
+          "generated_mutations": 316,
+          "killed_mutations": 288,
+          "survived_mutations": 28,
+          "no_coverage_mutations": 0,
+          "mutation_coverage_percent": 91.14
+        },
+        "raw_file": "reports/raw/settlebook/pitest-mutations.xml",
+        "sha256": "72a809da3b8b89594b44d7b2be87da7adb0832f1e4d7f2b769b68851ab342ccb"
+      },
+      {
+        "id": "vitest_frontend",
+        "title": "프론트엔드 단위·컴포넌트 테스트 (Vitest)",
+        "status": "PASS",
+        "metrics": {
+          "tests": 72,
+          "passed": 72,
+          "failed": 0,
+          "suites": 36
+        },
+        "raw_file": "reports/raw/settlebook/frontend-vitest.json",
+        "sha256": "2f8346f457a9bb859949e7d196c99344b25af88a605d633864775e729540cd02"
+      },
+      {
+        "id": "gitleaks",
+        "title": "비밀 키 유출 감사 (gitleaks)",
+        "status": "PASS",
+        "metrics": {
+          "findings": 0
+        },
+        "raw_file": "reports/raw/settlebook/gitleaks.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      {
+        "id": "trivy_config",
+        "title": "인프라·Helm·Dockerfile 보안 감사 (Trivy config)",
+        "status": "PASS",
+        "metrics": {
+          "passed_checks": 309,
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "raw_file": "reports/raw/settlebook/trivy-config.json",
+        "sha256": "e8ce6726452b357e7f68bf4f2c6c4b75f6bd149dfd9980eed081600155749145"
+      },
+      {
+        "id": "helm_lint",
+        "title": "Helm 프로덕션 차트 린트 (helm lint)",
+        "status": "PASS",
+        "metrics": {
+          "total": 3,
+          "passed": 3,
+          "failed": 0
+        },
+        "raw_file": "reports/raw/settlebook/helm-lint.json",
+        "sha256": "76ef0a55e431fff56fadb7b01b649ea3562bd9212da96d31f0232edb965b6698"
+      },
+      {
+        "id": "cost_guardrails",
+        "title": "오프라인 $10 실부담 비용 가드레일 (check_cost_guardrails.py)",
+        "status": "PASS",
+        "metrics": {
+          "exit_code": 0,
+          "message": "[COST GATE PASS] Terraform static guardrails verified (db-f1-micro, ZONAL, <=20GB, no GPU/node_pool, $10 net budget)."
+        },
+        "raw_file": "reports/raw/settlebook/cost-guardrails.json",
+        "sha256": "06fea0cad99e4896cac83d2cb7e76ba48f8e72dd7a428d197a1fbb097f23c6d4"
+      },
+      {
+        "id": "actionlint",
+        "title": "GitHub Actions 워크플로 검사 (actionlint)",
+        "status": "PASS",
+        "metrics": {
+          "errors": 0
+        },
+        "raw_file": "reports/raw/settlebook/actionlint.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      {
+        "id": "source_header",
+        "title": "소스·문서 4절 헤더 정합성 (source-header)",
+        "status": "PASS",
+        "metrics": {
+          "exit_code": 0
+        },
+        "raw_file": "reports/raw/settlebook/source-header.json",
+        "sha256": "0765c95806b10addb2925536a0666d0b35b8703c31ba49a46d8b52c83412f8be"
+      },
+      {
+        "id": "terraform_validate",
+        "title": "GCP Terraform 구성 검증 (terraform validate)",
+        "status": "PASS",
+        "metrics": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 0
+        },
+        "raw_file": "reports/raw/settlebook/terraform-validate.json",
+        "sha256": "4cd9eddc4d07c5aff74dadb6b3544f98186f6705ac60e0d94d545fc42b45b9b6"
+      }
+    ],
+    "suites": [
+      {
+        "suite": "ArchitectureBoundaryTest",
+        "tests": 16,
+        "passed": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "time_s": 4.857,
+        "raw_file": "reports/raw/settlebook/junit/TEST-com.settlebook.api.ArchitectureBoundaryTest.xml",
+        "sha256": "1ebdb492a0fddb8638b378d1c9598aed35427982c16eb3b42d8a3cd7db70412e"
+      },
+      {
+        "suite": "ConcurrencyStressIntegrationTest",
+        "tests": 9,
+        "passed": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "time_s": 21.931,
+        "raw_file": "reports/raw/settlebook/junit/TEST-com.settlebook.api.ConcurrencyStressIntegrationTest.xml",
+        "sha256": "d7fff02ec6befdb1c42cf0b9f9e148bfb193371a65590ffccb276102037ee7ac"
+      },
+      {
+        "suite": "DomainModelInvariantTest",
+        "tests": 8,
+        "passed": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "time_s": 0.032,
+        "raw_file": "reports/raw/settlebook/junit/TEST-com.settlebook.api.DomainModelInvariantTest.xml",
+        "sha256": "f4ee8324337ca42eaf9612bc4259118c27a161f43c24dc1d1ca4ff0c66488a9c"
+      },
+      {
+        "suite": "FeatureFlagServiceTest",
+        "tests": 2,
+        "passed": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "time_s": 0.15,
+        "raw_file": "reports/raw/settlebook/junit/TEST-com.settlebook.api.FeatureFlagServiceTest.xml",
+        "sha256": "db030478c82b843d20f7bdbe06441ca6df56508da4711c4220b7683ad30532fe"
+      },
+      {
+        "suite": "M1FoundationIntegrationTest",
+        "tests": 3,
+        "passed": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "time_s": 5.561,
+        "raw_file": "reports/raw/settlebook/junit/TEST-com.settlebook.api.M1FoundationIntegrationTest.xml",
+        "sha256": "69e1d3f052295d3f82f7b42c83aa7a1adc991d73131b5df83f40f33c3268642c"
+      },
+      {
+        "suite": "M2SecurityAndRulesIntegrationTest",
+        "tests": 3,
+        "passed": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "time_s": 6.52,
+        "raw_file": "reports/raw/settlebook/junit/TEST-com.settlebook.api.M2SecurityAndRulesIntegrationTest.xml",
+        "sha256": "1c8baefb6cb047bf28aa91a29dee3783e8eaeaf519885fed0eaad7f2aff30123"
+      },
+      {
+        "suite": "M3EndToEndPipelineIntegrationTest",
+        "tests": 2,
+        "passed": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "time_s": 6.644,
+        "raw_file": "reports/raw/settlebook/junit/TEST-com.settlebook.api.M3EndToEndPipelineIntegrationTest.xml",
+        "sha256": "13ae389aacd6420bb5bc7db6ffc2d934d0a8709c08727ca5f65564095ba9d030"
+      },
+      {
+        "suite": "M3HardeningAndEdgeCaseTest",
+        "tests": 3,
+        "passed": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "time_s": 6.416,
+        "raw_file": "reports/raw/settlebook/junit/TEST-com.settlebook.api.M3HardeningAndEdgeCaseTest.xml",
+        "sha256": "b029cddf70b8c03e750b249f44d0504043d1504bae0ceb7058ba8af3c245f1ed"
+      },
+      {
+        "suite": "M3PubSubEmulatorIntegrationTest",
+        "tests": 1,
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "time_s": 32.764,
+        "raw_file": "reports/raw/settlebook/junit/TEST-com.settlebook.api.M3PubSubEmulatorIntegrationTest.xml",
+        "sha256": "ddfdb8172a888ebd8bbec1397dd0b9986020ef38c575469b3530c36c42fb6b0d"
+      },
+      {
+        "suite": "M4ReconciliationAndQueryOptimizationTest",
+        "tests": 3,
+        "passed": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "time_s": 11.032,
+        "raw_file": "reports/raw/settlebook/junit/TEST-com.settlebook.api.M4ReconciliationAndQueryOptimizationTest.xml",
+        "sha256": "f9f108163882d02f9a156da78f4a7ef196d1b8be52ebf37e0db099407001b002"
+      },
+      {
+        "suite": "OpenApiContractSnapshotTest",
+        "tests": 1,
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "time_s": 0.346,
+        "raw_file": "reports/raw/settlebook/junit/TEST-com.settlebook.api.OpenApiContractSnapshotTest.xml",
+        "sha256": "b8eea25459fca72ed07535f0c915afd27d1a0f1619aaeed3188a1b12a8dffc31"
+      },
+      {
+        "suite": "ProductionResilienceIntegrationTest",
+        "tests": 10,
+        "passed": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "time_s": 8.575,
+        "raw_file": "reports/raw/settlebook/junit/TEST-com.settlebook.api.ProductionResilienceIntegrationTest.xml",
+        "sha256": "7d0702af9c302ed07956787eeca14ff6542e281e60a101cc002210e8f895752a"
+      },
+      {
+        "suite": "SettlebookApiApplicationTests",
+        "tests": 1,
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "time_s": 0.013,
+        "raw_file": "reports/raw/settlebook/junit/TEST-com.settlebook.api.SettlebookApiApplicationTests.xml",
+        "sha256": "ae41f4e6e9d56981205294bd5fe34c58f4f496cd98339dfffbf49eccc82405a6"
+      },
+      {
+        "suite": "WebMvcSliceTest",
+        "tests": 4,
+        "passed": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "time_s": 0.675,
+        "raw_file": "reports/raw/settlebook/junit/TEST-com.settlebook.api.WebMvcSliceTest.xml",
+        "sha256": "493a8511e8e99fee50f007c8cfa26c9944f406f7d914d62df4a2149c2937ed09"
+      },
+      {
+        "suite": "PubSubVoucherSubscriberTest",
+        "tests": 2,
+        "passed": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "time_s": 0.308,
+        "raw_file": "reports/raw/settlebook/junit/TEST-com.settlebook.api.outbox.PubSubVoucherSubscriberTest.xml",
+        "sha256": "4e7c1cd1517d21224109d5a27aebf459ddd6b4cd4e861da2581e7436eba46cc2"
+      },
+      {
+        "suite": "SettlementCalculationEngineEdgeCaseTest",
+        "tests": 8,
+        "passed": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "time_s": 0.096,
+        "raw_file": "reports/raw/settlebook/junit/TEST-com.settlebook.api.settlement.engine.SettlementCalculationEngineEdgeCaseTest.xml",
+        "sha256": "f4473f2640e642cef118bd01e95d964b0eb90f802aee5ab072f8e180f0bd26c2"
+      },
+      {
+        "suite": "SettlementCalculationEngineTest",
+        "tests": 3,
+        "passed": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "time_s": 0.006,
+        "raw_file": "reports/raw/settlebook/junit/TEST-com.settlebook.api.settlement.engine.SettlementCalculationEngineTest.xml",
+        "sha256": "90f40b1c4eac990c7798675b3a01812a4d255166c550a6a939a7d35819418d35"
+      },
+      {
+        "suite": "SettlementPropertyBasedTest",
+        "tests": 5,
+        "passed": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "time_s": 0.23,
+        "raw_file": "reports/raw/settlebook/junit/TEST-com.settlebook.api.settlement.engine.SettlementPropertyBasedTest.xml",
+        "sha256": "7fac45e5a79ac64f87505dd7f727feb15789e081f0f050e03b20d758d5f99298"
+      },
+      {
+        "suite": "AccountingErpSimulatorTests",
+        "tests": 4,
+        "passed": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "time_s": 4.593,
+        "raw_file": "reports/raw/settlebook/junit/TEST-com.settlebook.simulator.AccountingErpSimulatorTests.xml",
+        "sha256": "1f5358b702da69db570e8234743ad945bfa0c34f55ef43031301adb04d956f9d"
+      },
+      {
+        "suite": "ExternalSimulatorApplicationTests",
+        "tests": 1,
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "time_s": 0.432,
+        "raw_file": "reports/raw/settlebook/junit/TEST-com.settlebook.simulator.ExternalSimulatorApplicationTests.xml",
+        "sha256": "43d5c7213e06f0ee9031fc26d0ff35fea2e2243e9e33e23d4feeb20c452ab91a"
+      }
+    ],
+    "gitleaks_sarif": {
+      "findings": 0,
+      "raw_file": "reports/raw/settlebook/gitleaks-results.sarif",
+      "sha256": "f1cc1fc5bf34d5e9643655ac6480ff4681e27aa9c2c639f03067fc7ea8595e3d"
+    }
+  },
+  "systems": {
+    "enclave_ssh_queue": {
+      "repository": "coralstay/enclave-ssh-queue",
+      "cli_audit_verdict": "PASS",
+      "cli_audit_pass": 5,
+      "cli_audit_file": "reports/raw/enclave-ssh-queue/cli-audit.json",
+      "cli_audit_sha256": "bb9add33be64c37bd1dba3595169d61d74c6e976c25cbec3d0bcb679f5156165",
+      "gitleaks_findings": 0,
+      "gitleaks_file": "reports/raw/enclave-ssh-queue/gitleaks.json",
+      "gitleaks_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "source_header_exit_code": 0,
+      "source_header_file": "reports/raw/enclave-ssh-queue/source-header.json",
+      "source_header_sha256": "497ba7c9d442f2a886a6e8a84595299ea3e7583999e3abc29e18fcc9c68e3c0a"
+    },
+    "ebpf_tracer": {
+      "repository": "coralstay/ebpf-wire-to-code-tracer",
+      "raw_file": "reports/raw/ebpf-wire-to-code-tracer/bpf_sla_benchmark_report.json",
+      "sha256": "4bb4e42d5289f5c08d0c992d8b18aef337bfe87063875496605e05864bae53b8",
+      "top_keys": [
+        "draft",
+        "environment",
+        "pillar1_bpf_profiling",
+        "pillar2_kretprobe_nmissed",
+        "pillar3_openloop_sla",
+        "schema_version",
+        "sysctl_guard"
+      ],
+      "size_bytes": 119931
+    }
+  },
+  "ecosystem": {
+    "raw_file": "reports/raw/ecosystem/workspace-metrics.json",
+    "sha256": "bef20d1258f11ad75e8010f318fa3df02ce5d870cee187e4d119199f6683b4b9",
+    "metrics": {
+      "schema_version": 1,
+      "claude_code_agile_hooks": {
+        "source": "coralstay/claude-code-agile-hooks/settings.hooks.json",
+        "distinct_registered_hook_scripts": 39,
+        "scripts": [
+          "auto_stage.py",
+          "backlog_commit_scope.py",
+          "block_dangerous_commands.py",
+          "block_stop_if_dirty.py",
+          "bounty_board.py",
+          "case_insensitive_guard.py",
+          "config_guard.py",
+          "config_watch.py",
+          "context_flags.py",
+          "context_hogs.py",
+          "dead_end_registry.py",
+          "dead_rules_audit.py",
+          "dedup_drift_guard.py",
+          "instructions_audit.py",
+          "nerf_receipts.py",
+          "permission_auto_allow.py",
+          "pipeline_trace.py",
+          "pr_provenance_stamp.py",
+          "pre_commit_check.py",
+          "pre_compact_backup.py",
+          "pre_git_safety_check.py",
+          "pre_push_check.py",
+          "pre_push_coverage_check.py",
+          "protect_secrets.py",
+          "protect_tests.py",
+          "recap_archive.py",
+          "require_active_task.py",
+          "require_coverage_on_done.py",
+          "require_design_propagation.py",
+          "require_draft_first.py",
+          "require_implementation_plan.py",
+          "require_stage_committed.py",
+          "require_test_first.py",
+          "require_test_layout.py",
+          "require_work_order.py",
+          "reserved_tag_guard.py",
+          "session_logger.py",
+          "session_start.py",
+          "standup_autopilot.py"
+        ]
+      },
+      "central_docs_prompts": {
+        "source": "coralstay/central-docs/prompts/data/claude-and-antigravity.jsonl",
+        "prompt_records": 5184
+      },
+      "media_orchestrator_references": {
+        "source": "coralstay/media-orchestrator/references/MANIFEST.md",
+        "books": 44,
+        "official_docs": 35,
+        "oss_sources": 34
+      },
+      "settlebook_references": {
+        "source": "coralstay/settlebook/references/manifest.json",
+        "official_docs_and_standards": 64,
+        "oss_clones": 14,
+        "oss_local_links": 24,
+        "oss_total": 38
+      }
+    }
+  },
+  "service_ops": {
+    "settlebook": {
+      "repository": "coralstay/settlebook",
+      "service_url": "https://settlebook.8-232-76-212.sslip.io",
+      "generated_at_utc": "2026-12-14T16:24:32Z",
+      "overall_status": "PASS",
+      "passed_checks": 4,
+      "total_checks": 4,
+      "checks": [
+        {
+          "id": "live_probe",
+          "title": "라이브 가용성 · TLS 만료 · 보안 헤더",
+          "status": "PASS",
+          "source": "live",
+          "metrics": {
+            "endpoints_passed": 4,
+            "endpoints_total": 4,
+            "hsts_present": true,
+            "max_latency_ms": 146.5,
+            "tls_days_remaining": 44,
+            "tls_version": "TLSv1.3"
+          },
+          "raw_file": "reports/raw/settlebook/ops/live-probe.json",
+          "sha256": "f7d5947c0cf2834ccf1584c9fa1a3b210481e7105ae280ef6dbf1ff0087c41c5"
+        },
+        {
+          "id": "live_pricing",
+          "title": "서울 리전 실시간 단가 · 월 실부담 원가",
+          "status": "PASS",
+          "source": "preserved",
+          "metrics": {
+            "baseline_monthly_gross_usd": 148.9,
+            "baseline_monthly_net_usd": 0.0,
+            "net_cash_cap_usd": 10.0,
+            "region": "asia-northeast3",
+            "sku_count": 11
+          },
+          "raw_file": "reports/raw/settlebook/ops/live-pricing.json",
+          "sha256": "5d092587cee76b97e09fe0d2244b2799c98a2ffc66fa3bb8fae47d42e7d09610"
+        },
+        {
+          "id": "supply_chain",
+          "title": "의존성 선언·잠금 · 공급망 취약점 · Dependabot",
+          "status": "PASS",
+          "source": "live",
+          "metrics": {
+            "backend_declared_dependencies": 43,
+            "dependabot_ecosystems": 5,
+            "frontend_locked_packages": 578,
+            "npm_audit_executed": true,
+            "npm_critical": 0,
+            "npm_high": 0
+          },
+          "raw_file": "reports/raw/settlebook/ops/supply-chain.json",
+          "sha256": "6aea091b9a8b26ff7ea56e66776853adcfea8e8db01c16cca3fbf5b9b65ee8fd"
+        },
+        {
+          "id": "ops_activity",
+          "title": "주간 커밋 · 리뷰 · 자동화 풀 리퀘스트 현황",
+          "status": "PASS",
+          "source": "live",
+          "metrics": {
+            "commits_last_30d": 35,
+            "commits_last_7d": 35,
+            "open_weekly_prs_count": 0,
+            "recent_runs_success_rate": null,
+            "remote_collected": false,
+            "weekly_review_files_count": 1
+          },
+          "raw_file": "reports/raw/settlebook/ops/ops-activity.json",
+          "sha256": "dc3caa3451119da4e774a9b06073b028032a1d83aca80d646ab9342fef33d559"
+        }
+      ],
+      "weekly_review_count": 1,
+      "latest_review_file": "2026-12-14.md"
+    },
+    "media-orchestrator": {
+      "repository": "coralstay/media-orchestrator",
+      "service_url": "https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app",
+      "generated_at_utc": "2026-12-14T16:26:57Z",
+      "overall_status": "PASS",
+      "passed_checks": 4,
+      "total_checks": 4,
+      "checks": [
+        {
+          "id": "live_probe",
+          "title": "라이브 가용성 · TLS 만료 · 보안 헤더",
+          "status": "PASS",
+          "source": "live",
+          "metrics": {
+            "endpoints_passed": 4,
+            "endpoints_total": 4,
+            "hsts_present": true,
+            "max_latency_ms": 8709.3,
+            "tls_days_remaining": 69,
+            "tls_version": "TLSv1.3"
+          },
+          "raw_file": "reports/raw/media-orchestrator/ops/live-probe.json",
+          "sha256": "340e89e05797d4aece7b9185050d21ce10c44fc05bd3e52df306a68a1b98acc6"
+        },
+        {
+          "id": "live_pricing",
+          "title": "서울 리전 실시간 단가 · 문서당 단위 원가",
+          "status": "PASS",
+          "source": "live",
+          "metrics": {
+            "budget_usd": 10.0,
+            "marginal_cost_per_10k_documents_usd": 2.265,
+            "max_documents_within_budget": 43267,
+            "monthly_documents": 5000,
+            "monthly_total_usd": 1.2975,
+            "region": "asia-northeast3",
+            "sku_count": 9
+          },
+          "raw_file": "reports/raw/media-orchestrator/ops/live-pricing.json",
+          "sha256": "df2e2569c5b32f2f5520704b5d2a5872e615e9702a1d5ea393f9df1469b50a42"
+        },
+        {
+          "id": "supply_chain",
+          "title": "의존성 잠금 · 공급망 취약점 · Dependabot",
+          "status": "PASS",
+          "source": "live",
+          "metrics": {
+            "dependabot_ecosystems": 5,
+            "frontend_locked_packages": 192,
+            "npm_audit_executed": true,
+            "npm_critical": 0,
+            "npm_high": 0,
+            "python_locked_packages": 96
+          },
+          "raw_file": "reports/raw/media-orchestrator/ops/supply-chain.json",
+          "sha256": "2dccfb340528da23f216b2b7c01498c898b64d9b583bc2552ca8bb9e44b599ab"
+        },
+        {
+          "id": "ops_activity",
+          "title": "주간 커밋 · 리뷰 · 자동화 풀 리퀘스트 현황",
+          "status": "PASS",
+          "source": "live",
+          "metrics": {
+            "commits_last_30d": 35,
+            "commits_last_7d": 35,
+            "open_weekly_prs_count": 0,
+            "recent_runs_success_rate": null,
+            "remote_collected": false,
+            "weekly_review_files_count": 1
+          },
+          "raw_file": "reports/raw/media-orchestrator/ops/ops-activity.json",
+          "sha256": "16e8536758e6e7177ae8299d8af962fc99a9d315f8a64065847f5065e744e2e3"
+        }
+      ],
+      "weekly_review_count": 1,
+      "latest_review_file": "2026-12-14.md"
+    }
+  }
+}
