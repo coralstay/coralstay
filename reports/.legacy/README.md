@@ -11,7 +11,7 @@ updated_date: '2026-12-19'
 # Legacy Documentation Archive (`coralstay/coralstay`)
 
 > 이 디렉터리(`.legacy/`)는 `docsync` 표준 문서 포맷 v1 전환 이전의 구(Legacy) 문서를 읽기 전용으로 보존하는 아카이브입니다.
-> 현행 정본 문서는 `docs/docsync/facts.v1.json` 및 `docs/docsync/VERIFICATION.md`에서 관리됩니다.
+> 현행 정본 문서는 `docs/docsync/hub-summary.v1.json` 및 `docs/docsync/HUB.md`에서 관리됩니다.
 
 | 원본 경로 | 아카이브 경로 | 상태 |
 | :--- | :--- | :---: |

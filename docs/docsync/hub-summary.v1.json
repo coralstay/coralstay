@@ -4,7 +4,7 @@
   "passed_snapshots": 25,
   "repositories": [
     {
-      "facts_sha256": "80a5cc914e89597a4c6450fd5e61ca2def2beea9847fc56da96d4291f2cba01d",
+      "facts_sha256": "93fb4bc9e7ba3f5ddedbd1bbc614e472e7eb06ba0d644aef0366b0c3faed0537",
       "license": "AGPL-3.0-only",
       "live_code": {
         "makefile_targets": [
@@ -33,7 +33,7 @@
       "snapshots": []
     },
     {
-      "facts_sha256": "014b40c80ce760b1acccf4c34231567fc8cbfa742c84f4d130932dd216c3504c",
+      "facts_sha256": "90ff568e45a26b1f04fe90ab55aa7f10bf6f7d489c19feb4189d4641784d4c81",
       "license": "AGPL-3.0-only",
       "live_code": {
         "makefile_targets": [
@@ -129,6 +129,9 @@
           ],
           "bridgecrewio/checkov-action": [
             "172e92467db810283fc976574dcdd08a704bc432"
+          ],
+          "coralstay/docsync/actions/check": [
+            "4988408391cbbab2b49b7a5d0297f81b1262a35f"
           ],
           "github/codeql-action/upload-sarif": [
             "536ab0cf61cdc964bbc218ac93b5274e7c297b2c"
@@ -319,7 +322,7 @@
       ]
     },
     {
-      "facts_sha256": "e51597fbf6c1e3e72b12d5a0919f502dea8bccfb869426035f8defd1e6468e30",
+      "facts_sha256": "ddedbf9ff7cfdff9f283249dfc6697ba643c4acc8ce0621af7bbe9c3edc1de7c",
       "license": "Apache-2.0",
       "live_code": {
         "archunit_rule_count": 23,
@@ -394,7 +397,7 @@
         },
         "tech_stack": {
           "domain_count": 5,
-          "tech_count": 62
+          "tech_count": 63
         },
         "workflow_pins": {
           "actions/attest-build-provenance": [
@@ -426,6 +429,9 @@
           ],
           "bridgecrewio/checkov-action": [
             "172e92467db810283fc976574dcdd08a704bc432"
+          ],
+          "coralstay/docsync/actions/check": [
+            "4988408391cbbab2b49b7a5d0297f81b1262a35f"
           ],
           "github/codeql-action/upload-sarif": [
             "536ab0cf61cdc964bbc218ac93b5274e7c297b2c"

@@ -21,9 +21,9 @@ updated_date: '2026-12-19'
 
 | 저장소 | 라이선스 | 판정 | 스냅샷 통과 | `facts.v1.json` 해시 |
 | :--- | :---: | :---: | :---: | :--- |
-| **docsync** | `AGPL-3.0-only` | `PASS` | `0/0` | `80a5cc914e89597a...` |
-| **media-orchestrator** | `AGPL-3.0-only` | `PASS` | `13/13` | `014b40c80ce760b1...` |
-| **settlebook** | `Apache-2.0` | `PASS` | `12/12` | `e51597fbf6c1e3e7...` |
+| **docsync** | `AGPL-3.0-only` | `PASS` | `0/0` | `93fb4bc9e7ba3f5d...` |
+| **media-orchestrator** | `AGPL-3.0-only` | `PASS` | `13/13` | `90ff568e45a26b1f...` |
+| **settlebook** | `Apache-2.0` | `PASS` | `12/12` | `ddedbf9ff7cfdff9...` |
 
 ## 2. `docsync` 상세 스냅샷
 
