@@ -24,13 +24,13 @@
       {
         "slug": "settlebook",
         "repository": "coralstay/settlebook",
-        "local_relpath": "settlebook",
+        "local_relpath": "toy-project/settlebook",
         "facts_relpath": "docs/docsync/facts.v1.json"
       },
       {
         "slug": "pdf-flow-server",
         "repository": "coralstay/pdf-flow-server",
-        "local_relpath": "pdf-flow-server",
+        "local_relpath": "toy-project/pdf-flow-server",
         "facts_relpath": "docs/docsync/facts.v1.json"
       },
       {
@@ -59,7 +59,7 @@
       "bindings": {
         "hub.summary": {
           "kind": "block",
-          "template": "> **단일 지점 문서일치 검증 허브 (`docsync v2`)**: 종합 판정 **`{overall_status}`** · `{repository_count}개` 저장소 · `{passed_snapshots}/{total_snapshots}` 기계 실측 스냅샷 통과 — [통합 표준 허브 (`docs/docsync/HUB.md`)](./docs/docsync/HUB.md) · [구 허브 아카이브 (`reports/.legacy`)](./reports/.legacy/README.md)"
+          "template": "> **통합 문서일치 검증 허브 (`docsync v2`)**: 종합 판정 **`{overall_status}`** · `{repository_count}개` 저장소 · `{passed_snapshots}/{total_snapshots}` 기계 실측 스냅샷 통과 — [통합 검증 허브 (`docs/docsync/HUB.md`)](./docs/docsync/HUB.md)"
         },
         "settlebook.metrics": {
           "kind": "inline",

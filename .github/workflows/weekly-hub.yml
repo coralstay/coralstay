@@ -44,13 +44,13 @@ jobs:
       - name: Shallow-clone latest public service repositories
         id: clone-downstream
         run: |
-          mkdir -p "$RUNNER_TEMP/workspace/dev-tools"
-          git clone --depth 1 https://github.com/coralstay/pdf-flow-server.git "$RUNNER_TEMP/workspace/pdf-flow-server"
-          git clone --depth 1 https://github.com/coralstay/settlebook.git "$RUNNER_TEMP/workspace/settlebook"
+          mkdir -p "$RUNNER_TEMP/workspace/dev-tools" "$RUNNER_TEMP/workspace/toy-project"
+          git clone --depth 1 https://github.com/coralstay/pdf-flow-server.git "$RUNNER_TEMP/workspace/toy-project/pdf-flow-server"
+          git clone --depth 1 https://github.com/coralstay/settlebook.git "$RUNNER_TEMP/workspace/toy-project/settlebook"
           git clone --depth 1 https://github.com/coralstay/docsync.git "$RUNNER_TEMP/workspace/docsync"
           git clone --depth 1 https://github.com/coralstay/ebpf-wire-to-code-tracer.git "$RUNNER_TEMP/workspace/dev-tools/ebpf-wire-to-code-tracer"
           git clone --depth 1 https://github.com/coralstay/enclave-ssh-queue.git "$RUNNER_TEMP/workspace/enclave-ssh-queue"
-          if [ -f "$RUNNER_TEMP/workspace/pdf-flow-server/docs/docsync/facts.v1.json" ] && [ -f "$RUNNER_TEMP/workspace/settlebook/docs/docsync/facts.v1.json" ] && [ -f "$RUNNER_TEMP/workspace/docsync/docs/docsync/facts.v1.json" ] && [ -f "$RUNNER_TEMP/workspace/dev-tools/ebpf-wire-to-code-tracer/docs/docsync/facts.v1.json" ] && [ -f "$RUNNER_TEMP/workspace/enclave-ssh-queue/docs/docsync/facts.v1.json" ]; then
+          if [ -f "$RUNNER_TEMP/workspace/toy-project/pdf-flow-server/docs/docsync/facts.v1.json" ] && [ -f "$RUNNER_TEMP/workspace/toy-project/settlebook/docs/docsync/facts.v1.json" ] && [ -f "$RUNNER_TEMP/workspace/docsync/docs/docsync/facts.v1.json" ] && [ -f "$RUNNER_TEMP/workspace/dev-tools/ebpf-wire-to-code-tracer/docs/docsync/facts.v1.json" ] && [ -f "$RUNNER_TEMP/workspace/enclave-ssh-queue/docs/docsync/facts.v1.json" ]; then
             echo "docsync_ready=true" >> "$GITHUB_OUTPUT"
           else
             echo "docsync_ready=false" >> "$GITHUB_OUTPUT"
