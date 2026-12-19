@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-19T08:39:17Z",
-  "media_orchestrator": {
-    "repository": "coralstay/media-orchestrator",
+  "generated_at_utc": "2026-12-19T09:32:20Z",
+  "pdf_flow_server": {
+    "repository": "coralstay/pdf-flow-server",
     "git_commit_sha": "0638fb927eb9c47543300e64c8e70efb5755f5b5",
     "overall_status": "PASS",
     "passed_tools": 12,
@@ -20,7 +20,7 @@
           "skipped": 0,
           "duration_s": 14.535
         },
-        "raw_file": "reports/raw/media-orchestrator/pytest-l1-l4.junit.xml",
+        "raw_file": "reports/raw/pdf-flow-server/pytest-l1-l4.junit.xml",
         "sha256": "a7e685d86b245fbfb3552cfc6d6860aad966483e082537bd1bbca32007ca73c5"
       },
       {
@@ -36,7 +36,7 @@
           "branch_percent": 72.85,
           "combined_percent": 85.38
         },
-        "raw_file": "reports/raw/media-orchestrator/coverage.json",
+        "raw_file": "reports/raw/pdf-flow-server/coverage.json",
         "sha256": "45d8bea840db3d78310b8936aa2ec8cb3734717e4087281a7d694fa66e6a8c02"
       },
       {
@@ -52,7 +52,7 @@
           "score_percent": 86.07,
           "min_score_percent": 75.0
         },
-        "raw_file": "reports/raw/media-orchestrator/mutation-preflight.json",
+        "raw_file": "reports/raw/pdf-flow-server/mutation-preflight.json",
         "sha256": "c3caa23f382877e497983fb365701e52cf4c4befc10f532e76cc4dc07392305c"
       },
       {
@@ -63,7 +63,7 @@
           "violations": 0,
           "security_s_violations": 0
         },
-        "raw_file": "reports/raw/media-orchestrator/ruff.json",
+        "raw_file": "reports/raw/pdf-flow-server/ruff.json",
         "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
       },
       {
@@ -73,7 +73,7 @@
         "metrics": {
           "findings": 0
         },
-        "raw_file": "reports/raw/media-orchestrator/gitleaks.json",
+        "raw_file": "reports/raw/pdf-flow-server/gitleaks.json",
         "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
       },
       {
@@ -87,7 +87,7 @@
           "medium": 0,
           "low": 0
         },
-        "raw_file": "reports/raw/media-orchestrator/trivy-config.json",
+        "raw_file": "reports/raw/pdf-flow-server/trivy-config.json",
         "sha256": "290113448bc093d4b3edb3825fdc3a85f1e4cac5bb071f56db6451102b710c7a"
       },
       {
@@ -100,7 +100,7 @@
           "skipped": 1,
           "invalid": 0
         },
-        "raw_file": "reports/raw/media-orchestrator/kubeconform.json",
+        "raw_file": "reports/raw/pdf-flow-server/kubeconform.json",
         "sha256": "410d770e880043cdc5244fdc76c0dbe0f0b978fe32cd7c5512dfbbeccb8af22b"
       },
       {
@@ -112,7 +112,7 @@
           "failed": 0,
           "errored": 0
         },
-        "raw_file": "reports/raw/media-orchestrator/terraform-test.jsonl",
+        "raw_file": "reports/raw/pdf-flow-server/terraform-test.jsonl",
         "sha256": "0f519bd78eed9e47e17e744220e893ea764bf0eca051a2d856e3b9bc6462de75"
       },
       {
@@ -123,7 +123,7 @@
           "exit_code": 0,
           "message": "[COST GATE PASS] Terraform static guardrails verified (managed Cloud Run min=0/max=1/1vCPU/1Gi/cpu_idle=true, no SQL/GKE/GPU, 14,000 KRW budget, GCS/AR cleanup)."
         },
-        "raw_file": "reports/raw/media-orchestrator/cost-guardrails.json",
+        "raw_file": "reports/raw/pdf-flow-server/cost-guardrails.json",
         "sha256": "ee23a3f5805638dff70cfc9b87b292f6c053683c6aebbed782514cd12d689627"
       },
       {
@@ -133,7 +133,7 @@
         "metrics": {
           "errors": 0
         },
-        "raw_file": "reports/raw/media-orchestrator/actionlint.json",
+        "raw_file": "reports/raw/pdf-flow-server/actionlint.json",
         "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
       },
       {
@@ -143,7 +143,7 @@
         "metrics": {
           "exit_code": 0
         },
-        "raw_file": "reports/raw/media-orchestrator/source-header.json",
+        "raw_file": "reports/raw/pdf-flow-server/source-header.json",
         "sha256": "0765c95806b10addb2925536a0666d0b35b8703c31ba49a46d8b52c83412f8be"
       },
       {
@@ -156,7 +156,7 @@
           "failed": 0,
           "suites": 6
         },
-        "raw_file": "reports/raw/media-orchestrator/frontend-vitest.json",
+        "raw_file": "reports/raw/pdf-flow-server/frontend-vitest.json",
         "sha256": "3cdee6e84b89ccef8a2eb118d4e3da58b229a26dec18eafb0056521664ba6ee9"
       }
     ]
@@ -555,7 +555,7 @@
     "ebpf_tracer": {
       "repository": "coralstay/ebpf-wire-to-code-tracer",
       "raw_file": "reports/raw/ebpf-wire-to-code-tracer/bpf_sla_benchmark_report.json",
-      "sha256": "4bb4e42d5289f5c08d0c992d8b18aef337bfe87063875496605e05864bae53b8",
+      "sha256": "afd5b1a9545643a248728a7971891a843ddf1985e4d13309ffd4543906dfd087",
       "top_keys": [
         "draft",
         "environment",
@@ -565,12 +565,12 @@
         "schema_version",
         "sysctl_guard"
       ],
-      "size_bytes": 119931
+      "size_bytes": 119948
     }
   },
   "ecosystem": {
     "raw_file": "reports/raw/ecosystem/workspace-metrics.json",
-    "sha256": "bef20d1258f11ad75e8010f318fa3df02ce5d870cee187e4d119199f6683b4b9",
+    "sha256": "04b41b8556cf86c8b5b9adc6700ac746d6420980f1473f15b280598b048b5871",
     "metrics": {
       "schema_version": 1,
       "claude_code_agile_hooks": {
@@ -622,8 +622,8 @@
         "source": "coralstay/central-docs/prompts/data/claude-and-antigravity.jsonl",
         "prompt_records": 5184
       },
-      "media_orchestrator_references": {
-        "source": "coralstay/media-orchestrator/references/MANIFEST.md",
+      "pdf_flow_server_references": {
+        "source": "coralstay/pdf-flow-server/references/MANIFEST.md",
         "books": 44,
         "official_docs": 35,
         "oss_sources": 34
@@ -713,7 +713,7 @@
       "weekly_review_count": 1,
       "latest_review_file": "2026-12-14.md"
     },
-    "media-orchestrator": {
+    "pdf-flow-server": {
       "repository": "coralstay/media-orchestrator",
       "service_url": "https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app",
       "generated_at_utc": "2026-12-17T10:11:17Z",
@@ -734,7 +734,7 @@
             "tls_days_remaining": 66,
             "tls_version": "TLSv1.3"
           },
-          "raw_file": "reports/raw/media-orchestrator/ops/live-probe.json",
+          "raw_file": "reports/raw/pdf-flow-server/ops/live-probe.json",
           "sha256": "950bb004ba98857ef4323eafa347b5d88f62e4ee5698733a824244a75451af3c"
         },
         {
@@ -751,7 +751,7 @@
             "region": "asia-northeast3",
             "sku_count": 9
           },
-          "raw_file": "reports/raw/media-orchestrator/ops/live-pricing.json",
+          "raw_file": "reports/raw/pdf-flow-server/ops/live-pricing.json",
           "sha256": "b594a31c9761c42fd0fce6e1c6c61964e1c33aff4d76d789a10cbdfb8c12daf0"
         },
         {
@@ -767,7 +767,7 @@
             "npm_high": 0,
             "python_locked_packages": 96
           },
-          "raw_file": "reports/raw/media-orchestrator/ops/supply-chain.json",
+          "raw_file": "reports/raw/pdf-flow-server/ops/supply-chain.json",
           "sha256": "3c2841e71068e7e761affcc8364a884fabccc49ccf592c96ed9161baceecdc06"
         },
         {
@@ -783,7 +783,7 @@
             "remote_collected": true,
             "weekly_review_files_count": 1
           },
-          "raw_file": "reports/raw/media-orchestrator/ops/ops-activity.json",
+          "raw_file": "reports/raw/pdf-flow-server/ops/ops-activity.json",
           "sha256": "d3787e9d06039bb939c6a0478b3c3de6a2c7f3e96c4bc9047ef2245bb4be0179"
         }
       ],

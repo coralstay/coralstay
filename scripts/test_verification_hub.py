@@ -6,7 +6,7 @@
 # license: AGPL-3.0-only
 # status: draft
 # created_date: '2026-12-14'
-# updated_date: '2026-12-17'
+# updated_date: '2026-12-19'
 # ---
 # [왜] GitHub 프로필 통합 검증 허브의 원시 파일 해시 대조 및 매주 월요일 10:00 KST 자동 동기화 워크플로가
 #   수동 편집이나 설정 드리프트로 깨지지 않도록 표준 라이브러리 단위 테스트로 상시 검증한다.
@@ -52,7 +52,7 @@ class VerificationHubUnitTest(unittest.TestCase):
                 self.assertEqual(hub_mod.verify_hub(reports_dir), 1)
 
                 hub_md.write_text(original_md, encoding="utf-8")
-                target_raw = reports_dir / "raw" / "media-orchestrator" / "ruff.json"
+                target_raw = reports_dir / "raw" / "pdf-flow-server" / "ruff.json"
                 target_raw.write_text('[{"code":"E999"}]\n', encoding="utf-8")
                 self.assertEqual(hub_mod.verify_hub(reports_dir), 1)
             finally:
@@ -94,7 +94,7 @@ class VerificationHubUnitTest(unittest.TestCase):
             "PR_APP_CLIENT_ID",
             "PR_APP_PRIVATE_KEY",
             "scripts/create_verified_pr_commit.py",
-            "https://github.com/coralstay/media-orchestrator.git",
+            "https://github.com/coralstay/pdf-flow-server.git",
             "https://github.com/coralstay/settlebook.git",
             "build_verification_hub.py --check",
             "unittest discover",
@@ -106,7 +106,7 @@ class VerificationHubUnitTest(unittest.TestCase):
 
         hub_md = (PROFILE_ROOT / "reports" / "VERIFICATION_HUB.md").read_text(encoding="utf-8")
         for heading in (
-            "## 2. `media-orchestrator` 원시 리포트",
+            "## 2. `pdf-flow-server` 원시 리포트",
             "## 3. `settlebook` 원시 리포트",
             "## 4. 서비스 운영 기계 리포트 및 주간 코드 리뷰 현황",
         ):

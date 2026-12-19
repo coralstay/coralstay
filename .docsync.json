@@ -18,9 +18,9 @@
         "facts_relpath": "docs/docsync/facts.v1.json"
       },
       {
-        "slug": "media-orchestrator",
-        "repository": "coralstay/media-orchestrator",
-        "local_relpath": "media-orchestrator",
+        "slug": "pdf-flow-server",
+        "repository": "coralstay/pdf-flow-server",
+        "local_relpath": "pdf-flow-server",
         "facts_relpath": "docs/docsync/facts.v1.json"
       },
       {
@@ -43,9 +43,9 @@
           "kind": "inline",
           "template": "`JUnit {repositories.settlebook.snapshots.junit_backend.metrics.passed}/{repositories.settlebook.snapshots.junit_backend.metrics.tests}`, 현행 `ArchUnit {repositories.settlebook.live_code.archunit_rule_count}규칙`, `JaCoCo {repositories.settlebook.snapshots.jacoco.metrics.line_percent}%`, `PIT` 변이 `{repositories.settlebook.snapshots.pitest.metrics.score_percent}%`(`{repositories.settlebook.snapshots.pitest.metrics.killed}/{repositories.settlebook.snapshots.pitest.metrics.total_mutants}`), `Vitest {repositories.settlebook.snapshots.vitest_frontend.metrics.passed}/{repositories.settlebook.snapshots.vitest_frontend.metrics.tests}`"
         },
-        "media_orchestrator.metrics": {
+        "pdf_flow_server.metrics": {
           "kind": "inline",
-          "template": "`pytest {repositories.media-orchestrator.snapshots.pytest_l1_l4.metrics.passed}/{repositories.media-orchestrator.snapshots.pytest_l1_l4.metrics.tests}`, 변이 `{repositories.media-orchestrator.snapshots.mutation_l8.metrics.score_percent}%`(`{repositories.media-orchestrator.snapshots.mutation_l8.metrics.killed}/{repositories.media-orchestrator.snapshots.mutation_l8.metrics.total_mutants}`), 커버리지 `{repositories.media-orchestrator.snapshots.coverage_l9.metrics.combined_percent}%`, `Vitest {repositories.media-orchestrator.snapshots.vitest_frontend.metrics.passed}/{repositories.media-orchestrator.snapshots.vitest_frontend.metrics.tests}`"
+          "template": "`pytest {repositories.pdf-flow-server.snapshots.pytest_l1_l4.metrics.passed}/{repositories.pdf-flow-server.snapshots.pytest_l1_l4.metrics.tests}`, 변이 `{repositories.pdf-flow-server.snapshots.mutation_l8.metrics.score_percent}%`(`{repositories.pdf-flow-server.snapshots.mutation_l8.metrics.killed}/{repositories.pdf-flow-server.snapshots.mutation_l8.metrics.total_mutants}`), 커버리지 `{repositories.pdf-flow-server.snapshots.coverage_l9.metrics.combined_percent}%`, `Vitest {repositories.pdf-flow-server.snapshots.vitest_frontend.metrics.passed}/{repositories.pdf-flow-server.snapshots.vitest_frontend.metrics.tests}`"
         }
       }
     }
