@@ -4,7 +4,7 @@
 
 **확률적 대형 언어 모델(Large Language Model)에게 코딩을 맡길 때, 어디까지를 결정론적으로 통제해야 실제 품질과 효율이 높아지는가?**
 
-[토이 프로젝트](#1-토이-프로젝트) · [배포 및 DB 경계 검증](#2-배포-및-데이터베이스-경계-검증) · [AI로 개발하기](#3-ai로-개발하기) · [읽어야 할 문서](#4-읽어야-할-문서) · [전체 저장소 목록](#5-전체-저장소-목록) · [통합 검증 허브](./docs/docsync/HUB.md)
+[토이 프로젝트](#1-토이-프로젝트) · [배포 및 DB 경계 검증](#2-배포-및-데이터베이스-경계-검증) · [AI로 개발하기](#3-ai로-개발하기) · [저장소 거버넌스](#4-저장소-거버넌스-및-운영-기준) · [읽어야 할 문서](#5-읽어야-할-문서) · [전체 저장소 목록](#6-전체-저장소-목록) · [통합 검증 허브](./docs/docsync/HUB.md)
 
 </div>
 
@@ -99,7 +99,22 @@
 
 <div align="center">
 
-## 4. 읽어야 할 문서
+## 4. 저장소 거버넌스 및 운영 기준
+
+**43개 저장소의 GitHub 규칙 집합(Repository Rulesets) · 코드 리뷰 폴백 · 보안 위생을 선언적 단일 정본으로 관리**
+
+</div>
+
+- [**`coralstay/.github`**](https://github.com/coralstay/.github): 계정 전역 기본 커뮤니티 건강 파일([`SECURITY.md`](https://github.com/coralstay/.github/blob/main/SECURITY.md) · [`CONTRIBUTING.md`](https://github.com/coralstay/.github/blob/main/CONTRIBUTING.md) · [`pull_request_template.md`](https://github.com/coralstay/.github/blob/main/pull_request_template.md)), 아키텍처 결정 기록(`ADR`), 3계층 규칙 집합 정본([`rulesets/catalog.json`](https://github.com/coralstay/.github/blob/main/rulesets/catalog.json)) 및 원격 드리프트 감사 도구([`sync_github_governance.py`](https://github.com/coralstay/.github/blob/main/scripts/sync_github_governance.py))를 관리하는 특수 저장소입니다.
+- **3계층 보호 및 트레이드오프 ([`ADR-0001`](https://github.com/coralstay/.github/blob/main/docs/adr/0001-github-standard-governance-and-tradeoffs.md))**: 핵심 서비스 1군(`2`곳)은 필수 상태 검사·`SSH` 서명·스쿼시 전용·대화 스레드 해소 필수·초안 병합 요청(Draft Pull Request) Copilot 리뷰를 적용하고, 도구·실험 2군(`8`곳)은 대화 해소 차단을 제외한 규칙 집합을, 문서·트랙 3군(`27`곳)은 기본 위생(`allow_update_branch`, 비밀 스캔·푸시 보호) 중심으로 차등 운영합니다.
+- **리뷰 할당량 폴백 및 작성-검토 분리 ([`ADR-0002`](https://github.com/coralstay/.github/blob/main/docs/adr/0002-copilot-quota-fallback-and-review-separation.md))**: `review_on_push: false`(초안 1회 자동 검토)로 할당량 소모를 제어하고, Copilot 할당량 소진·장애 시에도 결정적 지속적 통합은 상시 차단(`Fail-Closed`)하며 보안·원장·마이그레이션·인프라·워크플로 고위험 경로는 사람이 직접 검토·해소하고 저위험 경로는 작성자와 분리된 읽기 전용 독립 리뷰어 대조를 거칩니다.
+  - 바로가기: [저장소 3계층 분류표](https://github.com/coralstay/.github/blob/main/docs/TIERS_AND_INVENTORY.md) · [의사결정 기록 원장(`docs/adr/`)](https://github.com/coralstay/.github/blob/main/docs/adr/README.md) · [보안 및 권한 경계](https://github.com/coralstay/.github/blob/main/docs/security-boundary.md)
+
+---
+
+<div align="center">
+
+## 5. 읽어야 할 문서
 
 </div>
 
@@ -112,7 +127,7 @@
 
 <div align="center">
 
-## 5. 전체 저장소 목록
+## 6. 전체 저장소 목록
 
 **관련 주제별로 정리한 `coralstay` 공개 저장소 전체 목록 (41개)**
 
