@@ -5,7 +5,7 @@
 # license: AGPL-3.0-only
 # status: draft
 # created_date: '2026-12-14'
-# updated_date: '2026-12-17'
+# updated_date: '2026-12-19'
 # ---
 name: weekly-hub
 
@@ -42,10 +42,26 @@ jobs:
           fetch-depth: 0
 
       - name: Shallow-clone latest public service repositories
+        id: clone-downstream
         run: |
           mkdir -p "$RUNNER_TEMP/workspace"
           git clone --depth 1 https://github.com/coralstay/media-orchestrator.git "$RUNNER_TEMP/workspace/media-orchestrator"
           git clone --depth 1 https://github.com/coralstay/settlebook.git "$RUNNER_TEMP/workspace/settlebook"
+          git clone --depth 1 https://github.com/coralstay/docsync.git "$RUNNER_TEMP/workspace/docsync"
+          if [ -f "$RUNNER_TEMP/workspace/media-orchestrator/docs/docsync/facts.v1.json" ] && [ -f "$RUNNER_TEMP/workspace/settlebook/docs/docsync/facts.v1.json" ]; then
+            echo "docsync_ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "docsync_ready=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Sync zero-trust docsync v1 hub and README slots (when downstream facts are merged)
+        if: steps.clone-downstream.outputs.docsync_ready == 'true'
+        uses: coralstay/docsync/actions/hub@98c233d00df4c616838481c74a312551802ee1dc # v1.0.1
+        with:
+          target_path: "."
+          workspace_root: ${{ runner.temp }}/workspace
+          check_only: ${{ inputs.dry_run == true && 'true' || 'false' }}
+          git_show: "true"
 
       - name: Rebuild unified verification hub, run unit tests & verify SHA-256
         run: |
