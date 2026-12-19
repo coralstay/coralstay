@@ -38,6 +38,18 @@
         "repository": "coralstay/docsync",
         "local_relpath": "docsync",
         "facts_relpath": "docs/docsync/facts.v1.json"
+      },
+      {
+        "slug": "ebpf-wire-to-code-tracer",
+        "repository": "coralstay/ebpf-wire-to-code-tracer",
+        "local_relpath": "dev-tools/ebpf-wire-to-code-tracer",
+        "facts_relpath": "docs/docsync/facts.v1.json"
+      },
+      {
+        "slug": "enclave-ssh-queue",
+        "repository": "coralstay/enclave-ssh-queue",
+        "local_relpath": "enclave-ssh-queue",
+        "facts_relpath": "docs/docsync/facts.v1.json"
       }
     ]
   },
