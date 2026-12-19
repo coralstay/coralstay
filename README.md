@@ -105,10 +105,10 @@
 
 </div>
 
-- [**`coralstay/.github`**](https://github.com/coralstay/.github): 계정 전역 기본 커뮤니티 건강 파일([`SECURITY.md`](https://github.com/coralstay/.github/blob/main/SECURITY.md) · [`CONTRIBUTING.md`](https://github.com/coralstay/.github/blob/main/CONTRIBUTING.md) · [`pull_request_template.md`](https://github.com/coralstay/.github/blob/main/pull_request_template.md)), 아키텍처 결정 기록(`ADR`), 3계층 규칙 집합 정본([`rulesets/catalog.json`](https://github.com/coralstay/.github/blob/main/rulesets/catalog.json)) 및 원격 드리프트 감사 도구([`sync_github_governance.py`](https://github.com/coralstay/.github/blob/main/scripts/sync_github_governance.py))를 관리하는 특수 저장소입니다.
-- **3계층 보호 및 트레이드오프 ([`ADR-0001`](https://github.com/coralstay/.github/blob/main/docs/adr/0001-github-standard-governance-and-tradeoffs.md))**: 핵심 서비스 1군(`2`곳)은 필수 상태 검사·`SSH` 서명·스쿼시 전용·대화 스레드 해소 필수·초안 병합 요청(Draft Pull Request) Copilot 리뷰를 적용하고, 도구·실험 2군(`8`곳)은 대화 해소 차단을 제외한 규칙 집합을, 문서·트랙 3군(`27`곳)은 기본 위생(`allow_update_branch`, 비밀 스캔·푸시 보호) 중심으로 차등 운영합니다.
+- [**`coralstay/.github`**](https://github.com/coralstay/.github): 계정 전역 기본 커뮤니티 건강 파일([`SECURITY.md`](https://github.com/coralstay/.github/blob/main/SECURITY.md) · [`CONTRIBUTING.md`](https://github.com/coralstay/.github/blob/main/CONTRIBUTING.md) · [`pull_request_template.md`](https://github.com/coralstay/.github/blob/main/pull_request_template.md)), 아키텍처 결정 기록(`ADR`), 3단계 보호 수준 규칙 집합 정본([`rulesets/catalog.json`](https://github.com/coralstay/.github/blob/main/rulesets/catalog.json)) 및 원격 드리프트 감사 도구([`sync_github_governance.py`](https://github.com/coralstay/.github/blob/main/scripts/sync_github_governance.py))를 관리하는 특수 저장소입니다.
+- **3단계 보호 수준 및 트레이드오프 ([`ADR-0001`](https://github.com/coralstay/.github/blob/main/docs/adr/0001-github-standard-governance-and-tradeoffs.md))**: `엄격 보호 (Strict, 2곳)`는 필수 상태 검사·`SSH` 서명·스쿼시 전용·대화 스레드 해소 필수·초안 병합 요청(Draft Pull Request) Copilot 리뷰를 적용하고, `표준 보호 (Standard, 8곳)`는 대화 해소 차단을 제외한 규칙 집합을, `기본 위생 (Baseline, 27곳)`은 분기 최신화(`allow_update_branch`)·비밀 스캔·푸시 보호 중심으로 차등 운영합니다.
 - **리뷰 할당량 폴백 및 작성-검토 분리 ([`ADR-0002`](https://github.com/coralstay/.github/blob/main/docs/adr/0002-copilot-quota-fallback-and-review-separation.md))**: `review_on_push: false`(초안 1회 자동 검토)로 할당량 소모를 제어하고, Copilot 할당량 소진·장애 시에도 결정적 지속적 통합은 상시 차단(`Fail-Closed`)하며 보안·원장·마이그레이션·인프라·워크플로 고위험 경로는 사람이 직접 검토·해소하고 저위험 경로는 작성자와 분리된 읽기 전용 독립 리뷰어 대조를 거칩니다.
-  - 바로가기: [저장소 3계층 분류표](https://github.com/coralstay/.github/blob/main/docs/TIERS_AND_INVENTORY.md) · [의사결정 기록 원장(`docs/adr/`)](https://github.com/coralstay/.github/blob/main/docs/adr/README.md) · [보안 및 권한 경계](https://github.com/coralstay/.github/blob/main/docs/security-boundary.md)
+  - 바로가기: [저장소 보호 수준 분류표](https://github.com/coralstay/.github/blob/main/docs/TIERS_AND_INVENTORY.md) · [의사결정 기록 원장(`docs/adr/`)](https://github.com/coralstay/.github/blob/main/docs/adr/README.md) · [보안 및 권한 경계](https://github.com/coralstay/.github/blob/main/docs/security-boundary.md)
 
 ---
 
@@ -167,7 +167,7 @@
 - [**`omnivim`**](https://github.com/coralstay/omnivim): JetBrains, VS Code, 터미널 환경에서 일관된 Vim 키바인딩을 유지하고 123개 실습 드릴을 제공하는 구성·훈련 저장소입니다. 설정 감사기와 회귀 테스트를 포함합니다.
 - [**`troubleshooting`**](https://github.com/coralstay/troubleshooting): 실제 시스템·네트워크 개발 과정에서 겪은 장애의 원인 분석, 최소 재현 코드, 해결 절차를 기록하는 저장소입니다. 재현 가능한 테스트로 동일한 오류 재발을 방지합니다.
 - [**`coralstay`**](https://github.com/coralstay/coralstay): GitHub 프로필 대문(`README.md`)과 다중 저장소 통합 문서일치 검증 허브(`docs/docsync/HUB.md`), 주간 자동 동기화 워크플로를 관리하는 메타 저장소입니다.
-- [**`.github`**](https://github.com/coralstay/.github): `coralstay` 계정 전역 기본 커뮤니티 건강 파일(`SECURITY.md`, `CONTRIBUTING.md`, `pull_request_template.md`)과 GitHub 표준 거버넌스 아키텍처 결정 기록(`ADR`), 3계층 저장소 규칙 집합 정본 및 원격 드리프트 감사 도구를 관리하는 특수 저장소입니다.
+- [**`.github`**](https://github.com/coralstay/.github): `coralstay` 계정 전역 기본 커뮤니티 건강 파일(`SECURITY.md`, `CONTRIBUTING.md`, `pull_request_template.md`)과 GitHub 표준 거버넌스 아키텍처 결정 기록(`ADR`), 3단계 보호 수준(`Strict`·`Standard`·`Baseline`) 규칙 집합 정본 및 원격 드리프트 감사 도구를 관리하는 특수 저장소입니다.
 
 ### 학습 · 실습 트랙 (`freeride`, 10개)
 - [**`freeride`**](https://github.com/coralstay/freeride): 보유 원서와 공식 문서를 기반으로 실습 카타와 출처 색인을 통합 관리하는 마스터 워크스페이스입니다. 하위 9개 도메인 트랙의 공통 레이아웃과 스크립트 규격을 정의합니다.
