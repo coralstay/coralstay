@@ -1,0 +1,125 @@
+# ---
+# title: sync-profile-metrics
+# description: 매일 11:00 KST(02:00 UTC)에 GitHub GraphQL 공개 저장소·활동·언어 지표를 수집해 히어로·카드 SVG와 README 공개 저장소 디렉터리를 갱신하고 자동 병합 PR을 여는 경량 워크플로
+# authors: [coralstay, ai-antigravity]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-12-20'
+# updated_date: '2026-12-20'
+# ---
+name: sync-profile-metrics
+
+on:
+  schedule:
+    # 매일 02:00 UTC = 11:00 Asia/Seoul (월요일 10:00 KST weekly-hub.yml 실행 이후 배치)
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "GraphQL 수집·SVG/README 검증만 수행하고 PR 생성은 생략"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-profile-metrics-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sync-metrics:
+    name: Daily Public Metrics & Directory Sync
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Sync public GraphQL metrics, static SVGs, and README slots
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/fetch_github_metrics.py
+          python3 scripts/render_hero_svg.py
+          python3 scripts/fetch_github_metrics.py --check
+          python3 scripts/render_hero_svg.py --check
+          python3 -m unittest discover -s scripts -p "test_*.py" -v
+
+      - name: Detect profile metrics diff
+        id: diff-check
+        run: |
+          if git diff --quiet docs/stats/ assets/ README.md && [ -z "$(git ls-files --others --exclude-standard docs/stats/ assets/ README.md)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No profile metrics changes detected."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git status --short docs/stats/ assets/ README.md
+          fi
+
+      - name: Check GitHub App PR automation credentials
+        id: check-pr-app
+        if: inputs.dry_run != true && steps.diff-check.outputs.changed == 'true'
+        env:
+          HAS_CLIENT_ID: ${{ vars.PR_APP_CLIENT_ID != '' }}
+          HAS_PRIVATE_KEY: ${{ secrets.PR_APP_PRIVATE_KEY != '' }}
+        run: |
+          if [ "$HAS_CLIENT_ID" = "true" ] && [ "$HAS_PRIVATE_KEY" = "true" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Mint ephemeral GitHub App installation token (1h, least-privilege)
+        id: pr-app-token
+        if: inputs.dry_run != true && steps.diff-check.outputs.changed == 'true' && steps.check-pr-app.outputs.enabled == 'true'
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.PR_APP_CLIENT_ID }}
+          private-key: ${{ secrets.PR_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Open or update daily profile metrics Pull Request and enable auto-merge
+        if: inputs.dry_run != true && steps.diff-check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ steps.pr-app-token.outputs.token || secrets.WEEKLY_PR_BOT_TOKEN || github.token }}
+          PR_APP_ENABLED: ${{ steps.check-pr-app.outputs.enabled }}
+          BOT_TOKEN_SET: ${{ secrets.WEEKLY_PR_BOT_TOKEN != '' }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+        run: |
+          if [ "$PR_APP_ENABLED" != "true" ] && [ "$BOT_TOKEN_SET" != "true" ]; then
+            echo "::notice::PR_APP_CLIENT_ID/PR_APP_PRIVATE_KEY 미설정 — 기본 GITHUB_TOKEN으로 서명 커밋 PR을 생성합니다."
+          fi
+          BRANCH="chore/daily-profile-metrics"
+          DATE_TAG="$(date -u +%Y-%m-%d)"
+          PR_TITLE="chore(metrics): 일일 공개 저장소·지표 및 디렉터리 자동 동기화 (${DATE_TAG})"
+          PR_BODY="매일 11:00 KST 자동 실행으로 갱신된 GitHub GraphQL 공개 지표(\`docs/stats/github-metrics.v1.json\`), 정적 SVG(\`assets/\`), \`README.md\` 공개 저장소 디렉터리·최근 활동 슬롯입니다."
+          python3 scripts/create_verified_pr_commit.py \
+            --branch "$BRANCH" \
+            --headline "$PR_TITLE" \
+            --allowed-prefix "docs/stats/" \
+            --allowed-prefix "assets/" \
+            --allowed-prefix "README.md"
+          EXISTING="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
+          if [ -z "$EXISTING" ]; then
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "$PR_TITLE" \
+              --body "$PR_BODY"
+          else
+            gh pr edit "$EXISTING" \
+              --title "$PR_TITLE" \
+              --body "$PR_BODY"
+          fi
+          PR_NUM="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$PR_NUM" ]; then
+            gh pr merge "$PR_NUM" --auto --squash --delete-branch || echo "::notice::auto-merge 활성화 생략(이미 활성화되었거나 저장소·앱 권한 제한)."
+          fi

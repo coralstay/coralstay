@@ -9,9 +9,9 @@
 # updated_date: '2026-12-20'
 # ---
 # [왜] GitHub 프로필 README는 인라인 CSS와 외부 스크립트를 차단하므로 외부 배지·통계 서버 의존 없이 라이트·다크 테마에 자동 대응하는 정적 SVG 히어로·Bento 카드·GraphQL 활동·언어 카드와 최근 활동 표를 단일 디자인 시스템으로 결정론적 생성·검증하기 위해 필요하다.
-# [동작] 입력: 테마 팔레트(dark/light), docs/docsync/hub-summary.v1.json(overall_status), docs/stats/github-metrics.v1.json(GraphQL 공개 스냅샷), 14종 Bento 카드 선언 -> 처리: 스크립트·원격 URL 0건의 순수 정적 SVG 34장(히어로 2 + 프로젝트·랩 카드 28 + GraphQL 카드 4) 및 README 최근 활동 마크다운 슬롯 조립 -> 출력: assets/hero-*.svg, assets/cards/*.svg, README.md 슬롯 갱신 또는 --check 바이트 일치 검증.
-# [확인] python3 -B scripts/render_hero_svg.py --check 종료 코드 0, unittest 통과(PASS/FAIL·GraphQL 동적 수치·비공개/메타 제외·README 카드 1:1 대조) 및 rsvg-convert PNG 육안 검수로 확인한다.
-# [한계] docsync 종합 판정과 공개 저장소 수·활동·언어·릴리스·병합 요청은 커밋된 JSON 스냅샷에서 동적으로 읽으나, 비공개 저장소 수(2)·프로젝트 수·문헌 수는 선언 상수이므로 구조 변경 시 본 스크립트를 갱신해야 한다.
+# [동작] 입력: 테마 팔레트(dark/light), docs/docsync/hub-summary.v1.json(overall_status), docs/stats/github-metrics.v1.json(GraphQL 공개 스냅샷), docs/stats/repo-directory.json(공개 저장소 소개 사전), 14종 Bento 카드 선언 -> 처리: 스크립트·원격 URL 0건의 순수 정적 SVG 34장(히어로 2 + 프로젝트·랩 카드 28 + GraphQL 카드 4) 및 README 최근 활동·공개 저장소 디렉터리 슬롯 조립 -> 출력: assets/hero-*.svg, assets/cards/*.svg, README.md 슬롯 갱신 또는 --check 바이트 일치 검증.
+# [확인] python3 -B scripts/render_hero_svg.py --check 종료 코드 0, unittest 통과(PASS/FAIL·공개 저장소 단일 기준 동적 수치·신규 포크 자동 편입·README 카드 1:1 대조) 및 rsvg-convert PNG 육안 검수로 확인한다.
+# [한계] docsync 종합 판정과 공개 저장소 수·목록·활동·언어·릴리스·병합 요청은 커밋된 JSON 스냅샷에서 동적으로 읽으나, 프로젝트 수·문헌 수는 선언 상수이고 신규 저장소의 맞춤 한국어 분류는 docs/stats/repo-directory.json 갱신 전까지 원격 설명으로 자동 편입된다.
 """GitHub 프로필 대문용 라이트·다크 정적 SVG 히어로, Bento·GraphQL 카드 및 최근 활동 슬롯 렌더러."""
 
 from __future__ import annotations
@@ -31,8 +31,7 @@ CARDS_DIR = ASSETS_DIR / "cards"
 README_PATH = REPO_ROOT / "README.md"
 HUB_SUMMARY_PATH = REPO_ROOT / "docs" / "docsync" / "hub-summary.v1.json"
 GITHUB_METRICS_PATH = REPO_ROOT / "docs" / "stats" / "github-metrics.v1.json"
-
-PRIVATE_REPOS_DECLARED = 2
+REPO_DIRECTORY_PATH = REPO_ROOT / "docs" / "stats" / "repo-directory.json"
 
 HERO_WIDTH = 880
 HERO_HEIGHT = 216
@@ -42,6 +41,8 @@ CARD_HEIGHT = 140
 
 METRICS_SLOT_START = '<!-- github-metrics:start id="recent.activity" -->'
 METRICS_SLOT_END = '<!-- github-metrics:end id="recent.activity" -->'
+REPO_DIRECTORY_SLOT_START = '<!-- github-metrics:start id="repo.directory" -->'
+REPO_DIRECTORY_SLOT_END = '<!-- github-metrics:end id="repo.directory" -->'
 
 SANS_FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif"
 MONO_FONT = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace"
@@ -354,6 +355,13 @@ def load_github_metrics(metrics_path: Path = GITHUB_METRICS_PATH) -> dict[str, A
     return json.loads(metrics_path.read_text(encoding="utf-8"))
 
 
+def load_repo_directory(directory_path: Path = REPO_DIRECTORY_PATH) -> dict[str, Any]:
+    """Read curated public repository directory metadata JSON."""
+    if not directory_path.is_file():
+        raise FileNotFoundError(f"Missing repository directory catalog: {directory_path}")
+    return json.loads(directory_path.read_text(encoding="utf-8"))
+
+
 def _card_frame_prefix(cid: str, theme: ThemePalette, tone_fg: str, aria_label: str, title: str) -> str:
     t = theme
     return (
@@ -411,8 +419,7 @@ def render_hero_svg(
     t = theme
     status = (hub_status or load_hub_overall_status()).strip().upper()
     metrics_data = metrics if metrics is not None else load_github_metrics()
-    public_total = int((metrics_data.get("repositories") or {}).get("public_total", 44))
-    total_repos = public_total + PRIVATE_REPOS_DECLARED
+    public_total = int((metrics_data.get("repositories") or {}).get("public_total", 0))
 
     status_tone = "green" if status == "PASS" else ("red" if status == "FAIL" else "amber")
     pill_text_color, pill_bg_color, pill_border_color = t.tones[status_tone]
@@ -425,7 +432,7 @@ def render_hero_svg(
     dot_purple = t.tones["purple"][0]
 
     chips = [
-        (38, 192, dot_blue, "REPOS", f"{total_repos} ({public_total} public)"),
+        (38, 192, dot_blue, "REPOS", f"{public_total} public"),
         (242, 192, dot_green, "PROJECTS", "7 · 2 labs"),
         (446, 192, dot_amber, "AI LAB", "2 ongoing"),
         (650, 192, dot_purple, "CANON", "48 papers"),
@@ -733,6 +740,81 @@ def render_recent_activity_markdown(metrics: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def _sanitize_remote_description(text: str, fallback: str) -> str:
+    cleaned = " ".join(text.split()).replace("<", "&lt;").replace(">", "&gt;")
+    return cleaned if cleaned else fallback
+
+
+def render_repo_directory_markdown(
+    metrics: dict[str, Any],
+    directory: dict[str, Any] | None = None,
+) -> str:
+    """Render deterministic public repository directory <details> from GraphQL snapshot + curated catalog."""
+    catalog = directory if directory is not None else load_repo_directory()
+    repos_block = metrics.get("repositories") or {}
+    public_items = repos_block.get("public_items") or []
+    public_total = int(repos_block.get("public_total", len(public_items)))
+    public_non_fork = int(repos_block.get("public_non_fork_total", 0))
+    public_fork = int(repos_block.get("public_fork_total", 0))
+    observed = str(metrics["observed_date"])
+
+    live_by_name: dict[str, dict[str, Any]] = {
+        str(item["name"]): item for item in public_items if isinstance(item, dict) and item.get("name")
+    }
+    assigned: set[str] = set()
+    rendered_sections: list[tuple[str, list[str]]] = []
+
+    for section in catalog.get("sections") or []:
+        title = str(section.get("title") or "").strip()
+        bullets: list[str] = []
+        for entry in section.get("repos") or []:
+            name = str(entry.get("name") or "").strip()
+            if not name or name not in live_by_name or name in assigned:
+                continue
+            live = live_by_name[name]
+            assigned.add(name)
+            url = str(live.get("url") or f"https://github.com/coralstay/{name}")
+            summary = str(entry.get("summary") or "").strip()
+            if not summary:
+                summary = _sanitize_remote_description(str(live.get("description") or ""), "공개 저장소입니다.")
+            archived_suffix = " *(아카이브)*" if live.get("is_archived") else ""
+            bullets.append(f"- [**`{name}`**]({url}): {summary}{archived_suffix}")
+        if bullets:
+            rendered_sections.append((title, bullets))
+
+    fallback = catalog.get("fallback_sections") or {}
+    unassigned_non_forks: list[str] = []
+    unassigned_forks: list[str] = []
+    for item in public_items:
+        name = str(item.get("name") or "").strip()
+        if not name or name in assigned:
+            continue
+        url = str(item.get("url") or f"https://github.com/coralstay/{name}")
+        archived_suffix = " *(아카이브)*" if item.get("is_archived") else ""
+        if item.get("is_fork"):
+            desc = _sanitize_remote_description(str(item.get("description") or ""), "공개 포크 저장소입니다.")
+            unassigned_forks.append(f"- [**`{name}`**]({url}): {desc}{archived_suffix}")
+        else:
+            desc = _sanitize_remote_description(str(item.get("description") or ""), "공개 저장소입니다.")
+            unassigned_non_forks.append(f"- [**`{name}`**]({url}): {desc}{archived_suffix}")
+
+    if unassigned_non_forks:
+        rendered_sections.append((str(fallback.get("non_fork_title") or "기타 공개 저장소"), unassigned_non_forks))
+    if unassigned_forks:
+        rendered_sections.append((str(fallback.get("fork_title") or "외부 포크 · 참조 저장소"), unassigned_forks))
+
+    lines: list[str] = [
+        "<details>",
+        f"<summary><strong>공개 저장소 전체 목록</strong> · <code>{public_total} (비포크 {public_non_fork} · 포크 {public_fork})</code> — 주제별 coralstay 공개 저장소 디렉터리</summary>",
+        "",
+        f"> GitHub `GraphQL` 공개 스냅샷([`docs/stats/github-metrics.v1.json`](./docs/stats/github-metrics.v1.json), 기준일 `{observed}`) 기준 공개 저장소 **`{public_total}`개**(`비포크 {public_non_fork}` · `포크 {public_fork}`)를 자동 집계했습니다 *(비공개 저장소는 제외하며, 신규 공개 저장소·포크는 일일 자동 동기화로 자동 편입됩니다)*.",
+    ]
+    for title, bullets in rendered_sections:
+        lines.extend(["", f"### {title} ({len(bullets)}개)", *bullets])
+    lines.extend(["", "</details>"])
+    return "\n".join(lines)
+
+
 def inject_recent_activity_slot(readme_text: str, metrics: dict[str, Any]) -> str:
     """Replace the github-metrics recent.activity marker block in README.md deterministically."""
     pattern = re.compile(
@@ -744,6 +826,33 @@ def inject_recent_activity_slot(readme_text: str, metrics: dict[str, Any]) -> st
     rendered = render_recent_activity_markdown(metrics)
     replacement = f"{METRICS_SLOT_START}\n{rendered}\n{METRICS_SLOT_END}"
     return pattern.sub(lambda _: replacement, readme_text, count=1)
+
+
+def inject_repo_directory_slot(
+    readme_text: str,
+    metrics: dict[str, Any],
+    directory: dict[str, Any] | None = None,
+) -> str:
+    """Replace the github-metrics repo.directory marker block in README.md deterministically."""
+    pattern = re.compile(
+        re.escape(REPO_DIRECTORY_SLOT_START) + r".*?" + re.escape(REPO_DIRECTORY_SLOT_END),
+        flags=re.DOTALL,
+    )
+    if not pattern.search(readme_text):
+        raise ValueError(f"Missing marker slot {REPO_DIRECTORY_SLOT_START} ... {REPO_DIRECTORY_SLOT_END} in README.md")
+    rendered = render_repo_directory_markdown(metrics, directory=directory)
+    replacement = f"{REPO_DIRECTORY_SLOT_START}\n{rendered}\n{REPO_DIRECTORY_SLOT_END}"
+    return pattern.sub(lambda _: replacement, readme_text, count=1)
+
+
+def sync_readme_slots(
+    readme_text: str,
+    metrics: dict[str, Any],
+    directory: dict[str, Any] | None = None,
+) -> str:
+    """Apply all github-metrics managed README.md marker slots deterministically."""
+    updated = inject_recent_activity_slot(readme_text, metrics)
+    return inject_repo_directory_slot(updated, metrics, directory=directory)
 
 
 def expected_outputs(
@@ -772,9 +881,10 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     metrics = load_github_metrics()
+    directory = load_repo_directory()
     outputs = expected_outputs(metrics=metrics)
     current_readme = README_PATH.read_text(encoding="utf-8")
-    expected_readme = inject_recent_activity_slot(current_readme, metrics)
+    expected_readme = sync_readme_slots(current_readme, metrics, directory=directory)
 
     if args.check:
         mismatches = []
@@ -782,11 +892,11 @@ def main(argv: list[str] | None = None) -> int:
             if not path.is_file() or path.read_text(encoding="utf-8") != content:
                 mismatches.append(str(path.relative_to(REPO_ROOT)))
         if current_readme != expected_readme:
-            mismatches.append("README.md (github-metrics slot)")
+            mismatches.append("README.md (github-metrics slots)")
         if mismatches:
             print(f"[hero-svg] DRIFT ({len(mismatches)}): {', '.join(mismatches)}", file=sys.stderr)
             return 1
-        print(f"[hero-svg] PASS: {len(outputs)} SVG assets and README recent activity slot match renderer output")
+        print(f"[hero-svg] PASS: {len(outputs)} SVG assets and README github-metrics slots match renderer output")
         return 0
 
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
@@ -795,7 +905,7 @@ def main(argv: list[str] | None = None) -> int:
         path.write_text(content, encoding="utf-8")
     if current_readme != expected_readme:
         README_PATH.write_text(expected_readme, encoding="utf-8")
-    print(f"[hero-svg] WROTE: {len(outputs)} SVG assets and synced README recent activity slot")
+    print(f"[hero-svg] WROTE: {len(outputs)} SVG assets and synced README github-metrics slots")
     return 0
 
 

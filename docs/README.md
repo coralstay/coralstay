@@ -17,10 +17,11 @@ updated_date: '2026-12-20'
 
 | 문서 | 역할 | 비고 |
 | :--- | :--- | :--- |
-| [프로필 대문 (`../README.md`)](../README.md) | 16종 Bento·GraphQL 카드, 접힘 상세 탐색, 전체 46개 저장소 디렉터리 | 라이트·다크 테마 정적 SVG |
+| [프로필 대문 (`../README.md`)](../README.md) | 16종 Bento·GraphQL 카드, 접힘 상세 탐색, 공개 저장소 자동 집계 디렉터리 | 라이트·다크 테마 정적 SVG |
 | [실험 1 동작 흐름 · 저장소 카탈로그 (`EXPERIMENT_1_ARCHIVE_AND_CATALOG.md`)](./EXPERIMENT_1_ARCHIVE_AND_CATALOG.md) | 지식 분할·사람 검증 평가셋·검색 주입과 훅·백로그 기반 프로그래밍(실험 1) | 계속 진행 중 |
 | [실험 2 상세 설계 및 선행 근거 (`EXPERIMENT_2_CLI_CONTROL_PLANE.md`)](./EXPERIMENT_2_CLI_CONTROL_PLANE.md) | 명령줄 인터페이스(Command-Line Interface) 제어 평면 기반 자율 도구 활용(실험 2) | 계속 진행 중 |
-| [GitHub GraphQL 공개 지표 스냅샷 (`stats/github-metrics.v1.json`)](./stats/github-metrics.v1.json) | 최근 1년 공개 기여·16주 추세·언어 비중·최신 릴리스·코드 병합 요청 정본 | `fetch_github_metrics.py` 주간 갱신 |
+| [GitHub GraphQL 공개 지표 스냅샷 (`stats/github-metrics.v1.json`)](./stats/github-metrics.v1.json) | 최근 1년 공개 기여·16주 추세·언어 비중·공개 저장소 목록·최신 릴리스·코드 병합 요청 정본 | `fetch_github_metrics.py` 일일·주간 자동 갱신 |
+| [공개 저장소 소개 사전 (`stats/repo-directory.json`)](./stats/repo-directory.json) | `README.md` 공개 저장소 디렉터리 슬롯용 주제 분류 및 한국어 소개 사전 | 신규 공개 저장소·포크 자동 편입 |
 | [통합 문서일치 검증 허브 (`docsync/HUB.md`)](./docsync/HUB.md) | 12개 공개 저장소의 `facts.v1.json` 제로 트러스트 집계 결과 | `docsync v2` 자동 생성 |
 | [허브 집계 데이터 (`docsync/hub-summary.v1.json`)](./docsync/hub-summary.v1.json) | 히어로 배너 상태 배지 및 `README.md` 슬롯 주입 원천 JSON | 주간 자동 동기화 |
-| [원시 아티팩트 검증 허브 (`../reports/VERIFICATION_HUB.md`)](../reports/VERIFICATION_HUB.md) | 원시 XML·JSON·SARIF 리포트 56건 `SHA-256` 대조표 | `build_verification_hub.py --check` |
+| [원시 아티팩트 검증 허브 (`../reports/VERIFICATION_HUB.md`)](../reports/VERIFICATION_HUB.md) | 원시 XML·JSON·SARIF 리포트 `SHA-256` 대조표 | `build_verification_hub.py --check` |

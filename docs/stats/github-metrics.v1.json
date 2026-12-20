@@ -2,18 +2,343 @@
   "schema_version": 1,
   "source": "github_graphql_public",
   "login": "coralstay",
-  "observed_at_utc": "2026-12-20T10:34:32Z",
+  "observed_at_utc": "2026-12-20T10:46:45Z",
   "observed_date": "2026-12-20",
   "repositories": {
     "public_total": 46,
-    "public_non_fork_total": 43
+    "public_non_fork_total": 43,
+    "public_fork_total": 3,
+    "public_items": [
+      {
+        "name": ".github",
+        "description": "GitHub 표준 거버넌스 정본, 계정 전역 기본 커뮤니티 건강 파일, 아키텍처 결정 기록(ADR) 및 저장소 규칙 집합(Rulesets) 명세",
+        "url": "https://github.com/coralstay/.github",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "agent-orchestrator",
+        "description": "[software-factory] 역할형 에이전트 스폰·회수 JVM 오케스트레이터",
+        "url": "https://github.com/coralstay/agent-orchestrator",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "Backlog.md",
+        "description": "Backlog.md - A tool for managing project collaboration between humans and AI Agents in a git ecosystem",
+        "url": "https://github.com/coralstay/Backlog.md",
+        "is_fork": true,
+        "is_archived": false
+      },
+      {
+        "name": "bin",
+        "description": "Unified CLI symlink hub for coralstay workspace (21 self-built CLIs + 39 pinned @oss/system tools)",
+        "url": "https://github.com/coralstay/bin",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "canary-rollout-lab",
+        "description": "Pure Python 3 Canary & Progressive Rollout Engine + 14 Reference-Grounded Deployment Scenarios for Cloud Run v2",
+        "url": "https://github.com/coralstay/canary-rollout-lab",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "central-docs",
+        "description": "소프트웨어 엔지니어링 · 의사결정 · 프롬프트(L0~L4) · 보유 도서 234권 서지 검증 중앙 아카이브",
+        "url": "https://github.com/coralstay/central-docs",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "central-docs-collector",
+        "description": "[dev-tools] 워크스페이스 설계·보안·운영 문서 및 AI 에이전트 지침/프롬프트 중앙 수집기",
+        "url": "https://github.com/coralstay/central-docs-collector",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "claude-code-agile-hooks",
+        "description": "[software-factory] Claude Code 규율 레이어 (훅·테스트 게이트·상태 전이)",
+        "url": "https://github.com/coralstay/claude-code-agile-hooks",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "cli-showcase",
+        "description": "결정론적 소프트웨어 공학을 위한 명령줄 도구 모음 — 4대 아키텍처 패턴·다이어그램, 77종 단일 정본 카탈로그, 17종 실측 GIF 및 1,581종 파이프 경로 쇼케이스",
+        "url": "https://github.com/coralstay/cli-showcase",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "cloud-devops",
+        "description": "Cloud (AWS), containers (Docker/Kubernetes/Podman), DevOps, and observability handcrafted track (freeride)",
+        "url": "https://github.com/coralstay/cloud-devops",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "coding-agent-git-commit-tool",
+        "description": "[software-factory] 코딩 에이전트 git 커밋 메시지 형식 검사 및 모델·태스크 트레일러 자동 기록 훅",
+        "url": "https://github.com/coralstay/coding-agent-git-commit-tool",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "coding-style-refactoring-principles",
+        "description": "[freeride] 소프트웨어 공학 9대 명저 클린 코드·리팩터링·테스팅 다국어 실습 프레임워크",
+        "url": "https://github.com/coralstay/coding-style-refactoring-principles",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "coralstay",
+        "description": "coralstay — 확률적 대형 언어 모델 제어 실험 · 근거 기반 프로젝트 · 결정론적 명령줄 제어 평면 · 통합 문서일치 검증 허브",
+        "url": "https://github.com/coralstay/coralstay",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "coralstay-software-factory",
+        "description": "[software-factory] Sigkill Foundry 아키텍처 및 설계 문서(SDD) 저장소",
+        "url": "https://github.com/coralstay/coralstay-software-factory",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "databases",
+        "description": "[freeride] 데이터베이스 18권 SQL·스키마·실행계획 튜닝 실습 프레임워크",
+        "url": "https://github.com/coralstay/databases",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "dev-toolchain",
+        "description": "[dev-tools] macOS 언어 런타임(asdf) 및 오픈소스 툴체인(@oss) 통합 버전 매니저",
+        "url": "https://github.com/coralstay/dev-toolchain",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "docsync",
+        "description": "Offline deterministic multi-repository documentation consistency engine (AGPL-3.0-only + CC0-1.0 output grant)",
+        "url": "https://github.com/coralstay/docsync",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "doctree",
+        "description": "[freeride] 구글 드라이브 도서 PDF 대장·3-Way 동기화·파싱 CLI",
+        "url": "https://github.com/coralstay/doctree",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "ebpf-wire-to-code-tracer",
+        "description": "[dev-tools] L2 XDP ~ L7 Uprobe CO-RE eBPF wire-to-code kernel latency tracer (kray v2.0.4 static musl binary)",
+        "url": "https://github.com/coralstay/ebpf-wire-to-code-tracer",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "enclave-ssh-queue",
+        "description": "Apple Secure Enclave macOS SSH agent with 1-time Touch ID unlock and mouse-click approval queue",
+        "url": "https://github.com/coralstay/enclave-ssh-queue",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "engineering-baselines",
+        "description": "[dev-tools] CLI 표준 10선 · Agent-Ergonomic CLI 규격 및 결정론적 블랙박스 CLI 계약 감사기(cli-audit)",
+        "url": "https://github.com/coralstay/engineering-baselines",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "engineering-standards",
+        "description": "[dev-tools] SWEBOK Guide V4.0a · PMBOK Guide 8th · Software Testing(ISO 29119 · ISTQB CTFL v4.0.1 / CT-AI v2.0 · IEEE 1012-2024 · OWASP ASVS v5.0) 원서 기반 3대 공학 표준 저장소",
+        "url": "https://github.com/coralstay/engineering-standards",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "erp-toy",
+        "description": "C# .NET 8, Oracle Database Free 23ai, Blazor Web App, CoreWCF, and Google Cloud Platform ERP project",
+        "url": "https://github.com/coralstay/erp-toy",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "freeride",
+        "description": "[freeride] 234권 원서 기반 Kata 수련 마스터 워크스페이스 (F.R.E.E.-R.I.D.E.)",
+        "url": "https://github.com/coralstay/freeride",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "github-gardenning",
+        "description": "30개 저장소 읽기 전용 관측 · 3×3 운영 매트릭스 · 기술 스택 Record · 회귀 검증",
+        "url": "https://github.com/coralstay/github-gardenning",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "handcrafted-cpp",
+        "description": "[freeride] C/C++ 및 Linux 시스템 프로그래밍·알고리즘 실습 프레임워크",
+        "url": "https://github.com/coralstay/handcrafted-cpp",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "handcrafted-java",
+        "description": "[freeride] Java Language Specification 및 JVM 생태계 실습 프레임워크",
+        "url": "https://github.com/coralstay/handcrafted-java",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "handcrafted-python",
+        "description": "[freeride] Python 데이터과학·알고리즘·AI 실습 프레임워크 및 VLM×OCR 벤치마크",
+        "url": "https://github.com/coralstay/handcrafted-python",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "homebrew-tap",
+        "description": "Homebrew Tap for coralstay macOS apps and CLIs (enclave-ssh-queue)",
+        "url": "https://github.com/coralstay/homebrew-tap",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "langgraph",
+        "description": "Build resilient agents.",
+        "url": "https://github.com/coralstay/langgraph",
+        "is_fork": true,
+        "is_archived": false
+      },
+      {
+        "name": "llama_index",
+        "description": "LlamaIndex is the document processing platform for AI",
+        "url": "https://github.com/coralstay/llama_index",
+        "is_fork": true,
+        "is_archived": false
+      },
+      {
+        "name": "must-read-papers",
+        "description": "AI 개발·에이전트 운영체제·소프트웨어 공학 제어 읽어야 할 문서 48편, 19대 방법론·10종 실무 하네스(affaan-m/ECC · 로렌 탄 @poteto)·11개 기업 사례 및 20개 저장소 42건 감사 원장",
+        "url": "https://github.com/coralstay/must-read-papers",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "networking",
+        "description": "Computer networking, HTTP, data communications, and protocols handcrafted track (freeride)",
+        "url": "https://github.com/coralstay/networking",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "omnivim",
+        "description": "[dev-tools] JetBrains·VS Code·CLI 통합 Vim 키바인딩 & 123개 실습 드릴",
+        "url": "https://github.com/coralstay/omnivim",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "pdf-flow-markdown",
+        "description": "Reading-flow-preserving image-PDF to Portable Markdown specification (flow.ir.v1 / pmd.v2), OmniDocBench benchmark harness, and local CLI",
+        "url": "https://github.com/coralstay/pdf-flow-markdown",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "pdf-flow-server",
+        "description": "Async PDF-to-Portable-Markdown conversion server (Python 3.14, FastAPI, Celery, RabbitMQ, PostgreSQL 17, Cloud Run v2)",
+        "url": "https://github.com/coralstay/pdf-flow-server",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "pg-orm-boundary-lab",
+        "description": "[Stopped due to cloud cost] PostgreSQL 18 & Hibernate 7 6-axis persistence boundary lab (V5) — Tier-0 smoke & 9-agent integrity audit published; Tier-1 performance unverified",
+        "url": "https://github.com/coralstay/pg-orm-boundary-lab",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "react-next-spring-postgresql-terraform-aws",
+        "description": "[toy-project] 게시판 웹앱: Next.js · Spring Boot · PostgreSQL · Terraform · AWS",
+        "url": "https://github.com/coralstay/react-next-spring-postgresql-terraform-aws",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "refactoring-domain",
+        "description": "반례 주도 이중 진화 루프 기반 도메인 로직 리팩토링(Domain Refactoring) 보편 검증 명령줄 인터페이스",
+        "url": "https://github.com/coralstay/refactoring-domain",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "refactoring-mechanical",
+        "description": "기계적 리팩토링(Mechanical Refactoring) 전용 전략 선택·순서 강제 검증 CLI (13개 언어·8개 프레임워크·PostgreSQL 단일 고정, 도메인 리팩토링 제외)",
+        "url": "https://github.com/coralstay/refactoring-mechanical",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "requirements-engineering",
+        "description": "P0·P1·P2 Requirements Engineering (ISO/IEC/IEEE 29148, Zave & Jackson, EARS, GORE, Promptware RE) & deterministic SRS/RTM linter (req-lint)",
+        "url": "https://github.com/coralstay/requirements-engineering",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "session-checkpoints",
+        "description": "Programmable multi-repo agent session checkpoints CLI (ck) & Python SDK",
+        "url": "https://github.com/coralstay/session-checkpoints",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "settlebook",
+        "description": "Multi-tenant delivery settlement and double-entry accounting automation platform (Java 25, Spring Boot 4.2, PostgreSQL 18 RLS, Next.js, Cloud Run v2)",
+        "url": "https://github.com/coralstay/settlebook",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "software-architecture",
+        "description": "Software architecture, distributed systems, scalability, and API design handcrafted track (freeride)",
+        "url": "https://github.com/coralstay/software-architecture",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "source-header",
+        "description": "[dev-tools] 소스 파일 머리 주석의 YAML 헤더를 SSOT로 검사·유지하는 도구",
+        "url": "https://github.com/coralstay/source-header",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
+        "name": "troubleshooting",
+        "description": "근본 원인 분석 기록(troubleshooting-N.md)과 최소 재현 코드 및 조회·검증 명령줄 인터페이스(CLI) 저장소",
+        "url": "https://github.com/coralstay/troubleshooting",
+        "is_fork": false,
+        "is_archived": false
+      }
+    ]
   },
   "contributions_1y": {
-    "total": 4591,
-    "commits": 4150,
-    "pull_requests": 393,
+    "total": 4756,
+    "commits": 4306,
+    "pull_requests": 400,
     "issues": 0,
-    "repositories": 46,
+    "repositories": 48,
     "active_weeks": 20,
     "weekly_last_16": [
       41,
@@ -24,14 +349,14 @@
       290,
       420,
       471,
-      249,
-      188,
+      307,
+      190,
       120,
-      84,
-      174,
-      373,
-      613,
-      118
+      130,
+      192,
+      392,
+      633,
+      120
     ]
   },
   "languages": {

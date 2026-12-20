@@ -9,9 +9,9 @@
 # updated_date: '2026-12-20'
 # ---
 # [왜] 외부 프로필 통계 서버(github-readme-stats 등) 의존 없이 GitHub GraphQL API 1회 쿼리로 공개 저장소 지표 정본(JSON)을 생성해 오프라인 정적 SVG 렌더러와 분리하기 위해 필요하다.
-# [동작] 입력: GitHub GraphQL API(GITHUB_TOKEN/GH_TOKEN 또는 로컬 gh CLI) -> 처리: 공개·비포크·비프로필 필터링 및 언어 바이트·16주 스파크라인·최신 릴리스·최근 병합 요청 정규화 -> 출력: docs/stats/github-metrics.v1.json 생성 또는 --check 오프라인 스키마·비공개 누출 검증.
+# [동작] 입력: GitHub GraphQL API(GITHUB_TOKEN/GH_TOKEN 또는 로컬 gh CLI) -> 처리: 공개 저장소 전체 목록(이름·설명·URL·포크·아카이브)·비포크 언어 바이트·16주 스파크라인·최신 릴리스·최근 병합 요청 정규화 및 비공개·프로필 메타 저장소 제외 -> 출력: docs/stats/github-metrics.v1.json 생성 또는 --check 오프라인 스키마·비공개 누출 검증.
 # [확인] python3 -B scripts/fetch_github_metrics.py --check 종료 코드 0 및 scripts/test_fetch_github_metrics.py 오프라인 단위 테스트 통과로 확인한다.
-# [한계] GitHub Actions 기본 GITHUB_TOKEN은 비공개 저장소 기여 수를 반환하지 않으므로 공개 기준 스냅샷으로 수집하며, 실시간 반영이 아니라 주간 워크플로(weekly-hub.yml) 또는 수동 실행 시점에 갱신된다.
+# [한계] GitHub Actions 기본 GITHUB_TOKEN은 비공개 저장소 정보를 반환하지 않으므로 공개 저장소 단일 기준으로 수집하며(단일 페이지 최대 100개), 일일·주간 워크플로(sync-profile-metrics.yml·weekly-hub.yml) 또는 수동 실행 시점에 갱신된다.
 """GitHub GraphQL 공개 지표 수집기(명령형 셸) 및 결정론적 정규화기(함수형 코어)."""
 
 from __future__ import annotations
@@ -50,8 +50,21 @@ query($login: String!) {
         }
       }
     }
-    publicRepos: repositories(ownerAffiliations: OWNER, privacy: PUBLIC) {
+    publicRepos: repositories(
+      first: 100
+      ownerAffiliations: OWNER
+      privacy: PUBLIC
+      orderBy: {field: NAME, direction: ASC}
+    ) {
       totalCount
+      nodes {
+        name
+        description
+        url
+        isPrivate
+        isFork
+        isArchived
+      }
     }
     publicNonForkRepos: repositories(
       first: 100
@@ -123,7 +136,33 @@ def build_metrics_snapshot(
         [0] * (16 - len(weekly_totals)) + weekly_totals
     )
 
-    public_repo_count = int((user_payload.get("publicRepos") or {}).get("totalCount", 0))
+    public_block = user_payload.get("publicRepos") or {}
+    raw_public_nodes = public_block.get("nodes")
+    public_items_by_name: dict[str, dict[str, Any]] = {}
+    if isinstance(raw_public_nodes, list):
+        for node in raw_public_nodes:
+            if not node or node.get("isPrivate", False):
+                continue
+            name = str(node.get("name") or "").strip()
+            if not name:
+                continue
+            url = str(node.get("url") or f"https://github.com/{login}/{name}").strip()
+            desc = " ".join(str(node.get("description") or "").split())
+            public_items_by_name[name] = {
+                "name": name,
+                "description": desc,
+                "url": url,
+                "is_fork": bool(node.get("isFork", False)),
+                "is_archived": bool(node.get("isArchived", False)),
+            }
+    public_items = sorted(public_items_by_name.values(), key=lambda item: (item["name"].lower(), item["name"]))
+    raw_public_total = int(public_block.get("totalCount", len(public_items)))
+    if isinstance(raw_public_nodes, list) and raw_public_total <= 100:
+        public_repo_count = len(public_items)
+    else:
+        public_repo_count = raw_public_total
+    public_fork_count = sum(1 for item in public_items if item["is_fork"])
+
     non_fork_block = user_payload.get("publicNonForkRepos") or {}
     repo_nodes = [
         node
@@ -217,6 +256,8 @@ def build_metrics_snapshot(
         "repositories": {
             "public_total": public_repo_count,
             "public_non_fork_total": len(repo_nodes),
+            "public_fork_total": public_fork_count,
+            "public_items": public_items,
         },
         "contributions_1y": {
             "total": int(cal.get("totalContributions", 0)),
@@ -247,8 +288,42 @@ def validate_metrics_snapshot(data: dict[str, Any]) -> list[str]:
     if not login:
         errors.append("missing login")
     repos = data.get("repositories") or {}
-    if int(repos.get("public_total", -1)) < 0 or int(repos.get("public_non_fork_total", -1)) < 0:
+    public_total = int(repos.get("public_total", -1))
+    public_non_fork = int(repos.get("public_non_fork_total", -1))
+    public_fork = int(repos.get("public_fork_total", -1))
+    if public_total < 0 or public_non_fork < 0 or public_fork < 0:
         errors.append("invalid repository counts")
+    public_items = repos.get("public_items")
+    if not isinstance(public_items, list):
+        errors.append("repositories.public_items must be a list")
+    else:
+        seen_names: set[str] = set()
+        counted_forks = 0
+        expected_prefix = f"https://github.com/{login}/"
+        for item in public_items:
+            if not isinstance(item, dict):
+                errors.append("repositories.public_items entry must be an object")
+                continue
+            name = str(item.get("name") or "").strip()
+            url = str(item.get("url") or "")
+            if not name:
+                errors.append("repositories.public_items entry missing name")
+            elif name in seen_names:
+                errors.append(f"duplicate public repo entry: {name}")
+            else:
+                seen_names.add(name)
+            if not url.startswith(expected_prefix):
+                errors.append(f"invalid public repo url: {url}")
+            if not isinstance(item.get("is_fork"), bool) or not isinstance(item.get("is_archived"), bool):
+                errors.append(f"invalid boolean flags for public repo: {name}")
+            elif item["is_fork"]:
+                counted_forks += 1
+            if not isinstance(item.get("description"), str):
+                errors.append(f"invalid description type for public repo: {name}")
+        if public_total <= 100 and len(public_items) != public_total:
+            errors.append(f"public_items count ({len(public_items)}) != public_total ({public_total})")
+        if counted_forks != public_fork:
+            errors.append(f"public_fork_total ({public_fork}) != counted forks ({counted_forks})")
     contrib = data.get("contributions_1y") or {}
     weekly = contrib.get("weekly_last_16")
     if not isinstance(weekly, list) or len(weekly) != 16 or any(not isinstance(x, int) or x < 0 for x in weekly):
@@ -310,6 +385,33 @@ def fetch_graphql_via_gh(login: str) -> dict[str, Any]:
     return user
 
 
+SEMANTIC_METRIC_KEYS = (
+    "schema_version",
+    "source",
+    "login",
+    "repositories",
+    "contributions_1y",
+    "languages",
+    "latest_releases",
+    "recent_merged_prs",
+)
+
+
+def preserve_timestamps_if_unchanged(
+    snapshot: dict[str, Any],
+    previous: dict[str, Any] | None,
+) -> dict[str, Any]:
+    """Avoid timestamp-only commit churn when all semantic GraphQL metrics are identical."""
+    if not previous or validate_metrics_snapshot(previous):
+        return snapshot
+    if all(snapshot.get(k) == previous.get(k) for k in SEMANTIC_METRIC_KEYS):
+        merged = dict(snapshot)
+        merged["observed_at_utc"] = previous["observed_at_utc"]
+        merged["observed_date"] = previous["observed_date"]
+        return merged
+    return snapshot
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Fetch or validate GitHub GraphQL metrics snapshot.")
     parser.add_argument("--login", default=DEFAULT_LOGIN, help="GitHub account login")
@@ -340,6 +442,12 @@ def main(argv: list[str] | None = None) -> int:
         user_payload = fetch_graphql_via_gh(args.login)
 
     snapshot = build_metrics_snapshot(user_payload, login=args.login)
+    if args.output.is_file():
+        try:
+            previous = json.loads(args.output.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            previous = None
+        snapshot = preserve_timestamps_if_unchanged(snapshot, previous)
     errors = validate_metrics_snapshot(snapshot)
     if errors:
         print(f"[github-metrics] FAIL: generated invalid snapshot: {'; '.join(errors)}", file=sys.stderr)

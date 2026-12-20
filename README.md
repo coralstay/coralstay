@@ -7,7 +7,7 @@
 </a>
 
 <p align="center">
-  <sub>바로가기 · <a href="#주요-프로젝트">주요 프로젝트 (7)</a> · <a href="#검증-랩--리팩토링--ai-개발-실험--기준과-문헌">검증 랩 · 리팩토링 · AI 실험</a> · <a href="#github-활동--언어-비중-graphql-스냅샷">활동 · 언어 (GraphQL)</a> · <a href="#상세-탐색--전체-저장소-46">상세 탐색 · 전체 저장소 (46)</a> · <a href="./docs/docsync/HUB.md">통합 검증 허브</a> · <a href="./docs/README.md">문서 색인</a></sub>
+  <sub>바로가기 · <a href="#주요-프로젝트">주요 프로젝트 (7)</a> · <a href="#검증-랩--리팩토링--ai-개발-실험--기준과-문헌">검증 랩 · 리팩토링 · AI 실험</a> · <a href="#github-활동--언어-비중-graphql-스냅샷">활동 · 언어 (GraphQL)</a> · <a href="#상세-탐색--공개-저장소">상세 탐색 · 공개 저장소</a> · <a href="./docs/docsync/HUB.md">통합 검증 허브</a> · <a href="./docs/README.md">문서 색인</a></sub>
 </p>
 
 # 주요 프로젝트
@@ -60,7 +60,7 @@
   <a href="https://github.com/coralstay?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/github-languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/github-languages-light.svg"><img alt="공개 비포크 저장소 언어 바이트 비중 및 최신 릴리스 요약" src="./assets/cards/github-languages-light.svg" width="49%"></picture></a>
 </p>
 
-## 상세 탐색 · 전체 저장소 (46)
+## 상세 탐색 · 공개 저장소
 
 <details>
 <summary><strong>토이 프로젝트 상세</strong> · <code>7</code> — 라이브 웹 · API · 설계 문서 · 주간 실측 수치</summary>
@@ -152,7 +152,7 @@
 <summary><strong>저장소 거버넌스 및 운영 기준 상세</strong> · <code>Rulesets</code> — 3단계 보호 수준 · ADR-0001/0002</summary>
 
 - [**`coralstay/.github`**](https://github.com/coralstay/.github): 계정 전역 기본 커뮤니티 건강 파일([`SECURITY.md`](https://github.com/coralstay/.github/blob/main/SECURITY.md) · [`CONTRIBUTING.md`](https://github.com/coralstay/.github/blob/main/CONTRIBUTING.md) · [`pull_request_template.md`](https://github.com/coralstay/.github/blob/main/pull_request_template.md)), 아키텍처 결정 기록(`ADR`), 3단계 보호 수준 규칙 집합 정본([`rulesets/catalog.json`](https://github.com/coralstay/.github/blob/main/rulesets/catalog.json)) 및 원격 드리프트 감사 도구([`sync_github_governance.py`](https://github.com/coralstay/.github/blob/main/scripts/sync_github_governance.py))를 관리하는 특수 저장소입니다.
-- **3단계 보호 수준 및 트레이드오프 ([`ADR-0001`](https://github.com/coralstay/.github/blob/main/docs/adr/0001-github-standard-governance-and-tradeoffs.md))**: 계정 전체 46개 저장소 기준으로 `엄격 보호 (Strict, 2곳)`는 필수 상태 검사·`SSH` 서명·스쿼시 전용·대화 스레드 해소 필수·초안 병합 요청(Draft Pull Request) Copilot 리뷰를 적용하고, `표준 보호 (Standard, 8곳)`는 대화 해소 차단을 제외한 규칙 집합을, `기본 위생 (Baseline, 30곳: 최소 보호 1곳 + 위생 29곳)`은 분기 최신화(`allow_update_branch`)·비밀 스캔·푸시 보호 중심으로 차등 운영합니다 *(비공개 기본 위생 `2곳` · 소유권 격리 제외 `4곳` 별도)*.
+- **3단계 보호 수준 및 트레이드오프 ([`ADR-0001`](https://github.com/coralstay/.github/blob/main/docs/adr/0001-github-standard-governance-and-tradeoffs.md))**: 보호 대상 저장소를 3단계로 나누어 `엄격 보호 (Strict)`는 필수 상태 검사·`SSH` 서명·스쿼시 전용·대화 스레드 해소 필수·초안 병합 요청(Draft Pull Request) Copilot 리뷰를 적용하고, `표준 보호 (Standard)`는 대화 해소 차단을 제외한 규칙 집합을, `기본 위생 (Baseline)`은 분기 최신화(`allow_update_branch`)·비밀 스캔·푸시 보호 중심으로 차등 운영합니다 *(저장소별 보호 등급과 제외 목록은 [`TIERS_AND_INVENTORY.md`](https://github.com/coralstay/.github/blob/main/docs/TIERS_AND_INVENTORY.md) 정본 참조)*.
 - **리뷰 할당량 폴백 및 작성-검토 분리 ([`ADR-0002`](https://github.com/coralstay/.github/blob/main/docs/adr/0002-copilot-quota-fallback-and-review-separation.md))**: `review_on_push: false`(초안 1회 자동 검토)로 할당량 소모를 제어하고, Copilot 할당량 소진·장애 시에도 결정적 지속적 통합은 상시 차단(`Fail-Closed`)하며 보안·원장·마이그레이션·인프라·워크플로 고위험 경로는 사람이 직접 검토·해소하고 저위험 경로는 작성자와 분리된 읽기 전용 독립 리뷰어 대조를 거칩니다.
   - 바로가기: [저장소 보호 수준 분류표](https://github.com/coralstay/.github/blob/main/docs/TIERS_AND_INVENTORY.md) · [의사결정 기록 원장(`docs/adr/`)](https://github.com/coralstay/.github/blob/main/docs/adr/README.md) · [보안 및 권한 경계](https://github.com/coralstay/.github/blob/main/docs/security-boundary.md)
 
@@ -195,10 +195,11 @@
 
 </details>
 
+<!-- github-metrics:start id="repo.directory" -->
 <details>
-<summary><strong>전체 저장소 목록</strong> · <code>46 (공개 44 · 비공개 2)</code> — 주제별 coralstay 공개 저장소 디렉터리</summary>
+<summary><strong>공개 저장소 전체 목록</strong> · <code>46 (비포크 43 · 포크 3)</code> — 주제별 coralstay 공개 저장소 디렉터리</summary>
 
-> 계정 전체 `46`개 저장소 중 공개 저장소 `44`개를 주제별로 정리했습니다 *(비공개 저장소 `2`개는 목록에서 제외)*.
+> GitHub `GraphQL` 공개 스냅샷([`docs/stats/github-metrics.v1.json`](./docs/stats/github-metrics.v1.json), 기준일 `2026-12-20`) 기준 공개 저장소 **`46`개**(`비포크 43` · `포크 3`)를 자동 집계했습니다 *(비공개 저장소는 제외하며, 신규 공개 저장소·포크는 일일 자동 동기화로 자동 편입됩니다)*.
 
 ### 토이 프로젝트 · 파일럿 · 경계 검증 (9개)
 - [**`settlebook`**](https://github.com/coralstay/settlebook): 외식 프랜차이즈·다점포의 배달 매출을 통합 정산하고 불변 복식부기 원장과 회계 전표를 발행·대사하는 백엔드·웹 플랫폼입니다. `Java 25`, `Spring Boot 4.2`, `PostgreSQL 18` 행 수준 보안, `Next.js` 운영 콘솔 및 `Cloud Run v2` 서버리스 배포 구성을 포함합니다.
@@ -236,10 +237,10 @@
 - [**`homebrew-tap`**](https://github.com/coralstay/homebrew-tap): `enclave-ssh-queue`를 포함한 `coralstay` macOS 앱과 명령줄 도구를 배포하는 공식 Homebrew Tap 저장소입니다. 릴리스 파이프라인에서 버전과 `SHA-256` 해시를 자동 동기화합니다.
 - [**`omnivim`**](https://github.com/coralstay/omnivim): JetBrains, VS Code, 터미널 환경에서 일관된 Vim 키바인딩을 유지하고 123개 실습 드릴을 제공하는 구성·훈련 저장소입니다. 설정 감사기와 회귀 테스트를 포함합니다.
 - [**`troubleshooting`**](https://github.com/coralstay/troubleshooting): 실제 시스템·네트워크 개발 과정에서 겪은 장애의 원인 분석, 최소 재현 코드, 해결 절차를 기록하는 저장소입니다. 재현 가능한 테스트로 동일한 오류 재발을 방지합니다.
-- [**`coralstay`**](https://github.com/coralstay/coralstay): GitHub 프로필 대문(`README.md`)과 다중 저장소 통합 문서일치 검증 허브(`docs/docsync/HUB.md`), 주간 자동 동기화 워크플로를 관리하는 메타 저장소입니다.
+- [**`coralstay`**](https://github.com/coralstay/coralstay): GitHub 프로필 대문(`README.md`)과 다중 저장소 통합 문서일치 검증 허브(`docs/docsync/HUB.md`), 일일·주간 자동 동기화 워크플로를 관리하는 메타 저장소입니다.
 - [**`.github`**](https://github.com/coralstay/.github): `coralstay` 계정 전역 기본 커뮤니티 건강 파일(`SECURITY.md`, `CONTRIBUTING.md`, `pull_request_template.md`)과 GitHub 표준 거버넌스 아키텍처 결정 기록(`ADR`), 3단계 보호 수준(`Strict`·`Standard`·`Baseline`) 규칙 집합 정본 및 원격 드리프트 감사 도구를 관리하는 특수 저장소입니다.
 
-### 학습 · 실습 트랙 (`freeride`, 10개)
+### 학습 · 실습 트랙 · `freeride` (10개)
 - [**`freeride`**](https://github.com/coralstay/freeride): 보유 원서와 공식 문서를 기반으로 실습 카타와 출처 색인을 통합 관리하는 마스터 워크스페이스입니다. 하위 9개 도메인 트랙의 공통 레이아웃과 스크립트 규격을 정의합니다.
 - [**`doctree`**](https://github.com/coralstay/doctree): 도서 PDF 대장, 구글 드라이브 3-Way 동기화, 검증된 `@snippet` 관리 및 트랙 무결성 감사를 수행하는 명령줄 도구입니다. `freeride` 전 트랙의 스캐폴딩과 문서 색인을 지원합니다.
 - [**`handcrafted-python`**](https://github.com/coralstay/handcrafted-python): Python 언어 내부 동작, 데이터과학, 알고리즘, AI 응용 실습과 OCR·VLM 벤치마크를 다루는 수련 트랙입니다.
@@ -249,12 +250,17 @@
 - [**`networking`**](https://github.com/coralstay/networking): TCP/IP, HTTP, 데이터 통신과 네트워크 프로토콜 동작 원리를 패킷·소켓 수준에서 실습하는 트랙입니다.
 - [**`cloud-devops`**](https://github.com/coralstay/cloud-devops): AWS 클라우드, Docker·Podman·Kubernetes 컨테이너 오케스트레이션, CI/CD 및 관측성 구성을 실습하는 트랙입니다.
 - [**`software-architecture`**](https://github.com/coralstay/software-architecture): 분산 시스템, 확장성, 데이터 중심 설계, API 아키텍처 패턴을 카타와 설계 문서로 수련하는 트랙입니다.
-- [**`coding-style-refactoring-principles`**](https://github.com/coralstay/coding-style-refactoring-principles): 클린 코드, 리팩터링, 단위 테스트, 도메인 주도 설계 원칙을 다국어 예제와 테스트 스위트로 훈련하는 트랙입니다.
+- [**`coding-style-refactoring-principles`**](https://github.com/coralstay/coding-style-refactoring-principles): 클린 코드, 리팩토링, 단위 테스트, 도메인 주도 설계 원칙을 다국어 예제와 테스트 스위트로 훈련하는 트랙입니다.
 
 ### 읽어야 할 문서 (1개)
 - [**`must-read-papers`**](https://github.com/coralstay/must-read-papers): 실험 1·2와 에이전트 공학 작업을 진행하며 함께 읽어 두어야 할 논문·고전 원전 48편, 19대 소프트웨어 공학 방법론, 실무 하네스 및 11개 기업 사례를 정리한 문서 저장소입니다. 20개 저장소 42건의 인용·방법론 감사 원장과 반증 가능한 실험 가설을 함께 관리합니다.
 
+### 외부 포크 · 참조 저장소 (2개)
+- [**`langgraph`**](https://github.com/coralstay/langgraph): Build resilient agents.
+- [**`llama_index`**](https://github.com/coralstay/llama_index): LlamaIndex is the document processing platform for AI
+
 </details>
+<!-- github-metrics:end id="repo.directory" -->
 
 ---
 
