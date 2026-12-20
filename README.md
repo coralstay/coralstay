@@ -1,25 +1,79 @@
-<div align="center">
-
-# coralstay
-
-**확률적 대형 언어 모델(Large Language Model)에게 코딩을 맡길 때, 어디까지를 결정론적으로 통제해야 실제 품질과 효율이 높아지는가?**
-
-</div>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
+  <img alt="coralstay — 확률적 대형 언어 모델에게 코딩을 맡길 때 어디까지를 결정론적으로 통제해야 실제 품질과 효율이 높아지는가" src="./assets/hero-light.svg" width="100%">
+</picture>
 
 <!-- docsync:start id="hub.summary" -->
 > **통합 문서일치 검증 허브 (`docsync v2`)**: 종합 판정 **`PASS`** · `5개` 저장소 · `26/26` 기계 실측 스냅샷 통과 — [통합 검증 허브 (`docs/docsync/HUB.md`)](./docs/docsync/HUB.md)
 <!-- docsync:end id="hub.summary" -->
 
-| 영역 | 요약 | 바로가기 |
-| :--- | :--- | :--- |
-| **토이 프로젝트** `7` | 도서·공식 문서·오픈소스 근거 프롬프팅으로 구현·검증·운영 중인 서비스·커널 도구·파일럿 | [Settlebook 웹](https://settlebook-web-nwdgfa6bwq-du.a.run.app) · [pdf-flow 웹](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/) · [kray 쇼케이스](https://coralstay.github.io/ebpf-wire-to-code-tracer/) · [enclave-ssh-queue](https://github.com/coralstay/enclave-ssh-queue) · [erp-toy](https://github.com/coralstay/erp-toy) |
-| **배포 · 데이터베이스 경계 검증** `2` | 점진적 카나리 배포 엔진과 데이터베이스 대 객체-관계 매핑 경계 비교 랩 | [canary-rollout-lab](https://github.com/coralstay/canary-rollout-lab) · [pg-orm-boundary-lab](https://github.com/coralstay/pg-orm-boundary-lab) |
-| **AI로 개발하기** `계속 진행 중` | 실험 1(지식 검증·검색 주입과 훅·백로그 제어) · 실험 2(명령줄 제어 평면 도구 자율 조합) | [실험 1 아카이브](./docs/EXPERIMENT_1_ARCHIVE_AND_CATALOG.md) · [실험 2 설계](./docs/EXPERIMENT_2_CLI_CONTROL_PLANE.md) · [cli-showcase](https://coralstay.github.io/cli-showcase/) · [루브릭 초안](https://github.com/coralstay/engineering-baselines/blob/main/docs/experiment-rubric.md) |
-| **저장소 거버넌스** `Rulesets` | 저장소 규칙 집합 3단계 보호 수준(`Strict`·`Standard`·`Baseline`) · 리뷰 할당량 폴백 | [coralstay/.github](https://github.com/coralstay/.github) · [보호 수준 분류표](https://github.com/coralstay/.github/blob/main/docs/TIERS_AND_INVENTORY.md) · [ADR 원장](https://github.com/coralstay/.github/blob/main/docs/adr/README.md) |
-| **읽어야 할 문서** `48편` | 무중복 문헌 48편 · 19대 방법론 · 실무 하네스(`affaan-m/ECC` · 로렌 탄 `@poteto`) · 11개 기업 사례 | [must-read-papers](https://github.com/coralstay/must-read-papers) · [핵심 48편](https://github.com/coralstay/must-read-papers/blob/main/docs/01-ESSENTIAL_CANON_TOP_TIER.md) · [방법론·하네스·기업](https://github.com/coralstay/must-read-papers/blob/main/docs/02-SE_METHODOLOGIES_AND_INDUSTRY_PLAYBOOK.md) |
-| **전체 저장소 목록** `46` | 공개 `44` · 비공개 `2` — 토이·경계 검증(9) · 실험 1(8) · 실험 2(16) · 학습 트랙(10) · 읽어야 할 문서(1) | [통합 검증 허브 (`HUB.md`)](./docs/docsync/HUB.md) · [프로필 상세 문서 (`docs/`)](./docs/) |
+# 워크스페이스 개요
 
----
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**토이 프로젝트** · `7`
+
+도서·공식 문서·오픈소스 근거 프롬프팅으로 구현·검증·운영 중인 서비스, 커널 관측 도구, macOS 파일럿.
+
+[Settlebook 웹](https://settlebook-web-nwdgfa6bwq-du.a.run.app) · [pdf-flow 웹](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/) · [kray 쇼케이스](https://coralstay.github.io/ebpf-wire-to-code-tracer/) · [enclave-ssh-queue](https://github.com/coralstay/enclave-ssh-queue) · [erp-toy](https://github.com/coralstay/erp-toy)
+
+</td>
+<td width="50%" valign="top">
+
+**배포 · 데이터베이스 경계 검증** · `2`
+
+토이 프로젝트 운영 중 부딪힌 점진적 카나리 배포 안전성과 데이터베이스 대 객체-관계 매핑 경계 비교 랩.
+
+[canary-rollout-lab](https://github.com/coralstay/canary-rollout-lab) · [14대 시나리오](https://github.com/coralstay/canary-rollout-lab/blob/main/docs/scenarios/README.md) · [pg-orm-boundary-lab](https://github.com/coralstay/pg-orm-boundary-lab)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**AI로 개발하기** · `계속 진행 중`
+
+실험 1(지식 검증·검색 주입과 훅·백로그 제어)과 실험 2(명령줄 제어 평면 도구 자율 조합). 평가 루브릭 설계 중.
+
+[실험 1 아카이브](./docs/EXPERIMENT_1_ARCHIVE_AND_CATALOG.md) · [실험 2 설계](./docs/EXPERIMENT_2_CLI_CONTROL_PLANE.md) · [cli-showcase](https://coralstay.github.io/cli-showcase/) · [루브릭 초안](https://github.com/coralstay/engineering-baselines/blob/main/docs/experiment-rubric.md)
+
+</td>
+<td width="50%" valign="top">
+
+**저장소 거버넌스 및 운영 기준** · `Rulesets`
+
+계정 전역 커뮤니티 건강 파일, 3단계 보호 수준(`Strict`·`Standard`·`Baseline`) 규칙 집합, 리뷰 할당량 폴백 정본.
+
+[coralstay/.github](https://github.com/coralstay/.github) · [보호 수준 분류표](https://github.com/coralstay/.github/blob/main/docs/TIERS_AND_INVENTORY.md) · [ADR 원장](https://github.com/coralstay/.github/blob/main/docs/adr/README.md)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**읽어야 할 문서** · `48편`
+
+무중복 문헌 48편, 19대 방법론, 실무 하네스(`affaan-m/ECC` · 로렌 탄 `@poteto`), 11개 기업 사례 및 인용 감사 원장.
+
+[must-read-papers](https://github.com/coralstay/must-read-papers) · [핵심 48편](https://github.com/coralstay/must-read-papers/blob/main/docs/01-ESSENTIAL_CANON_TOP_TIER.md) · [방법론·하네스·기업](https://github.com/coralstay/must-read-papers/blob/main/docs/02-SE_METHODOLOGIES_AND_INDUSTRY_PLAYBOOK.md)
+
+</td>
+<td width="50%" valign="top">
+
+**전체 저장소 목록** · `46 (공개 44 · 비공개 2)`
+
+토이·경계 검증(9) · 실험 1(8) · 실험 2(16) · 학습 트랙(10) · 읽어야 할 문서(1). 비공개 2개는 목록 제외.
+
+[통합 검증 허브 (`HUB.md`)](./docs/docsync/HUB.md) · [프로필 상세 문서 (`docs/`)](./docs/)
+
+</td>
+</tr>
+</table>
+
+## 상세 탐색
 
 <details>
 <summary><strong>토이 프로젝트</strong> · <code>7</code> — Settlebook · pdf-flow-server · pdf-flow-markdown · kray · enclave-ssh-queue · erp-toy · 풀스택 게시판</summary>
