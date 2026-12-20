@@ -83,7 +83,7 @@ jobs:
         with:
           target_path: "."
           workspace_root: ${{ runner.temp }}/workspace
-          check_only: ${{ inputs.dry_run == true && 'true' || 'false' }}
+          check_only: "false"
           git_show: "true"
 
       - name: Rebuild unified verification hub, sync GraphQL metrics & SVGs, run unit tests & verify SHA-256
