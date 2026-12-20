@@ -2,7 +2,7 @@
   "schema_version": 1,
   "source": "github_graphql_public",
   "login": "coralstay",
-  "observed_at_utc": "2026-12-20T10:55:54Z",
+  "observed_at_utc": "2026-12-20T11:58:11Z",
   "observed_date": "2026-12-20",
   "repositories": {
     "public_total": 46,
@@ -334,9 +334,9 @@
     ]
   },
   "contributions_1y": {
-    "total": 4593,
-    "commits": 4151,
-    "pull_requests": 394,
+    "total": 4604,
+    "commits": 4157,
+    "pull_requests": 399,
     "issues": 0,
     "repositories": 46,
     "active_weeks": 20,
@@ -356,22 +356,22 @@
       174,
       373,
       613,
-      120
+      131
     ]
   },
   "languages": {
-    "total_bytes": 33293105,
+    "total_bytes": 33315771,
     "items": [
       {
         "name": "Python",
-        "bytes": 24163614,
-        "percent": 72.58,
+        "bytes": 24186280,
+        "percent": 72.6,
         "color": "#3572A5"
       },
       {
         "name": "Java",
         "bytes": 3990223,
-        "percent": 11.99,
+        "percent": 11.98,
         "color": "#b07219"
       },
       {
@@ -383,7 +383,7 @@
       {
         "name": "Shell",
         "bytes": 1380015,
-        "percent": 4.15,
+        "percent": 4.14,
         "color": "#89e051"
       },
       {
@@ -422,6 +422,27 @@
   ],
   "recent_merged_prs": [
     {
+      "repo": "enclave-ssh-queue",
+      "number": 2,
+      "title": "docs(docsync): add swift test, tech-stack unittest, and gitleaks raw collectors",
+      "merged_date": "2026-12-20",
+      "url": "https://github.com/coralstay/enclave-ssh-queue/pull/2"
+    },
+    {
+      "repo": "docsync",
+      "number": 1,
+      "title": "docs(docsync): add unittest JUnit XML and gitleaks raw collectors (28/28 PASS)",
+      "merged_date": "2026-12-20",
+      "url": "https://github.com/coralstay/docsync/pull/1"
+    },
+    {
+      "repo": ".github",
+      "number": 4,
+      "title": "docs(governance): exclude langgraph and llama_index forks in catalog",
+      "merged_date": "2026-12-20",
+      "url": "https://github.com/coralstay/.github/pull/4"
+    },
+    {
       "repo": "canary-rollout-lab",
       "number": 9,
       "title": "docs(docsync): add unittest JUnit XML and gitleaks raw collectors (23/23 PASS)",
@@ -441,27 +462,6 @@
       "title": "feat: add tenant admin console, webhook HMAC secret rotation, and ops status API",
       "merged_date": "2026-12-20",
       "url": "https://github.com/coralstay/settlebook/pull/60"
-    },
-    {
-      "repo": "settlebook",
-      "number": 59,
-      "title": "feat: implement DAILY_STORE_BATCH voucher consolidation and YOGIYO_SIM platform",
-      "merged_date": "2026-12-20",
-      "url": "https://github.com/coralstay/settlebook/pull/59"
-    },
-    {
-      "repo": "settlebook",
-      "number": 58,
-      "title": "feat(orders): add order search, 1:1 drill-down, partial refund, and formula-safe CSV export",
-      "merged_date": "2026-12-20",
-      "url": "https://github.com/coralstay/settlebook/pull/58"
-    },
-    {
-      "repo": ".github",
-      "number": 3,
-      "title": "docs(governance): register erp-toy, refactoring-mechanical, and refactoring-domain in baseline catalog",
-      "merged_date": "2026-12-20",
-      "url": "https://github.com/coralstay/.github/pull/3"
     }
   ]
 }

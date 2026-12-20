@@ -22,10 +22,10 @@ updated_date: '2026-12-19'
 | 저장소 | 라이선스 | 판정 | 스냅샷 통과 | `facts.v1.json` 해시 |
 | :--- | :---: | :---: | :---: | :--- |
 | **canary-rollout-lab** | `AGPL-3.0-only` | `PASS` | `2/2` | `b50db96b2f4d856c...` |
-| **cli-showcase** | `AGPL-3.0-only` | `PASS` | `0/0` | `25ce2d5775686b81...` |
-| **docsync** | `AGPL-3.0-only` | `PASS` | `0/0` | `e5f963ac69fb223f...` |
+| **cli-showcase** | `AGPL-3.0-only` | `PASS` | `2/2` | `eb64942681a537f0...` |
+| **docsync** | `AGPL-3.0-only` | `PASS` | `2/2` | `c4bcefa3dfd3c8ec...` |
 | **ebpf-wire-to-code-tracer** | `GPL-2.0-only` | `PASS` | `1/1` | `b36fc1867a058d9c...` |
-| **enclave-ssh-queue** | `AGPL-3.0-only` | `PASS` | `0/0` | `6329b6d62a0bb16a...` |
+| **enclave-ssh-queue** | `AGPL-3.0-only` | `PASS` | `3/3` | `2bc8e9a10705d0d1...` |
 | **must-read-papers** | `AGPL-3.0-only` | `PASS` | `0/0` | `6986e2dad401567a...` |
 | **pdf-flow-markdown** | `Apache-2.0` | `PASS` | `2/2` | `f71b6d5a1e18c8de...` |
 | **pdf-flow-server** | `AGPL-3.0-only` | `PASS` | `13/13` | `fdb6dc6d162dca46...` |
@@ -43,11 +43,17 @@ updated_date: '2026-12-19'
 
 ## 3. `cli-showcase` 상세 스냅샷
 
-- *(원시 스냅샷 수집기 없음 — 실시간 코드·매니페스트 검증 모드)*
+| 검증 항목 | 판정 | 기계 추출 수치 |
+| :--- | :---: | :--- |
+| **비밀 키 유출 감사 (gitleaks)** | `PASS` | 발견 0건 |
+| **정적 웹·ASVS·비트마스크 DP·JS 런타임 계약 테스트 (unittest)** | `PASS` | 16/16 통과 (2 스위트) |
 
 ## 4. `docsync` 상세 스냅샷
 
-- *(원시 스냅샷 수집기 없음 — 실시간 코드·매니페스트 검증 모드)*
+| 검증 항목 | 판정 | 기계 추출 수치 |
+| :--- | :---: | :--- |
+| **비밀 키 유출 감사 (gitleaks)** | `PASS` | 발견 0건 |
+| **문서 매트릭스·보안·원시 파서·SVG 배지·허브 단위 테스트 (unittest)** | `PASS` | 28/28 통과 (6 스위트) |
 
 ## 5. `ebpf-wire-to-code-tracer` 상세 스냅샷
 
@@ -57,7 +63,11 @@ updated_date: '2026-12-19'
 
 ## 6. `enclave-ssh-queue` 상세 스냅샷
 
-- *(원시 스냅샷 수집기 없음 — 실시간 코드·매니페스트 검증 모드)*
+| 검증 항목 | 판정 | 기계 추출 수치 |
+| :--- | :---: | :--- |
+| **비밀 키 유출 감사 (gitleaks)** | `PASS` | 발견 0건 |
+| **Swift 6 단위·정책·스트레스·OpenSSH 종단 테스트 (swift test)** | `PASS` | 41/41 통과 (1 스위트) |
+| **기술 스택 카탈로그 추적성 단위 테스트 (unittest)** | `PASS` | 3/3 통과 (1 스위트) |
 
 ## 7. `must-read-papers` 상세 스냅샷
 
