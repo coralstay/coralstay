@@ -1,12 +1,12 @@
-# AI로 개발하기 · 실험 2 상세 설계 (결정론적 명령줄 인터페이스 전용 실행 및 제어 평면)
+# AI로 개발하기 · 실험 2 상세 설계 (명령줄 인터페이스 제어 평면 기반 자율 도구 활용 프로그래밍)
 
 > [← 프로필 메인으로 돌아가기](../README.md) · [실험 1 상세(아카이브 · 동작 흐름 · 저장소 카탈로그)](./EXPERIMENT_1_ARCHIVE_AND_CATALOG.md) · [라이브 쇼케이스 (`cli-showcase`)](https://coralstay.github.io/cli-showcase/)
 
-## 1. 실험 가설 및 3-평면 아키텍처 (목표 설계와 현재 구현 범위)
+## 1. 실험 가설 및 3-평면 아키텍처 (계속 진행 중 · 목표 설계와 현재 구현 범위)
 
-대형 언어 모델(Large Language Model)에게 자유 셸이나 추측 편집을 맡기는 대신, **외부의 결정론적 제어 평면이 합법적인 명령줄 파이프라인과 선행 안전 게이트 순서를 검증·강제하는 3-평면 구조**를 검증하는 실험입니다.
+단일 정본 카탈로그·타입 그래프·표준 `JSON` 봉투·유닉스 파이프 규격을 갖춘 **결정론적 명령줄 인터페이스(Command-Line Interface) 제어 평면을 구성하고, 대형 언어 모델(Large Language Model)에게 이 도구 집합을 제공해 자유롭게 조합·사용하도록 맡겼을 때의 프로그래밍 방식**을 검증하는 실험입니다.
 
-> **현재 구현 경계 (`AUDIT-05` 반영)**: 현재 공개된 [`cli-showcase`](https://github.com/coralstay/cli-showcase)는 대형 언어 모델 호출이 `0회`인 **오프라인 정적 타입 파이프 조합 열거 시제품(비트마스크 동적 계획법 `1,581` 유효 경로)**이며, 라이브 대형 언어 모델과 실시간으로 연결된 3-평면 제어 루프는 대조 실험 단계의 목표 아키텍처입니다.
+> **현재 구현 경계 (`AUDIT-05` 반영)**: 이 실험은 계속 진행 중입니다. 현재 공개된 [`cli-showcase`](https://github.com/coralstay/cli-showcase)는 대형 언어 모델 호출이 `0회`인 **오프라인 정적 타입 파이프 조합 열거 시제품(비트마스크 동적 계획법 `1,581` 유효 경로)**이며, 라이브 대형 언어 모델과 실시간으로 연결된 3-평면 제어 루프는 대조 실험 단계의 목표 아키텍처입니다.
 
 1. **의도 계층 (Intent Layer — 대형 언어 모델, 대조 실험 대상)**: 목표 상태와 필수 통과 게이트를 선언하고, 셸 플래그·파이프 연결을 즉흥 추측하지 않는 실행 방식을 측정합니다.
 2. **제어 평면 (Control Plane — 단일 정본 카탈로그 · 타입 그래프 · 비트마스크 동적 계획법, 오프라인 시제품 구현 완료)**: [`bin-cli-catalog.json`](https://github.com/coralstay/engineering-baselines/blob/main/catalog/bin-cli-catalog.json)(77종: 자체 `18종` · 외부 고정 `39종` · 운영체제 기본 `20종`)과 36종 전선 포맷 타입 그래프·비트마스크 동적 계획법(`1,581` 유효 경로: 경량 `1,182` · 고비용 `399`)으로 정적 호환성·선행 안전 게이트 경로를 열거합니다.
@@ -14,7 +14,7 @@
 
 ## 2. 평가 루브릭 및 매 턴 명령어 실행 매트릭스 (`cli-matrix`)
 
-- **공통 평가 루브릭 (6대 축 · 0~3점 · 반증 기준)**: [`docs/experiment-rubric.md`](https://github.com/coralstay/engineering-baselines/blob/main/docs/experiment-rubric.md)
+- **공통 평가 루브릭 (6대 축 · 0~3점 · 반증 기준 — 현재 설계 중 `status: draft`)**: [`docs/experiment-rubric.md`](https://github.com/coralstay/engineering-baselines/blob/main/docs/experiment-rubric.md)
   1. 정확성 및 무-거짓완료 *(치명 축 — 거짓 완료 1건 즉시 실격)*
   2. 규범·계약 준수율 *(실험 1: 정책·스펙 준수율 / 실험 2: 등록 77종 카탈로그 준수율 · 미등록 우회 횟수 분리 측정)*
   3. 안전 게이트 선행 준수 (`dry-run` · `req-lint` · `source-header`)

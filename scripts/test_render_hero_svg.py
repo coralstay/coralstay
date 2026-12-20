@@ -38,6 +38,14 @@ class RenderHeroSvgUnitTest(unittest.TestCase):
             self.assertNotIn("https://", lowered)
             self.assertNotIn("http://", lowered.replace("http://www.w3.org/2000/svg", ""))
 
+    def test_hero_status_reflects_hub_summary_pass_and_fail(self) -> None:
+        pass_svg = render_hero_svg.render_hero_svg(render_hero_svg.DARK_THEME, hub_status="PASS")
+        fail_svg = render_hero_svg.render_hero_svg(render_hero_svg.DARK_THEME, hub_status="FAIL")
+        self.assertIn("docsync v2 PASS", pass_svg)
+        self.assertIn("docsync v2 FAIL", fail_svg)
+        self.assertIn(render_hero_svg.DARK_THEME.tones["red"][0], fail_svg)
+        self.assertEqual(render_hero_svg.load_hub_overall_status(), "PASS")
+
 
 if __name__ == "__main__":
     unittest.main()
