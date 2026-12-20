@@ -1,0 +1,19 @@
+{
+  "include": [
+    "scripts/**",
+    ".github/workflows/**",
+    "docs/*.md"
+  ],
+  "exclude": [
+    "docs/docsync/**",
+    "docs/stats/**",
+    "docs/badges/**",
+    "reports/**",
+    "assets/**",
+    "badges/**",
+    "README.md",
+    "**/*.bak",
+    "**/*.legacy",
+    "**/.legacy/**"
+  ]
+}
