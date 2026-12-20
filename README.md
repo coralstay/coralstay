@@ -6,10 +6,6 @@
   </picture>
 </a>
 
-<!-- docsync:start id="hub.summary" -->
-> **통합 문서일치 검증 허브 (`docsync v2`)**: 종합 판정 **`PASS`** · `5개` 저장소 · `26/26` 기계 실측 스냅샷 통과 — [통합 검증 허브 (`docs/docsync/HUB.md`)](./docs/docsync/HUB.md)
-<!-- docsync:end id="hub.summary" -->
-
 # 주요 프로젝트
 
 <p align="center">
@@ -200,3 +196,9 @@
 - [**`must-read-papers`**](https://github.com/coralstay/must-read-papers): 실험 1·2와 에이전트 공학 작업을 진행하며 함께 읽어 두어야 할 논문·고전 원전 48편, 19대 소프트웨어 공학 방법론, 실무 하네스 및 11개 기업 사례를 정리한 문서 저장소입니다. 20개 저장소 42건의 인용·방법론 감사 원장과 반증 가능한 실험 가설을 함께 관리합니다.
 
 </details>
+
+---
+
+<!-- docsync:start id="hub.summary" -->
+> **통합 문서일치 검증 허브 (`docsync v2`)**: 종합 판정 **`PASS`** · `5개` 저장소 · `26/26` 기계 실측 스냅샷 통과 — [통합 검증 허브 (`docs/docsync/HUB.md`)](./docs/docsync/HUB.md)
+<!-- docsync:end id="hub.summary" -->
