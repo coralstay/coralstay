@@ -129,7 +129,7 @@
 
 ## 6. 전체 저장소 목록
 
-**관련 주제별로 정리한 `coralstay` 공개 저장소 전체 목록 (41개)**
+**관련 주제별로 정리한 `coralstay` 공개 저장소 전체 목록 (43개)**
 
 </div>
 
@@ -153,13 +153,15 @@
 - [**`central-docs-collector`**](https://github.com/coralstay/central-docs-collector): 워크스페이스 전반에 흩어진 설계·보안·운영 문서와 에이전트 지침·프롬프트 이력을 수집해 `central-docs`로 정리하는 명령줄 도구입니다. 반복 가능한 오프라인 수집 파이프라인을 제공합니다.
 - [**`github-gardenning`**](https://github.com/coralstay/github-gardenning): 다중 저장소를 읽기 전용으로 관측해 3×3 운영 매트릭스, 프롬프트→코드 인과 분석, 통합 한계 기록을 정리하는 관측 저장소입니다. 프로젝트 전반의 미해결 과제와 회귀 지점을 추적합니다.
 
-### AI 개발 실험 2 — 명령줄 제어 평면 · 개발·품질·운영 도구 (14개)
+### AI 개발 실험 2 — 명령줄 제어 평면 · 개발·품질·운영 도구 (16개)
 - [**`cli-showcase`**](https://github.com/coralstay/cli-showcase): 결정론적 명령줄 도구 제어 평면의 4대 아키텍처 패턴, 17종 실측 `GIF`, 오프라인 타입 파이프 경로 탐색 시제품을 공개하는 쇼케이스 저장소입니다. GitHub Pages로 라이브 문서를 함께 제공합니다.
 - [**`docsync`**](https://github.com/coralstay/docsync): 프로젝트 유형별 필수 문서 매트릭스, 통일 5절 `README.md` 가독성 규격, 원시 검증 산출물 재파싱을 오프라인으로 강제하는 문서 일관성 엔진입니다. 다중 저장소 통합 검증 허브 생성과 GitHub Actions 오프라인 검사 액션을 제공합니다.
 - [**`engineering-baselines`**](https://github.com/coralstay/engineering-baselines): 에이전트 친화 명령줄 도구 표준, 워크스페이스 단일 정본 카탈로그(`bin-cli-catalog.json`), 블랙박스 계약 감사기(`cli-audit`)와 매 턴 계측기(`cli-matrix`)를 관리하는 저장소입니다. 실험 1·2 공통 6대 축 평가 루브릭의 정본을 보관합니다.
-- [**`bin`**](https://github.com/coralstay/bin): 워크스페이스 전역에서 사용하는 자체 제작 CLI 19종과 버전 고정 오픈소스 도구 39종을 한곳에 연결하는 심볼릭 링크 허브입니다. `cli-catalog` 및 `dev-toolchain` 감사와 연동해 도구 누락·드리프트를 차단합니다.
+- [**`bin`**](https://github.com/coralstay/bin): 워크스페이스 전역에서 사용하는 자체 제작 CLI 21종과 버전 고정 오픈소스 도구 39종을 한곳에 연결하는 심볼릭 링크 허브입니다. `cli-catalog` 및 `dev-toolchain` 감사와 연동해 도구 누락·드리프트를 차단합니다.
 - [**`dev-toolchain`**](https://github.com/coralstay/dev-toolchain): macOS 개발 환경의 언어 런타임(`asdf`), 오픈소스 툴체인(`@oss`), 저장소 배치와 에이전트 담당 표(`repos.tsv`)를 단일 정본으로 관리하는 도구입니다. 도구 감사(`workspace tools audit`)와 소유권 조회(`workspace owner`) 기능을 제공합니다.
 - [**`requirements-engineering`**](https://github.com/coralstay/requirements-engineering): `ISO/IEC/IEEE 29148`, `EARS`, `GORE` 기반 `P0·P1·P2` 요구사항 공학 기준과 결정론적 명세·추적성 린터(`req-lint`)를 제공하는 저장소입니다. 요구사항 누락과 우선순위 혼선을 정적으로 점검합니다.
+- [**`mechanical-refactor`**](https://github.com/coralstay/mechanical-refactor): 외부 행위를 100% 보존하는 기계적 리팩토링(Mechanical Refactoring) 전용 13개 언어·8개 프레임워크·PostgreSQL 단일 고정 순서 강제 전략 선택·검증 명령줄 도구입니다. 테스트 준비도(`L0`~`L3`), 3-릴리스 락 안전 이관과 사후 행위 보존 게이트를 제공합니다.
+- [**`domain-refactor`**](https://github.com/coralstay/domain-refactor): `req-lint`와 `mechanical-refactor` 이후의 도메인 로직 리팩토링(Domain Refactoring)을 반례 주도 이중 진화 루프로 검증하는 보편 명령줄 도구입니다. 도메인 코어 비결정성 5요소 정적 진단, 100% 시드 재현 줄 단위 `JSON` 차분 오라클, `TLA+`·`Alloy 6`·`Lean 4`·`Z3` 연계, 사람 불변식 승인 해시와 외부 루프 도구 코퍼스 검증을 제공합니다.
 - [**`source-header`**](https://github.com/coralstay/source-header): 모든 소스·테스트·설정 파일의 YAML 머리말과 `[왜][동작][확인][한계]` 4절 주석을 단일 정본으로 검사·유지하는 린터입니다. Git `pre-commit` 훅과 원격 CI에서 문서화 누락을 차단합니다.
 - [**`session-checkpoints`**](https://github.com/coralstay/session-checkpoints): 다중 저장소에서 작업 중인 코딩 에이전트 세션의 상태를 결정론적으로 저장·복원하는 체크포인트 CLI(`ck`) 및 Python SDK입니다. 장기 작업 중단 후 컨텍스트 복구를 지원합니다.
 - [**`engineering-standards`**](https://github.com/coralstay/engineering-standards): `SWEBOK V4.0a`, `PMBOK 8th`, `ISO 29119` · `ISTQB` · `IEEE 1012` · `OWASP ASVS` 등 3대 공학 표준을 정리하고 검증하는 저장소입니다. 토이 프로젝트와 도구 설계의 공통 표준 참조점으로 사용합니다.
