@@ -11,7 +11,7 @@
 # [왜] 외부 프로필 통계 서버(github-readme-stats 등) 의존 없이 GitHub GraphQL API 1회 쿼리로 공개 저장소 지표 정본(JSON)을 생성해 오프라인 정적 SVG 렌더러와 분리하기 위해 필요하다.
 # [동작] 입력: GitHub GraphQL API(GITHUB_TOKEN/GH_TOKEN 또는 로컬 gh CLI) -> 처리: 공개 저장소 전체 목록(이름·설명·URL·포크·아카이브)·비포크 언어 바이트·16주 스파크라인·최신 릴리스·최근 병합 요청 정규화 및 비공개·프로필 메타 저장소 제외 -> 출력: docs/stats/github-metrics.v1.json 생성 또는 --check 오프라인 스키마·비공개 누출 검증.
 # [확인] python3 -B scripts/fetch_github_metrics.py --check 종료 코드 0 및 scripts/test_fetch_github_metrics.py 오프라인 단위 테스트 통과로 확인한다.
-# [한계] GitHub Actions 기본 GITHUB_TOKEN은 비공개 저장소 정보를 반환하지 않으므로 공개 저장소 단일 기준으로 수집하며(단일 페이지 최대 100개), 일일·주간 워크플로(sync-profile-metrics.yml·weekly-hub.yml) 또는 수동 실행 시점에 갱신된다.
+# [한계] GitHub Actions 기본 GITHUB_TOKEN은 비공개 저장소 정보를 반환하지 않으므로 공개 저장소 단일 기준으로 수집하며(커서 페이지네이션 최대 20페이지=2,000개 상한), 일일·주간 워크플로(sync-profile-metrics.yml·weekly-hub.yml) 또는 수동 실행 시점에 갱신된다.
 """GitHub GraphQL 공개 지표 수집기(명령형 셸) 및 결정론적 정규화기(함수형 코어)."""
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
-from typing import Any
+from typing import Any, Callable
 import urllib.error
 import urllib.request
 
@@ -57,6 +57,10 @@ query($login: String!) {
       orderBy: {field: NAME, direction: ASC}
     ) {
       totalCount
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
       nodes {
         name
         description
@@ -74,6 +78,10 @@ query($login: String!) {
       orderBy: {field: PUSHED_AT, direction: DESC}
     ) {
       totalCount
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
       nodes {
         name
         isPrivate
@@ -104,6 +112,73 @@ query($login: String!) {
         repository {
           name
           isPrivate
+        }
+      }
+    }
+  }
+}
+""".strip()
+
+PUBLIC_REPOS_PAGE_QUERY = """
+query($login: String!, $cursor: String!) {
+  user(login: $login) {
+    publicRepos: repositories(
+      first: 100
+      after: $cursor
+      ownerAffiliations: OWNER
+      privacy: PUBLIC
+      orderBy: {field: NAME, direction: ASC}
+    ) {
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+      nodes {
+        name
+        description
+        url
+        isPrivate
+        isFork
+        isArchived
+      }
+    }
+  }
+}
+""".strip()
+
+PUBLIC_NON_FORK_PAGE_QUERY = """
+query($login: String!, $cursor: String!) {
+  user(login: $login) {
+    publicNonForkRepos: repositories(
+      first: 100
+      after: $cursor
+      ownerAffiliations: OWNER
+      isFork: false
+      privacy: PUBLIC
+      orderBy: {field: PUSHED_AT, direction: DESC}
+    ) {
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+      nodes {
+        name
+        isPrivate
+        isFork
+        pushedAt
+        languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
+          edges {
+            size
+            node {
+              name
+              color
+            }
+          }
+        }
+        latestRelease {
+          tagName
+          publishedAt
+          url
         }
       }
     }
@@ -157,7 +232,7 @@ def build_metrics_snapshot(
             }
     public_items = sorted(public_items_by_name.values(), key=lambda item: (item["name"].lower(), item["name"]))
     raw_public_total = int(public_block.get("totalCount", len(public_items)))
-    if isinstance(raw_public_nodes, list) and raw_public_total <= 100:
+    if isinstance(raw_public_nodes, list):
         public_repo_count = len(public_items)
     else:
         public_repo_count = raw_public_total
@@ -320,7 +395,7 @@ def validate_metrics_snapshot(data: dict[str, Any]) -> list[str]:
                 counted_forks += 1
             if not isinstance(item.get("description"), str):
                 errors.append(f"invalid description type for public repo: {name}")
-        if public_total <= 100 and len(public_items) != public_total:
+        if len(public_items) != public_total:
             errors.append(f"public_items count ({len(public_items)}) != public_total ({public_total})")
         if counted_forks != public_fork:
             errors.append(f"public_fork_total ({public_fork}) != counted forks ({counted_forks})")
@@ -342,9 +417,9 @@ def validate_metrics_snapshot(data: dict[str, Any]) -> list[str]:
     return errors
 
 
-def fetch_graphql_via_http(login: str, token: str) -> dict[str, Any]:
-    """Fetch GraphQL payload using stdlib urllib with Bearer token."""
-    body = json.dumps({"query": GRAPHQL_QUERY, "variables": {"login": login}}).encode("utf-8")
+def _execute_graphql_http(token: str, query: str, variables: dict[str, Any]) -> dict[str, Any]:
+    """Execute one GitHub GraphQL query using stdlib urllib with Bearer token."""
+    body = json.dumps({"query": query, "variables": variables}).encode("utf-8")
     req = urllib.request.Request(
         GRAPHQL_ENDPOINT,
         data=body,
@@ -362,18 +437,16 @@ def fetch_graphql_via_http(login: str, token: str) -> dict[str, Any]:
         raise RuntimeError(f"GraphQL errors: {payload['errors']}")
     user = (payload.get("data") or {}).get("user")
     if not user:
-        raise RuntimeError(f"GraphQL response missing data.user for login={login}")
+        raise RuntimeError(f"GraphQL response missing data.user for variables={variables}")
     return user
 
 
-def fetch_graphql_via_gh(login: str) -> dict[str, Any]:
-    """Fetch GraphQL payload via local authenticated gh CLI."""
-    proc = subprocess.run(
-        ["gh", "api", "graphql", "-f", f"login={login}", "-f", f"query={GRAPHQL_QUERY}"],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
+def _execute_graphql_gh(query: str, variables: dict[str, Any]) -> dict[str, Any]:
+    """Execute one GitHub GraphQL query via local authenticated gh CLI."""
+    cmd = ["gh", "api", "graphql", "-f", f"query={query}"]
+    for key, value in variables.items():
+        cmd.extend(["-f", f"{key}={value}"])
+    proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
     if proc.returncode != 0:
         raise RuntimeError(f"gh api graphql failed: {proc.stderr.strip()}")
     payload = json.loads(proc.stdout)
@@ -381,8 +454,52 @@ def fetch_graphql_via_gh(login: str) -> dict[str, Any]:
         raise RuntimeError(f"GraphQL errors: {payload['errors']}")
     user = (payload.get("data") or {}).get("user")
     if not user:
-        raise RuntimeError(f"GraphQL response missing data.user for login={login}")
+        raise RuntimeError(f"GraphQL response missing data.user for variables={variables}")
     return user
+
+
+def fetch_all_graphql_user(
+    login: str,
+    execute_query: Callable[[str, dict[str, Any]], dict[str, Any]],
+    *,
+    max_pages: int = 20,
+) -> dict[str, Any]:
+    """Fetch initial GraphQL user payload and paginate public repository connections beyond 100 items."""
+    user = execute_query(GRAPHQL_QUERY, {"login": login})
+    for field_name, page_query in (
+        ("publicRepos", PUBLIC_REPOS_PAGE_QUERY),
+        ("publicNonForkRepos", PUBLIC_NON_FORK_PAGE_QUERY),
+    ):
+        block = user.get(field_name)
+        if not isinstance(block, dict):
+            continue
+        nodes = list(block.get("nodes") or [])
+        page_info = block.get("pageInfo") or {}
+        pages_fetched = 1
+        while page_info.get("hasNextPage") and page_info.get("endCursor"):
+            if pages_fetched >= max_pages:
+                raise RuntimeError(f"Pagination limit ({max_pages}) exceeded for {field_name}")
+            next_user = execute_query(
+                page_query,
+                {"login": login, "cursor": str(page_info["endCursor"])},
+            )
+            next_block = next_user.get(field_name) or {}
+            nodes.extend(next_block.get("nodes") or [])
+            page_info = next_block.get("pageInfo") or {}
+            pages_fetched += 1
+        block["nodes"] = nodes
+        block["pageInfo"] = page_info
+    return user
+
+
+def fetch_graphql_via_http(login: str, token: str) -> dict[str, Any]:
+    """Fetch paginated GraphQL payload using stdlib urllib with Bearer token."""
+    return fetch_all_graphql_user(login, lambda q, v: _execute_graphql_http(token, q, v))
+
+
+def fetch_graphql_via_gh(login: str) -> dict[str, Any]:
+    """Fetch paginated GraphQL payload via local authenticated gh CLI."""
+    return fetch_all_graphql_user(login, _execute_graphql_gh)
 
 
 SEMANTIC_METRIC_KEYS = (

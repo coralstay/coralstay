@@ -1,4 +1,19 @@
+---
+title: experiment-2-cli-control-plane
+description: AI로 개발하기 실험 2(명령줄 인터페이스 제어 평면 기반 자율 도구 활용 프로그래밍) 상세 설계, 루브릭, 매 턴 매트릭스 및 선행 근거
+authors: [coralstay, ai-antigravity]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-12-18'
+updated_date: '2026-12-20'
+---
+
 # AI로 개발하기 · 실험 2 상세 설계 (명령줄 인터페이스 제어 평면 기반 자율 도구 활용 프로그래밍)
+
+<!-- [왜] 실험 2의 3-평면 제어 아키텍처, 현재 구현 경계(오프라인 정적 타입 경로 열거 시제품), 평가 루브릭 및 학술·산업계 선행 근거를 과장 없이 구분 기록하기 위해 필요하다. -->
+<!-- [동작] 의도·제어·데이터 3-평면 구조, 6대 축 루브릭(설계 중), cli-matrix 첫 도그푸딩 파일럿 실측 및 관련 저장소 링크를 정리해 제공한다. -->
+<!-- [확인] docsync check --strict, source-header lint --strict 및 외부 링크 실존 검증으로 정합성을 확인한다. -->
+<!-- [한계] 라이브 대형 언어 모델과 실시간으로 연결된 3-평면 제어 루프는 대조 실험 단계의 목표 아키텍처이며 현재 미구현 상태다. -->
 
 > [← 프로필 메인으로 돌아가기](../README.md) · [실험 1 상세(아카이브 · 동작 흐름 · 저장소 카탈로그)](./EXPERIMENT_1_ARCHIVE_AND_CATALOG.md) · [라이브 쇼케이스 (`cli-showcase`)](https://coralstay.github.io/cli-showcase/)
 
