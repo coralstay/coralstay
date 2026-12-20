@@ -297,7 +297,7 @@
       "snapshots": []
     },
     {
-      "facts_sha256": "1aa9296695cda1ce9ae167e38332bdc2b98c6c9ac0a352168def8afe783bff2e",
+      "facts_sha256": "81f7fa8221a807c5de2e0dac01564c5a39c550eeb572e5b77a3b329f133d4cc0",
       "license": "Apache-2.0",
       "live_code": {},
       "overall_status": "PASS",
@@ -348,12 +348,12 @@
           "id": "jacoco",
           "kind": "coverage.v1",
           "metrics": {
-            "branch_percent": 68.29,
-            "branches_covered": 534,
-            "branches_total": 782,
-            "line_percent": 86.06,
-            "lines_covered": 2526,
-            "lines_total": 2935,
+            "branch_percent": 73.75,
+            "branches_covered": 1767,
+            "branches_total": 2396,
+            "line_percent": 91.73,
+            "lines_covered": 5637,
+            "lines_total": 6145,
             "min_score_percent": 80.0
           },
           "status": "PASS",
@@ -363,14 +363,14 @@
           "id": "junit_backend",
           "kind": "test_suite.v1",
           "metrics": {
-            "archunit_passed": 16,
-            "archunit_total": 16,
+            "archunit_passed": 23,
+            "archunit_total": 23,
             "errors": 0,
             "failures": 0,
-            "passed": 89,
+            "passed": 287,
             "skipped": 0,
-            "suites": 20,
-            "tests": 89
+            "suites": 45,
+            "tests": 287
           },
           "status": "PASS",
           "title": "백엔드 9계층 JUnit·ArchUnit·Testcontainers 테스트"
@@ -379,8 +379,8 @@
           "id": "ops_snapshot",
           "kind": "ops_snapshot.v1",
           "metrics": {
-            "checks_passed": 4,
-            "checks_total": 4,
+            "checks_passed": 5,
+            "checks_total": 5,
             "monthly_gross_usd": 15.04,
             "monthly_net_usd": 0.0,
             "npm_critical": 0,
@@ -393,13 +393,13 @@
           "id": "pitest",
           "kind": "mutation.v1",
           "metrics": {
-            "killed": 288,
+            "killed": 325,
             "min_score_percent": 80.0,
-            "no_coverage": 0,
-            "score_percent": 91.14,
-            "survived": 28,
+            "no_coverage": 13,
+            "score_percent": 84.2,
+            "survived": 48,
             "timeout": 0,
-            "total_mutants": 316
+            "total_mutants": 386
           },
           "status": "PASS",
           "title": "L8 변이 테스트 (PIT mutations.xml)"
@@ -432,7 +432,7 @@
             "high": 0,
             "low": 0,
             "medium": 0,
-            "passed_checks": 309
+            "passed_checks": 303
           },
           "status": "PASS",
           "title": "인프라·Helm·Dockerfile 보안 감사 (Trivy)"
@@ -443,10 +443,10 @@
           "metrics": {
             "errors": 0,
             "failures": 0,
-            "passed": 72,
+            "passed": 169,
             "skipped": 0,
-            "suites": 36,
-            "tests": 72
+            "suites": 62,
+            "tests": 169
           },
           "status": "PASS",
           "title": "프론트엔드 단위·컴포넌트 테스트 (Vitest)"

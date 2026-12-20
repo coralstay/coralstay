@@ -72,7 +72,7 @@
 
 ### [Settlebook](https://github.com/coralstay/settlebook)
 - **소개**: 외식 프랜차이즈·다점포의 배달 매출을 통합 정산하고, 불변 복식부기 원장과 회계 전표를 자동으로 발행·대사합니다.
-- **실측 · 특징**: 행 수준 보안(`Row-Level Security`), <!-- ds:settlebook.metrics -->`JUnit 89/89`, `ArchUnit 16/16`, `JaCoCo 86.06%`, `PIT` 변이 `91.14%`(`288/316`), `Vitest 72/72`<!-- /ds:settlebook.metrics -->, `Trivy`/`SBOM`/`SLSA`, 수동 배포 및 주간 자동 리포트.
+- **실측 · 특징**: 행 수준 보안(`Row-Level Security`), <!-- ds:settlebook.metrics -->`JUnit 287/287`, `ArchUnit 23/23`, `JaCoCo 91.73%`, `PIT` 변이 `84.2%`(`325/386`), `Vitest 169/169`<!-- /ds:settlebook.metrics -->, `Trivy`/`SBOM`/`SLSA`, 수동 배포 및 주간 자동 리포트.
 - **웹 · API**: [라이브 웹(`Cloud Run v2` 서버리스)](https://settlebook-web-nwdgfa6bwq-du.a.run.app) *(API 본체 `ingress=internal` 내부 격리)* · [OpenAPI 3.1 계약(`contracts/openapi/`)](https://github.com/coralstay/settlebook/tree/main/contracts/openapi) · [서버리스 카나리·A/B 배포 전략](https://github.com/coralstay/settlebook/blob/main/docs/DEPLOYMENT_STRATEGY.md)
 - **설계 · 운영 문서**: [아키텍처](https://github.com/coralstay/settlebook/blob/main/docs/adr/0001-architecture-and-tech-stack.md) · [데이터베이스 설계](https://github.com/coralstay/settlebook/blob/main/docs/adr/0002-postgresql-partitioning-and-keyset-benchmark.md) · [API 설계](https://github.com/coralstay/settlebook/blob/main/docs/adr/0003-http-rfc-and-rest-api-design.md) · [CI/CD·리뷰 가이드](https://github.com/coralstay/settlebook/blob/main/docs/runbooks/cicd-and-code-review.md) · [장애 런북](https://github.com/coralstay/settlebook/blob/main/docs/runbooks/incident-response.md) · [보안 감사](https://github.com/coralstay/settlebook/blob/main/docs/security/owasp-audit-report.md) · [기술 스택 추적 (63종)](https://github.com/coralstay/settlebook/blob/main/docs/tech-stack/README.md) · [전체 문서](https://github.com/coralstay/settlebook/tree/main/docs)
 - **주간 실측 · 근거**: [실측 리포트(`VERIFICATION.md`)](https://github.com/coralstay/settlebook/blob/main/docs/docsync/VERIFICATION.md) · [운영 리포트](https://github.com/coralstay/settlebook/blob/main/docs/ops-reports/OPS_REPORT.md) · [주간 리뷰](https://github.com/coralstay/settlebook/blob/main/docs/reviews/LATEST.md) · [참고 자료(`references/`)](https://github.com/coralstay/settlebook/blob/main/references/README.md)
@@ -185,12 +185,12 @@
 
 | 저장소 | 병합 요청 | 병합일 |
 | :--- | :--- | :---: |
+| **`settlebook`** | [#58 feat(orders): add order search, 1:1 drill-down, partial refund, and for…](https://github.com/coralstay/settlebook/pull/58) | `2026-12-20` |
 | **`.github`** | [#3 docs(governance): register erp-toy, refactoring-mechanical, and refacto…](https://github.com/coralstay/.github/pull/3) | `2026-12-20` |
 | **`settlebook`** | [#57 feat(accounting): period close lock, solo manual adjustment, and persis…](https://github.com/coralstay/settlebook/pull/57) | `2026-12-20` |
 | **`settlebook`** | [#56 fix(ops,ci): preserve watchdog outputs on rollback, add auto-recovery,…](https://github.com/coralstay/settlebook/pull/56) | `2026-12-20` |
 | **`settlebook`** | [#54 feat(sre,security,ops): add retention API, rate limit, /sim auth guard,…](https://github.com/coralstay/settlebook/pull/54) | `2026-12-20` |
 | **`dev-toolchain`** | [#19 feat(formal): add opt-in formal verification tools profile and sync wor…](https://github.com/coralstay/dev-toolchain/pull/19) | `2026-12-20` |
-| **`dev-toolchain`** | [#18 chore(workspace): rename mechanical-refactor and domain-refactor to ref…](https://github.com/coralstay/dev-toolchain/pull/18) | `2026-12-20` |
 <!-- github-metrics:end id="recent.activity" -->
 
 </details>
