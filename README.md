@@ -27,11 +27,16 @@
   <sub>코드 저장소 바로가기 (7) · <a href="https://github.com/coralstay/settlebook">Settlebook</a> · <a href="https://github.com/coralstay/pdf-flow-server">pdf-flow-server</a> · <a href="https://github.com/coralstay/ebpf-wire-to-code-tracer">ebpf-wire-to-code-tracer (kray)</a> · <a href="https://github.com/coralstay/enclave-ssh-queue">enclave-ssh-queue</a> · <a href="https://github.com/coralstay/erp-toy">erp-toy</a> · <a href="https://github.com/coralstay/pdf-flow-markdown">pdf-flow-markdown</a> · <a href="https://github.com/coralstay/react-next-spring-postgresql-terraform-aws">풀스택 게시판</a></sub>
 </p>
 
-## 검증 랩 · AI 개발 실험 · 기준과 문헌
+## 검증 랩 · 리팩토링 · AI 개발 실험 · 기준과 문헌
 
 <p align="center">
   <a href="https://github.com/coralstay/canary-rollout-lab"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/canary-rollout-lab-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/canary-rollout-lab-light.svg"><img alt="canary-rollout-lab — Cloud Run v2 점진적 카나리 배포 제어 엔진" src="./assets/cards/canary-rollout-lab-light.svg" width="49%"></picture></a>
   <a href="https://github.com/coralstay/pg-orm-boundary-lab"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/pg-orm-boundary-lab-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/pg-orm-boundary-lab-light.svg"><img alt="pg-orm-boundary-lab — PostgreSQL 18 × Hibernate 7 영속성 경계 랩" src="./assets/cards/pg-orm-boundary-lab-light.svg" width="49%"></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/coralstay/refactoring-mechanical"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/refactoring-mechanical-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/refactoring-mechanical-light.svg"><img alt="refactoring-mechanical — 행위 100% 보존 기계적 리팩토링 순서 강제·검증 명령줄 도구" src="./assets/cards/refactoring-mechanical-light.svg" width="49%"></picture></a>
+  <a href="https://github.com/coralstay/refactoring-domain"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/refactoring-domain-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/refactoring-domain-light.svg"><img alt="refactoring-domain — 반례 주도 이중 진화 루프 도메인 리팩토링 검증 명령줄 도구" src="./assets/cards/refactoring-domain-light.svg" width="49%"></picture></a>
 </p>
 
 <p align="center">

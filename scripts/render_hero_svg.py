@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # ---
 # title: render_hero_svg
-# description: GitHub 프로필 대문용 라이트·다크 테마 대응 정적 SVG 히어로 배너 및 12종 클릭 가능 Bento 카드 생성·검증 스크립트
+# description: GitHub 프로필 대문용 라이트·다크 테마 대응 정적 SVG 히어로 배너 및 14종 클릭 가능 Bento 카드 생성·검증 스크립트
 # authors: [coralstay, ai-antigravity]
 # license: AGPL-3.0-only
 # status: draft
@@ -9,7 +9,7 @@
 # updated_date: '2026-12-20'
 # ---
 # [왜] GitHub 프로필 README는 인라인 CSS와 외부 스크립트를 차단하므로 외부 배지 서버 의존 없이 라이트·다크 테마에 자동 대응하는 정적 SVG 히어로와 2열 Bento 카드 세트를 단일 디자인 시스템으로 결정론적 생성·검증하기 위해 필요하다.
-# [동작] 입력: 테마 팔레트(dark/light), docs/docsync/hub-summary.v1.json(overall_status) 및 히어로·12종 Bento 카드 선언 목록 -> 처리: 스크립트·원격 URL 0건의 순수 정적 SVG 26장(히어로 2 + 카드 24) 조립 -> 출력: assets/hero-*.svg 및 assets/cards/*.svg 생성 또는 --check 바이트 일치 검증.
+# [동작] 입력: 테마 팔레트(dark/light), docs/docsync/hub-summary.v1.json(overall_status) 및 히어로·14종 Bento 카드 선언 목록 -> 처리: 스크립트·원격 URL 0건의 순수 정적 SVG 30장(히어로 2 + 카드 28) 조립 -> 출력: assets/hero-*.svg 및 assets/cards/*.svg 생성 또는 --check 바이트 일치 검증.
 # [확인] python3 scripts/render_hero_svg.py --check 종료 코드 0, scripts/test_render_hero_svg.py 통과(PASS/FAIL 상태 전환 포함) 및 rsvg-convert PNG 육안 검수로 확인한다.
 # [한계] docsync 종합 판정은 hub-summary.v1.json에서 동적으로 읽으나, 히어로 내 저장소 수·프로젝트 수·문헌 수는 선언 상수이므로 구조 변경 시 본 스크립트를 갱신·재실행해야 한다.
 """GitHub 프로필 대문용 라이트·다크 정적 SVG 히어로 및 Bento 카드 렌더러."""
@@ -259,6 +259,26 @@ BENTO_CARDS: tuple[BentoCardSpec, ...] = (
         line1="PostgreSQL 18 × Hibernate 7 6축 영속성 경계 랩",
         line2="클라우드 비용 부담으로 1계층 중단 · 감사 공개",
         stack="Java 25 · Spring Boot 4.2 · $0.00/mo Guard",
+    ),
+    BentoCardSpec(
+        slug="refactoring-mechanical",
+        category="MECHANICAL REFACTORING",
+        badge="NEW",
+        tone="cyan",
+        title="refactoring-mechanical",
+        line1="행위 100% 보존 기계적 리팩토링 순서 강제·검증 CLI",
+        line2="13언어·8프레임워크 · L0~L3 준비도 · PG 3-릴리스 락",
+        stack="Python 3.9+ · 27 Strategies · SHA-256 · Zero Deps",
+    ),
+    BentoCardSpec(
+        slug="refactoring-domain",
+        category="DOMAIN REFACTORING",
+        badge="NEW",
+        tone="purple",
+        title="refactoring-domain",
+        line1="반례 주도 이중 진화 루프 도메인 리팩토링 검증 CLI",
+        line2="비결정성 5요소 · 시드 JSON 차분 · TLA+·Lean4·Z3 연계",
+        stack="Python 3.9+ · Alloy 6 · Human Approval · CONV-01~06",
     ),
     BentoCardSpec(
         slug="experiment-1",
