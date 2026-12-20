@@ -426,7 +426,7 @@ def render_hero_svg(
 
     chips = [
         (38, 192, dot_blue, "REPOS", f"{total_repos} ({public_total} public)"),
-        (242, 192, dot_green, "PROJECTS", "7 · 4 labs"),
+        (242, 192, dot_green, "PROJECTS", "7 · 2 labs"),
         (446, 192, dot_amber, "AI LAB", "2 ongoing"),
         (650, 192, dot_purple, "CANON", "48 papers"),
     ]
