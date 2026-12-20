@@ -25,7 +25,7 @@ updated_date: '2026-12-20'
 
 1. **의도 계층 (Intent Layer — 대형 언어 모델, 대조 실험 대상)**: 목표 상태와 필수 통과 게이트를 선언하고, 셸 플래그·파이프 연결을 즉흥 추측하지 않는 실행 방식을 측정합니다.
 2. **제어 평면 (Control Plane — 단일 정본 카탈로그 · 타입 그래프 · 비트마스크 동적 계획법, 오프라인 시제품 구현 완료)**: [`bin-cli-catalog.json`](https://github.com/coralstay/engineering-baselines/blob/main/catalog/bin-cli-catalog.json)(80종: 자체 `21종` · 외부 고정 `39종` · 운영체제 기본 `20종`)과 36종 전선 포맷 타입 그래프·비트마스크 동적 계획법(`1,689` 유효 경로: 경량 `1,254` · 고비용 `435`)으로 정적 호환성·선행 안전 게이트 경로를 열거합니다.
-3. **데이터 평면 (Data Plane — 표준 파이프 명령줄 도구 · 하드웨어 승인 게이트, 구현 완료)**: `CLI-01 ~ CLI-09` 블랙박스 계약(초기 `18종 × 9규칙 = 162/162 PASS` 기준선 · 현행 `21종` 대상 `cli-audit` 점검 운용), 표준 6키 `JSON` 봉투, `SIGPIPE 141` 위생으로 실행하며, 고위험 외부 푸시는 [`enclave-ssh-queue`](https://github.com/coralstay/enclave-ssh-queue) 하드웨어 승인 게이트로 최종 잠급니다.
+3. **데이터 평면 (Data Plane — 표준 파이프 명령줄 도구 · 하드웨어 승인 게이트, 구현 완료)**: `CLI-01 ~ CLI-09` 블랙박스 계약(`21종 × 9규칙 = 189/189 PASS`), 표준 6키 `JSON` 봉투, `SIGPIPE 141` 위생으로 실행하며, 고위험 외부 푸시는 [`enclave-ssh-queue`](https://github.com/coralstay/enclave-ssh-queue) 하드웨어 승인 게이트로 최종 잠급니다.
 
 ## 2. 평가 루브릭 및 매 턴 명령어 실행 매트릭스 (`cli-matrix`)
 
