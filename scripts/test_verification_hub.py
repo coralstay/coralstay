@@ -17,6 +17,7 @@
 """GitHub 통합 실측 리포트 허브 및 주간 동기화 워크플로 단위 테스트."""
 from __future__ import annotations
 
+import json
 import re
 import shutil
 import sys
@@ -109,8 +110,51 @@ class VerificationHubUnitTest(unittest.TestCase):
             "## 2. `pdf-flow-server` 원시 리포트",
             "## 3. `settlebook` 원시 리포트",
             "## 4. 서비스 운영 기계 리포트 및 주간 코드 리뷰 현황",
+            "| **settlebook** |",
+            "| **pdf-flow-server** |",
         ):
             self.assertIn(heading, hub_md, f"VERIFICATION_HUB.md missing fixed anchor heading: {heading}")
+
+    def test_collect_service_ops_resolves_toy_project_subpath(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            ws_root = tmp_path / "workspace"
+            raw_root = tmp_path / "profile" / "reports" / "raw"
+            ops_dir = ws_root / "toy-project" / "settlebook" / "docs" / "ops-reports"
+            (ops_dir / "raw").mkdir(parents=True, exist_ok=True)
+            check_file = ops_dir / "raw" / "live-probe.json"
+            check_file.write_text('{"ok": true}\n', encoding="utf-8")
+            (ops_dir / "summary.json").write_text(
+                json.dumps(
+                    {
+                        "repository": "coralstay/settlebook",
+                        "overall_status": "PASS",
+                        "passed_checks": 1,
+                        "total_checks": 1,
+                        "checks": [
+                            {
+                                "id": "live_probe",
+                                "title": "Live Probe",
+                                "status": "PASS",
+                                "metrics": {"endpoints_passed": 2, "endpoints_total": 2},
+                                "raw_file": "docs/ops-reports/raw/live-probe.json",
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            orig_root = hub_mod.PROFILE_ROOT
+            try:
+                hub_mod.PROFILE_ROOT = tmp_path / "profile"
+                ops = hub_mod._collect_service_ops(raw_root, ws_root, "settlebook")
+            finally:
+                hub_mod.PROFILE_ROOT = orig_root
+            self.assertIsNotNone(ops)
+            assert ops is not None
+            self.assertEqual(ops["passed_checks"], 1)
+            self.assertEqual(len(ops["checks"]), 1)
+            self.assertEqual(ops["checks"][0]["raw_file"], "reports/raw/settlebook/ops/live-probe.json")
 
 
 if __name__ == "__main__":

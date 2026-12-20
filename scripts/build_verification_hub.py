@@ -296,7 +296,8 @@ def _format_tool_metric(tool_id: str, m: dict[str, Any]) -> str:
 
 def _collect_service_ops(raw_root: Path, workspace_root: Path, repo_slug: str) -> dict[str, Any] | None:
     """각 서비스 저장소의 docs/ops-reports/ 원시 JSON과 주간 리뷰 인덱스를 수집한다."""
-    repo_dir = workspace_root / repo_slug
+    candidate = workspace_root / "toy-project" / repo_slug
+    repo_dir = candidate if candidate.is_dir() else workspace_root / repo_slug
     ops_dir = repo_dir / "docs" / "ops-reports"
     summary_path = ops_dir / "summary.json"
     if not summary_path.is_file():
