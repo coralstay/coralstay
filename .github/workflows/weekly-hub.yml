@@ -86,10 +86,14 @@ jobs:
           check_only: ${{ inputs.dry_run == true && 'true' || 'false' }}
           git_show: "true"
 
-      - name: Rebuild unified verification hub, sync hero SVG, run unit tests & verify SHA-256
+      - name: Rebuild unified verification hub, sync GraphQL metrics & SVGs, run unit tests & verify SHA-256
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/build_verification_hub.py --workspace-root "$RUNNER_TEMP/workspace"
+          python3 scripts/fetch_github_metrics.py
           python3 scripts/render_hero_svg.py
+          python3 scripts/fetch_github_metrics.py --check
           python3 scripts/build_verification_hub.py --check
           python3 -m unittest discover -s scripts -p "test_*.py" -v
           cat reports/VERIFICATION_HUB.md >> "$GITHUB_STEP_SUMMARY"
@@ -126,7 +130,7 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_RUN_ID: ${{ github.run_id }}
         run: |
-          if git diff --quiet reports/ docs/docsync/ docs/badges/ assets/ README.md && [ -z "$(git ls-files --others --exclude-standard reports/ docs/docsync/ docs/badges/ assets/ README.md)" ]; then
+          if git diff --quiet reports/ docs/docsync/ docs/badges/ docs/stats/ assets/ README.md && [ -z "$(git ls-files --others --exclude-standard reports/ docs/docsync/ docs/badges/ docs/stats/ assets/ README.md)" ]; then
             echo "No verification hub changes detected."
             exit 0
           fi
@@ -136,13 +140,14 @@ jobs:
           BRANCH="chore/weekly-verification-hub"
           DATE_TAG="$(date -u +%Y-%m-%d)"
           PR_TITLE="chore(reports): 주간 통합 기계 실측 리포트 허브 동기화 (${DATE_TAG})"
-          PR_BODY="매주 월요일 오전 10:00 KST 자동 실행으로 갱신된 통합 검증 허브(\`docs/docsync/HUB.md\`, \`reports/VERIFICATION_HUB.md\` 및 원시 아티팩트 \`SHA-256\`)입니다."
+          PR_BODY="매주 월요일 오전 10:00 KST 자동 실행으로 갱신된 통합 검증 허브(\`docs/docsync/HUB.md\`, \`docs/stats/github-metrics.v1.json\`, \`reports/VERIFICATION_HUB.md\` 및 원시 아티팩트 \`SHA-256\`)입니다."
           python3 scripts/create_verified_pr_commit.py \
             --branch "$BRANCH" \
             --headline "chore(reports): 주간 통합 기계 실측 리포트 허브 동기화 (${DATE_TAG})" \
             --allowed-prefix "reports/" \
             --allowed-prefix "docs/docsync/" \
             --allowed-prefix "docs/badges/" \
+            --allowed-prefix "docs/stats/" \
             --allowed-prefix "assets/" \
             --allowed-prefix "README.md"
           EXISTING="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"

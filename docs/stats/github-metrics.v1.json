@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "source": "github_graphql_public",
+  "login": "coralstay",
+  "observed_at_utc": "2026-12-20T06:52:57Z",
+  "observed_date": "2026-12-20",
+  "repositories": {
+    "public_total": 44,
+    "public_non_fork_total": 43
+  },
+  "contributions_1y": {
+    "total": 4729,
+    "commits": 4292,
+    "pull_requests": 389,
+    "issues": 0,
+    "repositories": 46,
+    "active_weeks": 20,
+    "weekly_last_16": [
+      41,
+      114,
+      213,
+      265,
+      292,
+      290,
+      420,
+      471,
+      307,
+      190,
+      120,
+      130,
+      192,
+      392,
+      633,
+      93
+    ]
+  },
+  "languages": {
+    "total_bytes": 32890623,
+    "items": [
+      {
+        "name": "Python",
+        "bytes": 24107414,
+        "percent": 73.3,
+        "color": "#3572A5"
+      },
+      {
+        "name": "Java",
+        "bytes": 3771677,
+        "percent": 11.47,
+        "color": "#b07219"
+      },
+      {
+        "name": "TypeScript",
+        "bytes": 1626871,
+        "percent": 4.95,
+        "color": "#3178c6"
+      },
+      {
+        "name": "Shell",
+        "bytes": 1380015,
+        "percent": 4.2,
+        "color": "#89e051"
+      },
+      {
+        "name": "Swift",
+        "bytes": 740519,
+        "percent": 2.25,
+        "color": "#F05138"
+      },
+      {
+        "name": "C",
+        "bytes": 402481,
+        "percent": 1.22,
+        "color": "#555555"
+      },
+      {
+        "name": "Other",
+        "bytes": 861646,
+        "percent": 2.62,
+        "color": "#8b949e"
+      }
+    ]
+  },
+  "latest_releases": [
+    {
+      "repo": "ebpf-wire-to-code-tracer",
+      "tag": "v2.0.4",
+      "published_date": "2026-12-19",
+      "url": "https://github.com/coralstay/ebpf-wire-to-code-tracer/releases/tag/v2.0.4"
+    },
+    {
+      "repo": "enclave-ssh-queue",
+      "tag": "v0.5.2",
+      "published_date": "2026-12-18",
+      "url": "https://github.com/coralstay/enclave-ssh-queue/releases/tag/v0.5.2"
+    }
+  ],
+  "recent_merged_prs": [
+    {
+      "repo": ".github",
+      "number": 3,
+      "title": "docs(governance): register erp-toy, refactoring-mechanical, and refactoring-domain in baseline catalog",
+      "merged_date": "2026-12-20",
+      "url": "https://github.com/coralstay/.github/pull/3"
+    },
+    {
+      "repo": "settlebook",
+      "number": 57,
+      "title": "feat(accounting): period close lock, solo manual adjustment, and persisted tier-2 external recon",
+      "merged_date": "2026-12-20",
+      "url": "https://github.com/coralstay/settlebook/pull/57"
+    },
+    {
+      "repo": "settlebook",
+      "number": 56,
+      "title": "fix(ops,ci): preserve watchdog outputs on rollback, add auto-recovery, and dilute canary-fill cold-start tail (#55)",
+      "merged_date": "2026-12-20",
+      "url": "https://github.com/coralstay/settlebook/pull/56"
+    },
+    {
+      "repo": "settlebook",
+      "number": 54,
+      "title": "feat(sre,security,ops): add retention API, rate limit, /sim auth guard, SLO tracking, PITR drill, and SRE standard",
+      "merged_date": "2026-12-20",
+      "url": "https://github.com/coralstay/settlebook/pull/54"
+    },
+    {
+      "repo": "dev-toolchain",
+      "number": 19,
+      "title": "feat(formal): add opt-in formal verification tools profile and sync workspace owner test",
+      "merged_date": "2026-12-20",
+      "url": "https://github.com/coralstay/dev-toolchain/pull/19"
+    },
+    {
+      "repo": "dev-toolchain",
+      "number": 18,
+      "title": "chore(workspace): rename mechanical-refactor and domain-refactor to refactoring-*",
+      "merged_date": "2026-12-20",
+      "url": "https://github.com/coralstay/dev-toolchain/pull/18"
+    }
+  ]
+}
