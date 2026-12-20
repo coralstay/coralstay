@@ -50,6 +50,48 @@
         "repository": "coralstay/enclave-ssh-queue",
         "local_relpath": "enclave-ssh-queue",
         "facts_relpath": "docs/docsync/facts.v1.json"
+      },
+      {
+        "slug": "canary-rollout-lab",
+        "repository": "coralstay/canary-rollout-lab",
+        "local_relpath": "canary-rollout-lab",
+        "facts_relpath": "docs/docsync/facts.v1.json"
+      },
+      {
+        "slug": "pg-orm-boundary-lab",
+        "repository": "coralstay/pg-orm-boundary-lab",
+        "local_relpath": "pg-orm-boundary-lab",
+        "facts_relpath": "docs/docsync/facts.v1.json"
+      },
+      {
+        "slug": "pdf-flow-markdown",
+        "repository": "coralstay/pdf-flow-markdown",
+        "local_relpath": "toy-project/pdf-flow-markdown",
+        "facts_relpath": "docs/docsync/facts.v1.json"
+      },
+      {
+        "slug": "refactoring-mechanical",
+        "repository": "coralstay/refactoring-mechanical",
+        "local_relpath": "dev-tools/refactoring-mechanical",
+        "facts_relpath": "docs/docsync/facts.v1.json"
+      },
+      {
+        "slug": "refactoring-domain",
+        "repository": "coralstay/refactoring-domain",
+        "local_relpath": "dev-tools/refactoring-domain",
+        "facts_relpath": "docs/docsync/facts.v1.json"
+      },
+      {
+        "slug": "cli-showcase",
+        "repository": "coralstay/cli-showcase",
+        "local_relpath": "cli-showcase",
+        "facts_relpath": "docs/docsync/facts.v1.json"
+      },
+      {
+        "slug": "must-read-papers",
+        "repository": "coralstay/must-read-papers",
+        "local_relpath": "must-read-papers",
+        "facts_relpath": "docs/docsync/facts.v1.json"
       }
     ]
   },

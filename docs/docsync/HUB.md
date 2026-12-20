@@ -15,33 +15,56 @@ updated_date: '2026-12-19'
 <!-- [확인] docsync hub --check --strict 실행으로 의미적 일치와 유출 0건을 검증한다. -->
 <!-- [한계] 하위 저장소 원시 XML을 허브에 중복 복사하지 않고 facts.v1.json 해시와 링크로 참조한다. -->
 
-- **종합 판정**: **`PASS`** (`5`개 저장소 집계)
+- **종합 판정**: **`PASS`** (`12`개 저장소 집계)
 
 ## 1. 저장소별 종합 현황
 
 | 저장소 | 라이선스 | 판정 | 스냅샷 통과 | `facts.v1.json` 해시 |
 | :--- | :---: | :---: | :---: | :--- |
+| **canary-rollout-lab** | `AGPL-3.0-only` | `PASS` | `0/0` | `ec73ed12384ddedc...` |
+| **cli-showcase** | `AGPL-3.0-only` | `PASS` | `0/0` | `25ce2d5775686b81...` |
 | **docsync** | `AGPL-3.0-only` | `PASS` | `0/0` | `e5f963ac69fb223f...` |
 | **ebpf-wire-to-code-tracer** | `GPL-2.0-only` | `PASS` | `1/1` | `b36fc1867a058d9c...` |
 | **enclave-ssh-queue** | `AGPL-3.0-only` | `PASS` | `0/0` | `6329b6d62a0bb16a...` |
+| **must-read-papers** | `AGPL-3.0-only` | `PASS` | `0/0` | `6986e2dad401567a...` |
+| **pdf-flow-markdown** | `Apache-2.0` | `PASS` | `0/0` | `7d57dd669b74999d...` |
 | **pdf-flow-server** | `AGPL-3.0-only` | `PASS` | `13/13` | `fdb6dc6d162dca46...` |
+| **pg-orm-boundary-lab** | `Apache-2.0` | `PASS` | `0/0` | `d8a180a5d0ddfa0b...` |
+| **refactoring-domain** | `AGPL-3.0-only` | `PASS` | `0/0` | `6a174e8652c1fddd...` |
+| **refactoring-mechanical** | `AGPL-3.0-only` | `PASS` | `0/0` | `8458794af53c36bc...` |
 | **settlebook** | `Apache-2.0` | `PASS` | `12/12` | `1aa9296695cda1ce...` |
 
-## 2. `docsync` 상세 스냅샷
+## 2. `canary-rollout-lab` 상세 스냅샷
 
 - *(원시 스냅샷 수집기 없음 — 실시간 코드·매니페스트 검증 모드)*
 
-## 3. `ebpf-wire-to-code-tracer` 상세 스냅샷
+## 3. `cli-showcase` 상세 스냅샷
+
+- *(원시 스냅샷 수집기 없음 — 실시간 코드·매니페스트 검증 모드)*
+
+## 4. `docsync` 상세 스냅샷
+
+- *(원시 스냅샷 수집기 없음 — 실시간 코드·매니페스트 검증 모드)*
+
+## 5. `ebpf-wire-to-code-tracer` 상세 스냅샷
 
 | 검증 항목 | 판정 | 기계 추출 수치 |
 | :--- | :---: | :--- |
 | **커널 BPF 프로파일링 및 Open-Loop SLA 벤치마크** | `PASS` | 드롭 0건 · kretprobe 누락 0=True · 정격 1000 RPS (최대 8000 RPS) · BPF 21.21 MiB |
 
-## 4. `enclave-ssh-queue` 상세 스냅샷
+## 6. `enclave-ssh-queue` 상세 스냅샷
 
 - *(원시 스냅샷 수집기 없음 — 실시간 코드·매니페스트 검증 모드)*
 
-## 5. `pdf-flow-server` 상세 스냅샷
+## 7. `must-read-papers` 상세 스냅샷
+
+- *(원시 스냅샷 수집기 없음 — 실시간 코드·매니페스트 검증 모드)*
+
+## 8. `pdf-flow-markdown` 상세 스냅샷
+
+- *(원시 스냅샷 수집기 없음 — 실시간 코드·매니페스트 검증 모드)*
+
+## 9. `pdf-flow-server` 상세 스냅샷
 
 | 검증 항목 | 판정 | 기계 추출 수치 |
 | :--- | :---: | :--- |
@@ -59,7 +82,19 @@ updated_date: '2026-12-19'
 | **인프라·컨테이너 설정 보안 감사 (Trivy)** | `PASS` | 통과 210건 · CRITICAL 0 / HIGH 0 |
 | **프론트엔드 단위·슬라이스 테스트 (Vitest)** | `PASS` | 11/11 통과 (6 스위트) |
 
-## 6. `settlebook` 상세 스냅샷
+## 10. `pg-orm-boundary-lab` 상세 스냅샷
+
+- *(원시 스냅샷 수집기 없음 — 실시간 코드·매니페스트 검증 모드)*
+
+## 11. `refactoring-domain` 상세 스냅샷
+
+- *(원시 스냅샷 수집기 없음 — 실시간 코드·매니페스트 검증 모드)*
+
+## 12. `refactoring-mechanical` 상세 스냅샷
+
+- *(원시 스냅샷 수집기 없음 — 실시간 코드·매니페스트 검증 모드)*
+
+## 13. `settlebook` 상세 스냅샷
 
 | 검증 항목 | 판정 | 기계 추출 수치 |
 | :--- | :---: | :--- |

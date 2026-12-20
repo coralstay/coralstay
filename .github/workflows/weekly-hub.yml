@@ -50,11 +50,32 @@ jobs:
           git clone --depth 1 https://github.com/coralstay/docsync.git "$RUNNER_TEMP/workspace/docsync"
           git clone --depth 1 https://github.com/coralstay/ebpf-wire-to-code-tracer.git "$RUNNER_TEMP/workspace/dev-tools/ebpf-wire-to-code-tracer"
           git clone --depth 1 https://github.com/coralstay/enclave-ssh-queue.git "$RUNNER_TEMP/workspace/enclave-ssh-queue"
-          if [ -f "$RUNNER_TEMP/workspace/toy-project/pdf-flow-server/docs/docsync/facts.v1.json" ] && [ -f "$RUNNER_TEMP/workspace/toy-project/settlebook/docs/docsync/facts.v1.json" ] && [ -f "$RUNNER_TEMP/workspace/docsync/docs/docsync/facts.v1.json" ] && [ -f "$RUNNER_TEMP/workspace/dev-tools/ebpf-wire-to-code-tracer/docs/docsync/facts.v1.json" ] && [ -f "$RUNNER_TEMP/workspace/enclave-ssh-queue/docs/docsync/facts.v1.json" ]; then
-            echo "docsync_ready=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "docsync_ready=false" >> "$GITHUB_OUTPUT"
-          fi
+          git clone --depth 1 https://github.com/coralstay/canary-rollout-lab.git "$RUNNER_TEMP/workspace/canary-rollout-lab"
+          git clone --depth 1 https://github.com/coralstay/pg-orm-boundary-lab.git "$RUNNER_TEMP/workspace/pg-orm-boundary-lab"
+          git clone --depth 1 https://github.com/coralstay/pdf-flow-markdown.git "$RUNNER_TEMP/workspace/toy-project/pdf-flow-markdown"
+          git clone --depth 1 https://github.com/coralstay/refactoring-mechanical.git "$RUNNER_TEMP/workspace/dev-tools/refactoring-mechanical"
+          git clone --depth 1 https://github.com/coralstay/refactoring-domain.git "$RUNNER_TEMP/workspace/dev-tools/refactoring-domain"
+          git clone --depth 1 https://github.com/coralstay/cli-showcase.git "$RUNNER_TEMP/workspace/cli-showcase"
+          git clone --depth 1 https://github.com/coralstay/must-read-papers.git "$RUNNER_TEMP/workspace/must-read-papers"
+          ALL_FACTS_OK="true"
+          for rel in \
+            "toy-project/pdf-flow-server" \
+            "toy-project/settlebook" \
+            "docsync" \
+            "dev-tools/ebpf-wire-to-code-tracer" \
+            "enclave-ssh-queue" \
+            "canary-rollout-lab" \
+            "pg-orm-boundary-lab" \
+            "toy-project/pdf-flow-markdown" \
+            "dev-tools/refactoring-mechanical" \
+            "dev-tools/refactoring-domain" \
+            "cli-showcase" \
+            "must-read-papers"; do
+            if [ ! -f "$RUNNER_TEMP/workspace/$rel/docs/docsync/facts.v1.json" ]; then
+              ALL_FACTS_OK="false"
+            fi
+          done
+          echo "docsync_ready=$ALL_FACTS_OK" >> "$GITHUB_OUTPUT"
 
       - name: Sync zero-trust docsync v2.1 hub and README slots (when downstream facts are merged)
         if: steps.clone-downstream.outputs.docsync_ready == 'true'

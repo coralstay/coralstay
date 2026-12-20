@@ -4,6 +4,28 @@
   "passed_snapshots": 26,
   "repositories": [
     {
+      "facts_sha256": "ec73ed12384ddedc363c5a23283aa2100fa967a4d12a4fe6c525aa67ef37ebe1",
+      "license": "AGPL-3.0-only",
+      "live_code": {},
+      "overall_status": "PASS",
+      "passed_snapshots": 0,
+      "repository": "coralstay/canary-rollout-lab",
+      "slug": "canary-rollout-lab",
+      "snapshot_count": 0,
+      "snapshots": []
+    },
+    {
+      "facts_sha256": "25ce2d5775686b818f19807c8320cf4f5f5dd24862e86e2af372e04ac2c92413",
+      "license": "AGPL-3.0-only",
+      "live_code": {},
+      "overall_status": "PASS",
+      "passed_snapshots": 0,
+      "repository": "coralstay/cli-showcase",
+      "slug": "cli-showcase",
+      "snapshot_count": 0,
+      "snapshots": []
+    },
+    {
       "facts_sha256": "e5f963ac69fb223f764bd43b3d58d4fd21ff3017faab5472b5b2668e86466404",
       "license": "AGPL-3.0-only",
       "live_code": {},
@@ -47,6 +69,28 @@
       "passed_snapshots": 0,
       "repository": "coralstay/enclave-ssh-queue",
       "slug": "enclave-ssh-queue",
+      "snapshot_count": 0,
+      "snapshots": []
+    },
+    {
+      "facts_sha256": "6986e2dad401567a217314486c6853d11cb61b574ac1db6514611a7448c7a716",
+      "license": "AGPL-3.0-only",
+      "live_code": {},
+      "overall_status": "PASS",
+      "passed_snapshots": 0,
+      "repository": "coralstay/must-read-papers",
+      "slug": "must-read-papers",
+      "snapshot_count": 0,
+      "snapshots": []
+    },
+    {
+      "facts_sha256": "7d57dd669b74999d91522305033ec4b16bad03f05e20164495ed7dde437dc81b",
+      "license": "Apache-2.0",
+      "live_code": {},
+      "overall_status": "PASS",
+      "passed_snapshots": 0,
+      "repository": "coralstay/pdf-flow-markdown",
+      "slug": "pdf-flow-markdown",
       "snapshot_count": 0,
       "snapshots": []
     },
@@ -220,6 +264,39 @@
       ]
     },
     {
+      "facts_sha256": "d8a180a5d0ddfa0bcb2da6c17e76f2cd2ef788423ff97bce866bc6494bdcedaa",
+      "license": "Apache-2.0",
+      "live_code": {},
+      "overall_status": "PASS",
+      "passed_snapshots": 0,
+      "repository": "coralstay/pg-orm-boundary-lab",
+      "slug": "pg-orm-boundary-lab",
+      "snapshot_count": 0,
+      "snapshots": []
+    },
+    {
+      "facts_sha256": "6a174e8652c1fddd00a54139603b380114883cd77385270e3c2ae89283f3c3d8",
+      "license": "AGPL-3.0-only",
+      "live_code": {},
+      "overall_status": "PASS",
+      "passed_snapshots": 0,
+      "repository": "coralstay/refactoring-domain",
+      "slug": "refactoring-domain",
+      "snapshot_count": 0,
+      "snapshots": []
+    },
+    {
+      "facts_sha256": "8458794af53c36bc41898fc881fd87cf6a9e25980b01ed16cbac1aec7bb25a93",
+      "license": "AGPL-3.0-only",
+      "live_code": {},
+      "overall_status": "PASS",
+      "passed_snapshots": 0,
+      "repository": "coralstay/refactoring-mechanical",
+      "slug": "refactoring-mechanical",
+      "snapshot_count": 0,
+      "snapshots": []
+    },
+    {
       "facts_sha256": "1aa9296695cda1ce9ae167e38332bdc2b98c6c9ac0a352168def8afe783bff2e",
       "license": "Apache-2.0",
       "live_code": {},
@@ -377,7 +454,7 @@
       ]
     }
   ],
-  "repository_count": 5,
+  "repository_count": 12,
   "schema_version": 1,
   "total_snapshots": 26
 }
