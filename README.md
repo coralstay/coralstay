@@ -6,6 +6,10 @@
   </picture>
 </a>
 
+<p align="center">
+  <sub>바로가기 · <a href="#주요-프로젝트">주요 프로젝트 (7)</a> · <a href="#검증-랩--리팩토링--ai-개발-실험--기준과-문헌">검증 랩 · 리팩토링 · AI 실험</a> · <a href="#상세-탐색--전체-저장소-46">상세 탐색 · 전체 저장소 (46)</a> · <a href="./docs/docsync/HUB.md">통합 검증 허브</a> · <a href="./docs/README.md">문서 색인</a></sub>
+</p>
+
 # 주요 프로젝트
 
 <p align="center">
@@ -116,12 +120,24 @@
 </details>
 
 <details>
+<summary><strong>리팩토링 검증 도구 상세</strong> · <code>2</code> — refactoring-mechanical · refactoring-domain</summary>
+
+기계적 리팩토링(외부 행위 100% 보존)과 도메인 로직 리팩토링(반례 주도 이중 진화 루프)을 별도 명령줄 인터페이스(Command-Line Interface)로 분리해 순서 강제·사후 행위 보존·형식 검증 연계를 수행합니다.
+
+| 저장소 | 적용 시점 · 역할 | 핵심 검증 경계 | 바로가기 |
+| :--- | :--- | :--- | :--- |
+| [**`refactoring-mechanical`**](https://github.com/coralstay/refactoring-mechanical) | 기계적 리팩토링 전용 전략 선택 · 순서 강제 · 사후 검증 게이트 | 외부 행위 100% 보존, 13개 언어·8개 프레임워크·27개 전략, 테스트 준비도(`L0`~`L3`), PostgreSQL 3-릴리스 락(`expand→migrate→contract`), 직접 코드 수정은 린터·에이전트에 위임 | [사용 가이드](https://github.com/coralstay/refactoring-mechanical/blob/main/docs/GUIDE.md) · [보안·경계](https://github.com/coralstay/refactoring-mechanical/blob/main/docs/security-boundary.md) · [실측 리포트](https://github.com/coralstay/refactoring-mechanical/blob/main/docs/docsync/VERIFICATION.md) |
+| [**`refactoring-domain`**](https://github.com/coralstay/refactoring-domain) | `req-lint`·`refactoring-mechanical` 이후 도메인 로직 리팩토링 검증 | 반례 주도 이중 진화 루프, 도메인 코어 비결정성 5요소 진단, 시드 100% 재현 줄 단위 `JSON` 차분 오라클, `TLA+`·`Quint`·`Alloy 6`·`Lean 4`·`Z3` 호스트 연계, 3-way 분류·사람 `SHA-256` 명세 승인, `CONV-01~06` 수렴 검사 | [사용 가이드](https://github.com/coralstay/refactoring-domain/blob/main/docs/GUIDE.md) · [보안·경계](https://github.com/coralstay/refactoring-domain/blob/main/docs/security-boundary.md) · [참고 문헌](https://github.com/coralstay/refactoring-domain/blob/main/docs/references.md) · [실측 리포트](https://github.com/coralstay/refactoring-domain/blob/main/docs/docsync/VERIFICATION.md) |
+
+</details>
+
+<details>
 <summary><strong>AI로 개발하기 상세</strong> · <code>계속 진행 중</code> — 출발 질문 · 실험 1 · 실험 2 · 설계 중 루브릭</summary>
 
 > **상태 · 출발 질문**: 이 섹션의 실험 1·실험 2와 평가 기준은 모두 **계속 진행 중**입니다. 대학 졸업·캡스톤(발화 의도 추론 시스템)에서 품었던 *"자연어 발화 속 의도를 놓치지 않고 결정론적 시스템 동작으로 옮기는 방법"*에서 출발해 절반은 관측 중, 절반은 실험 기구 제작 중이며 공통 6대 축 평가 루브릭([`experiment-rubric.md`](https://github.com/coralstay/engineering-baselines/blob/main/docs/experiment-rubric.md))도 **아직 설계 중**입니다.
 
 - **실험 1 — 검증 지식 검색 주입과 훅·백로그 기반 프로그래밍**: 주어진 맥락과 도서 콘텐츠([`doctree`](https://github.com/coralstay/doctree)·[`freeride`](https://github.com/coralstay/freeride))를 문맥 단위로 분할해 사람이 직접 검증하고 평가셋(검증 코드·테스트·주의사항)을 구성합니다. 이후 검색(`Apache Lucene` 역색인 연동 예정)으로 관련 맥락을 대형 언어 모델(Large Language Model)에 주입하되, [`claude-code-agile-hooks`](https://github.com/coralstay/claude-code-agile-hooks)와 [`Backlog.md`](https://github.com/coralstay/Backlog.md) 명령줄 인터페이스(Command-Line Interface)로 명세에 맞는 코드를 선별·검증해 코드 품질을 높이고 오류·결함을 줄이는 프로그래밍 방식입니다. ([실험 1 동작 흐름 · 저장소 카탈로그](./docs/EXPERIMENT_1_ARCHIVE_AND_CATALOG.md))
-- **실험 2 — 명령줄 인터페이스(Command-Line Interface) 제어 평면 기반 자율 도구 활용 프로그래밍**: 단일 정본 카탈로그·타입 그래프·표준 `JSON` 봉투·유닉스 파이프 규격을 갖춘 명령줄 인터페이스 제어 평면을 구성하고, 대형 언어 모델에게 이 도구 집합을 제공해 자유롭게 조합·사용하도록 맡겼을 때의 프로그래밍 방식을 매 턴 스냅샷(`cli-matrix`)으로 계측합니다. ([실험 2 상세 설계 및 선행 근거](./docs/EXPERIMENT_2_CLI_CONTROL_PLANE.md) · [cli-showcase 라이브 페이지](https://coralstay.github.io/cli-showcase/) · [프로필 상세 문서 (`docs/`)](./docs/))
+- **실험 2 — 명령줄 인터페이스(Command-Line Interface) 제어 평면 기반 자율 도구 활용 프로그래밍**: 단일 정본 카탈로그·타입 그래프·표준 `JSON` 봉투·유닉스 파이프 규격을 갖춘 명령줄 인터페이스 제어 평면을 구성하고, 대형 언어 모델에게 이 도구 집합을 제공해 자유롭게 조합·사용하도록 맡겼을 때의 프로그래밍 방식을 매 턴 스냅샷(`cli-matrix`)으로 계측합니다. ([실험 2 상세 설계 및 선행 근거](./docs/EXPERIMENT_2_CLI_CONTROL_PLANE.md) · [cli-showcase 라이브 페이지](https://coralstay.github.io/cli-showcase/) · [프로필 상세 문서 색인 (`docs/README.md`)](./docs/README.md))
 
 </details>
 
@@ -129,7 +145,7 @@
 <summary><strong>저장소 거버넌스 및 운영 기준 상세</strong> · <code>Rulesets</code> — 3단계 보호 수준 · ADR-0001/0002</summary>
 
 - [**`coralstay/.github`**](https://github.com/coralstay/.github): 계정 전역 기본 커뮤니티 건강 파일([`SECURITY.md`](https://github.com/coralstay/.github/blob/main/SECURITY.md) · [`CONTRIBUTING.md`](https://github.com/coralstay/.github/blob/main/CONTRIBUTING.md) · [`pull_request_template.md`](https://github.com/coralstay/.github/blob/main/pull_request_template.md)), 아키텍처 결정 기록(`ADR`), 3단계 보호 수준 규칙 집합 정본([`rulesets/catalog.json`](https://github.com/coralstay/.github/blob/main/rulesets/catalog.json)) 및 원격 드리프트 감사 도구([`sync_github_governance.py`](https://github.com/coralstay/.github/blob/main/scripts/sync_github_governance.py))를 관리하는 특수 저장소입니다.
-- **3단계 보호 수준 및 트레이드오프 ([`ADR-0001`](https://github.com/coralstay/.github/blob/main/docs/adr/0001-github-standard-governance-and-tradeoffs.md))**: `엄격 보호 (Strict, 2곳)`는 필수 상태 검사·`SSH` 서명·스쿼시 전용·대화 스레드 해소 필수·초안 병합 요청(Draft Pull Request) Copilot 리뷰를 적용하고, `표준 보호 (Standard, 8곳)`는 대화 해소 차단을 제외한 규칙 집합을, `기본 위생 (Baseline, 27곳)`은 분기 최신화(`allow_update_branch`)·비밀 스캔·푸시 보호 중심으로 차등 운영합니다.
+- **3단계 보호 수준 및 트레이드오프 ([`ADR-0001`](https://github.com/coralstay/.github/blob/main/docs/adr/0001-github-standard-governance-and-tradeoffs.md))**: 계정 전체 46개 저장소 기준으로 `엄격 보호 (Strict, 2곳)`는 필수 상태 검사·`SSH` 서명·스쿼시 전용·대화 스레드 해소 필수·초안 병합 요청(Draft Pull Request) Copilot 리뷰를 적용하고, `표준 보호 (Standard, 8곳)`는 대화 해소 차단을 제외한 규칙 집합을, `기본 위생 (Baseline, 30곳: 최소 보호 1곳 + 위생 29곳)`은 분기 최신화(`allow_update_branch`)·비밀 스캔·푸시 보호 중심으로 차등 운영합니다 *(비공개 기본 위생 `2곳` · 소유권 격리 제외 `4곳` 별도)*.
 - **리뷰 할당량 폴백 및 작성-검토 분리 ([`ADR-0002`](https://github.com/coralstay/.github/blob/main/docs/adr/0002-copilot-quota-fallback-and-review-separation.md))**: `review_on_push: false`(초안 1회 자동 검토)로 할당량 소모를 제어하고, Copilot 할당량 소진·장애 시에도 결정적 지속적 통합은 상시 차단(`Fail-Closed`)하며 보안·원장·마이그레이션·인프라·워크플로 고위험 경로는 사람이 직접 검토·해소하고 저위험 경로는 작성자와 분리된 읽기 전용 독립 리뷰어 대조를 거칩니다.
   - 바로가기: [저장소 보호 수준 분류표](https://github.com/coralstay/.github/blob/main/docs/TIERS_AND_INVENTORY.md) · [의사결정 기록 원장(`docs/adr/`)](https://github.com/coralstay/.github/blob/main/docs/adr/README.md) · [보안 및 권한 경계](https://github.com/coralstay/.github/blob/main/docs/security-boundary.md)
 
@@ -209,5 +225,5 @@
 ---
 
 <!-- docsync:start id="hub.summary" -->
-> **통합 문서일치 검증 허브 (`docsync v2`)**: 종합 판정 **`PASS`** · `5개` 저장소 · `26/26` 기계 실측 스냅샷 통과 — [통합 검증 허브 (`docs/docsync/HUB.md`)](./docs/docsync/HUB.md)
+> **통합 문서일치 검증 허브 (`docsync v2`)**: 종합 판정 **`PASS`** · `12개` 저장소 · `26/26` 기계 실측 스냅샷 통과 — [통합 검증 허브 (`docs/docsync/HUB.md`)](./docs/docsync/HUB.md)
 <!-- docsync:end id="hub.summary" -->

@@ -348,7 +348,7 @@ def render_hero_svg(theme: ThemePalette, hub_status: str | None = None) -> str:
 
     chips = [
         (38, 192, dot_blue, "REPOS", "46 (44 public)"),
-        (242, 192, dot_green, "PROJECTS", "7 · 2 labs"),
+        (242, 192, dot_green, "PROJECTS", "7 · 4 labs"),
         (446, 192, dot_amber, "AI LAB", "2 ongoing"),
         (650, 192, dot_purple, "CANON", "48 papers"),
     ]
