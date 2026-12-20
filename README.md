@@ -86,14 +86,14 @@
 
 ## 3. AI로 개발하기
 
-**대학 졸업·캡스톤(발화 의도 추론 시스템)에서 출발한 질문 — 실험 1(통제 장치 대 프롬프트) · 실험 2(명령줄 제어 평면)**
+**대학 졸업·캡스톤(발화 의도 추론 시스템)에서 출발한 질문 — 실험 1(지식 검증·검색 주입과 훅·백로그 제어) · 실험 2(명령줄 제어 평면 도구 자율 조합)**
 
 </div>
 
 > **출발 질문**: *"자연어 발화 속 의도를 놓치지 않고 결정론적 시스템 동작으로 옮기는 방법"*에서 출발해 두 실험을 진행 중입니다. 현재 절반은 관측 중, 절반은 실험 기구 제작 중이며 공통 6대 축 평가 루브릭([`experiment-rubric.md`](https://github.com/coralstay/engineering-baselines/blob/main/docs/experiment-rubric.md))으로 측정합니다.
 
-- **실험 1 — 통제 장치(훅·린트·격리) 대 프롬프트 단독 제어 & 지식 코드화**: Claude Code · Antigravity 개발에서 훅·린트·격리 프로세스 같은 결정론적 통제 장치를 겹겹이 거는 편이 나은지, 프롬프트만으로 제어하는 편이 나은지 실전 관측과 대조 실험으로 경계를 측정합니다. ([실험 1 동작 흐름 · 저장소 카탈로그](./docs/EXPERIMENT_1_ARCHIVE_AND_CATALOG.md))
-- **실험 2 — 결정론적 명령줄 인터페이스(Command-Line Interface) 제어 평면**: 대형 언어 모델에게 자유 셸 대신 단일 정본 카탈로그·타입 그래프·표준 JSON 봉투·유닉스 파이프를 지키는 표준 명령줄 도구만 조합해 맡겼을 때 추측 오류와 문맥 낭비가 얼마나 줄어드는지 매 턴 스냅샷으로 계측합니다. ([실험 2 상세 설계 및 선행 근거](./docs/EXPERIMENT_2_CLI_CONTROL_PLANE.md) · [cli-showcase 라이브 페이지](https://coralstay.github.io/cli-showcase/) · [프로필 상세 문서 (`docs/`)](./docs/))
+- **실험 1 — 검증 지식 검색 주입과 훅·백로그 기반 프로그래밍**: 주어진 맥락과 도서 콘텐츠([`doctree`](https://github.com/coralstay/doctree)·[`freeride`](https://github.com/coralstay/freeride))를 문맥 단위로 분할해 사람이 직접 검증하고 평가셋(검증 코드·테스트·주의사항)을 구성합니다. 이후 검색(`Apache Lucene` 역색인 연동 예정)으로 관련 맥락을 대형 언어 모델(Large Language Model)에 주입하되, [`claude-code-agile-hooks`](https://github.com/coralstay/claude-code-agile-hooks)와 [`Backlog.md`](https://github.com/coralstay/Backlog.md) 명령줄 인터페이스(Command-Line Interface)로 명세에 맞는 코드를 선별·검증해 코드 품질을 높이고 오류·결함을 줄이는 프로그래밍 방식입니다. ([실험 1 동작 흐름 · 저장소 카탈로그](./docs/EXPERIMENT_1_ARCHIVE_AND_CATALOG.md))
+- **실험 2 — 명령줄 인터페이스(Command-Line Interface) 제어 평면 기반 자율 도구 활용 프로그래밍**: 단일 정본 카탈로그·타입 그래프·표준 `JSON` 봉투·유닉스 파이프 규격을 갖춘 명령줄 인터페이스 제어 평면을 구성하고, 대형 언어 모델에게 이 도구 집합을 제공해 자유롭게 조합·사용하도록 맡겼을 때의 프로그래밍 방식을 매 턴 스냅샷(`cli-matrix`)으로 계측합니다. ([실험 2 상세 설계 및 선행 근거](./docs/EXPERIMENT_2_CLI_CONTROL_PLANE.md) · [cli-showcase 라이브 페이지](https://coralstay.github.io/cli-showcase/) · [프로필 상세 문서 (`docs/`)](./docs/))
 
 ---
 
