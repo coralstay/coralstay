@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 # ---
 # title: render_hero_svg
-# description: GitHub 프로필 대문용 라이트·다크 테마 대응 정적 SVG 히어로 배너 생성 및 무결성 검증 스크립트
+# description: GitHub 프로필 대문용 라이트·다크 테마 대응 정적 SVG 히어로 배너 및 12종 클릭 가능 Bento 카드 생성·검증 스크립트
 # authors: [coralstay, ai-antigravity]
 # license: AGPL-3.0-only
 # status: draft
 # created_date: '2026-12-20'
 # updated_date: '2026-12-20'
 # ---
-# [왜] GitHub 프로필 README는 인라인 CSS와 외부 스크립트를 차단하므로 외부 배지 서버 의존 없이 라이트·다크 테마에 자동 대응하는 정적 SVG 히어로 배너를 결정론적으로 생성·검증하기 위해 필요하다.
-# [동작] 입력: 테마 팔레트(dark/light)와 프로필 요약 상수 -> 처리: 스크립트·원격 URL 0건의 정적 SVG 문자열 조립 -> 출력: assets/hero-dark.svg 및 assets/hero-light.svg 생성 또는 --check 바이트 일치 검증.
+# [왜] GitHub 프로필 README는 인라인 CSS와 외부 스크립트를 차단하므로 외부 배지 서버 의존 없이 라이트·다크 테마에 자동 대응하는 정적 SVG 히어로와 2열 Bento 카드 세트를 단일 디자인 시스템으로 결정론적 생성·검증하기 위해 필요하다.
+# [동작] 입력: 테마 팔레트(dark/light)와 히어로·12종 Bento 카드 선언 목록 -> 처리: 스크립트·원격 URL 0건의 순수 정적 SVG 26장(히어로 2 + 카드 24) 조립 -> 출력: assets/hero-*.svg 및 assets/cards/*.svg 생성 또는 --check 바이트 일치 검증.
 # [확인] python3 scripts/render_hero_svg.py --check 종료 코드 0, scripts/test_render_hero_svg.py 통과 및 rsvg-convert PNG 육안 검수로 확인한다.
-# [한계] 히어로 내 저장소·프로젝트·문헌 수치는 선언 상수이므로 구조 변경 시 본 스크립트를 갱신·재실행해야 하며, OS별 한글 글꼴 폭 차이를 고려해 텍스트 폭을 보수적으로 배치한다.
-"""GitHub 프로필 대문용 라이트·다크 정적 SVG 히어로 배너 렌더러."""
+# [한계] 주간 자동 동기화 변동 수치(JUnit·pytest 등)는 드리프트 방지를 위해 정적 SVG에 넣지 않고 README의 docsync 슬롯에 둔다. 정적 메타(저장소 수·상태) 변경 시 본 스크립트를 재실행해야 한다.
+"""GitHub 프로필 대문용 라이트·다크 정적 SVG 히어로 및 Bento 카드 렌더러."""
 
 from __future__ import annotations
 
@@ -24,9 +24,13 @@ from xml.sax.saxutils import escape
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = REPO_ROOT / "assets"
+CARDS_DIR = ASSETS_DIR / "cards"
 
-WIDTH = 880
-HEIGHT = 216
+HERO_WIDTH = 880
+HERO_HEIGHT = 216
+
+CARD_WIDTH = 432
+CARD_HEIGHT = 140
 
 SANS_FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif"
 MONO_FONT = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace"
@@ -38,7 +42,10 @@ class ThemePalette:
     bg_start: str
     bg_mid: str
     bg_end: str
+    card_bg_start: str
+    card_bg_end: str
     border: str
+    divider: str
     dot_grid: str
     dot_opacity: str
     glow_primary: str
@@ -51,6 +58,8 @@ class ThemePalette:
     title: str
     subtitle_main: str
     subtitle_muted: str
+    footer_text: str
+    arrow_color: str
     pill_bg: str
     pill_border: str
     pill_text: str
@@ -62,10 +71,7 @@ class ThemePalette:
     node_border: str
     node_text: str
     connector: str
-    dot_blue: str
-    dot_green: str
-    dot_amber: str
-    dot_purple: str
+    tones: dict[str, tuple[str, str, str]]
 
 
 DARK_THEME = ThemePalette(
@@ -73,7 +79,10 @@ DARK_THEME = ThemePalette(
     bg_start="#0d1117",
     bg_mid="#111827",
     bg_end="#0d1117",
+    card_bg_start="#121822",
+    card_bg_end="#0d1117",
     border="#30363d",
+    divider="#21262d",
     dot_grid="#30363d",
     dot_opacity="0.45",
     glow_primary="#58a6ff",
@@ -86,6 +95,8 @@ DARK_THEME = ThemePalette(
     title="#f0f6fc",
     subtitle_main="#e6edf3",
     subtitle_muted="#8b949e",
+    footer_text="#8b949e",
+    arrow_color="#6e7681",
     pill_bg="#132a1c",
     pill_border="#2ea043",
     pill_text="#3fb950",
@@ -97,10 +108,14 @@ DARK_THEME = ThemePalette(
     node_border="#30363d",
     node_text="#c9d1d9",
     connector="#484f58",
-    dot_blue="#58a6ff",
-    dot_green="#3fb950",
-    dot_amber="#d29922",
-    dot_purple="#bc8cff",
+    tones={
+        "green": ("#3fb950", "#132a1c", "#2ea043"),
+        "blue": ("#58a6ff", "#122136", "#388bfd"),
+        "purple": ("#bc8cff", "#231938", "#8957e5"),
+        "amber": ("#e3b341", "#2c220f", "#bb8009"),
+        "cyan": ("#39c5cf", "#11282e", "#2b8a97"),
+        "gray": ("#8b949e", "#1c2128", "#484f58"),
+    },
 )
 
 LIGHT_THEME = ThemePalette(
@@ -108,7 +123,10 @@ LIGHT_THEME = ThemePalette(
     bg_start="#ffffff",
     bg_mid="#f6f8fa",
     bg_end="#ffffff",
+    card_bg_start="#ffffff",
+    card_bg_end="#f6f8fa",
     border="#d0d7de",
+    divider="#e5e9ef",
     dot_grid="#cbd5e1",
     dot_opacity="0.55",
     glow_primary="#0969da",
@@ -121,6 +139,8 @@ LIGHT_THEME = ThemePalette(
     title="#1f2328",
     subtitle_main="#24292f",
     subtitle_muted="#57606a",
+    footer_text="#57606a",
+    arrow_color="#8c959f",
     pill_bg="#dafbe1",
     pill_border="#2da44e",
     pill_text="#1a7f37",
@@ -132,21 +152,166 @@ LIGHT_THEME = ThemePalette(
     node_border="#d0d7de",
     node_text="#24292f",
     connector="#8c959f",
-    dot_blue="#0969da",
-    dot_green="#1a7f37",
-    dot_amber="#9a6700",
-    dot_purple="#8250df",
+    tones={
+        "green": ("#1a7f37", "#dafbe1", "#2da44e"),
+        "blue": ("#0969da", "#ddf4ff", "#54aeff"),
+        "purple": ("#8250df", "#fbefff", "#a475f9"),
+        "amber": ("#9a6700", "#fff8c5", "#d4a72c"),
+        "cyan": ("#0e7490", "#e0f7fa", "#22a6b3"),
+        "gray": ("#57606a", "#f3f4f6", "#afb8c1"),
+    },
+)
+
+
+@dataclass(frozen=True)
+class BentoCardSpec:
+    slug: str
+    category: str
+    badge: str
+    tone: str
+    title: str
+    line1: str
+    line2: str
+    stack: str
+
+
+BENTO_CARDS: tuple[BentoCardSpec, ...] = (
+    BentoCardSpec(
+        slug="settlebook",
+        category="TOY PROJECT",
+        badge="LIVE",
+        tone="green",
+        title="Settlebook",
+        line1="외식 프랜차이즈·다점포 배달 매출 통합 정산",
+        line2="불변 복식부기 원장 · 회계 전표 자동 발행 및 대사",
+        stack="Java 25 · Spring Boot · PostgreSQL RLS · Cloud Run v2",
+    ),
+    BentoCardSpec(
+        slug="pdf-flow-server",
+        category="TOY PROJECT",
+        badge="LIVE",
+        tone="green",
+        title="pdf-flow-server",
+        line1="PDF 검증·추출 및 포터블 마크다운·JSON 변환",
+        line2="순수 코어 · 악성 PDF 차단 · 월 $10 비용 가드레일",
+        stack="FastAPI · Celery · RabbitMQ · PostgreSQL · Cloud Run",
+    ),
+    BentoCardSpec(
+        slug="kray",
+        category="EBPF SHOWCASE · TRACER",
+        badge="SHOWCASE",
+        tone="blue",
+        title="kray · eBPF 쇼케이스",
+        line1="L2 XDP~L7 Uprobe 단일 요청 나노초 지연 실측",
+        line2="54 BPF · 정적 musl 데몬 · 3단계 학습 라이브 허브",
+        stack="eBPF · libbpf · C static · v2.0.4 · GitHub Pages",
+    ),
+    BentoCardSpec(
+        slug="enclave-ssh-queue",
+        category="MACOS PILOT",
+        badge="PILOT",
+        tone="purple",
+        title="enclave-ssh-queue",
+        line1="변경 폭발 반경·Diff 검토 후 Touch ID 승인",
+        line2="Apple Secure Enclave 메뉴바 SSH 에이전트",
+        stack="Swift · 0 External Deps · SQLite3 WAL · Homebrew",
+    ),
+    BentoCardSpec(
+        slug="erp-toy",
+        category="TOY PROJECT",
+        badge="NEW",
+        tone="cyan",
+        title="erp-toy",
+        line1="전사적 자원 관리(ERP) 학습·검증 프로젝트",
+        line2="16개 물리 테이블 · HTTP JSON·CoreWCF SOAP 계약",
+        stack="C# .NET 8 · Oracle 23ai · Blazor · Terraform · GCP",
+    ),
+    BentoCardSpec(
+        slug="pdf-flow-markdown",
+        category="SPEC & BENCHMARK",
+        badge="SPEC",
+        tone="cyan",
+        title="pdf-flow-markdown",
+        line1="이미지 PDF 사람 기준 읽기 흐름 보존 표준 규격",
+        line2="flow.ir.v1 · pmd.v2 · 통제 비교 실험 설계 완료",
+        stack="JSON Schema 2020-12 · 12 Invariants · OmniDocBench",
+    ),
+    BentoCardSpec(
+        slug="canary-rollout-lab",
+        category="DELIVERY LAB",
+        badge="OPS",
+        tone="green",
+        title="canary-rollout-lab",
+        line1="Cloud Run v2 점진적 카나리 배포 제어 엔진",
+        line2="30분 자동 롤백 · 14대 시나리오 · SQL 정적 차단",
+        stack="Python 3 · Cloud Run v2 · S01~S14 · Commit-Pinned",
+    ),
+    BentoCardSpec(
+        slug="pg-orm-boundary-lab",
+        category="PERSISTENCE LAB",
+        badge="ARCHIVED",
+        tone="gray",
+        title="pg-orm-boundary-lab",
+        line1="PostgreSQL 18 × Hibernate 7 6축 영속성 경계 랩",
+        line2="클라우드 비용 부담으로 1계층 중단 · 감사 공개",
+        stack="Java 25 · Spring Boot 4.2 · $0.00/mo Guard",
+    ),
+    BentoCardSpec(
+        slug="experiment-1",
+        category="AI DEVELOPMENT · EXP 1",
+        badge="ONGOING",
+        tone="amber",
+        title="지식 검증 · 검색 주입 · 훅·백로그 제어",
+        line1="도서·문맥 분할(doctree) · 사람 검증 평가셋 구성",
+        line2="검색 주입 · 훅과 Backlog.md 명세 기반 결함 축소",
+        stack="doctree · freeride · agile-hooks · Backlog.md · Lucene",
+    ),
+    BentoCardSpec(
+        slug="experiment-2",
+        category="AI EXP 2 · CLI SHOWCASE",
+        badge="ONGOING",
+        tone="amber",
+        title="명령줄 제어 평면 · CLI 쇼케이스",
+        line1="단일 카탈로그·타입 그래프·JSON·파이프 제어 평면",
+        line2="도구 자율 조합 · cli-showcase 라이브 · cli-matrix 계측",
+        stack="cli-showcase · bin · engineering-baselines · GitHub Pages",
+    ),
+    BentoCardSpec(
+        slug="governance",
+        category="GOVERNANCE",
+        badge="RULESETS",
+        tone="blue",
+        title="저장소 거버넌스 · coralstay/.github",
+        line1="계정 전역 커뮤니티 건강 파일 · 규칙 집합 정본",
+        line2="Strict·Standard·Baseline 3단계 보호 및 리뷰 폴백",
+        stack="Rulesets · ADR-0001/0002 · Drift Audit · Fail-Closed",
+    ),
+    BentoCardSpec(
+        slug="must-read-papers",
+        category="READING CANON",
+        badge="48 PAPERS",
+        tone="purple",
+        title="읽어야 할 문서 · must-read-papers",
+        line1="무중복 문헌 48편 · 19대 방법론 · 11개 기업 사례",
+        line2="실무 하네스(affaan-m/ECC · 로렌 탄 @poteto) 비교",
+        stack="Canon 48 · 10 Harnesses · Audit 42 · Hypotheses H1~H4",
+    ),
 )
 
 
 def render_hero_svg(theme: ThemePalette) -> str:
     """Render a deterministic static SVG hero banner for the given theme."""
     t = theme
+    dot_blue = t.tones["blue"][0]
+    dot_green = t.tones["green"][0]
+    dot_amber = t.tones["amber"][0]
+    dot_purple = t.tones["purple"][0]
+
     chips = [
-        (38, 192, t.dot_blue, "REPOS", "46 (44 public)"),
-        (242, 192, t.dot_green, "PROJECTS", "7 · 2 labs"),
-        (446, 192, t.dot_amber, "AI LAB", "2 ongoing"),
-        (650, 192, t.dot_purple, "CANON", "48 papers"),
+        (38, 192, dot_blue, "REPOS", "46 (44 public)"),
+        (242, 192, dot_green, "PROJECTS", "7 · 2 labs"),
+        (446, 192, dot_amber, "AI LAB", "2 ongoing"),
+        (650, 192, dot_purple, "CANON", "48 papers"),
     ]
     chip_elements = []
     for x, width, dot_color, label, value in chips:
@@ -160,9 +325,9 @@ def render_hero_svg(theme: ThemePalette) -> str:
         )
 
     nodes = [
-        (36, t.dot_blue, "SPEC · KNOWLEDGE"),
-        (80, t.dot_purple, "DETERMINISTIC GATE"),
-        (124, t.dot_green, "VERIFIED OUTPUT"),
+        (36, dot_blue, "SPEC · KNOWLEDGE"),
+        (80, dot_purple, "DETERMINISTIC GATE"),
+        (124, dot_green, "VERIFIED OUTPUT"),
     ]
     node_elements = []
     for y, dot_color, label in nodes:
@@ -178,13 +343,13 @@ def render_hero_svg(theme: ThemePalette) -> str:
     nodes_svg = "\n".join(node_elements)
 
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" '
-        f'viewBox="0 0 {WIDTH} {HEIGHT}" role="img" '
-        f'aria-label="coralstay — 확률적 대형 언어 모델에게 코딩을 맡길 때 어디까지를 결정론적으로 통제해야 실제 품질과 효율이 높아지는가">\n'
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{HERO_WIDTH}" height="{HERO_HEIGHT}" '
+        f'viewBox="0 0 {HERO_WIDTH} {HERO_HEIGHT}" role="img" '
+        f'aria-label="coralstay — 확률적 대형 언어 모델에게 프로그래밍을 맡길 때 어디까지를 결정론적으로 통제해야 실제 품질과 효율이 높아지는가">\n'
         f"  <title>coralstay — Deterministic Control, Verified Systems, Agent Harness</title>\n"
         f"  <defs>\n"
         f'    <clipPath id="card-clip-{t.name}">\n'
-        f'      <rect x="0.5" y="0.5" width="{WIDTH - 1}" height="{HEIGHT - 1}" rx="14"/>\n'
+        f'      <rect x="0.5" y="0.5" width="{HERO_WIDTH - 1}" height="{HERO_HEIGHT - 1}" rx="14"/>\n'
         f"    </clipPath>\n"
         f'    <linearGradient id="bg-grad-{t.name}" x1="0%" y1="0%" x2="100%" y2="100%">\n'
         f'      <stop offset="0%" stop-color="{t.bg_start}"/>\n'
@@ -209,13 +374,13 @@ def render_hero_svg(theme: ThemePalette) -> str:
         f"    </pattern>\n"
         f"  </defs>\n"
         f'  <g clip-path="url(#card-clip-{t.name})">\n'
-        f'    <rect width="{WIDTH}" height="{HEIGHT}" fill="url(#bg-grad-{t.name})"/>\n'
-        f'    <rect width="{WIDTH}" height="{HEIGHT}" fill="url(#dots-{t.name})"/>\n'
-        f'    <rect width="{WIDTH}" height="{HEIGHT}" fill="url(#glow-a-{t.name})"/>\n'
-        f'    <rect width="{WIDTH}" height="{HEIGHT}" fill="url(#glow-b-{t.name})"/>\n'
-        f'    <rect x="0" y="0" width="{WIDTH}" height="2.5" fill="url(#accent-bar-{t.name})"/>\n'
+        f'    <rect width="{HERO_WIDTH}" height="{HERO_HEIGHT}" fill="url(#bg-grad-{t.name})"/>\n'
+        f'    <rect width="{HERO_WIDTH}" height="{HERO_HEIGHT}" fill="url(#dots-{t.name})"/>\n'
+        f'    <rect width="{HERO_WIDTH}" height="{HERO_HEIGHT}" fill="url(#glow-a-{t.name})"/>\n'
+        f'    <rect width="{HERO_WIDTH}" height="{HERO_HEIGHT}" fill="url(#glow-b-{t.name})"/>\n'
+        f'    <rect x="0" y="0" width="{HERO_WIDTH}" height="2.5" fill="url(#accent-bar-{t.name})"/>\n'
         f"  </g>\n"
-        f'  <rect x="0.5" y="0.5" width="{WIDTH - 1}" height="{HEIGHT - 1}" rx="14" fill="none" stroke="{t.border}" stroke-width="1"/>\n'
+        f'  <rect x="0.5" y="0.5" width="{HERO_WIDTH - 1}" height="{HERO_HEIGHT - 1}" rx="14" fill="none" stroke="{t.border}" stroke-width="1"/>\n'
         f'  <text x="38" y="42" font-family="{MONO_FONT}" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="{t.eyebrow}">DETERMINISTIC CONTROL · VERIFIED SYSTEMS · AGENT HARNESS</text>\n'
         f'  <text x="38" y="84" font-family="{SANS_FONT}" font-size="34" font-weight="700" letter-spacing="-0.6" fill="{t.title}">coralstay</text>\n'
         f'  <g transform="translate(200, 61)">\n'
@@ -223,7 +388,7 @@ def render_hero_svg(theme: ThemePalette) -> str:
         f'    <circle cx="13" cy="12" r="3.5" fill="{t.pill_text}"/>\n'
         f'    <text x="23" y="15.8" font-family="{MONO_FONT}" font-size="10.5" font-weight="600" fill="{t.pill_text}">docsync v2 PASS</text>\n'
         f"  </g>\n"
-        f'  <text x="38" y="118" font-family="{SANS_FONT}" font-size="13.5" font-weight="600" fill="{t.subtitle_main}">확률적 대형 언어 모델(Large Language Model)에게 코딩을 맡길 때,</text>\n'
+        f'  <text x="38" y="118" font-family="{SANS_FONT}" font-size="13.5" font-weight="600" fill="{t.subtitle_main}">확률적 대형 언어 모델(Large Language Model)에게 프로그래밍을 맡길 때,</text>\n'
         f'  <text x="38" y="139" font-family="{SANS_FONT}" font-size="13.5" font-weight="400" fill="{t.subtitle_muted}">어디까지를 결정론적으로 통제해야 실제 품질과 효율이 높아지는가?</text>\n'
         f'  <line x1="754" y1="64" x2="754" y2="77" stroke="{t.connector}" stroke-width="1.2"/>\n'
         f'  <polygon points="750.5,75 757.5,75 754,80" fill="{t.connector}"/>\n'
@@ -235,15 +400,72 @@ def render_hero_svg(theme: ThemePalette) -> str:
     )
 
 
+def render_card_svg(card: BentoCardSpec, theme: ThemePalette) -> str:
+    """Render a deterministic clickable Bento card SVG matching the hero design system."""
+    t = theme
+    tone_fg, tone_bg, tone_border = t.tones[card.tone]
+    cid = f"{card.slug}-{t.name}"
+    badge_width = max(54, int(len(card.badge) * 7.0 + 20))
+    badge_x = CARD_WIDTH - 22 - 18 - badge_width
+
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{CARD_WIDTH}" height="{CARD_HEIGHT}" '
+        f'viewBox="0 0 {CARD_WIDTH} {CARD_HEIGHT}" role="img" '
+        f'aria-label="{escape(card.title)} — {escape(card.line1)}">\n'
+        f"  <title>{escape(card.title)} ({escape(card.badge)})</title>\n"
+        f"  <defs>\n"
+        f'    <clipPath id="clip-{cid}">\n'
+        f'      <rect x="0.5" y="0.5" width="{CARD_WIDTH - 1}" height="{CARD_HEIGHT - 1}" rx="12"/>\n'
+        f"    </clipPath>\n"
+        f'    <linearGradient id="cbg-{cid}" x1="0%" y1="0%" x2="100%" y2="100%">\n'
+        f'      <stop offset="0%" stop-color="{t.card_bg_start}"/>\n'
+        f'      <stop offset="100%" stop-color="{t.card_bg_end}"/>\n'
+        f"    </linearGradient>\n"
+        f'    <linearGradient id="cbar-{cid}" x1="0%" y1="0%" x2="100%" y2="0%">\n'
+        f'      <stop offset="0%" stop-color="{tone_fg}"/>\n'
+        f'      <stop offset="65%" stop-color="{tone_fg}" stop-opacity="0.25"/>\n'
+        f'      <stop offset="100%" stop-color="{tone_fg}" stop-opacity="0"/>\n'
+        f"    </linearGradient>\n"
+        f'    <radialGradient id="cglow-{cid}" cx="95%" cy="10%" r="55%">\n'
+        f'      <stop offset="0%" stop-color="{tone_fg}" stop-opacity="{"0.10" if t.name == "dark" else "0.06"}"/>\n'
+        f'      <stop offset="100%" stop-color="{tone_fg}" stop-opacity="0"/>\n'
+        f"    </radialGradient>\n"
+        f"  </defs>\n"
+        f'  <g clip-path="url(#clip-{cid})">\n'
+        f'    <rect width="{CARD_WIDTH}" height="{CARD_HEIGHT}" fill="url(#cbg-{cid})"/>\n'
+        f'    <rect width="{CARD_WIDTH}" height="{CARD_HEIGHT}" fill="url(#cglow-{cid})"/>\n'
+        f'    <rect x="0" y="0" width="{CARD_WIDTH}" height="2" fill="url(#cbar-{cid})"/>\n'
+        f"  </g>\n"
+        f'  <rect x="0.5" y="0.5" width="{CARD_WIDTH - 1}" height="{CARD_HEIGHT - 1}" rx="12" fill="none" stroke="{t.border}" stroke-width="1"/>\n'
+        f'  <circle cx="26" cy="24" r="3.2" fill="{tone_fg}"/>\n'
+        f'  <text x="36" y="27.5" font-family="{MONO_FONT}" font-size="9.5" font-weight="600" letter-spacing="1.0" fill="{tone_fg}">{escape(card.category)}</text>\n'
+        f'  <g transform="translate({badge_x}, 14)">\n'
+        f'    <rect width="{badge_width}" height="20" rx="10" fill="{tone_bg}" stroke="{tone_border}" stroke-width="1"/>\n'
+        f'    <text x="{badge_width / 2:.1f}" y="13.5" text-anchor="middle" font-family="{MONO_FONT}" font-size="9.5" font-weight="600" fill="{tone_fg}">{escape(card.badge)}</text>\n'
+        f"  </g>\n"
+        f'  <text x="{CARD_WIDTH - 22}" y="28" text-anchor="end" font-family="{SANS_FONT}" font-size="13" font-weight="600" fill="{t.arrow_color}">&#x2197;</text>\n'
+        f'  <text x="22" y="56" font-family="{SANS_FONT}" font-size="16" font-weight="700" letter-spacing="-0.2" fill="{t.title}">{escape(card.title)}</text>\n'
+        f'  <text x="22" y="77" font-family="{SANS_FONT}" font-size="11.5" font-weight="500" fill="{t.subtitle_main}">{escape(card.line1)}</text>\n'
+        f'  <text x="22" y="95" font-family="{SANS_FONT}" font-size="11.5" font-weight="400" fill="{t.subtitle_muted}">{escape(card.line2)}</text>\n'
+        f'  <line x1="22" y1="109" x2="{CARD_WIDTH - 22}" y2="109" stroke="{t.divider}" stroke-width="1"/>\n'
+        f'  <text x="22" y="126" font-family="{MONO_FONT}" font-size="9.8" font-weight="500" fill="{t.footer_text}">{escape(card.stack)}</text>\n'
+        f"</svg>\n"
+    )
+
+
 def expected_outputs() -> dict[Path, str]:
-    return {
+    outputs: dict[Path, str] = {
         ASSETS_DIR / "hero-dark.svg": render_hero_svg(DARK_THEME),
         ASSETS_DIR / "hero-light.svg": render_hero_svg(LIGHT_THEME),
     }
+    for card in BENTO_CARDS:
+        outputs[CARDS_DIR / f"{card.slug}-dark.svg"] = render_card_svg(card, DARK_THEME)
+        outputs[CARDS_DIR / f"{card.slug}-light.svg"] = render_card_svg(card, LIGHT_THEME)
+    return outputs
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Render or check profile hero SVG banners.")
+    parser = argparse.ArgumentParser(description="Render or check profile hero and Bento card SVG assets.")
     parser.add_argument("--check", action="store_true", help="Verify committed SVGs match renderer output.")
     args = parser.parse_args(argv)
 
@@ -254,15 +476,16 @@ def main(argv: list[str] | None = None) -> int:
             if not path.is_file() or path.read_text(encoding="utf-8") != content:
                 mismatches.append(str(path.relative_to(REPO_ROOT)))
         if mismatches:
-            print(f"[hero-svg] DRIFT: {', '.join(mismatches)}", file=sys.stderr)
+            print(f"[hero-svg] DRIFT ({len(mismatches)}): {', '.join(mismatches)}", file=sys.stderr)
             return 1
-        print("[hero-svg] PASS: hero-dark.svg and hero-light.svg match renderer output")
+        print(f"[hero-svg] PASS: {len(outputs)} SVG assets match renderer output")
         return 0
 
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
+    CARDS_DIR.mkdir(parents=True, exist_ok=True)
     for path, content in outputs.items():
         path.write_text(content, encoding="utf-8")
-        print(f"[hero-svg] WROTE: {path.relative_to(REPO_ROOT)}")
+    print(f"[hero-svg] WROTE: {len(outputs)} SVG assets under assets/")
     return 0
 
 

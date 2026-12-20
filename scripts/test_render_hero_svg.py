@@ -26,7 +26,7 @@ class RenderHeroSvgUnitTest(unittest.TestCase):
     def test_committed_hero_svgs_match_renderer_and_are_valid_static_xml(self) -> None:
         self.assertEqual(render_hero_svg.main(["--check"]), 0)
         outputs = render_hero_svg.expected_outputs()
-        self.assertEqual(len(outputs), 2)
+        self.assertEqual(len(outputs), 2 + len(render_hero_svg.BENTO_CARDS) * 2)
         for path, content in outputs.items():
             self.assertTrue(path.is_file(), f"Missing SVG asset: {path}")
             self.assertEqual(path.read_text(encoding="utf-8"), content)

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="140" viewBox="0 0 432 140" role="img" aria-label="erp-toy — 전사적 자원 관리(ERP) 학습·검증 프로젝트">
+  <title>erp-toy (NEW)</title>
+  <defs>
+    <clipPath id="clip-erp-toy-dark">
+      <rect x="0.5" y="0.5" width="431" height="139" rx="12"/>
+    </clipPath>
+    <linearGradient id="cbg-erp-toy-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#121822"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="cbar-erp-toy-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#39c5cf"/>
+      <stop offset="65%" stop-color="#39c5cf" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#39c5cf" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="cglow-erp-toy-dark" cx="95%" cy="10%" r="55%">
+      <stop offset="0%" stop-color="#39c5cf" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#39c5cf" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#clip-erp-toy-dark)">
+    <rect width="432" height="140" fill="url(#cbg-erp-toy-dark)"/>
+    <rect width="432" height="140" fill="url(#cglow-erp-toy-dark)"/>
+    <rect x="0" y="0" width="432" height="2" fill="url(#cbar-erp-toy-dark)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="431" height="139" rx="12" fill="none" stroke="#30363d" stroke-width="1"/>
+  <circle cx="26" cy="24" r="3.2" fill="#39c5cf"/>
+  <text x="36" y="27.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.5" font-weight="600" letter-spacing="1.0" fill="#39c5cf">TOY PROJECT</text>
+  <g transform="translate(338, 14)">
+    <rect width="54" height="20" rx="10" fill="#11282e" stroke="#2b8a97" stroke-width="1"/>
+    <text x="27.0" y="13.5" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.5" font-weight="600" fill="#39c5cf">NEW</text>
+  </g>
+  <text x="410" y="28" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13" font-weight="600" fill="#6e7681">&#x2197;</text>
+  <text x="22" y="56" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="16" font-weight="700" letter-spacing="-0.2" fill="#f0f6fc">erp-toy</text>
+  <text x="22" y="77" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" font-weight="500" fill="#e6edf3">전사적 자원 관리(ERP) 학습·검증 프로젝트</text>
+  <text x="22" y="95" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" font-weight="400" fill="#8b949e">16개 물리 테이블 · HTTP JSON·CoreWCF SOAP 계약</text>
+  <line x1="22" y1="109" x2="410" y2="109" stroke="#21262d" stroke-width="1"/>
+  <text x="22" y="126" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.8" font-weight="500" fill="#8b949e">C# .NET 8 · Oracle 23ai · Blazor · Terraform · GCP</text>
+</svg>
