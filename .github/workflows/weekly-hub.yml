@@ -5,7 +5,7 @@
 # license: AGPL-3.0-only
 # status: draft
 # created_date: '2026-12-14'
-# updated_date: '2026-12-19'
+# updated_date: '2026-12-20'
 # ---
 name: weekly-hub
 
@@ -65,9 +65,10 @@ jobs:
           check_only: ${{ inputs.dry_run == true && 'true' || 'false' }}
           git_show: "true"
 
-      - name: Rebuild unified verification hub, run unit tests & verify SHA-256
+      - name: Rebuild unified verification hub, sync hero SVG, run unit tests & verify SHA-256
         run: |
           python3 scripts/build_verification_hub.py --workspace-root "$RUNNER_TEMP/workspace"
+          python3 scripts/render_hero_svg.py
           python3 scripts/build_verification_hub.py --check
           python3 -m unittest discover -s scripts -p "test_*.py" -v
           cat reports/VERIFICATION_HUB.md >> "$GITHUB_STEP_SUMMARY"
@@ -104,7 +105,7 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_RUN_ID: ${{ github.run_id }}
         run: |
-          if git diff --quiet reports/ docs/docsync/ docs/badges/ README.md && [ -z "$(git ls-files --others --exclude-standard reports/ docs/docsync/ docs/badges/ README.md)" ]; then
+          if git diff --quiet reports/ docs/docsync/ docs/badges/ assets/ README.md && [ -z "$(git ls-files --others --exclude-standard reports/ docs/docsync/ docs/badges/ assets/ README.md)" ]; then
             echo "No verification hub changes detected."
             exit 0
           fi
@@ -121,6 +122,7 @@ jobs:
             --allowed-prefix "reports/" \
             --allowed-prefix "docs/docsync/" \
             --allowed-prefix "docs/badges/" \
+            --allowed-prefix "assets/" \
             --allowed-prefix "README.md"
           EXISTING="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
           if [ -z "$EXISTING" ]; then

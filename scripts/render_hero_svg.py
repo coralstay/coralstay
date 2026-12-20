@@ -9,15 +9,16 @@
 # updated_date: '2026-12-20'
 # ---
 # [왜] GitHub 프로필 README는 인라인 CSS와 외부 스크립트를 차단하므로 외부 배지 서버 의존 없이 라이트·다크 테마에 자동 대응하는 정적 SVG 히어로와 2열 Bento 카드 세트를 단일 디자인 시스템으로 결정론적 생성·검증하기 위해 필요하다.
-# [동작] 입력: 테마 팔레트(dark/light)와 히어로·12종 Bento 카드 선언 목록 -> 처리: 스크립트·원격 URL 0건의 순수 정적 SVG 26장(히어로 2 + 카드 24) 조립 -> 출력: assets/hero-*.svg 및 assets/cards/*.svg 생성 또는 --check 바이트 일치 검증.
-# [확인] python3 scripts/render_hero_svg.py --check 종료 코드 0, scripts/test_render_hero_svg.py 통과 및 rsvg-convert PNG 육안 검수로 확인한다.
-# [한계] 주간 자동 동기화 변동 수치(JUnit·pytest 등)는 드리프트 방지를 위해 정적 SVG에 넣지 않고 README의 docsync 슬롯에 둔다. 정적 메타(저장소 수·상태) 변경 시 본 스크립트를 재실행해야 한다.
+# [동작] 입력: 테마 팔레트(dark/light), docs/docsync/hub-summary.v1.json(overall_status) 및 히어로·12종 Bento 카드 선언 목록 -> 처리: 스크립트·원격 URL 0건의 순수 정적 SVG 26장(히어로 2 + 카드 24) 조립 -> 출력: assets/hero-*.svg 및 assets/cards/*.svg 생성 또는 --check 바이트 일치 검증.
+# [확인] python3 scripts/render_hero_svg.py --check 종료 코드 0, scripts/test_render_hero_svg.py 통과(PASS/FAIL 상태 전환 포함) 및 rsvg-convert PNG 육안 검수로 확인한다.
+# [한계] docsync 종합 판정은 hub-summary.v1.json에서 동적으로 읽으나, 히어로 내 저장소 수·프로젝트 수·문헌 수는 선언 상수이므로 구조 변경 시 본 스크립트를 갱신·재실행해야 한다.
 """GitHub 프로필 대문용 라이트·다크 정적 SVG 히어로 및 Bento 카드 렌더러."""
 
 from __future__ import annotations
 
 import argparse
 from dataclasses import dataclass
+import json
 from pathlib import Path
 import sys
 from xml.sax.saxutils import escape
@@ -25,6 +26,7 @@ from xml.sax.saxutils import escape
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = REPO_ROOT / "assets"
 CARDS_DIR = ASSETS_DIR / "cards"
+HUB_SUMMARY_PATH = REPO_ROOT / "docs" / "docsync" / "hub-summary.v1.json"
 
 HERO_WIDTH = 880
 HERO_HEIGHT = 216
@@ -115,6 +117,7 @@ DARK_THEME = ThemePalette(
         "amber": ("#e3b341", "#2c220f", "#bb8009"),
         "cyan": ("#39c5cf", "#11282e", "#2b8a97"),
         "gray": ("#8b949e", "#1c2128", "#484f58"),
+        "red": ("#f85149", "#341517", "#da3633"),
     },
 )
 
@@ -159,6 +162,7 @@ LIGHT_THEME = ThemePalette(
         "amber": ("#9a6700", "#fff8c5", "#d4a72c"),
         "cyan": ("#0e7490", "#e0f7fa", "#22a6b3"),
         "gray": ("#57606a", "#f3f4f6", "#afb8c1"),
+        "red": ("#cf222e", "#ffebe9", "#fa4549"),
     },
 )
 
@@ -218,12 +222,12 @@ BENTO_CARDS: tuple[BentoCardSpec, ...] = (
     ),
     BentoCardSpec(
         slug="erp-toy",
-        category="TOY PROJECT",
-        badge="NEW",
+        category="TOY PROJECT · SPEC",
+        badge="DESIGN",
         tone="cyan",
         title="erp-toy",
         line1="전사적 자원 관리(ERP) 학습·검증 프로젝트",
-        line2="16개 물리 테이블 · HTTP JSON·CoreWCF SOAP 계약",
+        line2="16테이블 설계·API 계약 완료 (코드 구현 전 단계)",
         stack="C# .NET 8 · Oracle 23ai · Blazor · Terraform · GCP",
     ),
     BentoCardSpec(
@@ -299,9 +303,24 @@ BENTO_CARDS: tuple[BentoCardSpec, ...] = (
 )
 
 
-def render_hero_svg(theme: ThemePalette) -> str:
+def load_hub_overall_status(summary_path: Path = HUB_SUMMARY_PATH) -> str:
+    """Read docsync hub overall_status dynamically from committed hub-summary JSON."""
+    if not summary_path.is_file():
+        return "UNKNOWN"
+    data = json.loads(summary_path.read_text(encoding="utf-8"))
+    raw = str(data.get("overall_status", "UNKNOWN")).strip().upper()
+    return raw if raw else "UNKNOWN"
+
+
+def render_hero_svg(theme: ThemePalette, hub_status: str | None = None) -> str:
     """Render a deterministic static SVG hero banner for the given theme."""
     t = theme
+    status = (hub_status or load_hub_overall_status()).strip().upper()
+    status_tone = "green" if status == "PASS" else ("red" if status == "FAIL" else "amber")
+    pill_text_color, pill_bg_color, pill_border_color = t.tones[status_tone]
+    pill_label = f"docsync v2 {status}"
+    pill_width = max(128, int(len(pill_label) * 6.8 + 30))
+
     dot_blue = t.tones["blue"][0]
     dot_green = t.tones["green"][0]
     dot_amber = t.tones["amber"][0]
@@ -384,9 +403,9 @@ def render_hero_svg(theme: ThemePalette) -> str:
         f'  <text x="38" y="42" font-family="{MONO_FONT}" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="{t.eyebrow}">DETERMINISTIC CONTROL · VERIFIED SYSTEMS · AGENT HARNESS</text>\n'
         f'  <text x="38" y="84" font-family="{SANS_FONT}" font-size="34" font-weight="700" letter-spacing="-0.6" fill="{t.title}">coralstay</text>\n'
         f'  <g transform="translate(200, 61)">\n'
-        f'    <rect width="128" height="24" rx="12" fill="{t.pill_bg}" stroke="{t.pill_border}" stroke-width="1"/>\n'
-        f'    <circle cx="13" cy="12" r="3.5" fill="{t.pill_text}"/>\n'
-        f'    <text x="23" y="15.8" font-family="{MONO_FONT}" font-size="10.5" font-weight="600" fill="{t.pill_text}">docsync v2 PASS</text>\n'
+        f'    <rect width="{pill_width}" height="24" rx="12" fill="{pill_bg_color}" stroke="{pill_border_color}" stroke-width="1"/>\n'
+        f'    <circle cx="13" cy="12" r="3.5" fill="{pill_text_color}"/>\n'
+        f'    <text x="23" y="15.8" font-family="{MONO_FONT}" font-size="10.5" font-weight="600" fill="{pill_text_color}">{escape(pill_label)}</text>\n'
         f"  </g>\n"
         f'  <text x="38" y="118" font-family="{SANS_FONT}" font-size="13.5" font-weight="600" fill="{t.subtitle_main}">확률적 대형 언어 모델(Large Language Model)에게 프로그래밍을 맡길 때,</text>\n'
         f'  <text x="38" y="139" font-family="{SANS_FONT}" font-size="13.5" font-weight="400" fill="{t.subtitle_muted}">어디까지를 결정론적으로 통제해야 실제 품질과 효율이 높아지는가?</text>\n'
@@ -453,10 +472,11 @@ def render_card_svg(card: BentoCardSpec, theme: ThemePalette) -> str:
     )
 
 
-def expected_outputs() -> dict[Path, str]:
+def expected_outputs(hub_status: str | None = None) -> dict[Path, str]:
+    status = hub_status or load_hub_overall_status()
     outputs: dict[Path, str] = {
-        ASSETS_DIR / "hero-dark.svg": render_hero_svg(DARK_THEME),
-        ASSETS_DIR / "hero-light.svg": render_hero_svg(LIGHT_THEME),
+        ASSETS_DIR / "hero-dark.svg": render_hero_svg(DARK_THEME, hub_status=status),
+        ASSETS_DIR / "hero-light.svg": render_hero_svg(LIGHT_THEME, hub_status=status),
     }
     for card in BENTO_CARDS:
         outputs[CARDS_DIR / f"{card.slug}-dark.svg"] = render_card_svg(card, DARK_THEME)

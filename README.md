@@ -19,8 +19,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/coralstay/erp-toy"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/erp-toy-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/erp-toy-light.svg"><img alt="erp-toy — C# .NET 8 · Oracle 23ai 전사적 자원 관리 학습·검증 프로젝트" src="./assets/cards/erp-toy-light.svg" width="49%"></picture></a>
+  <a href="https://github.com/coralstay/erp-toy"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/erp-toy-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/erp-toy-light.svg"><img alt="erp-toy — C# .NET 8 · Oracle 23ai 전사적 자원 관리 설계·검증 프로젝트" src="./assets/cards/erp-toy-light.svg" width="49%"></picture></a>
   <a href="https://github.com/coralstay/pdf-flow-markdown"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/pdf-flow-markdown-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/pdf-flow-markdown-light.svg"><img alt="pdf-flow-markdown — 이미지 PDF 읽기 흐름 보존 표준 규격" src="./assets/cards/pdf-flow-markdown-light.svg" width="49%"></picture></a>
+</p>
+
+<p align="center">
+  <sub>코드 저장소 바로가기 (7) · <a href="https://github.com/coralstay/settlebook">Settlebook</a> · <a href="https://github.com/coralstay/pdf-flow-server">pdf-flow-server</a> · <a href="https://github.com/coralstay/ebpf-wire-to-code-tracer">ebpf-wire-to-code-tracer (kray)</a> · <a href="https://github.com/coralstay/enclave-ssh-queue">enclave-ssh-queue</a> · <a href="https://github.com/coralstay/erp-toy">erp-toy</a> · <a href="https://github.com/coralstay/pdf-flow-markdown">pdf-flow-markdown</a> · <a href="https://github.com/coralstay/react-next-spring-postgresql-terraform-aws">풀스택 게시판</a></sub>
 </p>
 
 ## 검증 랩 · AI 개발 실험 · 기준과 문헌
