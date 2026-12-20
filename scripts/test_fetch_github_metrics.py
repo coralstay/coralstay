@@ -38,7 +38,35 @@ def _sample_graphql_user() -> dict:
                 ],
             },
         },
-        "publicRepos": {"totalCount": 3},
+        "publicRepos": {
+            "totalCount": 3,
+            "nodes": [
+                {
+                    "name": "repo-a",
+                    "description": "Public app",
+                    "url": "https://github.com/coralstay/repo-a",
+                    "isPrivate": False,
+                    "isFork": False,
+                    "isArchived": False,
+                },
+                {
+                    "name": "secret-leak",
+                    "description": "Must be stripped",
+                    "url": "https://github.com/coralstay/secret-leak",
+                    "isPrivate": True,
+                    "isFork": False,
+                    "isArchived": False,
+                },
+                {
+                    "name": "fork-repo",
+                    "description": "Upstream fork",
+                    "url": "https://github.com/coralstay/fork-repo",
+                    "isPrivate": False,
+                    "isFork": True,
+                    "isArchived": False,
+                },
+            ],
+        },
         "publicNonForkRepos": {
             "totalCount": 2,
             "nodes": [
@@ -120,8 +148,10 @@ class FetchGitHubMetricsUnitTest(unittest.TestCase):
             observed_at_utc="2026-12-20T07:00:00Z",
         )
         self.assertEqual(fgm.validate_metrics_snapshot(snap), [])
-        self.assertEqual(snap["repositories"]["public_total"], 3)
+        self.assertEqual(snap["repositories"]["public_total"], 2)
         self.assertEqual(snap["repositories"]["public_non_fork_total"], 1)
+        self.assertEqual(snap["repositories"]["public_fork_total"], 1)
+        self.assertEqual([item["name"] for item in snap["repositories"]["public_items"]], ["fork-repo", "repo-a"])
         self.assertEqual(len(snap["contributions_1y"]["weekly_last_16"]), 16)
         self.assertEqual(snap["contributions_1y"]["weekly_last_16"][-3:], [10, 0, 25])
         self.assertEqual(snap["contributions_1y"]["active_weeks"], 2)
@@ -154,9 +184,41 @@ class FetchGitHubMetricsUnitTest(unittest.TestCase):
             }
         )
         bad["contributions_1y"]["weekly_last_16"] = [1, 2, 3]
+        bad["repositories"]["public_items"].append(
+            {
+                "name": "bad-url",
+                "description": "evil",
+                "url": "https://evil.example/bad-url",
+                "is_fork": False,
+                "is_archived": False,
+            }
+        )
         errors = fgm.validate_metrics_snapshot(bad)
         self.assertTrue(any("coralstay" in e for e in errors))
         self.assertTrue(any("weekly_last_16" in e for e in errors))
+        self.assertTrue(any("invalid public repo url" in e for e in errors))
+        self.assertTrue(any("public_items count" in e for e in errors))
+
+    def test_preserve_timestamps_if_unchanged_prevents_noop_churn(self) -> None:
+        prev = fgm.build_metrics_snapshot(
+            _sample_graphql_user(),
+            login="coralstay",
+            observed_at_utc="2026-12-19T02:00:00Z",
+        )
+        same_next = fgm.build_metrics_snapshot(
+            _sample_graphql_user(),
+            login="coralstay",
+            observed_at_utc="2026-12-20T02:00:00Z",
+        )
+        kept = fgm.preserve_timestamps_if_unchanged(same_next, prev)
+        self.assertEqual(kept["observed_at_utc"], "2026-12-19T02:00:00Z")
+        self.assertEqual(kept["observed_date"], "2026-12-19")
+
+        changed_next = copy.deepcopy(same_next)
+        changed_next["contributions_1y"]["total"] += 1
+        updated = fgm.preserve_timestamps_if_unchanged(changed_next, prev)
+        self.assertEqual(updated["observed_at_utc"], "2026-12-20T02:00:00Z")
+        self.assertEqual(updated["observed_date"], "2026-12-20")
 
 
 if __name__ == "__main__":

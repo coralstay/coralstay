@@ -52,7 +52,72 @@ class RenderHeroSvgUnitTest(unittest.TestCase):
         alt_metrics = copy.deepcopy(base_metrics)
         alt_metrics["repositories"]["public_total"] = 50
         alt_svg = render_hero_svg.render_hero_svg(render_hero_svg.LIGHT_THEME, hub_status="PASS", metrics=alt_metrics)
-        self.assertIn("52 (50 public)", alt_svg)
+        self.assertIn("50 public", alt_svg)
+        self.assertNotIn("52 (50 public)", alt_svg)
+
+    def test_repo_directory_syncs_new_repos_omits_removed_and_escapes_html(self) -> None:
+        metrics = {
+            "observed_date": "2026-12-20",
+            "repositories": {
+                "public_total": 3,
+                "public_non_fork_total": 2,
+                "public_fork_total": 1,
+                "public_items": [
+                    {
+                        "name": "curated-live",
+                        "description": "Remote desc ignored when curated",
+                        "url": "https://github.com/coralstay/curated-live",
+                        "is_fork": False,
+                        "is_archived": True,
+                    },
+                    {
+                        "name": "brand-new-app",
+                        "description": "Contains <script>tag</script>",
+                        "url": "https://github.com/coralstay/brand-new-app",
+                        "is_fork": False,
+                        "is_archived": False,
+                    },
+                    {
+                        "name": "upstream-fork",
+                        "description": "Forked library",
+                        "url": "https://github.com/coralstay/upstream-fork",
+                        "is_fork": True,
+                        "is_archived": False,
+                    },
+                ],
+            },
+        }
+        directory = {
+            "schema_version": 1,
+            "sections": [
+                {
+                    "id": "main",
+                    "title": "핵심 저장소",
+                    "repos": [
+                        {"name": "curated-live", "summary": "정리된 한국어 소개입니다."},
+                        {"name": "deleted-or-private", "summary": "사라진 저장소는 출력되면 안 됩니다."},
+                    ],
+                }
+            ],
+            "fallback_sections": {
+                "non_fork_title": "기타 공개 저장소",
+                "fork_title": "외부 포크 · 참조 저장소",
+            },
+        }
+        rendered = render_hero_svg.render_repo_directory_markdown(metrics, directory=directory)
+        self.assertIn("<code>3 (비포크 2 · 포크 1)</code>", rendered)
+        self.assertIn("### 핵심 저장소 (1개)", rendered)
+        self.assertIn("정리된 한국어 소개입니다. *(아카이브)*", rendered)
+        self.assertNotIn("deleted-or-private", rendered)
+        self.assertIn("### 기타 공개 저장소 (1개)", rendered)
+        self.assertIn("Contains &lt;script&gt;tag&lt;/script&gt;", rendered)
+        self.assertIn("### 외부 포크 · 참조 저장소 (1개)", rendered)
+        self.assertIn("[**`upstream-fork`**](https://github.com/coralstay/upstream-fork): Forked library", rendered)
+
+        live_metrics = render_hero_svg.load_github_metrics()
+        live_rendered = render_hero_svg.render_repo_directory_markdown(live_metrics)
+        bullet_count = len(re.findall(r"^- \[\*\*`[^`]+`\*\*\]", live_rendered, flags=re.MULTILINE))
+        self.assertEqual(bullet_count, live_metrics["repositories"]["public_total"])
 
     def test_recent_activity_markdown_escapes_pipes_and_renders_tables(self) -> None:
         metrics = copy.deepcopy(render_hero_svg.load_github_metrics())

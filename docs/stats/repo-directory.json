@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "toy-and-labs",
+      "title": "토이 프로젝트 · 파일럿 · 경계 검증",
+      "repos": [
+        {
+          "name": "settlebook",
+          "summary": "외식 프랜차이즈·다점포의 배달 매출을 통합 정산하고 불변 복식부기 원장과 회계 전표를 발행·대사하는 백엔드·웹 플랫폼입니다. `Java 25`, `Spring Boot 4.2`, `PostgreSQL 18` 행 수준 보안, `Next.js` 운영 콘솔 및 `Cloud Run v2` 서버리스 배포 구성을 포함합니다."
+        },
+        {
+          "name": "pdf-flow-server",
+          "summary": "PDF 문서를 검증·추출해 포터블 마크다운(`.pmd.md`)과 구조화 JSON으로 변환하는 비동기 문서 처리 서버입니다. `FastAPI`, `Celery`, `RabbitMQ`, `PostgreSQL` 파이프라인과 9계층 자동 검증 및 월 `$10` 비용 가드레일을 제공합니다."
+        },
+        {
+          "name": "pdf-flow-markdown",
+          "summary": "이미지 기반 PDF에서 사람 기준 읽기 흐름을 보존하는 표준 중간 표현(`flow.ir.v1`)과 포터블 마크다운(`pmd.v2`) 규격 저장소입니다. 통제 비교 실험 설계(`ADR-0002`), JSON Schema 검증기 및 `OmniDocBench` 정렬 무의존 채점 하네스를 포함합니다."
+        },
+        {
+          "name": "ebpf-wire-to-code-tracer",
+          "summary": "리눅스 네트워크 카드 수신(`L2 XDP`)부터 커널 스택과 사용자 함수(`L7 Uprobe`)까지 단일 64비트 요청 식별자로 나노초 지연을 추적하는 커널 관측 도구(`kray`)입니다. 정적 `musl` C 데몬, 무의존 Python 제어 평면, 실커널 검증과 3단계 학습 쇼케이스를 함께 공개합니다."
+        },
+        {
+          "name": "enclave-ssh-queue",
+          "summary": "AI 코딩 에이전트가 어디서 얼마나 코드를 수정했는지 파악하기 어려운 문제를 풀기 위해 개발 중인 **개발자용 승인 버튼(macOS 다운로드·설치형 메뉴바 SSH 에이전트, 미완성 · 개발 진행 중)**입니다. Apple Secure Enclave 하드웨어 키, `SQLite3 WAL` 영속 아웃박스, 1-depth 폭발 반경·내장 Diff 뷰어와 Touch ID 1회 토글 승인 흐름을 외부 패키지 0개로 구현하고 있습니다."
+        },
+        {
+          "name": "erp-toy",
+          "summary": "`C#` / `.NET 8`, `Oracle Database Free 23ai`, `ASP.NET Core` + `CoreWCF`, `Blazor Web App`, `Terraform`, `Google Cloud Run` 기반 전사적 자원 관리(Enterprise Resource Planning) 학습·검증 프로젝트입니다. 16개 물리 테이블 설계 명세, `HTTP JSON`·`CoreWCF SOAP` API 계약, 실물 `Oracle` 통합 테스트·운영 절차서와 레퍼런스 허브를 포함합니다."
+        },
+        {
+          "name": "react-next-spring-postgresql-terraform-aws",
+          "summary": "`Next.js`, `Spring Boot`, `PostgreSQL`, `Terraform`, `AWS` 스택으로 구성한 풀스택 게시판 웹 애플리케이션입니다. 프론트엔드·백엔드·인프라 계층 분리와 단위·접근성·변이 테스트 구성을 다룹니다."
+        },
+        {
+          "name": "canary-rollout-lab",
+          "summary": "`Google Cloud Run v2` 서버리스 서비스를 대상으로 점진적 카나리 배포와 30분 감시 자동 롤백을 수행하는 순수 Python 제어 엔진입니다. 14대 배포·장애 시나리오(`S01~S14`)와 파괴적 SQL 마이그레이션 정적 차단을 포함하며 `Settlebook`과 `pdf-flow-server`에 고정 연동되어 있습니다."
+        },
+        {
+          "name": "pg-orm-boundary-lab",
+          "summary": "`PostgreSQL 18`과 `Hibernate 7` 간 영속성 경계를 6개 단일 변인 축(`EXP-01~EXP-06`)으로 설계한 비교 랩 저장소입니다. 전용 클라우드 벤치마크 비용 부담으로 1계층 성능 실측은 중단했으며 0계층 기능 스모크와 무결성 감사를 투명하게 공개합니다."
+        }
+      ]
+    },
+    {
+      "id": "exp1",
+      "title": "AI 개발 실험 1 — 소프트웨어 팩토리 · 에이전트 제어 · 아카이브",
+      "repos": [
+        {
+          "name": "coralstay-software-factory",
+          "summary": "역할 격리 기반 소프트웨어 팩토리(`Sigkill Foundry`)의 아키텍처와 명세 주도 설계 문서를 관리하는 상위 저장소입니다. 에이전트 오케스트레이션, 훅 규율, 커밋 도구 등 하위 컴포넌트 간 계약을 정의합니다."
+        },
+        {
+          "name": "agent-orchestrator",
+          "summary": "작업 단위별로 역할형 코딩 에이전트 프로세스를 생성하고 회수하는 JVM 기반 오케스트레이터입니다. 문맥 오염을 막기 위해 프로세스 경계에서 세션을 격리·관리하는 구조를 검증합니다."
+        },
+        {
+          "name": "claude-code-agile-hooks",
+          "summary": "Claude Code 세션에 테스트 게이트, 상태 전이 정책, 커밋 범위 검사를 강제하는 결정론적 훅 규율 레이어입니다. 보안 우회 차단과 650건 이상의 회귀·속성 테스트를 포함합니다."
+        },
+        {
+          "name": "coding-agent-git-commit-tool",
+          "summary": "코딩 에이전트가 작성하는 Git 커밋 메시지의 형식을 검사하고 모델·태스크 트레일러를 자동 기록하는 훅 도구입니다. 커밋 범위 일관성과 개행·트레일러 주입 차단을 강제합니다."
+        },
+        {
+          "name": "Backlog.md",
+          "summary": "사람과 AI 에이전트가 Git 저장소 안에서 태스크와 드래프트를 공유·추적하기 위한 백로그 관리 도구입니다. 저장소별 담당 에이전트 간 작업 인계 단위로 활용합니다."
+        },
+        {
+          "name": "central-docs",
+          "summary": "소프트웨어 공학 의사결정 기록, `5,000+`건의 에이전트 프롬프트 시계열, 보유 도서 234권 서지 검증 결과를 모은 중앙 아카이브입니다. 실험 1·2의 원시 관측 데이터를 공개합니다."
+        },
+        {
+          "name": "central-docs-collector",
+          "summary": "워크스페이스 전반에 흩어진 설계·보안·운영 문서와 에이전트 지침·프롬프트 이력을 수집해 `central-docs`로 정리하는 명령줄 도구입니다. 반복 가능한 오프라인 수집 파이프라인을 제공합니다."
+        },
+        {
+          "name": "github-gardenning",
+          "summary": "다중 저장소를 읽기 전용으로 관측해 3×3 운영 매트릭스, 프롬프트→코드 인과 분석, 통합 한계 기록을 정리하는 관측 저장소입니다. 프로젝트 전반의 미해결 과제와 회귀 지점을 추적합니다."
+        }
+      ]
+    },
+    {
+      "id": "exp2",
+      "title": "AI 개발 실험 2 — 명령줄 제어 평면 · 개발·품질·운영 도구",
+      "repos": [
+        {
+          "name": "cli-showcase",
+          "summary": "결정론적 명령줄 도구 제어 평면의 4대 아키텍처 패턴, 17종 실측 `GIF`, 오프라인 타입 파이프 경로 탐색 시제품을 공개하는 쇼케이스 저장소입니다. GitHub Pages로 라이브 문서를 함께 제공합니다."
+        },
+        {
+          "name": "docsync",
+          "summary": "프로젝트 유형별 필수 문서 매트릭스, 통일 5절 `README.md` 가독성 규격, 원시 검증 산출물 재파싱을 오프라인으로 강제하는 문서 일관성 엔진입니다. 다중 저장소 통합 검증 허브 생성과 GitHub Actions 오프라인 검사 액션을 제공합니다."
+        },
+        {
+          "name": "engineering-baselines",
+          "summary": "에이전트 친화 명령줄 도구 표준, 워크스페이스 단일 정본 카탈로그(`bin-cli-catalog.json`), 블랙박스 계약 감사기(`cli-audit`)와 매 턴 계측기(`cli-matrix`)를 관리하는 저장소입니다. 실험 1·2 공통 6대 축 평가 루브릭 초안(설계 중)을 보관합니다."
+        },
+        {
+          "name": "bin",
+          "summary": "워크스페이스 전역에서 사용하는 자체 제작 CLI 21종과 버전 고정 오픈소스 도구 39종을 한곳에 연결하는 심볼릭 링크 허브입니다. `cli-catalog` 및 `dev-toolchain` 감사와 연동해 도구 누락·드리프트를 차단합니다."
+        },
+        {
+          "name": "dev-toolchain",
+          "summary": "macOS 개발 환경의 언어 런타임(`asdf`), 오픈소스 툴체인(`@oss`), 저장소 배치와 에이전트 담당 표(`repos.tsv`)를 단일 정본으로 관리하는 도구입니다. 도구 감사(`workspace tools audit`)와 소유권 조회(`workspace owner`) 기능을 제공합니다."
+        },
+        {
+          "name": "requirements-engineering",
+          "summary": "`ISO/IEC/IEEE 29148`, `EARS`, `GORE` 기반 `P0·P1·P2` 요구사항 공학 기준과 결정론적 명세·추적성 린터(`req-lint`)를 제공하는 저장소입니다. 요구사항 누락과 우선순위 혼선을 정적으로 점검합니다."
+        },
+        {
+          "name": "refactoring-mechanical",
+          "summary": "외부 행위를 100% 보존하는 기계적 리팩토링(Mechanical Refactoring) 전용 13개 언어·8개 프레임워크·PostgreSQL 단일 고정 순서 강제 전략 선택·검증 명령줄 도구입니다. 테스트 준비도(`L0`~`L3`), 3-릴리스 락 안전 이관과 사후 행위 보존 게이트를 제공합니다."
+        },
+        {
+          "name": "refactoring-domain",
+          "summary": "`req-lint`와 `refactoring-mechanical` 이후의 도메인 로직 리팩토링(Domain Refactoring)을 반례 주도 이중 진화 루프로 검증하는 보편 명령줄 도구입니다. 도메인 코어 비결정성 5요소 정적 진단, 100% 시드 재현 줄 단위 `JSON` 차분 오라클, `TLA+`·`Alloy 6`·`Lean 4`·`Z3` 연계, 사람 불변식 승인 해시와 외부 루프 도구 코퍼스 검증을 제공합니다."
+        },
+        {
+          "name": "source-header",
+          "summary": "모든 소스·테스트·설정 파일의 YAML 머리말과 `[왜][동작][확인][한계]` 4절 주석을 단일 정본으로 검사·유지하는 린터입니다. Git `pre-commit` 훅과 원격 CI에서 문서화 누락을 차단합니다."
+        },
+        {
+          "name": "session-checkpoints",
+          "summary": "다중 저장소에서 작업 중인 코딩 에이전트 세션의 상태를 결정론적으로 저장·복원하는 체크포인트 CLI(`ck`) 및 Python SDK입니다. 장기 작업 중단 후 컨텍스트 복구를 지원합니다."
+        },
+        {
+          "name": "engineering-standards",
+          "summary": "`SWEBOK V4.0a`, `PMBOK 8th`, `ISO 29119` · `ISTQB` · `IEEE 1012` · `OWASP ASVS` 등 3대 공학 표준을 정리하고 검증하는 저장소입니다. 토이 프로젝트와 도구 설계의 공통 표준 참조점으로 사용합니다."
+        },
+        {
+          "name": "homebrew-tap",
+          "summary": "`enclave-ssh-queue`를 포함한 `coralstay` macOS 앱과 명령줄 도구를 배포하는 공식 Homebrew Tap 저장소입니다. 릴리스 파이프라인에서 버전과 `SHA-256` 해시를 자동 동기화합니다."
+        },
+        {
+          "name": "omnivim",
+          "summary": "JetBrains, VS Code, 터미널 환경에서 일관된 Vim 키바인딩을 유지하고 123개 실습 드릴을 제공하는 구성·훈련 저장소입니다. 설정 감사기와 회귀 테스트를 포함합니다."
+        },
+        {
+          "name": "troubleshooting",
+          "summary": "실제 시스템·네트워크 개발 과정에서 겪은 장애의 원인 분석, 최소 재현 코드, 해결 절차를 기록하는 저장소입니다. 재현 가능한 테스트로 동일한 오류 재발을 방지합니다."
+        },
+        {
+          "name": "coralstay",
+          "summary": "GitHub 프로필 대문(`README.md`)과 다중 저장소 통합 문서일치 검증 허브(`docs/docsync/HUB.md`), 일일·주간 자동 동기화 워크플로를 관리하는 메타 저장소입니다."
+        },
+        {
+          "name": ".github",
+          "summary": "`coralstay` 계정 전역 기본 커뮤니티 건강 파일(`SECURITY.md`, `CONTRIBUTING.md`, `pull_request_template.md`)과 GitHub 표준 거버넌스 아키텍처 결정 기록(`ADR`), 3단계 보호 수준(`Strict`·`Standard`·`Baseline`) 규칙 집합 정본 및 원격 드리프트 감사 도구를 관리하는 특수 저장소입니다."
+        }
+      ]
+    },
+    {
+      "id": "freeride",
+      "title": "학습 · 실습 트랙 · `freeride`",
+      "repos": [
+        {
+          "name": "freeride",
+          "summary": "보유 원서와 공식 문서를 기반으로 실습 카타와 출처 색인을 통합 관리하는 마스터 워크스페이스입니다. 하위 9개 도메인 트랙의 공통 레이아웃과 스크립트 규격을 정의합니다."
+        },
+        {
+          "name": "doctree",
+          "summary": "도서 PDF 대장, 구글 드라이브 3-Way 동기화, 검증된 `@snippet` 관리 및 트랙 무결성 감사를 수행하는 명령줄 도구입니다. `freeride` 전 트랙의 스캐폴딩과 문서 색인을 지원합니다."
+        },
+        {
+          "name": "handcrafted-python",
+          "summary": "Python 언어 내부 동작, 데이터과학, 알고리즘, AI 응용 실습과 OCR·VLM 벤치마크를 다루는 수련 트랙입니다."
+        },
+        {
+          "name": "handcrafted-java",
+          "summary": "Java Language Specification과 JVM 동시성·가비지 컬렉션·백엔드 생태계 원리를 직접 구현하며 익히는 실습 트랙입니다."
+        },
+        {
+          "name": "handcrafted-cpp",
+          "summary": "C/C++ 메모리 모델, Linux 시스템 프로그래밍, 자료구조·알고리즘을 직접 구현해 검증하는 실습 트랙입니다."
+        },
+        {
+          "name": "databases",
+          "summary": "관계형 데이터베이스 모델링, SQL 튜닝, 인덱스·조인 실행 계획, 트랜잭션 격리 수준을 실습하는 트랙입니다."
+        },
+        {
+          "name": "networking",
+          "summary": "TCP/IP, HTTP, 데이터 통신과 네트워크 프로토콜 동작 원리를 패킷·소켓 수준에서 실습하는 트랙입니다."
+        },
+        {
+          "name": "cloud-devops",
+          "summary": "AWS 클라우드, Docker·Podman·Kubernetes 컨테이너 오케스트레이션, CI/CD 및 관측성 구성을 실습하는 트랙입니다."
+        },
+        {
+          "name": "software-architecture",
+          "summary": "분산 시스템, 확장성, 데이터 중심 설계, API 아키텍처 패턴을 카타와 설계 문서로 수련하는 트랙입니다."
+        },
+        {
+          "name": "coding-style-refactoring-principles",
+          "summary": "클린 코드, 리팩토링, 단위 테스트, 도메인 주도 설계 원칙을 다국어 예제와 테스트 스위트로 훈련하는 트랙입니다."
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "title": "읽어야 할 문서",
+      "repos": [
+        {
+          "name": "must-read-papers",
+          "summary": "실험 1·2와 에이전트 공학 작업을 진행하며 함께 읽어 두어야 할 논문·고전 원전 48편, 19대 소프트웨어 공학 방법론, 실무 하네스 및 11개 기업 사례를 정리한 문서 저장소입니다. 20개 저장소 42건의 인용·방법론 감사 원장과 반증 가능한 실험 가설을 함께 관리합니다."
+        }
+      ]
+    }
+  ],
+  "fallback_sections": {
+    "non_fork_title": "기타 공개 저장소",
+    "fork_title": "외부 포크 · 참조 저장소"
+  }
+}
