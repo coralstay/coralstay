@@ -4,74 +4,79 @@
 
 **확률적 대형 언어 모델(Large Language Model)에게 코딩을 맡길 때, 어디까지를 결정론적으로 통제해야 실제 품질과 효율이 높아지는가?**
 
-[토이 프로젝트](#1-토이-프로젝트) · [배포 및 DB 경계 검증](#2-배포-및-데이터베이스-경계-검증) · [AI로 개발하기](#3-ai로-개발하기) · [저장소 거버넌스](#4-저장소-거버넌스-및-운영-기준) · [읽어야 할 문서](#5-읽어야-할-문서) · [전체 저장소 목록](#6-전체-저장소-목록) · [통합 검증 허브](./docs/docsync/HUB.md)
-
 </div>
 
 <!-- docsync:start id="hub.summary" -->
 > **통합 문서일치 검증 허브 (`docsync v2`)**: 종합 판정 **`PASS`** · `5개` 저장소 · `26/26` 기계 실측 스냅샷 통과 — [통합 검증 허브 (`docs/docsync/HUB.md`)](./docs/docsync/HUB.md)
 <!-- docsync:end id="hub.summary" -->
 
+| 영역 | 요약 | 바로가기 |
+| :--- | :--- | :--- |
+| **토이 프로젝트** `7` | 도서·공식 문서·오픈소스 근거 프롬프팅으로 구현·검증·운영 중인 서비스·커널 도구·파일럿 | [Settlebook 웹](https://settlebook-web-nwdgfa6bwq-du.a.run.app) · [pdf-flow 웹](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/) · [kray 쇼케이스](https://coralstay.github.io/ebpf-wire-to-code-tracer/) · [enclave-ssh-queue](https://github.com/coralstay/enclave-ssh-queue) · [erp-toy](https://github.com/coralstay/erp-toy) |
+| **배포 · 데이터베이스 경계 검증** `2` | 점진적 카나리 배포 엔진과 데이터베이스 대 객체-관계 매핑 경계 비교 랩 | [canary-rollout-lab](https://github.com/coralstay/canary-rollout-lab) · [pg-orm-boundary-lab](https://github.com/coralstay/pg-orm-boundary-lab) |
+| **AI로 개발하기** `계속 진행 중` | 실험 1(지식 검증·검색 주입과 훅·백로그 제어) · 실험 2(명령줄 제어 평면 도구 자율 조합) | [실험 1 아카이브](./docs/EXPERIMENT_1_ARCHIVE_AND_CATALOG.md) · [실험 2 설계](./docs/EXPERIMENT_2_CLI_CONTROL_PLANE.md) · [cli-showcase](https://coralstay.github.io/cli-showcase/) · [루브릭 초안](https://github.com/coralstay/engineering-baselines/blob/main/docs/experiment-rubric.md) |
+| **저장소 거버넌스** `Rulesets` | 저장소 규칙 집합 3단계 보호 수준(`Strict`·`Standard`·`Baseline`) · 리뷰 할당량 폴백 | [coralstay/.github](https://github.com/coralstay/.github) · [보호 수준 분류표](https://github.com/coralstay/.github/blob/main/docs/TIERS_AND_INVENTORY.md) · [ADR 원장](https://github.com/coralstay/.github/blob/main/docs/adr/README.md) |
+| **읽어야 할 문서** `48편` | 무중복 문헌 48편 · 19대 방법론 · 실무 하네스(`affaan-m/ECC` · 로렌 탄 `@poteto`) · 11개 기업 사례 | [must-read-papers](https://github.com/coralstay/must-read-papers) · [핵심 48편](https://github.com/coralstay/must-read-papers/blob/main/docs/01-ESSENTIAL_CANON_TOP_TIER.md) · [방법론·하네스·기업](https://github.com/coralstay/must-read-papers/blob/main/docs/02-SE_METHODOLOGIES_AND_INDUSTRY_PLAYBOOK.md) |
+| **전체 저장소 목록** `46` | 공개 `44` · 비공개 `2` — 토이·경계 검증(9) · 실험 1(8) · 실험 2(16) · 학습 트랙(10) · 읽어야 할 문서(1) | [통합 검증 허브 (`HUB.md`)](./docs/docsync/HUB.md) · [프로필 상세 문서 (`docs/`)](./docs/) |
+
 ---
 
-## 1. 토이 프로젝트
-
 <details>
-<summary><strong>펼쳐 보기</strong> — 근거 프롬프팅 · 자동 검증 · 운영 공개 (Settlebook · pdf-flow-server · pdf-flow-markdown · kray · enclave-ssh-queue 등 6개)</summary>
-
-**도서 · 공식 문서 · 오픈소스 근거 프롬프팅 · 자동 검증 · 설계 · 운영 · 기술 스택 추적 공개**
+<summary><strong>토이 프로젝트</strong> · <code>7</code> — Settlebook · pdf-flow-server · pdf-flow-markdown · kray · enclave-ssh-queue · erp-toy · 풀스택 게시판</summary>
 
 [![프롬프트 근거](./badges/toy-references.svg)](https://github.com/coralstay/settlebook/blob/main/references/README.md)
 [![문서일치 허브](./docs/badges/docsync-hub.svg)](./docs/docsync/HUB.md)
 [![운영 환경](./badges/toy-live.svg)](https://github.com/coralstay/pdf-flow-server/blob/main/docs/operations/DEPLOYMENT_AND_ONPREM_GUIDE.md)
 [![공개 범위](./badges/toy-docs.svg)](https://github.com/coralstay/settlebook/tree/main/docs)
 
-### 1. [Settlebook](https://github.com/coralstay/settlebook)
+### [Settlebook](https://github.com/coralstay/settlebook)
 - **소개**: 외식 프랜차이즈·다점포의 배달 매출을 통합 정산하고, 불변 복식부기 원장과 회계 전표를 자동으로 발행·대사합니다.
 - **실측 · 특징**: 행 수준 보안(`Row-Level Security`), <!-- ds:settlebook.metrics -->`JUnit 89/89`, `ArchUnit 16/16`, `JaCoCo 86.06%`, `PIT` 변이 `91.14%`(`288/316`), `Vitest 72/72`<!-- /ds:settlebook.metrics -->, `Trivy`/`SBOM`/`SLSA`, 수동 배포 및 주간 자동 리포트.
 - **웹 · API**: [라이브 웹(`Cloud Run v2` 서버리스)](https://settlebook-web-nwdgfa6bwq-du.a.run.app) *(API 본체 `ingress=internal` 내부 격리)* · [OpenAPI 3.1 계약(`contracts/openapi/`)](https://github.com/coralstay/settlebook/tree/main/contracts/openapi) · [서버리스 카나리·A/B 배포 전략](https://github.com/coralstay/settlebook/blob/main/docs/DEPLOYMENT_STRATEGY.md)
 - **설계 · 운영 문서**: [아키텍처](https://github.com/coralstay/settlebook/blob/main/docs/adr/0001-architecture-and-tech-stack.md) · [데이터베이스 설계](https://github.com/coralstay/settlebook/blob/main/docs/adr/0002-postgresql-partitioning-and-keyset-benchmark.md) · [API 설계](https://github.com/coralstay/settlebook/blob/main/docs/adr/0003-http-rfc-and-rest-api-design.md) · [CI/CD·리뷰 가이드](https://github.com/coralstay/settlebook/blob/main/docs/runbooks/cicd-and-code-review.md) · [장애 런북](https://github.com/coralstay/settlebook/blob/main/docs/runbooks/incident-response.md) · [보안 감사](https://github.com/coralstay/settlebook/blob/main/docs/security/owasp-audit-report.md) · [기술 스택 추적 (63종)](https://github.com/coralstay/settlebook/blob/main/docs/tech-stack/README.md) · [전체 문서](https://github.com/coralstay/settlebook/tree/main/docs)
 - **주간 실측 · 근거**: [실측 리포트(`VERIFICATION.md`)](https://github.com/coralstay/settlebook/blob/main/docs/docsync/VERIFICATION.md) · [운영 리포트](https://github.com/coralstay/settlebook/blob/main/docs/ops-reports/OPS_REPORT.md) · [주간 리뷰](https://github.com/coralstay/settlebook/blob/main/docs/reviews/LATEST.md) · [참고 자료(`references/`)](https://github.com/coralstay/settlebook/blob/main/references/README.md)
 
-### 2. [pdf-flow-server](https://github.com/coralstay/pdf-flow-server)
+### [pdf-flow-server](https://github.com/coralstay/pdf-flow-server)
 - **소개**: PDF 문서를 검증·추출해 포터블 마크다운(`.pmd.md`)과 구조화 `JSON`으로 변환하는 비동기 문서 변환·수집 서버입니다.
 - **실측 · 특징**: 웹·큐·데이터베이스 무의존 순수 코어, 악성 PDF·`TarSlip` 차단, 오프라인 재현 번들(`doc-repro`), <!-- ds:pdf_flow_server.metrics -->`pytest 93/93`, 변이 `86.07%`(`105/122`), 종합 커버리지 `85.38%` *(분기 `72.85%`)*, `Vitest 11/11`<!-- /ds:pdf_flow_server.metrics -->, 월 `$10` 비용 가드레일, 수동 배포(`dev`/`prod`) 및 주간 자동 리포트.
 - **웹 · API**: [라이브 웹](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/) · [Swagger UI](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/docs) · [OpenAPI JSON](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/openapi.json) · [계약(`contracts/openapi/`)](https://github.com/coralstay/pdf-flow-server/tree/main/contracts/openapi)
 - **설계 · 운영 문서**: [아키텍처](https://github.com/coralstay/pdf-flow-server/blob/main/docs/architecture/ARCHITECTURE_DECISIONS.md) · [데이터베이스 설계](https://github.com/coralstay/pdf-flow-server/blob/main/docs/architecture/DATABASE_3NF_DESIGN.md) · [API 설계](https://github.com/coralstay/pdf-flow-server/blob/main/docs/architecture/API_STANDARDS_AND_STRIDE.md) · [CI/CD·리뷰 가이드](https://github.com/coralstay/pdf-flow-server/blob/main/docs/operations/CICD_AND_CODE_REVIEW_GUIDE.md) · [배포 가이드](https://github.com/coralstay/pdf-flow-server/blob/main/docs/operations/DEPLOYMENT_AND_ONPREM_GUIDE.md) · [장애 런북](https://github.com/coralstay/pdf-flow-server/blob/main/docs/operations/INCIDENT_RUNBOOK.md) · [보안 감사](https://github.com/coralstay/pdf-flow-server/blob/main/docs/security/OWASP_SECURITY_AUDIT.md) · [기술 스택 추적](https://github.com/coralstay/pdf-flow-server/blob/main/docs/tech-stack/README.md) · [전체 문서](https://github.com/coralstay/pdf-flow-server/tree/main/docs)
 - **주간 실측 · 근거**: [실측 리포트(`VERIFICATION.md`)](https://github.com/coralstay/pdf-flow-server/blob/main/docs/docsync/VERIFICATION.md) · [운영 리포트](https://github.com/coralstay/pdf-flow-server/blob/main/docs/ops-reports/OPS_REPORT.md) · [주간 리뷰](https://github.com/coralstay/pdf-flow-server/blob/main/docs/reviews/LATEST.md) · [참고 자료(`MANIFEST.md`)](https://github.com/coralstay/pdf-flow-server/blob/main/references/MANIFEST.md)
 
-### 3. [pdf-flow-markdown](https://github.com/coralstay/pdf-flow-markdown)
+### [pdf-flow-markdown](https://github.com/coralstay/pdf-flow-markdown)
 - **소개**: 이미지 기반 PDF에서 사람 기준 읽기 흐름(`Reading Flow`)을 보존해 표준 중간 표현(`flow.ir.v1`)과 결정론적 포터블 마크다운(`pmd.v2`)으로 변환하기 위한 표준 규격·통제 평가·로컬 변환 도구 저장소입니다.
 - **실측 · 특징**: 1·2단계 규격 확정 및 3단계 통제 비교 실험 설계 완료(라이브 엔진 실측 대기), `flow.ir.v1` JSON Schema (`Draft 2020-12`, 12대 불변식), 무의존 Python 단위 테스트 `16/16`, 저작권 PDF·비밀 4중 차단 가드.
 - **설치 · CLI**: [CLI 계약·스키마](https://github.com/coralstay/pdf-flow-markdown/blob/main/docs/cli-contract.md) · [`spec/flow.ir.v1.schema.json`](https://github.com/coralstay/pdf-flow-markdown/blob/main/spec/flow.ir.v1.schema.json) · [채점 하네스(`eval_flow_benchmark.py`)](https://github.com/coralstay/pdf-flow-markdown/blob/main/scripts/eval_flow_benchmark.py)
 - **설계 · 운영 문서**: [문제 정의·요구사항](https://github.com/coralstay/pdf-flow-markdown/blob/main/docs/00-problem-and-requirements.md) · [아키텍처 (`ADR-0001`)](https://github.com/coralstay/pdf-flow-markdown/blob/main/docs/adr/0001-reading-flow-standards-and-ir-schema.md) · [CI/CD·검증 가이드](https://github.com/coralstay/pdf-flow-markdown/blob/main/docs/cicd-guide.md) · [보안·저작권 경계](https://github.com/coralstay/pdf-flow-markdown/blob/main/docs/security-boundary.md) · [전체 문서](https://github.com/coralstay/pdf-flow-markdown/blob/main/docs/README.md)
 - **실측 · 근거**: [통제 비교 실험 설계 (`ADR-0002`)](https://github.com/coralstay/pdf-flow-markdown/blob/main/docs/adr/0002-evaluation-benchmark-and-engine-comparison.md) · [실측 리포트(`VERIFICATION.md`)](https://github.com/coralstay/pdf-flow-markdown/blob/main/docs/docsync/VERIFICATION.md) · [참고 자료](https://github.com/coralstay/pdf-flow-markdown/blob/main/references/README.md)
 
-### 4. [ebpf-wire-to-code-tracer (`kray`)](https://github.com/coralstay/ebpf-wire-to-code-tracer)
+### [ebpf-wire-to-code-tracer (`kray`)](https://github.com/coralstay/ebpf-wire-to-code-tracer)
 - **소개**: 네트워크 카드 수신(`L2 XDP`)부터 커널 스택(`L3~L6`)·사용자 함수(`L7 Uprobe`)·송신(`Egress`)까지 단일 64비트 요청 식별자(`req_id`)로 나노초 지연을 실측하는 리눅스 커널 관측 도구입니다.
 - **실측 · 특징**: `54개 BPF 프로그램(6모듈)`·`24개 맵`, 상시 관측 커널 히스토그램(고속 정상 요청 `100%` 억제 · 통제 실험 `95.49%`), `musl -static` 정적 C 데몬(`~1.9 MiB`, 외부 공유 라이브러리 `0`개) + 무의존 `Python 3.9+` 제어 평면, `Rocky Linux 9.8 aarch64` 단일 가상 머신 실커널 검증(`100/100` 랩, `FAIL-01~08` `160/160 PASS`), `SLSA` 서명 릴리스. *(한계: `M:N` 사용자 공간 코루틴·비특권 컨테이너·Ubuntu 미검증)*
 - **설치 · 쇼케이스**: [라이브 쇼케이스 · 3단계 학습 허브(`GitHub Pages`)](https://coralstay.github.io/ebpf-wire-to-code-tracer/) · [서명 릴리스(`v2.0.4`)](https://github.com/coralstay/ebpf-wire-to-code-tracer/releases/tag/v2.0.4)
 - **설계 · 운영 문서**: [3단계 학습 커리큘럼](https://github.com/coralstay/ebpf-wire-to-code-tracer/blob/main/docs/learning/01_ebpf_fundamentals_and_design_intent.md) · [통합 10권 학습·명세 아카이브](https://github.com/coralstay/ebpf-wire-to-code-tracer/blob/main/docs/COMPLETE_LEARNING_REFERENCE.md) · [전체 문서(`docs/README.md`)](https://github.com/coralstay/ebpf-wire-to-code-tracer/blob/main/docs/README.md)
 - **실측 · 근거**: [BPF 프로파일링 · SLA 벤치마크](https://github.com/coralstay/ebpf-wire-to-code-tracer/blob/main/docs/audit_and_verification/03_bpf_profiling_and_zero_drop_sla_benchmark.md) · [실측 리포트(`VERIFICATION.md`)](https://github.com/coralstay/ebpf-wire-to-code-tracer/blob/main/docs/docsync/VERIFICATION.md) · [외부 원전·오픈소스 정본(`116건`)](https://github.com/coralstay/ebpf-wire-to-code-tracer/blob/main/ref/README.md)
 
-### 5. [enclave-ssh-queue](https://github.com/coralstay/enclave-ssh-queue) *(파일럿 프로젝트)*
+### [enclave-ssh-queue](https://github.com/coralstay/enclave-ssh-queue) *(파일럿 프로젝트)*
 - **소개**: AI 코딩 에이전트와 협업하는 과정에서 변경 범위가 한꺼번에 커지거나 원격 푸시·서명 직전에 수정 파일과 호출 영향을 놓치기 쉬운 문제를 풀기 위해 시작한 파일럿 프로젝트입니다. Apple Secure Enclave 하드웨어 키를 직접 제어하면서, 불변 Git 스냅샷 기반 **1-depth 폭발 반경·3~5파일 슬라이스·내장 Diff 뷰어**로 변경 지점을 먼저 검토하고 영속 `SQLite3 WAL` 아웃박스에서 Touch ID 1회 토글과 마우스 클릭으로 승인하는 macOS 메뉴바 SSH 에이전트입니다.
 - **실측 · 특징**: 제3자 Swift 패키지 의존성 `0`개(macOS 시스템 프레임워크 전용), `self-pipe` 소켓 대기 CPU `0%` · 동시 연결 상한 `64`, `BEGIN IMMEDIATE` 원자 단일 점유 및 `gate.sock` 연결 전 무제한 대기, 불변 스냅샷 TOCTOU·심볼릭 링크·옵션 주입 차단, 기술 스택 `20`종 자동 추적(`--check`), `SLSA v1.0`/`SPDX 2.3` 릴리스.
 - **설치 · CLI**: `brew tap coralstay/tap && brew install --cask coralstay/tap/enclave-ssh-queue` · [상세 사용 가이드 (`GUIDE.md`)](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/GUIDE.md) · [릴리스·Homebrew 가이드](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/operations/RELEASE_AND_HOMEBREW_GUIDE.md)
 - **설계 · 운영 문서**: [아키텍처](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/architecture/ARCHITECTURE.md) · [아웃박스·동시성](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/architecture/OUTBOX_AND_CONCURRENCY_DESIGN.md) · [프로토콜·CLI](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/architecture/SSH_AGENT_PROTOCOL_AND_CLI.md) · [CI/CD·검증 가이드](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/operations/CICD_AND_VERIFICATION_GUIDE.md) · [이전·장애 런북](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/operations/MIGRATION_AND_RUNBOOK.md) · [보안 감사·위협 모델](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/security/THREAT_MODEL_AND_AUDIT.md) · [지원 환경·한계](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/compatibility.md) · [기술 스택 추적 (20종)](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/tech-stack/README.md) · [전체 문서](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/README.md)
 - **실측 · 근거**: [실측 리포트(`VERIFICATION.md`)](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/docsync/VERIFICATION.md) · [운영·공급망 리포트(`OPS_REPORT.md`)](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/ops-reports/OPS_REPORT.md) · [참고 규격(`references/`)](https://github.com/coralstay/enclave-ssh-queue/blob/main/references/README.md)
 
-### 6. [react-next-spring-postgresql-terraform-aws](https://github.com/coralstay/react-next-spring-postgresql-terraform-aws)
+### [erp-toy](https://github.com/coralstay/erp-toy)
+- **소개**: `C#` / `.NET 8`, `Oracle Database Free 23ai`, `ASP.NET Core` + `CoreWCF`, `Blazor Web App`, `Terraform`, `Google Cloud Run` + `Google Compute Engine` 기반 전사적 자원 관리(Enterprise Resource Planning) 학습·검증 프로젝트입니다.
+- **설계 · 운영 문서**: [최종 설계 명세서(`DESIGN_SPEC.md`)](https://github.com/coralstay/erp-toy/blob/main/docs/DESIGN_SPEC.md) · [API 계약(`API_CONTRACT.md`)](https://github.com/coralstay/erp-toy/blob/main/docs/API_CONTRACT.md) · [테스트 전략](https://github.com/coralstay/erp-toy/blob/main/docs/TEST_STRATEGY.md) · [CI/CD 전략](https://github.com/coralstay/erp-toy/blob/main/docs/CICD_STRATEGY.md) · [운영 절차서(`RUNBOOK.md`)](https://github.com/coralstay/erp-toy/blob/main/docs/RUNBOOK.md) · [통합 레퍼런스 허브(`references/`)](https://github.com/coralstay/erp-toy/blob/main/references/README.md)
+
+### [react-next-spring-postgresql-terraform-aws](https://github.com/coralstay/react-next-spring-postgresql-terraform-aws)
 - **소개**: `Next.js` · `Spring Boot` · `PostgreSQL` · `Terraform` · `AWS` 기반 풀스택 게시판 웹 애플리케이션 토이 프로젝트입니다.
 
 </details>
 
-## 2. 배포 및 데이터베이스 경계 검증
-
 <details>
-<summary><strong>펼쳐 보기</strong> — 점진적 카나리 배포 · 데이터베이스 대 객체-관계 매핑 경계 검증 (canary-rollout-lab · pg-orm-boundary-lab, 2개)</summary>
+<summary><strong>배포 및 데이터베이스 경계 검증</strong> · <code>2</code> — canary-rollout-lab · pg-orm-boundary-lab</summary>
 
-**토이 프로젝트 운영 중 부딪힌 점진적 배포 안전성과 데이터베이스 대 객체-관계 매핑 경계를 독립 저장소로 분리 검증**
+토이 프로젝트 운영 중 부딪힌 점진적 배포 안전성과 데이터베이스 대 객체-관계 매핑 경계를 독립 저장소로 분리 검증합니다.
 
 | 저장소 | 상태 | 핵심 내용 | 바로가기 |
 | :--- | :--- | :--- | :--- |
@@ -80,26 +85,18 @@
 
 </details>
 
-## 3. AI로 개발하기
-
 <details>
-<summary><strong>펼쳐 보기</strong> — 계속 진행 중 · 실험 1(지식 검증·검색 주입과 훅·백로그 제어) · 실험 2(명령줄 제어 평면 도구 자율 조합)</summary>
+<summary><strong>AI로 개발하기</strong> · <code>계속 진행 중</code> — 실험 1(지식 검증·검색 주입과 훅·백로그 제어) · 실험 2(명령줄 제어 평면 도구 자율 조합)</summary>
 
-**계속 진행 중 · 대학 졸업·캡스톤(발화 의도 추론 시스템)에서 출발한 질문 — 실험 1(지식 검증·검색 주입과 훅·백로그 제어) · 실험 2(명령줄 제어 평면 도구 자율 조합)**
-
-> **상태 · 출발 질문**: 이 섹션의 실험 1·실험 2와 평가 기준은 모두 **계속 진행 중**입니다. *"자연어 발화 속 의도를 놓치지 않고 결정론적 시스템 동작으로 옮기는 방법"*에서 출발해 절반은 관측 중, 절반은 실험 기구 제작 중이며 공통 6대 축 평가 루브릭([`experiment-rubric.md`](https://github.com/coralstay/engineering-baselines/blob/main/docs/experiment-rubric.md))도 **아직 설계 중**입니다.
+> **상태 · 출발 질문**: 이 섹션의 실험 1·실험 2와 평가 기준은 모두 **계속 진행 중**입니다. 대학 졸업·캡스톤(발화 의도 추론 시스템)에서 품었던 *"자연어 발화 속 의도를 놓치지 않고 결정론적 시스템 동작으로 옮기는 방법"*에서 출발해 절반은 관측 중, 절반은 실험 기구 제작 중이며 공통 6대 축 평가 루브릭([`experiment-rubric.md`](https://github.com/coralstay/engineering-baselines/blob/main/docs/experiment-rubric.md))도 **아직 설계 중**입니다.
 
 - **실험 1 — 검증 지식 검색 주입과 훅·백로그 기반 프로그래밍**: 주어진 맥락과 도서 콘텐츠([`doctree`](https://github.com/coralstay/doctree)·[`freeride`](https://github.com/coralstay/freeride))를 문맥 단위로 분할해 사람이 직접 검증하고 평가셋(검증 코드·테스트·주의사항)을 구성합니다. 이후 검색(`Apache Lucene` 역색인 연동 예정)으로 관련 맥락을 대형 언어 모델(Large Language Model)에 주입하되, [`claude-code-agile-hooks`](https://github.com/coralstay/claude-code-agile-hooks)와 [`Backlog.md`](https://github.com/coralstay/Backlog.md) 명령줄 인터페이스(Command-Line Interface)로 명세에 맞는 코드를 선별·검증해 코드 품질을 높이고 오류·결함을 줄이는 프로그래밍 방식입니다. ([실험 1 동작 흐름 · 저장소 카탈로그](./docs/EXPERIMENT_1_ARCHIVE_AND_CATALOG.md))
 - **실험 2 — 명령줄 인터페이스(Command-Line Interface) 제어 평면 기반 자율 도구 활용 프로그래밍**: 단일 정본 카탈로그·타입 그래프·표준 `JSON` 봉투·유닉스 파이프 규격을 갖춘 명령줄 인터페이스 제어 평면을 구성하고, 대형 언어 모델에게 이 도구 집합을 제공해 자유롭게 조합·사용하도록 맡겼을 때의 프로그래밍 방식을 매 턴 스냅샷(`cli-matrix`)으로 계측합니다. ([실험 2 상세 설계 및 선행 근거](./docs/EXPERIMENT_2_CLI_CONTROL_PLANE.md) · [cli-showcase 라이브 페이지](https://coralstay.github.io/cli-showcase/) · [프로필 상세 문서 (`docs/`)](./docs/))
 
 </details>
 
-## 4. 저장소 거버넌스 및 운영 기준
-
 <details>
-<summary><strong>펼쳐 보기</strong> — 43개 저장소 GitHub 규칙 집합 · 3단계 보호 수준(Strict·Standard·Baseline) · 리뷰 할당량 폴백 (coralstay/.github)</summary>
-
-**43개 저장소의 GitHub 규칙 집합(Repository Rulesets) · 코드 리뷰 폴백 · 보안 위생을 선언적 단일 정본으로 관리**
+<summary><strong>저장소 거버넌스 및 운영 기준</strong> · <code>Rulesets</code> — GitHub 규칙 집합 · 3단계 보호 수준 · 리뷰 할당량 폴백</summary>
 
 - [**`coralstay/.github`**](https://github.com/coralstay/.github): 계정 전역 기본 커뮤니티 건강 파일([`SECURITY.md`](https://github.com/coralstay/.github/blob/main/SECURITY.md) · [`CONTRIBUTING.md`](https://github.com/coralstay/.github/blob/main/CONTRIBUTING.md) · [`pull_request_template.md`](https://github.com/coralstay/.github/blob/main/pull_request_template.md)), 아키텍처 결정 기록(`ADR`), 3단계 보호 수준 규칙 집합 정본([`rulesets/catalog.json`](https://github.com/coralstay/.github/blob/main/rulesets/catalog.json)) 및 원격 드리프트 감사 도구([`sync_github_governance.py`](https://github.com/coralstay/.github/blob/main/scripts/sync_github_governance.py))를 관리하는 특수 저장소입니다.
 - **3단계 보호 수준 및 트레이드오프 ([`ADR-0001`](https://github.com/coralstay/.github/blob/main/docs/adr/0001-github-standard-governance-and-tradeoffs.md))**: `엄격 보호 (Strict, 2곳)`는 필수 상태 검사·`SSH` 서명·스쿼시 전용·대화 스레드 해소 필수·초안 병합 요청(Draft Pull Request) Copilot 리뷰를 적용하고, `표준 보호 (Standard, 8곳)`는 대화 해소 차단을 제외한 규칙 집합을, `기본 위생 (Baseline, 27곳)`은 분기 최신화(`allow_update_branch`)·비밀 스캔·푸시 보호 중심으로 차등 운영합니다.
@@ -108,10 +105,8 @@
 
 </details>
 
-## 5. 읽어야 할 문서
-
 <details>
-<summary><strong>펼쳐 보기</strong> — 48편 핵심 문헌 · 19대 소프트웨어 공학 방법론 · 실무 하네스(affaan-m/ECC · 로렌 탄 @poteto) · 11개 기업 사례 (must-read-papers)</summary>
+<summary><strong>읽어야 할 문서</strong> · <code>48편 · 19대 방법론 · 10종 하네스 · 11개 기업</code> — must-read-papers · affaan-m/ECC · 로렌 탄 @poteto</summary>
 
 실험 1·2와 토이 프로젝트를 진행하면서 함께 읽어 두어야 할 논문, 고전 원전, 소프트웨어 공학 방법론, 실무 사례 및 인용 감사 기록을 한곳에 정리했습니다.
 
@@ -120,19 +115,18 @@
 
 </details>
 
-## 6. 전체 저장소 목록
-
 <details>
-<summary><strong>펼쳐 보기</strong> — 주제별 coralstay 공개 저장소 전체 목록 (43개)</summary>
+<summary><strong>전체 저장소 목록</strong> · <code>46 (공개 44 · 비공개 2)</code> — 주제별 coralstay 공개 저장소 디렉터리</summary>
 
-**관련 주제별로 정리한 `coralstay` 공개 저장소 전체 목록 (43개)**
+> 계정 전체 `46`개 저장소 중 공개 저장소 `44`개를 주제별로 정리했습니다 *(비공개 저장소 `2`개는 목록에서 제외)*.
 
-### 토이 프로젝트 · 파일럿 · 경계 검증 (8개)
+### 토이 프로젝트 · 파일럿 · 경계 검증 (9개)
 - [**`settlebook`**](https://github.com/coralstay/settlebook): 외식 프랜차이즈·다점포의 배달 매출을 통합 정산하고 불변 복식부기 원장과 회계 전표를 발행·대사하는 백엔드·웹 플랫폼입니다. `Java 25`, `Spring Boot 4.2`, `PostgreSQL 18` 행 수준 보안, `Next.js` 운영 콘솔 및 `Cloud Run v2` 서버리스 배포 구성을 포함합니다.
 - [**`pdf-flow-server`**](https://github.com/coralstay/pdf-flow-server): PDF 문서를 검증·추출해 포터블 마크다운(`.pmd.md`)과 구조화 JSON으로 변환하는 비동기 문서 처리 서버입니다. `FastAPI`, `Celery`, `RabbitMQ`, `PostgreSQL` 파이프라인과 9계층 자동 검증 및 월 `$10` 비용 가드레일을 제공합니다.
 - [**`pdf-flow-markdown`**](https://github.com/coralstay/pdf-flow-markdown): 이미지 기반 PDF에서 사람 기준 읽기 흐름을 보존하는 표준 중간 표현(`flow.ir.v1`)과 포터블 마크다운(`pmd.v2`) 규격 저장소입니다. 통제 비교 실험 설계(`ADR-0002`), JSON Schema 검증기 및 `OmniDocBench` 정렬 무의존 채점 하네스를 포함합니다.
 - [**`ebpf-wire-to-code-tracer`**](https://github.com/coralstay/ebpf-wire-to-code-tracer): 리눅스 네트워크 카드 수신(`L2 XDP`)부터 커널 스택과 사용자 함수(`L7 Uprobe`)까지 단일 64비트 요청 식별자로 나노초 지연을 추적하는 커널 관측 도구(`kray`)입니다. 정적 `musl` C 데몬, 무의존 Python 제어 평면, 실커널 검증과 3단계 학습 쇼케이스를 함께 공개합니다.
 - [**`enclave-ssh-queue`**](https://github.com/coralstay/enclave-ssh-queue): AI 코딩 에이전트와 협업할 때 커밋·푸시 직전의 변경 지점과 1-depth 폭발 반경을 확인한 뒤 승인하기 위해 만든 macOS 메뉴바 SSH 에이전트 파일럿 프로젝트입니다. Apple Secure Enclave 하드웨어 키, `SQLite3 WAL` 영속 아웃박스, 내장 Diff 뷰어와 Touch ID 1회 토글 승인 흐름을 외부 패키지 0개로 구현했습니다.
+- [**`erp-toy`**](https://github.com/coralstay/erp-toy): `C#` / `.NET 8`, `Oracle Database Free 23ai`, `ASP.NET Core` + `CoreWCF`, `Blazor Web App`, `Terraform`, `Google Cloud Run` 기반 전사적 자원 관리(Enterprise Resource Planning) 학습·검증 프로젝트입니다. 16개 물리 테이블 설계 명세, `HTTP JSON`·`CoreWCF SOAP` API 계약, 실물 `Oracle` 통합 테스트·운영 절차서와 레퍼런스 허브를 포함합니다.
 - [**`react-next-spring-postgresql-terraform-aws`**](https://github.com/coralstay/react-next-spring-postgresql-terraform-aws): `Next.js`, `Spring Boot`, `PostgreSQL`, `Terraform`, `AWS` 스택으로 구성한 풀스택 게시판 웹 애플리케이션입니다. 프론트엔드·백엔드·인프라 계층 분리와 단위·접근성·변이 테스트 구성을 다룹니다.
 - [**`canary-rollout-lab`**](https://github.com/coralstay/canary-rollout-lab): `Google Cloud Run v2` 서버리스 서비스를 대상으로 점진적 카나리 배포와 30분 감시 자동 롤백을 수행하는 순수 Python 제어 엔진입니다. 14대 배포·장애 시나리오(`S01~S14`)와 파괴적 SQL 마이그레이션 정적 차단을 포함하며 `Settlebook`과 `pdf-flow-server`에 고정 연동되어 있습니다.
 - [**`pg-orm-boundary-lab`**](https://github.com/coralstay/pg-orm-boundary-lab): `PostgreSQL 18`과 `Hibernate 7` 간 영속성 경계를 6개 단일 변인 축(`EXP-01~EXP-06`)으로 설계한 비교 랩 저장소입니다. 전용 클라우드 벤치마크 비용 부담으로 1계층 성능 실측은 중단했으며 0계층 기능 스모크와 무결성 감사를 투명하게 공개합니다.
