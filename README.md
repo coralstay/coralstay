@@ -223,7 +223,7 @@
 - [**`github-gardenning`**](https://github.com/coralstay/github-gardenning): 다중 저장소를 읽기 전용으로 관측해 3×3 운영 매트릭스, 프롬프트→코드 인과 분석, 통합 한계 기록을 정리하는 관측 저장소입니다. 프로젝트 전반의 미해결 과제와 회귀 지점을 추적합니다.
 
 ### AI 개발 실험 2 — 명령줄 제어 평면 · 개발·품질·운영 도구 (16개)
-- [**`cli-showcase`**](https://github.com/coralstay/cli-showcase): 결정론적 명령줄 도구 제어 평면의 4대 아키텍처 패턴, 17종 실측 `GIF`, 오프라인 타입 파이프 경로 탐색 시제품을 공개하는 쇼케이스 저장소입니다. GitHub Pages로 라이브 문서를 함께 제공합니다.
+- [**`cli-showcase`**](https://github.com/coralstay/cli-showcase): 결정론적 명령줄 도구 제어 평면의 4대 아키텍처 패턴, 18종 실측 `GIF`, 오프라인 타입 파이프 경로 탐색 시제품(80종 카탈로그 · 1,689 유효 경로)을 공개하는 쇼케이스 저장소입니다. GitHub Pages로 라이브 문서를 함께 제공합니다.
 - [**`docsync`**](https://github.com/coralstay/docsync): 프로젝트 유형별 필수 문서 매트릭스, 통일 5절 `README.md` 가독성 규격, 원시 검증 산출물 재파싱을 오프라인으로 강제하는 문서 일관성 엔진입니다. 다중 저장소 통합 검증 허브 생성과 GitHub Actions 오프라인 검사 액션을 제공합니다.
 - [**`engineering-baselines`**](https://github.com/coralstay/engineering-baselines): 에이전트 친화 명령줄 도구 표준, 워크스페이스 단일 정본 카탈로그(`bin-cli-catalog.json`), 블랙박스 계약 감사기(`cli-audit`)와 매 턴 계측기(`cli-matrix`)를 관리하는 저장소입니다. 실험 1·2 공통 6대 축 평가 루브릭 초안(설계 중)을 보관합니다.
 - [**`bin`**](https://github.com/coralstay/bin): 워크스페이스 전역에서 사용하는 자체 제작 CLI 21종과 버전 고정 오픈소스 도구 39종을 한곳에 연결하는 심볼릭 링크 허브입니다. `cli-catalog` 및 `dev-toolchain` 감사와 연동해 도구 누락·드리프트를 차단합니다.
