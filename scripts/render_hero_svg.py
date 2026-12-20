@@ -179,7 +179,7 @@ BENTO_CARDS: tuple[BentoCardSpec, ...] = (
     BentoCardSpec(
         slug="settlebook",
         category="TOY PROJECT",
-        badge="LIVE",
+        badge="LIVE WEB",
         tone="green",
         title="Settlebook",
         line1="외식 프랜차이즈·다점포 배달 매출 통합 정산",
@@ -189,7 +189,7 @@ BENTO_CARDS: tuple[BentoCardSpec, ...] = (
     BentoCardSpec(
         slug="pdf-flow-server",
         category="TOY PROJECT",
-        badge="LIVE",
+        badge="LIVE WEB",
         tone="green",
         title="pdf-flow-server",
         line1="PDF 검증·추출 및 포터블 마크다운·JSON 변환",
@@ -208,13 +208,13 @@ BENTO_CARDS: tuple[BentoCardSpec, ...] = (
     ),
     BentoCardSpec(
         slug="enclave-ssh-queue",
-        category="MACOS PILOT",
-        badge="PILOT",
+        category="DEV APPROVAL APP",
+        badge="IN PROGRESS",
         tone="purple",
         title="enclave-ssh-queue",
-        line1="변경 폭발 반경·Diff 검토 후 Touch ID 승인",
-        line2="Apple Secure Enclave 메뉴바 SSH 에이전트",
-        stack="Swift · 0 External Deps · SQLite3 WAL · Homebrew",
+        line1="AI가 수정한 범위·영향을 보고 누르는 개발자 승인 버튼",
+        line2="macOS 다운로드·설치형 메뉴바 앱 (미완성 · 개발 중)",
+        stack="macOS App · Brew / Download · Secure Enclave · WIP",
     ),
     BentoCardSpec(
         slug="erp-toy",
