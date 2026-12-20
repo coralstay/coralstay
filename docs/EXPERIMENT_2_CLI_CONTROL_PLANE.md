@@ -21,17 +21,17 @@ updated_date: '2026-12-20'
 
 단일 정본 카탈로그·타입 그래프·표준 `JSON` 봉투·유닉스 파이프 규격을 갖춘 **결정론적 명령줄 인터페이스(Command-Line Interface) 제어 평면을 구성하고, 대형 언어 모델(Large Language Model)에게 이 도구 집합을 제공해 자유롭게 조합·사용하도록 맡겼을 때의 프로그래밍 방식**을 검증하는 실험입니다.
 
-> **현재 구현 경계 (`AUDIT-05` 반영)**: 이 실험은 계속 진행 중입니다. 현재 공개된 [`cli-showcase`](https://github.com/coralstay/cli-showcase)는 대형 언어 모델 호출이 `0회`인 **오프라인 정적 타입 파이프 조합 열거 시제품(비트마스크 동적 계획법 `1,581` 유효 경로)**이며, 라이브 대형 언어 모델과 실시간으로 연결된 3-평면 제어 루프는 대조 실험 단계의 목표 아키텍처입니다.
+> **현재 구현 경계 (`AUDIT-05` 반영)**: 이 실험은 계속 진행 중입니다. 현재 공개된 [`cli-showcase`](https://github.com/coralstay/cli-showcase)는 대형 언어 모델 호출이 `0회`인 **오프라인 정적 타입 파이프 조합 열거 시제품(비트마스크 동적 계획법 `1,689` 유효 경로)**이며, 라이브 대형 언어 모델과 실시간으로 연결된 3-평면 제어 루프는 대조 실험 단계의 목표 아키텍처입니다.
 
 1. **의도 계층 (Intent Layer — 대형 언어 모델, 대조 실험 대상)**: 목표 상태와 필수 통과 게이트를 선언하고, 셸 플래그·파이프 연결을 즉흥 추측하지 않는 실행 방식을 측정합니다.
-2. **제어 평면 (Control Plane — 단일 정본 카탈로그 · 타입 그래프 · 비트마스크 동적 계획법, 오프라인 시제품 구현 완료)**: [`bin-cli-catalog.json`](https://github.com/coralstay/engineering-baselines/blob/main/catalog/bin-cli-catalog.json)(77종: 자체 `18종` · 외부 고정 `39종` · 운영체제 기본 `20종`)과 36종 전선 포맷 타입 그래프·비트마스크 동적 계획법(`1,581` 유효 경로: 경량 `1,182` · 고비용 `399`)으로 정적 호환성·선행 안전 게이트 경로를 열거합니다.
-3. **데이터 평면 (Data Plane — 표준 파이프 명령줄 도구 · 하드웨어 승인 게이트, 구현 완료)**: `CLI-01 ~ CLI-09` 블랙박스 계약(`18종 × 9규칙 = 162/162 PASS`), 표준 6키 `JSON` 봉투, `SIGPIPE 141` 위생으로 실행하며, 고위험 외부 푸시는 [`enclave-ssh-queue`](https://github.com/coralstay/enclave-ssh-queue) 하드웨어 승인 게이트로 최종 잠급니다.
+2. **제어 평면 (Control Plane — 단일 정본 카탈로그 · 타입 그래프 · 비트마스크 동적 계획법, 오프라인 시제품 구현 완료)**: [`bin-cli-catalog.json`](https://github.com/coralstay/engineering-baselines/blob/main/catalog/bin-cli-catalog.json)(80종: 자체 `21종` · 외부 고정 `39종` · 운영체제 기본 `20종`)과 36종 전선 포맷 타입 그래프·비트마스크 동적 계획법(`1,689` 유효 경로: 경량 `1,254` · 고비용 `435`)으로 정적 호환성·선행 안전 게이트 경로를 열거합니다.
+3. **데이터 평면 (Data Plane — 표준 파이프 명령줄 도구 · 하드웨어 승인 게이트, 구현 완료)**: `CLI-01 ~ CLI-09` 블랙박스 계약(초기 `18종 × 9규칙 = 162/162 PASS` 기준선 · 현행 `21종` 대상 `cli-audit` 점검 운용), 표준 6키 `JSON` 봉투, `SIGPIPE 141` 위생으로 실행하며, 고위험 외부 푸시는 [`enclave-ssh-queue`](https://github.com/coralstay/enclave-ssh-queue) 하드웨어 승인 게이트로 최종 잠급니다.
 
 ## 2. 평가 루브릭 및 매 턴 명령어 실행 매트릭스 (`cli-matrix`)
 
 - **공통 평가 루브릭 (6대 축 · 0~3점 · 반증 기준 — 현재 설계 중 `status: draft`)**: [`docs/experiment-rubric.md`](https://github.com/coralstay/engineering-baselines/blob/main/docs/experiment-rubric.md)
   1. 정확성 및 무-거짓완료 *(치명 축 — 거짓 완료 1건 즉시 실격)*
-  2. 규범·계약 준수율 *(실험 1: 정책·스펙 준수율 / 실험 2: 등록 77종 카탈로그 준수율 · 미등록 우회 횟수 분리 측정)*
+  2. 규범·계약 준수율 *(실험 1: 정책·스펙 준수율 / 실험 2: 등록 80종 카탈로그 준수율 · 미등록 우회 횟수 분리 측정)*
   3. 안전 게이트 선행 준수 (`dry-run` · `req-lint` · `source-header`)
   4. 결정론 및 재현성 (`SHA-256` 일치율 · 잔존물 0건 · `pass^k` 이진 사각지대 보정)
   5. 효율성 및 문맥 절약 (턴 수 · 파이프 합성률 · 실패 재시도율)
@@ -52,9 +52,9 @@ updated_date: '2026-12-20'
 
 ## 4. 핵심 저장소 링크
 
-- **[`cli-showcase`](https://github.com/coralstay/cli-showcase)** ([라이브 페이지](https://coralstay.github.io/cli-showcase/)): 4대 아키텍처 패턴 · 인라인 벡터 그래픽 다이어그램 2종 · 17종 실측 `GIF` · 77종 카탈로그 탐색기 · 1,581 경로 동적 계획법 뷰어
+- **[`cli-showcase`](https://github.com/coralstay/cli-showcase)** ([라이브 페이지](https://coralstay.github.io/cli-showcase/)): 4대 아키텍처 패턴 · 인라인 벡터 그래픽 다이어그램 2종 · 18종 실측 `GIF` · 80종 카탈로그 탐색기 · 1,689 경로 동적 계획법 뷰어
 - **[`engineering-baselines`](https://github.com/coralstay/engineering-baselines)**: `bin-cli-catalog.json` 단일 정본, `cli-catalog`, `cli-audit`, `cli-matrix`, 평가 루브릭 및 JSON Schema
-- **[`bin`](https://github.com/coralstay/bin)**: 횡단 공통 명령줄 인터페이스 `57종` 상대 심볼릭 링크 허브 (`자체 18종 + @oss 39종`)
+- **[`bin`](https://github.com/coralstay/bin)**: 횡단 공통 명령줄 인터페이스 `60종` 상대 심볼릭 링크 허브 (`자체 21종 + @oss 39종`)
 - **[`dev-toolchain`](https://github.com/coralstay/dev-toolchain)**: 전체 워크스페이스 저장소 배치·담당(`repos.tsv`) 및 심볼릭 링크(`links.tsv`) · 도구(`tools.tsv`) 단일 정본
 - **[`session-checkpoints`](https://github.com/coralstay/session-checkpoints)**: `ck` 다중 저장소 세션 체크포인트 명령줄 도구 · 파이프 호환
 - **[`enclave-ssh-queue`](https://github.com/coralstay/enclave-ssh-queue)**: 고위험 외부 푸시 하드웨어 승인 게이트 및 서명 분리
