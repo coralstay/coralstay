@@ -21,22 +21,25 @@ updated_date: '2026-12-19'
 
 | 저장소 | 라이선스 | 판정 | 스냅샷 통과 | `facts.v1.json` 해시 |
 | :--- | :---: | :---: | :---: | :--- |
-| **canary-rollout-lab** | `AGPL-3.0-only` | `PASS` | `0/0` | `ec73ed12384ddedc...` |
+| **canary-rollout-lab** | `AGPL-3.0-only` | `PASS` | `2/2` | `b50db96b2f4d856c...` |
 | **cli-showcase** | `AGPL-3.0-only` | `PASS` | `0/0` | `25ce2d5775686b81...` |
 | **docsync** | `AGPL-3.0-only` | `PASS` | `0/0` | `e5f963ac69fb223f...` |
 | **ebpf-wire-to-code-tracer** | `GPL-2.0-only` | `PASS` | `1/1` | `b36fc1867a058d9c...` |
 | **enclave-ssh-queue** | `AGPL-3.0-only` | `PASS` | `0/0` | `6329b6d62a0bb16a...` |
 | **must-read-papers** | `AGPL-3.0-only` | `PASS` | `0/0` | `6986e2dad401567a...` |
-| **pdf-flow-markdown** | `Apache-2.0` | `PASS` | `0/0` | `7d57dd669b74999d...` |
+| **pdf-flow-markdown** | `Apache-2.0` | `PASS` | `2/2` | `f71b6d5a1e18c8de...` |
 | **pdf-flow-server** | `AGPL-3.0-only` | `PASS` | `13/13` | `fdb6dc6d162dca46...` |
 | **pg-orm-boundary-lab** | `Apache-2.0` | `PASS` | `0/0` | `d8a180a5d0ddfa0b...` |
-| **refactoring-domain** | `AGPL-3.0-only` | `PASS` | `0/0` | `6a174e8652c1fddd...` |
-| **refactoring-mechanical** | `AGPL-3.0-only` | `PASS` | `0/0` | `8458794af53c36bc...` |
+| **refactoring-domain** | `AGPL-3.0-only` | `PASS` | `2/2` | `b3102cf5a6b408b0...` |
+| **refactoring-mechanical** | `AGPL-3.0-only` | `PASS` | `2/2` | `c9722753ea6b5a7b...` |
 | **settlebook** | `Apache-2.0` | `PASS` | `12/12` | `81f7fa8221a807c5...` |
 
 ## 2. `canary-rollout-lab` 상세 스냅샷
 
-- *(원시 스냅샷 수집기 없음 — 실시간 코드·매니페스트 검증 모드)*
+| 검증 항목 | 판정 | 기계 추출 수치 |
+| :--- | :---: | :--- |
+| **비밀 키 유출 감사 (gitleaks)** | `PASS` | 발견 0건 |
+| **S01~S14 카나리 배포 시나리오·훅·계약 단위 테스트 (unittest)** | `PASS` | 23/23 통과 (5 스위트) |
 
 ## 3. `cli-showcase` 상세 스냅샷
 
@@ -62,7 +65,10 @@ updated_date: '2026-12-19'
 
 ## 8. `pdf-flow-markdown` 상세 스냅샷
 
-- *(원시 스냅샷 수집기 없음 — 실시간 코드·매니페스트 검증 모드)*
+| 검증 항목 | 판정 | 기계 추출 수치 |
+| :--- | :---: | :--- |
+| **비밀 키 유출 감사 (gitleaks)** | `PASS` | 발견 0건 |
+| **flow.ir.v1 스키마·불변식·채점 하네스·보안 가드 단위 테스트 (unittest)** | `PASS` | 16/16 통과 (3 스위트) |
 
 ## 9. `pdf-flow-server` 상세 스냅샷
 
@@ -88,11 +94,17 @@ updated_date: '2026-12-19'
 
 ## 11. `refactoring-domain` 상세 스냅샷
 
-- *(원시 스냅샷 수집기 없음 — 실시간 코드·매니페스트 검증 모드)*
+| 검증 항목 | 판정 | 기계 추출 수치 |
+| :--- | :---: | :--- |
+| **비밀 키 유출 감사 (gitleaks)** | `PASS` | 발견 0건 |
+| **단위·종단·하드닝·오라클·진화 루프 테스트 스위트 (unittest)** | `PASS` | 54/57 통과 (11 스위트) |
 
 ## 12. `refactoring-mechanical` 상세 스냅샷
 
-- *(원시 스냅샷 수집기 없음 — 실시간 코드·매니페스트 검증 모드)*
+| 검증 항목 | 판정 | 기계 추출 수치 |
+| :--- | :---: | :--- |
+| **비밀 키 유출 감사 (gitleaks)** | `PASS` | 발견 0건 |
+| **단위·계약·변이·PG 엔진 테스트 스위트 (unittest)** | `PASS` | 47/47 통과 (9 스위트) |
 
 ## 13. `settlebook` 상세 스냅샷
 

@@ -2,18 +2,18 @@
   "schema_version": 1,
   "source": "github_graphql_public",
   "login": "coralstay",
-  "observed_at_utc": "2026-12-20T09:09:47Z",
+  "observed_at_utc": "2026-12-20T10:34:32Z",
   "observed_date": "2026-12-20",
   "repositories": {
-    "public_total": 44,
+    "public_total": 46,
     "public_non_fork_total": 43
   },
   "contributions_1y": {
-    "total": 4575,
-    "commits": 4142,
-    "pull_requests": 387,
+    "total": 4591,
+    "commits": 4150,
+    "pull_requests": 393,
     "issues": 0,
-    "repositories": 44,
+    "repositories": 46,
     "active_weeks": 20,
     "weekly_last_16": [
       41,
@@ -31,51 +31,51 @@
       174,
       373,
       613,
-      102
+      118
     ]
   },
   "languages": {
-    "total_bytes": 33101904,
+    "total_bytes": 33293105,
     "items": [
       {
         "name": "Python",
-        "bytes": 24161477,
-        "percent": 72.99,
+        "bytes": 24163614,
+        "percent": 72.58,
         "color": "#3572A5"
       },
       {
         "name": "Java",
-        "bytes": 3870855,
-        "percent": 11.69,
+        "bytes": 3990223,
+        "percent": 11.99,
         "color": "#b07219"
       },
       {
         "name": "TypeScript",
-        "bytes": 1684911,
-        "percent": 5.09,
+        "bytes": 1751114,
+        "percent": 5.26,
         "color": "#3178c6"
       },
       {
         "name": "Shell",
         "bytes": 1380015,
-        "percent": 4.17,
+        "percent": 4.15,
         "color": "#89e051"
       },
       {
         "name": "Swift",
         "bytes": 740519,
-        "percent": 2.24,
+        "percent": 2.22,
         "color": "#F05138"
       },
       {
         "name": "C",
         "bytes": 402481,
-        "percent": 1.22,
+        "percent": 1.21,
         "color": "#555555"
       },
       {
         "name": "Other",
-        "bytes": 861646,
+        "bytes": 865139,
         "percent": 2.6,
         "color": "#8b949e"
       }
@@ -97,6 +97,34 @@
   ],
   "recent_merged_prs": [
     {
+      "repo": "canary-rollout-lab",
+      "number": 9,
+      "title": "docs(docsync): add unittest JUnit XML and gitleaks raw collectors (23/23 PASS)",
+      "merged_date": "2026-12-20",
+      "url": "https://github.com/coralstay/canary-rollout-lab/pull/9"
+    },
+    {
+      "repo": "pdf-flow-markdown",
+      "number": 3,
+      "title": "docs(docsync): add unittest JUnit XML and gitleaks raw collectors (16/16 PASS)",
+      "merged_date": "2026-12-20",
+      "url": "https://github.com/coralstay/pdf-flow-markdown/pull/3"
+    },
+    {
+      "repo": "settlebook",
+      "number": 60,
+      "title": "feat: add tenant admin console, webhook HMAC secret rotation, and ops status API",
+      "merged_date": "2026-12-20",
+      "url": "https://github.com/coralstay/settlebook/pull/60"
+    },
+    {
+      "repo": "settlebook",
+      "number": 59,
+      "title": "feat: implement DAILY_STORE_BATCH voucher consolidation and YOGIYO_SIM platform",
+      "merged_date": "2026-12-20",
+      "url": "https://github.com/coralstay/settlebook/pull/59"
+    },
+    {
       "repo": "settlebook",
       "number": 58,
       "title": "feat(orders): add order search, 1:1 drill-down, partial refund, and formula-safe CSV export",
@@ -109,34 +137,6 @@
       "title": "docs(governance): register erp-toy, refactoring-mechanical, and refactoring-domain in baseline catalog",
       "merged_date": "2026-12-20",
       "url": "https://github.com/coralstay/.github/pull/3"
-    },
-    {
-      "repo": "settlebook",
-      "number": 57,
-      "title": "feat(accounting): period close lock, solo manual adjustment, and persisted tier-2 external recon",
-      "merged_date": "2026-12-20",
-      "url": "https://github.com/coralstay/settlebook/pull/57"
-    },
-    {
-      "repo": "settlebook",
-      "number": 56,
-      "title": "fix(ops,ci): preserve watchdog outputs on rollback, add auto-recovery, and dilute canary-fill cold-start tail (#55)",
-      "merged_date": "2026-12-20",
-      "url": "https://github.com/coralstay/settlebook/pull/56"
-    },
-    {
-      "repo": "settlebook",
-      "number": 54,
-      "title": "feat(sre,security,ops): add retention API, rate limit, /sim auth guard, SLO tracking, PITR drill, and SRE standard",
-      "merged_date": "2026-12-20",
-      "url": "https://github.com/coralstay/settlebook/pull/54"
-    },
-    {
-      "repo": "dev-toolchain",
-      "number": 19,
-      "title": "feat(formal): add opt-in formal verification tools profile and sync workspace owner test",
-      "merged_date": "2026-12-20",
-      "url": "https://github.com/coralstay/dev-toolchain/pull/19"
     }
   ]
 }
