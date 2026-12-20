@@ -185,12 +185,12 @@
 
 | 저장소 | 병합 요청 | 병합일 |
 | :--- | :--- | :---: |
+| **`canary-rollout-lab`** | [#9 docs(docsync): add unittest JUnit XML and gitleaks raw collectors (23/2…](https://github.com/coralstay/canary-rollout-lab/pull/9) | `2026-12-20` |
+| **`pdf-flow-markdown`** | [#3 docs(docsync): add unittest JUnit XML and gitleaks raw collectors (16/1…](https://github.com/coralstay/pdf-flow-markdown/pull/3) | `2026-12-20` |
+| **`settlebook`** | [#60 feat: add tenant admin console, webhook HMAC secret rotation, and ops s…](https://github.com/coralstay/settlebook/pull/60) | `2026-12-20` |
+| **`settlebook`** | [#59 feat: implement DAILY_STORE_BATCH voucher consolidation and YOGIYO_SIM…](https://github.com/coralstay/settlebook/pull/59) | `2026-12-20` |
 | **`settlebook`** | [#58 feat(orders): add order search, 1:1 drill-down, partial refund, and for…](https://github.com/coralstay/settlebook/pull/58) | `2026-12-20` |
 | **`.github`** | [#3 docs(governance): register erp-toy, refactoring-mechanical, and refacto…](https://github.com/coralstay/.github/pull/3) | `2026-12-20` |
-| **`settlebook`** | [#57 feat(accounting): period close lock, solo manual adjustment, and persis…](https://github.com/coralstay/settlebook/pull/57) | `2026-12-20` |
-| **`settlebook`** | [#56 fix(ops,ci): preserve watchdog outputs on rollback, add auto-recovery,…](https://github.com/coralstay/settlebook/pull/56) | `2026-12-20` |
-| **`settlebook`** | [#54 feat(sre,security,ops): add retention API, rate limit, /sim auth guard,…](https://github.com/coralstay/settlebook/pull/54) | `2026-12-20` |
-| **`dev-toolchain`** | [#19 feat(formal): add opt-in formal verification tools profile and sync wor…](https://github.com/coralstay/dev-toolchain/pull/19) | `2026-12-20` |
 <!-- github-metrics:end id="recent.activity" -->
 
 </details>
@@ -259,5 +259,5 @@
 ---
 
 <!-- docsync:start id="hub.summary" -->
-> **통합 문서일치 검증 허브 (`docsync v2`)**: 종합 판정 **`PASS`** · `12개` 저장소 · `26/26` 기계 실측 스냅샷 통과 — [통합 검증 허브 (`docs/docsync/HUB.md`)](./docs/docsync/HUB.md)
+> **통합 문서일치 검증 허브 (`docsync v2`)**: 종합 판정 **`PASS`** · `12개` 저장소 · `34/34` 기계 실측 스냅샷 통과 — [통합 검증 허브 (`docs/docsync/HUB.md`)](./docs/docsync/HUB.md)
 <!-- docsync:end id="hub.summary" -->

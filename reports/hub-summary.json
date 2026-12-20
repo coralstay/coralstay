@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-20T09:09:44Z",
+  "generated_at_utc": "2026-12-20T10:34:30Z",
   "pdf_flow_server": {
     "repository": "coralstay/pdf-flow-server",
     "git_commit_sha": "0638fb927eb9c47543300e64c8e70efb5755f5b5",
@@ -916,10 +916,10 @@
     "settlebook": {
       "repository": "coralstay/settlebook",
       "service_url": "https://settlebook-web-nwdgfa6bwq-du.a.run.app",
-      "generated_at_utc": "2026-12-17T10:36:36Z",
+      "generated_at_utc": "2026-12-20T03:19:19Z",
       "overall_status": "PASS",
-      "passed_checks": 4,
-      "total_checks": 4,
+      "passed_checks": 5,
+      "total_checks": 5,
       "checks": [
         {
           "id": "live_probe",
@@ -930,12 +930,12 @@
             "endpoints_passed": 4,
             "endpoints_total": 4,
             "hsts_present": true,
-            "max_latency_ms": 27599.8,
-            "tls_days_remaining": 66,
+            "max_latency_ms": 17902.5,
+            "tls_days_remaining": 64,
             "tls_version": "TLSv1.3"
           },
           "raw_file": "reports/raw/settlebook/ops/live-probe.json",
-          "sha256": "f9b9d2bbc54286753ea49ae9dcdb67e2316c6116feb1f4b47d0430cb9925e0bf"
+          "sha256": "af751ffce577af324679202ecca0c7086f36f569102d4b8fa20ce34994743b65"
         },
         {
           "id": "live_pricing",
@@ -950,7 +950,7 @@
             "sku_count": 9
           },
           "raw_file": "reports/raw/settlebook/ops/live-pricing.json",
-          "sha256": "cddabe13060062ac605b8e6b0bdfbc4fe32b629bea9283df5b54545a73ee46c0"
+          "sha256": "b87a2e0b4350145ec4a3b7d6599cd4d800129859bdfb3280ca913ad543f93920"
         },
         {
           "id": "supply_chain",
@@ -958,15 +958,15 @@
           "status": "PASS",
           "source": "live",
           "metrics": {
-            "backend_declared_dependencies": 43,
+            "backend_declared_dependencies": 48,
             "dependabot_ecosystems": 5,
-            "frontend_locked_packages": 581,
+            "frontend_locked_packages": 615,
             "npm_audit_executed": true,
             "npm_critical": 0,
             "npm_high": 0
           },
           "raw_file": "reports/raw/settlebook/ops/supply-chain.json",
-          "sha256": "b39c1daf9734cab118807e16d920eb358c252cb822c047a9f426205c73d8ddbb"
+          "sha256": "d4b6b0dc59f303398b7ed80ca3a7ee87c305d23bcc82806bf924066faa3b51ba"
         },
         {
           "id": "ops_activity",
@@ -974,15 +974,34 @@
           "status": "PASS",
           "source": "live",
           "metrics": {
-            "commits_last_30d": 53,
-            "commits_last_7d": 53,
+            "commits_last_30d": 90,
+            "commits_last_7d": 90,
             "open_weekly_prs_count": 0,
-            "recent_runs_success_rate": 90.0,
+            "recent_runs_success_rate": 95.0,
             "remote_collected": true,
             "weekly_review_files_count": 1
           },
           "raw_file": "reports/raw/settlebook/ops/ops-activity.json",
-          "sha256": "94f581350640b6f33ab1c7d1b6ead7c1589b9b560cf4f799a77b04fbb8ffc129"
+          "sha256": "59f30dd8818fb05bc95dcb6e4c33871cd92b9d369dc95647131369c0cdf74fb0"
+        },
+        {
+          "id": "sre_slo",
+          "title": "SRE 가용성 SLI · 오류 예산 · 배포 정책 (30일)",
+          "status": "PASS",
+          "source": "live",
+          "metrics": {
+            "availability_sli_30d_pct": 100.0,
+            "burn_rate_30d": 0.0,
+            "deployment_policy": "NORMAL",
+            "error_budget_remaining_pct": 100.0,
+            "runs_30d_success": 4,
+            "runs_30d_total": 4,
+            "runs_7d_success": 4,
+            "runs_7d_total": 4,
+            "slo_target_pct": 99.5
+          },
+          "raw_file": "reports/raw/settlebook/ops/sre-slo.json",
+          "sha256": "8b9f13bc61e29efa0ffb10f4307b82feea78bf8af3f874efca36c05076ae4199"
         }
       ],
       "weekly_review_count": 1,

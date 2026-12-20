@@ -1,18 +1,42 @@
 {
   "hub_repository": "coralstay/coralstay",
   "overall_status": "PASS",
-  "passed_snapshots": 26,
+  "passed_snapshots": 34,
   "repositories": [
     {
-      "facts_sha256": "ec73ed12384ddedc363c5a23283aa2100fa967a4d12a4fe6c525aa67ef37ebe1",
+      "facts_sha256": "b50db96b2f4d856c7381d7d952375bbf4e302156afd440a926c484c10b664cca",
       "license": "AGPL-3.0-only",
       "live_code": {},
       "overall_status": "PASS",
-      "passed_snapshots": 0,
+      "passed_snapshots": 2,
       "repository": "coralstay/canary-rollout-lab",
       "slug": "canary-rollout-lab",
-      "snapshot_count": 0,
-      "snapshots": []
+      "snapshot_count": 2,
+      "snapshots": [
+        {
+          "id": "gitleaks",
+          "kind": "security_findings.v1",
+          "metrics": {
+            "findings": 0
+          },
+          "status": "PASS",
+          "title": "비밀 키 유출 감사 (gitleaks)"
+        },
+        {
+          "id": "unittest_suite",
+          "kind": "test_suite.v1",
+          "metrics": {
+            "errors": 0,
+            "failures": 0,
+            "passed": 23,
+            "skipped": 0,
+            "suites": 5,
+            "tests": 23
+          },
+          "status": "PASS",
+          "title": "S01~S14 카나리 배포 시나리오·훅·계약 단위 테스트 (unittest)"
+        }
+      ]
     },
     {
       "facts_sha256": "25ce2d5775686b818f19807c8320cf4f5f5dd24862e86e2af372e04ac2c92413",
@@ -84,15 +108,39 @@
       "snapshots": []
     },
     {
-      "facts_sha256": "7d57dd669b74999d91522305033ec4b16bad03f05e20164495ed7dde437dc81b",
+      "facts_sha256": "f71b6d5a1e18c8de7c1cb32e0cfdd722ee54f0b1687ed0434f63a42c73a6c46c",
       "license": "Apache-2.0",
       "live_code": {},
       "overall_status": "PASS",
-      "passed_snapshots": 0,
+      "passed_snapshots": 2,
       "repository": "coralstay/pdf-flow-markdown",
       "slug": "pdf-flow-markdown",
-      "snapshot_count": 0,
-      "snapshots": []
+      "snapshot_count": 2,
+      "snapshots": [
+        {
+          "id": "gitleaks",
+          "kind": "security_findings.v1",
+          "metrics": {
+            "findings": 0
+          },
+          "status": "PASS",
+          "title": "비밀 키 유출 감사 (gitleaks)"
+        },
+        {
+          "id": "unittest_suite",
+          "kind": "test_suite.v1",
+          "metrics": {
+            "errors": 0,
+            "failures": 0,
+            "passed": 16,
+            "skipped": 0,
+            "suites": 3,
+            "tests": 16
+          },
+          "status": "PASS",
+          "title": "flow.ir.v1 스키마·불변식·채점 하네스·보안 가드 단위 테스트 (unittest)"
+        }
+      ]
     },
     {
       "facts_sha256": "fdb6dc6d162dca46aba79ba1dc7790bc5d67817edc36a55901ed98797b904692",
@@ -275,26 +323,74 @@
       "snapshots": []
     },
     {
-      "facts_sha256": "6a174e8652c1fddd00a54139603b380114883cd77385270e3c2ae89283f3c3d8",
+      "facts_sha256": "b3102cf5a6b408b059987055048ad35efaee24278774581d4e8ec96c724543cd",
       "license": "AGPL-3.0-only",
       "live_code": {},
       "overall_status": "PASS",
-      "passed_snapshots": 0,
+      "passed_snapshots": 2,
       "repository": "coralstay/refactoring-domain",
       "slug": "refactoring-domain",
-      "snapshot_count": 0,
-      "snapshots": []
+      "snapshot_count": 2,
+      "snapshots": [
+        {
+          "id": "gitleaks",
+          "kind": "security_findings.v1",
+          "metrics": {
+            "findings": 0
+          },
+          "status": "PASS",
+          "title": "비밀 키 유출 감사 (gitleaks)"
+        },
+        {
+          "id": "unittest_suite",
+          "kind": "test_suite.v1",
+          "metrics": {
+            "errors": 0,
+            "failures": 0,
+            "passed": 54,
+            "skipped": 3,
+            "suites": 11,
+            "tests": 57
+          },
+          "status": "PASS",
+          "title": "단위·종단·하드닝·오라클·진화 루프 테스트 스위트 (unittest)"
+        }
+      ]
     },
     {
-      "facts_sha256": "8458794af53c36bc41898fc881fd87cf6a9e25980b01ed16cbac1aec7bb25a93",
+      "facts_sha256": "c9722753ea6b5a7b86bda028fec9ff2a4c705eb21c7222741275e5119fa71d33",
       "license": "AGPL-3.0-only",
       "live_code": {},
       "overall_status": "PASS",
-      "passed_snapshots": 0,
+      "passed_snapshots": 2,
       "repository": "coralstay/refactoring-mechanical",
       "slug": "refactoring-mechanical",
-      "snapshot_count": 0,
-      "snapshots": []
+      "snapshot_count": 2,
+      "snapshots": [
+        {
+          "id": "gitleaks",
+          "kind": "security_findings.v1",
+          "metrics": {
+            "findings": 0
+          },
+          "status": "PASS",
+          "title": "비밀 키 유출 감사 (gitleaks)"
+        },
+        {
+          "id": "unittest_suite",
+          "kind": "test_suite.v1",
+          "metrics": {
+            "errors": 0,
+            "failures": 0,
+            "passed": 47,
+            "skipped": 0,
+            "suites": 9,
+            "tests": 47
+          },
+          "status": "PASS",
+          "title": "단위·계약·변이·PG 엔진 테스트 스위트 (unittest)"
+        }
+      ]
     },
     {
       "facts_sha256": "81f7fa8221a807c5de2e0dac01564c5a39c550eeb572e5b77a3b329f133d4cc0",
@@ -456,5 +552,5 @@
   ],
   "repository_count": 12,
   "schema_version": 1,
-  "total_snapshots": 26
+  "total_snapshots": 34
 }
