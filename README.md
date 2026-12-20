@@ -120,9 +120,8 @@
 
 실험 1·2와 토이 프로젝트를 진행하면서 함께 읽어 두어야 할 논문, 고전 원전, 소프트웨어 공학 방법론, 실무 사례 및 인용 감사 기록을 한곳에 정리했습니다.
 
-- [**`must-read-papers`**](https://github.com/coralstay/must-read-papers): 8대 주제 무중복 문헌 48편(동료 심사·원전 32 · 프리프린트 16), 19대 소프트웨어 공학 방법론, 실무 하네스([`affaan-m/ECC`](https://github.com/affaan-m/ECC)), 11개 기업 사례, 20개 저장소 42건 인용·방법론 감사 원장 및 반증 가능한 실험 가설을 정리했습니다.
-  - 바로가기: [핵심 읽어야 할 문서 48편](https://github.com/coralstay/must-read-papers/blob/main/docs/01-ESSENTIAL_CANON_TOP_TIER.md) · [방법론·기업 사례](https://github.com/coralstay/must-read-papers/blob/main/docs/02-SE_METHODOLOGIES_AND_INDUSTRY_PLAYBOOK.md) · [인용 감사 원장](https://github.com/coralstay/must-read-papers/blob/main/docs/03-ADVERSARIAL_AUDIT_AND_CLEANUP_LEDGER.md) · [이론·실험 가설](https://github.com/coralstay/must-read-papers/blob/main/docs/04-THEORY_HYPOTHESES_AND_OPEN_PROBLEMS.md)
-- **로렌 탄(Lauren Tan, [`@poteto`](https://github.com/poteto))**: 결정론적 검증·에이전트 하네스 엔지니어링 스킬([`pstack`](https://github.com/cursor/plugins/tree/main/pstack)), 스킬 기반 에이전트 오케스트레이터([`poteto/noodle`](https://github.com/poteto/noodle)), 영속 메모리·스킬 개선([`poteto/brainmaxxing`](https://github.com/poteto/brainmaxxing))을 함께 참고합니다.
+- [**`must-read-papers`**](https://github.com/coralstay/must-read-papers): 8대 주제 무중복 문헌 48편(동료 심사·원전 32 · 프리프린트 16), 19대 소프트웨어 공학 방법론, 실무 하네스([`affaan-m/ECC`](https://github.com/affaan-m/ECC) · 로렌 탄 [`@poteto`](https://github.com/poteto) [`pstack`](https://github.com/cursor/plugins/tree/main/pstack)·[`noodle`](https://github.com/poteto/noodle)·[`brainmaxxing`](https://github.com/poteto/brainmaxxing)), 11개 기업 사례, 20개 저장소 42건 인용·방법론 감사 원장 및 반증 가능한 실험 가설을 정리했습니다.
+  - 바로가기: [핵심 읽어야 할 문서 48편](https://github.com/coralstay/must-read-papers/blob/main/docs/01-ESSENTIAL_CANON_TOP_TIER.md) · [방법론·하네스·기업 사례](https://github.com/coralstay/must-read-papers/blob/main/docs/02-SE_METHODOLOGIES_AND_INDUSTRY_PLAYBOOK.md) · [인용 감사 원장](https://github.com/coralstay/must-read-papers/blob/main/docs/03-ADVERSARIAL_AUDIT_AND_CLEANUP_LEDGER.md) · [이론·실험 가설](https://github.com/coralstay/must-read-papers/blob/main/docs/04-THEORY_HYPOTHESES_AND_OPEN_PROBLEMS.md)
 
 ---
 
