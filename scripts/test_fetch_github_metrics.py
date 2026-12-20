@@ -220,6 +220,70 @@ class FetchGitHubMetricsUnitTest(unittest.TestCase):
         self.assertEqual(updated["observed_at_utc"], "2026-12-20T02:00:00Z")
         self.assertEqual(updated["observed_date"], "2026-12-20")
 
+    def test_fetch_all_graphql_user_paginates_both_connections(self) -> None:
+        calls: list[tuple[str, dict]] = []
+
+        def fake_exec(query: str, variables: dict) -> dict:
+            calls.append((query, dict(variables)))
+            if query == fgm.GRAPHQL_QUERY:
+                base = _sample_graphql_user()
+                base["publicRepos"]["pageInfo"] = {"hasNextPage": True, "endCursor": "cur-pub-1"}
+                base["publicNonForkRepos"]["pageInfo"] = {"hasNextPage": True, "endCursor": "cur-nf-1"}
+                return base
+            if query == fgm.PUBLIC_REPOS_PAGE_QUERY:
+                self.assertEqual(variables["cursor"], "cur-pub-1")
+                return {
+                    "publicRepos": {
+                        "pageInfo": {"hasNextPage": False, "endCursor": None},
+                        "nodes": [
+                            {
+                                "name": "repo-page2",
+                                "description": "Second page public repo",
+                                "url": "https://github.com/coralstay/repo-page2",
+                                "isPrivate": False,
+                                "isFork": False,
+                                "isArchived": False,
+                            }
+                        ],
+                    }
+                }
+            if query == fgm.PUBLIC_NON_FORK_PAGE_QUERY:
+                self.assertEqual(variables["cursor"], "cur-nf-1")
+                return {
+                    "publicNonForkRepos": {
+                        "pageInfo": {"hasNextPage": False, "endCursor": None},
+                        "nodes": [
+                            {
+                                "name": "repo-page2",
+                                "isPrivate": False,
+                                "isFork": False,
+                                "pushedAt": "2026-12-20T01:00:00Z",
+                                "languages": {"edges": [{"size": 500, "node": {"name": "C", "color": "#555555"}}]},
+                                "latestRelease": None,
+                            }
+                        ],
+                    }
+                }
+            raise AssertionError("Unexpected query")
+
+        merged = fgm.fetch_all_graphql_user("coralstay", fake_exec)
+        self.assertEqual(len(calls), 3)
+        snap = fgm.build_metrics_snapshot(merged, login="coralstay", observed_at_utc="2026-12-20T07:00:00Z")
+        self.assertEqual(fgm.validate_metrics_snapshot(snap), [])
+        self.assertEqual(snap["repositories"]["public_total"], 3)
+        self.assertEqual(snap["repositories"]["public_non_fork_total"], 2)
+        self.assertEqual(
+            [item["name"] for item in snap["repositories"]["public_items"]],
+            ["fork-repo", "repo-a", "repo-page2"],
+        )
+        self.assertEqual(snap["languages"]["total_bytes"], 1500)
+
+    def test_daily_sync_workflow_guards_against_open_weekly_hub_pr(self) -> None:
+        workflow_path = fgm.REPO_ROOT / ".github" / "workflows" / "sync-profile-metrics.yml"
+        text = workflow_path.read_text(encoding="utf-8")
+        self.assertIn("chore/weekly-verification-hub", text)
+        self.assertIn("steps.check-weekly-pr.outputs.open != 'true'", text)
+
 
 if __name__ == "__main__":
     unittest.main()
