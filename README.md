@@ -14,9 +14,10 @@
 
 ---
 
-<div align="center">
-
 ## 1. 토이 프로젝트
+
+<details>
+<summary><strong>펼쳐 보기</strong> — 근거 프롬프팅 · 자동 검증 · 운영 공개 (Settlebook · pdf-flow-server · pdf-flow-markdown · kray · enclave-ssh-queue 등 6개)</summary>
 
 **도서 · 공식 문서 · 오픈소스 근거 프롬프팅 · 자동 검증 · 설계 · 운영 · 기술 스택 추적 공개**
 
@@ -24,8 +25,6 @@
 [![문서일치 허브](./docs/badges/docsync-hub.svg)](./docs/docsync/HUB.md)
 [![운영 환경](./badges/toy-live.svg)](https://github.com/coralstay/pdf-flow-server/blob/main/docs/operations/DEPLOYMENT_AND_ONPREM_GUIDE.md)
 [![공개 범위](./badges/toy-docs.svg)](https://github.com/coralstay/settlebook/tree/main/docs)
-
-</div>
 
 ### 1. [Settlebook](https://github.com/coralstay/settlebook)
 - **소개**: 외식 프랜차이즈·다점포의 배달 매출을 통합 정산하고, 불변 복식부기 원장과 회계 전표를 자동으로 발행·대사합니다.
@@ -65,73 +64,68 @@
 ### 6. [react-next-spring-postgresql-terraform-aws](https://github.com/coralstay/react-next-spring-postgresql-terraform-aws)
 - **소개**: `Next.js` · `Spring Boot` · `PostgreSQL` · `Terraform` · `AWS` 기반 풀스택 게시판 웹 애플리케이션 토이 프로젝트입니다.
 
----
-
-<div align="center">
+</details>
 
 ## 2. 배포 및 데이터베이스 경계 검증
 
-**토이 프로젝트 운영 중 부딪힌 점진적 배포 안전성과 데이터베이스 대 객체-관계 매핑 경계를 독립 저장소로 분리 검증**
+<details>
+<summary><strong>펼쳐 보기</strong> — 점진적 카나리 배포 · 데이터베이스 대 객체-관계 매핑 경계 검증 (canary-rollout-lab · pg-orm-boundary-lab, 2개)</summary>
 
-</div>
+**토이 프로젝트 운영 중 부딪힌 점진적 배포 안전성과 데이터베이스 대 객체-관계 매핑 경계를 독립 저장소로 분리 검증**
 
 | 저장소 | 상태 | 핵심 내용 | 바로가기 |
 | :--- | :--- | :--- | :--- |
 | [**`canary-rollout-lab`**](https://github.com/coralstay/canary-rollout-lab) | 운영 연동 | `Cloud Run v2` 대상 무의존 Python 카나리 제어 엔진(`1%→5%→25%→50%`), 30분 자동 롤백, 14대 시나리오(`S01~S14`), `Settlebook`·`pdf-flow-server` 커밋 해시 고정 연동 | [엔진](https://github.com/coralstay/canary-rollout-lab/blob/main/engine/canary_rollout.py) · [14대 시나리오](https://github.com/coralstay/canary-rollout-lab/blob/main/docs/scenarios/README.md) · [실측 리포트](https://github.com/coralstay/canary-rollout-lab/blob/main/docs/docsync/VERIFICATION.md) |
 | [**`pg-orm-boundary-lab`**](https://github.com/coralstay/pg-orm-boundary-lab) | 비용 중단 · 아카이브 | `Java 25` · `Spring Boot 4.2` · `Hibernate 7` · `PostgreSQL 18` 6축 영속성 경계 비교(`V5`). 클라우드 비용 부담으로 1계층 성능 실측 중단(`$0.00/월` 유지, 성능 가설 미검증 공개) | [중단·무결성 리포트](https://github.com/coralstay/pg-orm-boundary-lab/blob/main/docs/reports/VERIFICATION_REPORT.md) · [비용 중단 감사](https://github.com/coralstay/pg-orm-boundary-lab/blob/main/docs/ops-reports/OPS_REPORT.md) · [ADR-0001](https://github.com/coralstay/pg-orm-boundary-lab/blob/main/docs/adr/0001-six-axis-persistence-boundary-design.md) |
 
----
-
-<div align="center">
+</details>
 
 ## 3. AI로 개발하기
 
-**계속 진행 중 · 대학 졸업·캡스톤(발화 의도 추론 시스템)에서 출발한 질문 — 실험 1(지식 검증·검색 주입과 훅·백로그 제어) · 실험 2(명령줄 제어 평면 도구 자율 조합)**
+<details>
+<summary><strong>펼쳐 보기</strong> — 계속 진행 중 · 실험 1(지식 검증·검색 주입과 훅·백로그 제어) · 실험 2(명령줄 제어 평면 도구 자율 조합)</summary>
 
-</div>
+**계속 진행 중 · 대학 졸업·캡스톤(발화 의도 추론 시스템)에서 출발한 질문 — 실험 1(지식 검증·검색 주입과 훅·백로그 제어) · 실험 2(명령줄 제어 평면 도구 자율 조합)**
 
 > **상태 · 출발 질문**: 이 섹션의 실험 1·실험 2와 평가 기준은 모두 **계속 진행 중**입니다. *"자연어 발화 속 의도를 놓치지 않고 결정론적 시스템 동작으로 옮기는 방법"*에서 출발해 절반은 관측 중, 절반은 실험 기구 제작 중이며 공통 6대 축 평가 루브릭([`experiment-rubric.md`](https://github.com/coralstay/engineering-baselines/blob/main/docs/experiment-rubric.md))도 **아직 설계 중**입니다.
 
 - **실험 1 — 검증 지식 검색 주입과 훅·백로그 기반 프로그래밍**: 주어진 맥락과 도서 콘텐츠([`doctree`](https://github.com/coralstay/doctree)·[`freeride`](https://github.com/coralstay/freeride))를 문맥 단위로 분할해 사람이 직접 검증하고 평가셋(검증 코드·테스트·주의사항)을 구성합니다. 이후 검색(`Apache Lucene` 역색인 연동 예정)으로 관련 맥락을 대형 언어 모델(Large Language Model)에 주입하되, [`claude-code-agile-hooks`](https://github.com/coralstay/claude-code-agile-hooks)와 [`Backlog.md`](https://github.com/coralstay/Backlog.md) 명령줄 인터페이스(Command-Line Interface)로 명세에 맞는 코드를 선별·검증해 코드 품질을 높이고 오류·결함을 줄이는 프로그래밍 방식입니다. ([실험 1 동작 흐름 · 저장소 카탈로그](./docs/EXPERIMENT_1_ARCHIVE_AND_CATALOG.md))
 - **실험 2 — 명령줄 인터페이스(Command-Line Interface) 제어 평면 기반 자율 도구 활용 프로그래밍**: 단일 정본 카탈로그·타입 그래프·표준 `JSON` 봉투·유닉스 파이프 규격을 갖춘 명령줄 인터페이스 제어 평면을 구성하고, 대형 언어 모델에게 이 도구 집합을 제공해 자유롭게 조합·사용하도록 맡겼을 때의 프로그래밍 방식을 매 턴 스냅샷(`cli-matrix`)으로 계측합니다. ([실험 2 상세 설계 및 선행 근거](./docs/EXPERIMENT_2_CLI_CONTROL_PLANE.md) · [cli-showcase 라이브 페이지](https://coralstay.github.io/cli-showcase/) · [프로필 상세 문서 (`docs/`)](./docs/))
 
----
-
-<div align="center">
+</details>
 
 ## 4. 저장소 거버넌스 및 운영 기준
 
-**43개 저장소의 GitHub 규칙 집합(Repository Rulesets) · 코드 리뷰 폴백 · 보안 위생을 선언적 단일 정본으로 관리**
+<details>
+<summary><strong>펼쳐 보기</strong> — 43개 저장소 GitHub 규칙 집합 · 3단계 보호 수준(Strict·Standard·Baseline) · 리뷰 할당량 폴백 (coralstay/.github)</summary>
 
-</div>
+**43개 저장소의 GitHub 규칙 집합(Repository Rulesets) · 코드 리뷰 폴백 · 보안 위생을 선언적 단일 정본으로 관리**
 
 - [**`coralstay/.github`**](https://github.com/coralstay/.github): 계정 전역 기본 커뮤니티 건강 파일([`SECURITY.md`](https://github.com/coralstay/.github/blob/main/SECURITY.md) · [`CONTRIBUTING.md`](https://github.com/coralstay/.github/blob/main/CONTRIBUTING.md) · [`pull_request_template.md`](https://github.com/coralstay/.github/blob/main/pull_request_template.md)), 아키텍처 결정 기록(`ADR`), 3단계 보호 수준 규칙 집합 정본([`rulesets/catalog.json`](https://github.com/coralstay/.github/blob/main/rulesets/catalog.json)) 및 원격 드리프트 감사 도구([`sync_github_governance.py`](https://github.com/coralstay/.github/blob/main/scripts/sync_github_governance.py))를 관리하는 특수 저장소입니다.
 - **3단계 보호 수준 및 트레이드오프 ([`ADR-0001`](https://github.com/coralstay/.github/blob/main/docs/adr/0001-github-standard-governance-and-tradeoffs.md))**: `엄격 보호 (Strict, 2곳)`는 필수 상태 검사·`SSH` 서명·스쿼시 전용·대화 스레드 해소 필수·초안 병합 요청(Draft Pull Request) Copilot 리뷰를 적용하고, `표준 보호 (Standard, 8곳)`는 대화 해소 차단을 제외한 규칙 집합을, `기본 위생 (Baseline, 27곳)`은 분기 최신화(`allow_update_branch`)·비밀 스캔·푸시 보호 중심으로 차등 운영합니다.
 - **리뷰 할당량 폴백 및 작성-검토 분리 ([`ADR-0002`](https://github.com/coralstay/.github/blob/main/docs/adr/0002-copilot-quota-fallback-and-review-separation.md))**: `review_on_push: false`(초안 1회 자동 검토)로 할당량 소모를 제어하고, Copilot 할당량 소진·장애 시에도 결정적 지속적 통합은 상시 차단(`Fail-Closed`)하며 보안·원장·마이그레이션·인프라·워크플로 고위험 경로는 사람이 직접 검토·해소하고 저위험 경로는 작성자와 분리된 읽기 전용 독립 리뷰어 대조를 거칩니다.
   - 바로가기: [저장소 보호 수준 분류표](https://github.com/coralstay/.github/blob/main/docs/TIERS_AND_INVENTORY.md) · [의사결정 기록 원장(`docs/adr/`)](https://github.com/coralstay/.github/blob/main/docs/adr/README.md) · [보안 및 권한 경계](https://github.com/coralstay/.github/blob/main/docs/security-boundary.md)
 
----
-
-<div align="center">
+</details>
 
 ## 5. 읽어야 할 문서
 
-</div>
+<details>
+<summary><strong>펼쳐 보기</strong> — 48편 핵심 문헌 · 19대 소프트웨어 공학 방법론 · 실무 하네스(affaan-m/ECC · 로렌 탄 @poteto) · 11개 기업 사례 (must-read-papers)</summary>
 
 실험 1·2와 토이 프로젝트를 진행하면서 함께 읽어 두어야 할 논문, 고전 원전, 소프트웨어 공학 방법론, 실무 사례 및 인용 감사 기록을 한곳에 정리했습니다.
 
 - [**`must-read-papers`**](https://github.com/coralstay/must-read-papers): 8대 주제 무중복 문헌 48편(동료 심사·원전 32 · 프리프린트 16), 19대 소프트웨어 공학 방법론, 실무 하네스([`affaan-m/ECC`](https://github.com/affaan-m/ECC) · 로렌 탄 [`@poteto`](https://github.com/poteto) [`pstack`](https://github.com/cursor/plugins/tree/main/pstack)·[`noodle`](https://github.com/poteto/noodle)·[`brainmaxxing`](https://github.com/poteto/brainmaxxing)), 11개 기업 사례, 20개 저장소 42건 인용·방법론 감사 원장 및 반증 가능한 실험 가설을 정리했습니다.
   - 바로가기: [핵심 읽어야 할 문서 48편](https://github.com/coralstay/must-read-papers/blob/main/docs/01-ESSENTIAL_CANON_TOP_TIER.md) · [방법론·하네스·기업 사례](https://github.com/coralstay/must-read-papers/blob/main/docs/02-SE_METHODOLOGIES_AND_INDUSTRY_PLAYBOOK.md) · [인용 감사 원장](https://github.com/coralstay/must-read-papers/blob/main/docs/03-ADVERSARIAL_AUDIT_AND_CLEANUP_LEDGER.md) · [이론·실험 가설](https://github.com/coralstay/must-read-papers/blob/main/docs/04-THEORY_HYPOTHESES_AND_OPEN_PROBLEMS.md)
 
----
-
-<div align="center">
+</details>
 
 ## 6. 전체 저장소 목록
 
-**관련 주제별로 정리한 `coralstay` 공개 저장소 전체 목록 (43개)**
+<details>
+<summary><strong>펼쳐 보기</strong> — 주제별 coralstay 공개 저장소 전체 목록 (43개)</summary>
 
-</div>
+**관련 주제별로 정리한 `coralstay` 공개 저장소 전체 목록 (43개)**
 
 ### 토이 프로젝트 · 파일럿 · 경계 검증 (8개)
 - [**`settlebook`**](https://github.com/coralstay/settlebook): 외식 프랜차이즈·다점포의 배달 매출을 통합 정산하고 불변 복식부기 원장과 회계 전표를 발행·대사하는 백엔드·웹 플랫폼입니다. `Java 25`, `Spring Boot 4.2`, `PostgreSQL 18` 행 수준 보안, `Next.js` 운영 콘솔 및 `Cloud Run v2` 서버리스 배포 구성을 포함합니다.
@@ -185,3 +179,5 @@
 
 ### 읽어야 할 문서 (1개)
 - [**`must-read-papers`**](https://github.com/coralstay/must-read-papers): 실험 1·2와 에이전트 공학 작업을 진행하며 함께 읽어 두어야 할 논문·고전 원전 48편, 19대 소프트웨어 공학 방법론, 실무 하네스 및 11개 기업 사례를 정리한 문서 저장소입니다. 20개 저장소 42건의 인용·방법론 감사 원장과 반증 가능한 실험 가설을 함께 관리합니다.
+
+</details>
