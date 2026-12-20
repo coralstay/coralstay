@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 # ---
 # title: render_hero_svg
-# description: GitHub 프로필 대문용 라이트·다크 테마 대응 정적 SVG 히어로 배너 및 14종 클릭 가능 Bento 카드 생성·검증 스크립트
+# description: GitHub 프로필 대문용 라이트·다크 테마 대응 정적 SVG 히어로 배너, 14종 Bento 카드, GraphQL 활동·언어 카드 2종 생성 및 README 최근 활동 슬롯 동기화·검증 스크립트
 # authors: [coralstay, ai-antigravity]
 # license: AGPL-3.0-only
 # status: draft
 # created_date: '2026-12-20'
 # updated_date: '2026-12-20'
 # ---
-# [왜] GitHub 프로필 README는 인라인 CSS와 외부 스크립트를 차단하므로 외부 배지 서버 의존 없이 라이트·다크 테마에 자동 대응하는 정적 SVG 히어로와 2열 Bento 카드 세트를 단일 디자인 시스템으로 결정론적 생성·검증하기 위해 필요하다.
-# [동작] 입력: 테마 팔레트(dark/light), docs/docsync/hub-summary.v1.json(overall_status) 및 히어로·14종 Bento 카드 선언 목록 -> 처리: 스크립트·원격 URL 0건의 순수 정적 SVG 30장(히어로 2 + 카드 28) 조립 -> 출력: assets/hero-*.svg 및 assets/cards/*.svg 생성 또는 --check 바이트 일치 검증.
-# [확인] python3 scripts/render_hero_svg.py --check 종료 코드 0, scripts/test_render_hero_svg.py 통과(PASS/FAIL 상태 전환 포함) 및 rsvg-convert PNG 육안 검수로 확인한다.
-# [한계] docsync 종합 판정은 hub-summary.v1.json에서 동적으로 읽으나, 히어로 내 저장소 수·프로젝트 수·문헌 수는 선언 상수이므로 구조 변경 시 본 스크립트를 갱신·재실행해야 한다.
-"""GitHub 프로필 대문용 라이트·다크 정적 SVG 히어로 및 Bento 카드 렌더러."""
+# [왜] GitHub 프로필 README는 인라인 CSS와 외부 스크립트를 차단하므로 외부 배지·통계 서버 의존 없이 라이트·다크 테마에 자동 대응하는 정적 SVG 히어로·Bento 카드·GraphQL 활동·언어 카드와 최근 활동 표를 단일 디자인 시스템으로 결정론적 생성·검증하기 위해 필요하다.
+# [동작] 입력: 테마 팔레트(dark/light), docs/docsync/hub-summary.v1.json(overall_status), docs/stats/github-metrics.v1.json(GraphQL 공개 스냅샷), 14종 Bento 카드 선언 -> 처리: 스크립트·원격 URL 0건의 순수 정적 SVG 34장(히어로 2 + 프로젝트·랩 카드 28 + GraphQL 카드 4) 및 README 최근 활동 마크다운 슬롯 조립 -> 출력: assets/hero-*.svg, assets/cards/*.svg, README.md 슬롯 갱신 또는 --check 바이트 일치 검증.
+# [확인] python3 -B scripts/render_hero_svg.py --check 종료 코드 0, unittest 통과(PASS/FAIL·GraphQL 동적 수치·비공개/메타 제외·README 카드 1:1 대조) 및 rsvg-convert PNG 육안 검수로 확인한다.
+# [한계] docsync 종합 판정과 공개 저장소 수·활동·언어·릴리스·병합 요청은 커밋된 JSON 스냅샷에서 동적으로 읽으나, 비공개 저장소 수(2)·프로젝트 수·문헌 수는 선언 상수이므로 구조 변경 시 본 스크립트를 갱신해야 한다.
+"""GitHub 프로필 대문용 라이트·다크 정적 SVG 히어로, Bento·GraphQL 카드 및 최근 활동 슬롯 렌더러."""
 
 from __future__ import annotations
 
@@ -20,19 +20,28 @@ import argparse
 from dataclasses import dataclass
 import json
 from pathlib import Path
+import re
 import sys
+from typing import Any
 from xml.sax.saxutils import escape
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = REPO_ROOT / "assets"
 CARDS_DIR = ASSETS_DIR / "cards"
+README_PATH = REPO_ROOT / "README.md"
 HUB_SUMMARY_PATH = REPO_ROOT / "docs" / "docsync" / "hub-summary.v1.json"
+GITHUB_METRICS_PATH = REPO_ROOT / "docs" / "stats" / "github-metrics.v1.json"
+
+PRIVATE_REPOS_DECLARED = 2
 
 HERO_WIDTH = 880
 HERO_HEIGHT = 216
 
 CARD_WIDTH = 432
 CARD_HEIGHT = 140
+
+METRICS_SLOT_START = '<!-- github-metrics:start id="recent.activity" -->'
+METRICS_SLOT_END = '<!-- github-metrics:end id="recent.activity" -->'
 
 SANS_FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif"
 MONO_FONT = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace"
@@ -322,6 +331,12 @@ BENTO_CARDS: tuple[BentoCardSpec, ...] = (
     ),
 )
 
+METRIC_CARD_SLUGS: tuple[str, ...] = ("github-activity", "github-languages")
+
+
+def all_card_slugs() -> set[str]:
+    return {card.slug for card in BENTO_CARDS} | set(METRIC_CARD_SLUGS)
+
 
 def load_hub_overall_status(summary_path: Path = HUB_SUMMARY_PATH) -> str:
     """Read docsync hub overall_status dynamically from committed hub-summary JSON."""
@@ -332,10 +347,73 @@ def load_hub_overall_status(summary_path: Path = HUB_SUMMARY_PATH) -> str:
     return raw if raw else "UNKNOWN"
 
 
-def render_hero_svg(theme: ThemePalette, hub_status: str | None = None) -> str:
+def load_github_metrics(metrics_path: Path = GITHUB_METRICS_PATH) -> dict[str, Any]:
+    """Read committed GitHub GraphQL public metrics snapshot JSON."""
+    if not metrics_path.is_file():
+        raise FileNotFoundError(f"Missing GitHub metrics snapshot: {metrics_path}")
+    return json.loads(metrics_path.read_text(encoding="utf-8"))
+
+
+def _card_frame_prefix(cid: str, theme: ThemePalette, tone_fg: str, aria_label: str, title: str) -> str:
+    t = theme
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{CARD_WIDTH}" height="{CARD_HEIGHT}" '
+        f'viewBox="0 0 {CARD_WIDTH} {CARD_HEIGHT}" role="img" aria-label="{escape(aria_label)}">\n'
+        f"  <title>{escape(title)}</title>\n"
+        f"  <defs>\n"
+        f'    <clipPath id="clip-{cid}">\n'
+        f'      <rect x="0.5" y="0.5" width="{CARD_WIDTH - 1}" height="{CARD_HEIGHT - 1}" rx="12"/>\n'
+        f"    </clipPath>\n"
+        f'    <linearGradient id="cbg-{cid}" x1="0%" y1="0%" x2="100%" y2="100%">\n'
+        f'      <stop offset="0%" stop-color="{t.card_bg_start}"/>\n'
+        f'      <stop offset="100%" stop-color="{t.card_bg_end}"/>\n'
+        f"    </linearGradient>\n"
+        f'    <linearGradient id="cbar-{cid}" x1="0%" y1="0%" x2="100%" y2="0%">\n'
+        f'      <stop offset="0%" stop-color="{tone_fg}"/>\n'
+        f'      <stop offset="65%" stop-color="{tone_fg}" stop-opacity="0.25"/>\n'
+        f'      <stop offset="100%" stop-color="{tone_fg}" stop-opacity="0"/>\n'
+        f"    </linearGradient>\n"
+        f'    <radialGradient id="cglow-{cid}" cx="95%" cy="10%" r="55%">\n'
+        f'      <stop offset="0%" stop-color="{tone_fg}" stop-opacity="{"0.10" if t.name == "dark" else "0.06"}"/>\n'
+        f'      <stop offset="100%" stop-color="{tone_fg}" stop-opacity="0"/>\n'
+        f"    </radialGradient>\n"
+    )
+
+
+def _card_frame_shell(cid: str, theme: ThemePalette, tone_fg: str, tone_bg: str, tone_border: str, category: str, badge: str) -> str:
+    t = theme
+    badge_width = max(54, int(len(badge) * 7.0 + 20))
+    badge_x = CARD_WIDTH - 22 - 18 - badge_width
+    return (
+        f"  </defs>\n"
+        f'  <g clip-path="url(#clip-{cid})">\n'
+        f'    <rect width="{CARD_WIDTH}" height="{CARD_HEIGHT}" fill="url(#cbg-{cid})"/>\n'
+        f'    <rect width="{CARD_WIDTH}" height="{CARD_HEIGHT}" fill="url(#cglow-{cid})"/>\n'
+        f'    <rect x="0" y="0" width="{CARD_WIDTH}" height="2" fill="url(#cbar-{cid})"/>\n'
+        f"  </g>\n"
+        f'  <rect x="0.5" y="0.5" width="{CARD_WIDTH - 1}" height="{CARD_HEIGHT - 1}" rx="12" fill="none" stroke="{t.border}" stroke-width="1"/>\n'
+        f'  <circle cx="26" cy="24" r="3.2" fill="{tone_fg}"/>\n'
+        f'  <text x="36" y="27.5" font-family="{MONO_FONT}" font-size="9.5" font-weight="600" letter-spacing="1.0" fill="{tone_fg}">{escape(category)}</text>\n'
+        f'  <g transform="translate({badge_x}, 14)">\n'
+        f'    <rect width="{badge_width}" height="20" rx="10" fill="{tone_bg}" stroke="{tone_border}" stroke-width="1"/>\n'
+        f'    <text x="{badge_width / 2:.1f}" y="13.5" text-anchor="middle" font-family="{MONO_FONT}" font-size="9.5" font-weight="600" fill="{tone_fg}">{escape(badge)}</text>\n'
+        f"  </g>\n"
+        f'  <text x="{CARD_WIDTH - 22}" y="28" text-anchor="end" font-family="{SANS_FONT}" font-size="13" font-weight="600" fill="{t.arrow_color}">&#x2197;</text>\n'
+    )
+
+
+def render_hero_svg(
+    theme: ThemePalette,
+    hub_status: str | None = None,
+    metrics: dict[str, Any] | None = None,
+) -> str:
     """Render a deterministic static SVG hero banner for the given theme."""
     t = theme
     status = (hub_status or load_hub_overall_status()).strip().upper()
+    metrics_data = metrics if metrics is not None else load_github_metrics()
+    public_total = int((metrics_data.get("repositories") or {}).get("public_total", 44))
+    total_repos = public_total + PRIVATE_REPOS_DECLARED
+
     status_tone = "green" if status == "PASS" else ("red" if status == "FAIL" else "amber")
     pill_text_color, pill_bg_color, pill_border_color = t.tones[status_tone]
     pill_label = f"docsync v2 {status}"
@@ -347,7 +425,7 @@ def render_hero_svg(theme: ThemePalette, hub_status: str | None = None) -> str:
     dot_purple = t.tones["purple"][0]
 
     chips = [
-        (38, 192, dot_blue, "REPOS", "46 (44 public)"),
+        (38, 192, dot_blue, "REPOS", f"{total_repos} ({public_total} public)"),
         (242, 192, dot_green, "PROJECTS", "7 · 4 labs"),
         (446, 192, dot_amber, "AI LAB", "2 ongoing"),
         (650, 192, dot_purple, "CANON", "48 papers"),
@@ -444,59 +522,243 @@ def render_card_svg(card: BentoCardSpec, theme: ThemePalette) -> str:
     t = theme
     tone_fg, tone_bg, tone_border = t.tones[card.tone]
     cid = f"{card.slug}-{t.name}"
-    badge_width = max(54, int(len(card.badge) * 7.0 + 20))
-    badge_x = CARD_WIDTH - 22 - 18 - badge_width
-
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{CARD_WIDTH}" height="{CARD_HEIGHT}" '
-        f'viewBox="0 0 {CARD_WIDTH} {CARD_HEIGHT}" role="img" '
-        f'aria-label="{escape(card.title)} — {escape(card.line1)}">\n'
-        f"  <title>{escape(card.title)} ({escape(card.badge)})</title>\n"
-        f"  <defs>\n"
-        f'    <clipPath id="clip-{cid}">\n'
-        f'      <rect x="0.5" y="0.5" width="{CARD_WIDTH - 1}" height="{CARD_HEIGHT - 1}" rx="12"/>\n'
-        f"    </clipPath>\n"
-        f'    <linearGradient id="cbg-{cid}" x1="0%" y1="0%" x2="100%" y2="100%">\n'
-        f'      <stop offset="0%" stop-color="{t.card_bg_start}"/>\n'
-        f'      <stop offset="100%" stop-color="{t.card_bg_end}"/>\n'
-        f"    </linearGradient>\n"
-        f'    <linearGradient id="cbar-{cid}" x1="0%" y1="0%" x2="100%" y2="0%">\n'
-        f'      <stop offset="0%" stop-color="{tone_fg}"/>\n'
-        f'      <stop offset="65%" stop-color="{tone_fg}" stop-opacity="0.25"/>\n'
-        f'      <stop offset="100%" stop-color="{tone_fg}" stop-opacity="0"/>\n'
-        f"    </linearGradient>\n"
-        f'    <radialGradient id="cglow-{cid}" cx="95%" cy="10%" r="55%">\n'
-        f'      <stop offset="0%" stop-color="{tone_fg}" stop-opacity="{"0.10" if t.name == "dark" else "0.06"}"/>\n'
-        f'      <stop offset="100%" stop-color="{tone_fg}" stop-opacity="0"/>\n'
-        f"    </radialGradient>\n"
-        f"  </defs>\n"
-        f'  <g clip-path="url(#clip-{cid})">\n'
-        f'    <rect width="{CARD_WIDTH}" height="{CARD_HEIGHT}" fill="url(#cbg-{cid})"/>\n'
-        f'    <rect width="{CARD_WIDTH}" height="{CARD_HEIGHT}" fill="url(#cglow-{cid})"/>\n'
-        f'    <rect x="0" y="0" width="{CARD_WIDTH}" height="2" fill="url(#cbar-{cid})"/>\n'
-        f"  </g>\n"
-        f'  <rect x="0.5" y="0.5" width="{CARD_WIDTH - 1}" height="{CARD_HEIGHT - 1}" rx="12" fill="none" stroke="{t.border}" stroke-width="1"/>\n'
-        f'  <circle cx="26" cy="24" r="3.2" fill="{tone_fg}"/>\n'
-        f'  <text x="36" y="27.5" font-family="{MONO_FONT}" font-size="9.5" font-weight="600" letter-spacing="1.0" fill="{tone_fg}">{escape(card.category)}</text>\n'
-        f'  <g transform="translate({badge_x}, 14)">\n'
-        f'    <rect width="{badge_width}" height="20" rx="10" fill="{tone_bg}" stroke="{tone_border}" stroke-width="1"/>\n'
-        f'    <text x="{badge_width / 2:.1f}" y="13.5" text-anchor="middle" font-family="{MONO_FONT}" font-size="9.5" font-weight="600" fill="{tone_fg}">{escape(card.badge)}</text>\n'
-        f"  </g>\n"
-        f'  <text x="{CARD_WIDTH - 22}" y="28" text-anchor="end" font-family="{SANS_FONT}" font-size="13" font-weight="600" fill="{t.arrow_color}">&#x2197;</text>\n'
-        f'  <text x="22" y="56" font-family="{SANS_FONT}" font-size="16" font-weight="700" letter-spacing="-0.2" fill="{t.title}">{escape(card.title)}</text>\n'
-        f'  <text x="22" y="77" font-family="{SANS_FONT}" font-size="11.5" font-weight="500" fill="{t.subtitle_main}">{escape(card.line1)}</text>\n'
-        f'  <text x="22" y="95" font-family="{SANS_FONT}" font-size="11.5" font-weight="400" fill="{t.subtitle_muted}">{escape(card.line2)}</text>\n'
-        f'  <line x1="22" y1="109" x2="{CARD_WIDTH - 22}" y2="109" stroke="{t.divider}" stroke-width="1"/>\n'
-        f'  <text x="22" y="126" font-family="{MONO_FONT}" font-size="9.8" font-weight="500" fill="{t.footer_text}">{escape(card.stack)}</text>\n'
-        f"</svg>\n"
+        _card_frame_prefix(cid, t, tone_fg, f"{card.title} — {card.line1}", f"{card.title} ({card.badge})")
+        + _card_frame_shell(cid, t, tone_fg, tone_bg, tone_border, card.category, card.badge)
+        + f'  <text x="22" y="56" font-family="{SANS_FONT}" font-size="16" font-weight="700" letter-spacing="-0.2" fill="{t.title}">{escape(card.title)}</text>\n'
+        + f'  <text x="22" y="77" font-family="{SANS_FONT}" font-size="11.5" font-weight="500" fill="{t.subtitle_main}">{escape(card.line1)}</text>\n'
+        + f'  <text x="22" y="95" font-family="{SANS_FONT}" font-size="11.5" font-weight="400" fill="{t.subtitle_muted}">{escape(card.line2)}</text>\n'
+        + f'  <line x1="22" y1="109" x2="{CARD_WIDTH - 22}" y2="109" stroke="{t.divider}" stroke-width="1"/>\n'
+        + f'  <text x="22" y="126" font-family="{MONO_FONT}" font-size="9.8" font-weight="500" fill="{t.footer_text}">{escape(card.stack)}</text>\n'
+        + "</svg>\n"
     )
 
 
-def expected_outputs(hub_status: str | None = None) -> dict[Path, str]:
+def render_activity_card_svg(theme: ThemePalette, metrics: dict[str, Any]) -> str:
+    """Render GraphQL 1-year contribution summary and 16-week sparkline SVG card."""
+    t = theme
+    tone_fg, tone_bg, tone_border = t.tones["green"]
+    cid = f"github-activity-{t.name}"
+    contrib = metrics["contributions_1y"]
+    repos = metrics["repositories"]
+    observed_date = str(metrics["observed_date"])
+
+    total_str = f"{int(contrib['total']):,}"
+    commits_str = f"{int(contrib['commits']):,}"
+    prs_str = f"{int(contrib['pull_requests']):,}"
+    active_weeks = int(contrib["active_weeks"])
+    weekly = [int(v) for v in contrib["weekly_last_16"]]
+    max_val = max(weekly) if weekly else 1
+    scale_max = max(max_val, 1)
+
+    chart_x0 = 218
+    chart_y_bottom = 100
+    chart_h = 46.0
+    bar_w = 8
+    slot_w = 12
+
+    bars: list[str] = []
+    for idx, val in enumerate(weekly):
+        ratio = val / scale_max
+        bar_h = max(3.0, round(ratio * chart_h, 1)) if val > 0 else 2.0
+        bx = chart_x0 + idx * slot_w
+        by = round(chart_y_bottom - bar_h, 1)
+        opacity = "0.95" if (val == max_val or idx == len(weekly) - 1) else f"{0.32 + ratio * 0.50:.2f}"
+        bars.append(
+            f'  <rect x="{bx}" y="{by}" width="{bar_w}" height="{bar_h}" rx="2" fill="{tone_fg}" fill-opacity="{opacity}"/>'
+        )
+    bars_svg = "\n".join(bars)
+
+    footer = f"GraphQL Public Snapshot · {int(repos['public_total'])} repos · {observed_date}"
+    return (
+        _card_frame_prefix(
+            cid,
+            t,
+            tone_fg,
+            f"GitHub 최근 1년 공개 활동 — 기여 {total_str}건, 커밋 {commits_str}건, 병합 요청 {prs_str}건",
+            f"GitHub Activity ({total_str} contributions)",
+        )
+        + _card_frame_shell(cid, t, tone_fg, tone_bg, tone_border, "GITHUB ACTIVITY · GRAPHQL", "PUBLIC 1Y")
+        + f'  <text x="22" y="64" font-family="{SANS_FONT}" font-size="22" font-weight="700" letter-spacing="-0.4" fill="{t.title}">{escape(total_str)}'
+        + f'<tspan dx="6" font-size="11" font-weight="500" fill="{t.subtitle_muted}">기여 (1년)</tspan></text>\n'
+        + f'  <text x="22" y="83" font-family="{SANS_FONT}" font-size="11" font-weight="500" fill="{t.subtitle_main}">커밋 {escape(commits_str)} · 병합 요청 {escape(prs_str)}</text>\n'
+        + f'  <text x="22" y="99" font-family="{MONO_FONT}" font-size="9.5" font-weight="500" fill="{t.subtitle_muted}">{active_weeks}w active · peak {max_val}/wk</text>\n'
+        + f'  <text x="{CARD_WIDTH - 22}" y="47" text-anchor="end" font-family="{MONO_FONT}" font-size="8.5" font-weight="600" fill="{t.subtitle_muted}">16W WEEKLY TREND</text>\n'
+        + f'  <line x1="{chart_x0}" y1="54" x2="{CARD_WIDTH - 22}" y2="54" stroke="{t.divider}" stroke-width="1" stroke-dasharray="2,3"/>\n'
+        + f'  <line x1="{chart_x0}" y1="77" x2="{CARD_WIDTH - 22}" y2="77" stroke="{t.divider}" stroke-width="1" stroke-dasharray="2,3"/>\n'
+        + f'  <line x1="{chart_x0}" y1="{chart_y_bottom}" x2="{CARD_WIDTH - 22}" y2="{chart_y_bottom}" stroke="{t.divider}" stroke-width="1"/>\n'
+        + f"{bars_svg}\n"
+        + f'  <line x1="22" y1="109" x2="{CARD_WIDTH - 22}" y2="109" stroke="{t.divider}" stroke-width="1"/>\n'
+        + f'  <text x="22" y="126" font-family="{MONO_FONT}" font-size="9.8" font-weight="500" fill="{t.footer_text}">{escape(footer)}</text>\n'
+        + "</svg>\n"
+    )
+
+
+def render_languages_card_svg(theme: ThemePalette, metrics: dict[str, Any]) -> str:
+    """Render GraphQL public non-fork repository language breakdown SVG card."""
+    t = theme
+    tone_fg, tone_bg, tone_border = t.tones["blue"]
+    cid = f"github-languages-{t.name}"
+    repos = metrics["repositories"]
+    langs_block = metrics["languages"]
+    items = langs_block["items"]
+    total_bytes = int(langs_block["total_bytes"])
+    mb_badge = f"{total_bytes / 1_000_000:.1f} MB"
+    non_fork_total = int(repos["public_non_fork_total"])
+
+    bar_x = 22.0
+    bar_y = 61
+    bar_total_w = 388.0
+    bar_h = 10
+
+    segments: list[str] = []
+    cursor = bar_x
+    for idx, item in enumerate(items):
+        if idx == len(items) - 1:
+            seg_w = max(0.0, (bar_x + bar_total_w) - cursor)
+        else:
+            raw_w = bar_total_w * (int(item["bytes"]) / max(total_bytes, 1))
+            seg_w = max(2.0, round(raw_w, 1)) if int(item["bytes"]) > 0 else 0.0
+            if cursor + seg_w > bar_x + bar_total_w:
+                seg_w = max(0.0, (bar_x + bar_total_w) - cursor)
+        color = str(item.get("color") or "#8b949e")
+        segments.append(
+            f'    <rect x="{cursor:.1f}" y="{bar_y}" width="{seg_w:.1f}" height="{bar_h}" fill="{escape(color)}"/>'
+        )
+        cursor += seg_w
+    segments_svg = "\n".join(segments)
+
+    legend_items = [item for item in items if item["name"] != "Other"][:6]
+    legend_svg_lines: list[str] = []
+    col_bounds = ((22, 140), (156, 274), (290, 410))
+    row_ys = (86, 101)
+    for idx, item in enumerate(legend_items):
+        col = idx % 3
+        row = idx // 3
+        lx, rx = col_bounds[col]
+        ly = row_ys[row]
+        color = str(item.get("color") or "#8b949e")
+        pct_text = f"{float(item['percent']):.1f}%"
+        legend_svg_lines.append(
+            f'  <circle cx="{lx + 4}" cy="{ly - 3.5}" r="3.2" fill="{escape(color)}"/>\n'
+            f'  <text x="{lx + 12}" y="{ly}" font-family="{MONO_FONT}" font-size="9.8" font-weight="600" fill="{t.subtitle_main}">{escape(str(item["name"]))}</text>\n'
+            f'  <text x="{rx}" y="{ly}" text-anchor="end" font-family="{MONO_FONT}" font-size="9.5" font-weight="500" fill="{t.subtitle_muted}">{escape(pct_text)}</text>'
+        )
+    legend_svg = "\n".join(legend_svg_lines)
+
+    releases = metrics.get("latest_releases") or []
+    observed_date = str(metrics["observed_date"])
+    if releases:
+        latest = releases[0]
+        extra = f" (+{len(releases) - 1})" if len(releases) > 1 else ""
+        footer = f"Latest Release: {latest['repo']} {latest['tag']}{extra} · {observed_date}"
+    else:
+        footer = f"Public Non-Fork Languages · {non_fork_total} repos · {observed_date}"
+
+    return (
+        _card_frame_prefix(
+            cid,
+            t,
+            tone_fg,
+            f"공개 비포크 저장소 {non_fork_total}개 언어 비중 ({mb_badge})",
+            f"Language Mix ({mb_badge})",
+        )
+        + f'    <clipPath id="bar-clip-{cid}">\n'
+        + f'      <rect x="{int(bar_x)}" y="{bar_y}" width="{int(bar_total_w)}" height="{bar_h}" rx="5"/>\n'
+        + "    </clipPath>\n"
+        + _card_frame_shell(cid, t, tone_fg, tone_bg, tone_border, "LANGUAGE MIX · GRAPHQL", mb_badge)
+        + f'  <text x="22" y="51" font-family="{SANS_FONT}" font-size="14.5" font-weight="700" letter-spacing="-0.2" fill="{t.title}">공개 비포크 저장소 언어 비중 ({non_fork_total}개)</text>\n'
+        + f'  <g clip-path="url(#bar-clip-{cid})">\n'
+        + f'    <rect x="{int(bar_x)}" y="{bar_y}" width="{int(bar_total_w)}" height="{bar_h}" fill="{t.divider}"/>\n'
+        + f"{segments_svg}\n"
+        + "  </g>\n"
+        + f"{legend_svg}\n"
+        + f'  <line x1="22" y1="109" x2="{CARD_WIDTH - 22}" y2="109" stroke="{t.divider}" stroke-width="1"/>\n'
+        + f'  <text x="22" y="126" font-family="{MONO_FONT}" font-size="9.5" font-weight="500" fill="{t.footer_text}">{escape(footer)}</text>\n'
+        + "</svg>\n"
+    )
+
+
+def _md_escape(text: str, max_len: int = 76) -> str:
+    cleaned = " ".join(text.split()).replace("|", "\\|")
+    if len(cleaned) > max_len:
+        cleaned = cleaned[: max_len - 1].rstrip() + "…"
+    return cleaned
+
+
+def render_recent_activity_markdown(metrics: dict[str, Any]) -> str:
+    """Render deterministic Markdown tables for latest releases and recent public code PRs."""
+    observed = str(metrics["observed_date"])
+    releases = metrics.get("latest_releases") or []
+    prs = metrics.get("recent_merged_prs") or []
+
+    lines: list[str] = [
+        f"> **기준일**: `{observed}` · GitHub GraphQL 공개 스냅샷([`docs/stats/github-metrics.v1.json`](./docs/stats/github-metrics.v1.json)) 기준이며, 비공개 저장소와 프로필 메타 저장소(`coralstay`) 자체 문서 병합 요청은 제외했습니다.",
+        "",
+        "### 최신 태그 릴리스",
+        "",
+        "| 저장소 | 최신 태그 | 배포일 |",
+        "| :--- | :---: | :---: |",
+    ]
+    if releases:
+        for rel in releases:
+            repo = _md_escape(str(rel["repo"]), 40)
+            tag = _md_escape(str(rel["tag"]), 24)
+            date = _md_escape(str(rel["published_date"]), 16)
+            url = str(rel["url"])
+            lines.append(f"| [**`{repo}`**](https://github.com/coralstay/{repo}) | [`{tag}`]({url}) | `{date}` |")
+    else:
+        lines.append("| — | 릴리스 없음 | — |")
+
+    lines.extend(
+        [
+            "",
+            "### 최근 공개 코드·도구 병합 요청",
+            "",
+            "| 저장소 | 병합 요청 | 병합일 |",
+            "| :--- | :--- | :---: |",
+        ]
+    )
+    if prs:
+        for pr in prs:
+            repo = _md_escape(str(pr["repo"]), 36)
+            num = int(pr["number"])
+            title = _md_escape(str(pr["title"]), 72)
+            date = _md_escape(str(pr["merged_date"]), 16)
+            url = str(pr["url"])
+            lines.append(f"| **`{repo}`** | [#{num} {title}]({url}) | `{date}` |")
+    else:
+        lines.append("| — | 최근 병합 요청 없음 | — |")
+
+    return "\n".join(lines)
+
+
+def inject_recent_activity_slot(readme_text: str, metrics: dict[str, Any]) -> str:
+    """Replace the github-metrics recent.activity marker block in README.md deterministically."""
+    pattern = re.compile(
+        re.escape(METRICS_SLOT_START) + r".*?" + re.escape(METRICS_SLOT_END),
+        flags=re.DOTALL,
+    )
+    if not pattern.search(readme_text):
+        raise ValueError(f"Missing marker slot {METRICS_SLOT_START} ... {METRICS_SLOT_END} in README.md")
+    rendered = render_recent_activity_markdown(metrics)
+    replacement = f"{METRICS_SLOT_START}\n{rendered}\n{METRICS_SLOT_END}"
+    return pattern.sub(lambda _: replacement, readme_text, count=1)
+
+
+def expected_outputs(
+    hub_status: str | None = None,
+    metrics: dict[str, Any] | None = None,
+) -> dict[Path, str]:
     status = hub_status or load_hub_overall_status()
+    metrics_data = metrics if metrics is not None else load_github_metrics()
     outputs: dict[Path, str] = {
-        ASSETS_DIR / "hero-dark.svg": render_hero_svg(DARK_THEME, hub_status=status),
-        ASSETS_DIR / "hero-light.svg": render_hero_svg(LIGHT_THEME, hub_status=status),
+        ASSETS_DIR / "hero-dark.svg": render_hero_svg(DARK_THEME, hub_status=status, metrics=metrics_data),
+        ASSETS_DIR / "hero-light.svg": render_hero_svg(LIGHT_THEME, hub_status=status, metrics=metrics_data),
+        CARDS_DIR / "github-activity-dark.svg": render_activity_card_svg(DARK_THEME, metrics_data),
+        CARDS_DIR / "github-activity-light.svg": render_activity_card_svg(LIGHT_THEME, metrics_data),
+        CARDS_DIR / "github-languages-dark.svg": render_languages_card_svg(DARK_THEME, metrics_data),
+        CARDS_DIR / "github-languages-light.svg": render_languages_card_svg(LIGHT_THEME, metrics_data),
     }
     for card in BENTO_CARDS:
         outputs[CARDS_DIR / f"{card.slug}-dark.svg"] = render_card_svg(card, DARK_THEME)
@@ -505,27 +767,35 @@ def expected_outputs(hub_status: str | None = None) -> dict[Path, str]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Render or check profile hero and Bento card SVG assets.")
-    parser.add_argument("--check", action="store_true", help="Verify committed SVGs match renderer output.")
+    parser = argparse.ArgumentParser(description="Render or check profile hero, Bento/GraphQL SVGs, and README recent slot.")
+    parser.add_argument("--check", action="store_true", help="Verify committed SVGs and README slot match renderer output.")
     args = parser.parse_args(argv)
 
-    outputs = expected_outputs()
+    metrics = load_github_metrics()
+    outputs = expected_outputs(metrics=metrics)
+    current_readme = README_PATH.read_text(encoding="utf-8")
+    expected_readme = inject_recent_activity_slot(current_readme, metrics)
+
     if args.check:
         mismatches = []
         for path, content in outputs.items():
             if not path.is_file() or path.read_text(encoding="utf-8") != content:
                 mismatches.append(str(path.relative_to(REPO_ROOT)))
+        if current_readme != expected_readme:
+            mismatches.append("README.md (github-metrics slot)")
         if mismatches:
             print(f"[hero-svg] DRIFT ({len(mismatches)}): {', '.join(mismatches)}", file=sys.stderr)
             return 1
-        print(f"[hero-svg] PASS: {len(outputs)} SVG assets match renderer output")
+        print(f"[hero-svg] PASS: {len(outputs)} SVG assets and README recent activity slot match renderer output")
         return 0
 
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     CARDS_DIR.mkdir(parents=True, exist_ok=True)
     for path, content in outputs.items():
         path.write_text(content, encoding="utf-8")
-    print(f"[hero-svg] WROTE: {len(outputs)} SVG assets under assets/")
+    if current_readme != expected_readme:
+        README_PATH.write_text(expected_readme, encoding="utf-8")
+    print(f"[hero-svg] WROTE: {len(outputs)} SVG assets and synced README recent activity slot")
     return 0
 
 

@@ -7,7 +7,7 @@
 </a>
 
 <p align="center">
-  <sub>바로가기 · <a href="#주요-프로젝트">주요 프로젝트 (7)</a> · <a href="#검증-랩--리팩토링--ai-개발-실험--기준과-문헌">검증 랩 · 리팩토링 · AI 실험</a> · <a href="#상세-탐색--전체-저장소-46">상세 탐색 · 전체 저장소 (46)</a> · <a href="./docs/docsync/HUB.md">통합 검증 허브</a> · <a href="./docs/README.md">문서 색인</a></sub>
+  <sub>바로가기 · <a href="#주요-프로젝트">주요 프로젝트 (7)</a> · <a href="#검증-랩--리팩토링--ai-개발-실험--기준과-문헌">검증 랩 · 리팩토링 · AI 실험</a> · <a href="#github-활동--언어-비중-graphql-스냅샷">활동 · 언어 (GraphQL)</a> · <a href="#상세-탐색--전체-저장소-46">상세 탐색 · 전체 저장소 (46)</a> · <a href="./docs/docsync/HUB.md">통합 검증 허브</a> · <a href="./docs/README.md">문서 색인</a></sub>
 </p>
 
 # 주요 프로젝트
@@ -51,6 +51,13 @@
 <p align="center">
   <a href="https://github.com/coralstay/.github"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/governance-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/governance-light.svg"><img alt="저장소 거버넌스 — coralstay/.github 규칙 집합 및 3단계 보호 수준" src="./assets/cards/governance-light.svg" width="49%"></picture></a>
   <a href="https://github.com/coralstay/must-read-papers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/must-read-papers-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/must-read-papers-light.svg"><img alt="읽어야 할 문서 — must-read-papers 48편 · 19대 방법론 · 10종 하네스" src="./assets/cards/must-read-papers-light.svg" width="49%"></picture></a>
+</p>
+
+## GitHub 활동 · 언어 비중 (GraphQL 스냅샷)
+
+<p align="center">
+  <a href="https://github.com/coralstay"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/github-activity-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/github-activity-light.svg"><img alt="GitHub 최근 1년 공개 활동 — 기여 수·커밋·병합 요청 및 16주 추세 스파크라인" src="./assets/cards/github-activity-light.svg" width="49%"></picture></a>
+  <a href="https://github.com/coralstay?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/github-languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/github-languages-light.svg"><img alt="공개 비포크 저장소 언어 바이트 비중 및 최신 릴리스 요약" src="./assets/cards/github-languages-light.svg" width="49%"></picture></a>
 </p>
 
 ## 상세 탐색 · 전체 저장소 (46)
@@ -158,6 +165,33 @@
 
 - [**`must-read-papers`**](https://github.com/coralstay/must-read-papers): 8대 주제 무중복 문헌 48편(동료 심사·원전 32 · 프리프린트 16), 19대 소프트웨어 공학 방법론, 실무 하네스([`affaan-m/ECC`](https://github.com/affaan-m/ECC) · 로렌 탄 [`@poteto`](https://github.com/poteto) [`pstack`](https://github.com/cursor/plugins/tree/main/pstack)·[`noodle`](https://github.com/poteto/noodle)·[`brainmaxxing`](https://github.com/poteto/brainmaxxing)), 11개 기업 사례, 20개 저장소 42건 인용·방법론 감사 원장 및 반증 가능한 실험 가설을 정리했습니다.
   - 바로가기: [핵심 읽어야 할 문서 48편](https://github.com/coralstay/must-read-papers/blob/main/docs/01-ESSENTIAL_CANON_TOP_TIER.md) · [방법론·하네스·기업 사례](https://github.com/coralstay/must-read-papers/blob/main/docs/02-SE_METHODOLOGIES_AND_INDUSTRY_PLAYBOOK.md) · [인용 감사 원장](https://github.com/coralstay/must-read-papers/blob/main/docs/03-ADVERSARIAL_AUDIT_AND_CLEANUP_LEDGER.md) · [이론·실험 가설](https://github.com/coralstay/must-read-papers/blob/main/docs/04-THEORY_HYPOTHESES_AND_OPEN_PROBLEMS.md)
+
+</details>
+
+<details>
+<summary><strong>최근 릴리스 · 공개 코드 병합 요청</strong> · <code>GraphQL 스냅샷</code> — 최신 태그 · 최근 코드 변경</summary>
+
+<!-- github-metrics:start id="recent.activity" -->
+> **기준일**: `2026-12-20` · GitHub GraphQL 공개 스냅샷([`docs/stats/github-metrics.v1.json`](./docs/stats/github-metrics.v1.json)) 기준이며, 비공개 저장소와 프로필 메타 저장소(`coralstay`) 자체 문서 병합 요청은 제외했습니다.
+
+### 최신 태그 릴리스
+
+| 저장소 | 최신 태그 | 배포일 |
+| :--- | :---: | :---: |
+| [**`ebpf-wire-to-code-tracer`**](https://github.com/coralstay/ebpf-wire-to-code-tracer) | [`v2.0.4`](https://github.com/coralstay/ebpf-wire-to-code-tracer/releases/tag/v2.0.4) | `2026-12-19` |
+| [**`enclave-ssh-queue`**](https://github.com/coralstay/enclave-ssh-queue) | [`v0.5.2`](https://github.com/coralstay/enclave-ssh-queue/releases/tag/v0.5.2) | `2026-12-18` |
+
+### 최근 공개 코드·도구 병합 요청
+
+| 저장소 | 병합 요청 | 병합일 |
+| :--- | :--- | :---: |
+| **`.github`** | [#3 docs(governance): register erp-toy, refactoring-mechanical, and refacto…](https://github.com/coralstay/.github/pull/3) | `2026-12-20` |
+| **`settlebook`** | [#57 feat(accounting): period close lock, solo manual adjustment, and persis…](https://github.com/coralstay/settlebook/pull/57) | `2026-12-20` |
+| **`settlebook`** | [#56 fix(ops,ci): preserve watchdog outputs on rollback, add auto-recovery,…](https://github.com/coralstay/settlebook/pull/56) | `2026-12-20` |
+| **`settlebook`** | [#54 feat(sre,security,ops): add retention API, rate limit, /sim auth guard,…](https://github.com/coralstay/settlebook/pull/54) | `2026-12-20` |
+| **`dev-toolchain`** | [#19 feat(formal): add opt-in formal verification tools profile and sync wor…](https://github.com/coralstay/dev-toolchain/pull/19) | `2026-12-20` |
+| **`dev-toolchain`** | [#18 chore(workspace): rename mechanical-refactor and domain-refactor to ref…](https://github.com/coralstay/dev-toolchain/pull/18) | `2026-12-20` |
+<!-- github-metrics:end id="recent.activity" -->
 
 </details>
 

@@ -46,9 +46,10 @@ jobs:
           tar -xzf "$TARBALL" -C "$RUNNER_TEMP" actionlint
           "$RUNNER_TEMP/actionlint" .github/workflows/*.yml
 
-      - name: Verify committed hub SHA-256 integrity and run unit tests
+      - name: Verify committed hub SHA-256 integrity, GraphQL snapshot, and run unit tests
         run: |
           python3 scripts/build_verification_hub.py --check
+          python3 scripts/fetch_github_metrics.py --check
           python3 -m unittest discover -s scripts -p "test_*.py" -v
 
       - name: Enforce offline docsync v2.1 hub, README format, slots, and SVG badge consistency
