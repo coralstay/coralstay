@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 # ---
 # title: render_hero_svg
-# description: GitHub 프로필 대문용 라이트·다크 테마 대응 정적 SVG 히어로 배너, 14종 Bento 카드, GraphQL 활동·언어 카드 2종 생성 및 README 최근 활동 슬롯 동기화·검증 스크립트
+# description: GitHub 프로필 대문용 라이트·다크 테마 대응 정적 SVG 히어로 배너, 문제점 요약 배너 카드, 14종 Bento 카드, GraphQL 활동·언어 카드 2종 생성 및 README 최근 활동 슬롯 동기화·검증 스크립트
 # authors: [coralstay, ai-antigravity]
 # license: AGPL-3.0-only
 # status: draft
 # created_date: '2026-12-20'
-# updated_date: '2026-12-20'
+# updated_date: '2026-12-21'
 # ---
-# [왜] GitHub 프로필 README는 인라인 CSS와 외부 스크립트를 차단하므로 외부 배지·통계 서버 의존 없이 라이트·다크 테마에 자동 대응하는 정적 SVG 히어로·Bento 카드·GraphQL 활동·언어 카드와 최근 활동 표를 단일 디자인 시스템으로 결정론적 생성·검증하기 위해 필요하다.
-# [동작] 입력: 테마 팔레트(dark/light), docs/docsync/hub-summary.v1.json(overall_status), docs/stats/github-metrics.v1.json(GraphQL 공개 스냅샷), docs/stats/repo-directory.json(공개 저장소 소개 사전), 14종 Bento 카드 선언 -> 처리: 스크립트·원격 URL 0건의 순수 정적 SVG 34장(히어로 2 + 프로젝트·랩 카드 28 + GraphQL 카드 4) 및 README 최근 활동·공개 저장소 디렉터리 슬롯 조립 -> 출력: assets/hero-*.svg, assets/cards/*.svg, README.md 슬롯 갱신 또는 --check 바이트 일치 검증.
+# [왜] GitHub 프로필 README는 인라인 CSS와 외부 스크립트를 차단하므로 외부 배지·통계 서버 의존 없이 라이트·다크 테마에 자동 대응하는 정적 SVG 히어로·문제점 요약 카드·Bento 카드·GraphQL 활동·언어 카드와 최근 활동 표를 단일 디자인 시스템으로 결정론적 생성·검증하기 위해 필요하다.
+# [동작] 입력: 테마 팔레트(dark/light), docs/docsync/hub-summary.v1.json(overall_status), docs/stats/github-metrics.v1.json(GraphQL 공개 스냅샷), docs/stats/repo-directory.json(공개 저장소 소개 사전), 14종 Bento 카드 선언 -> 처리: 스크립트·원격 URL 0건의 순수 정적 SVG 36장(히어로 2 + 문제점 요약 카드 2 + 프로젝트·랩 카드 28 + GraphQL 카드 4) 및 README 최근 활동·공개 저장소 디렉터리 슬롯 조립 -> 출력: assets/hero-*.svg, assets/cards/*.svg, README.md 슬롯 갱신 또는 --check 바이트 일치 검증.
 # [확인] python3 -B scripts/render_hero_svg.py --check 종료 코드 0, unittest 통과(PASS/FAIL·공개 저장소 단일 기준 동적 수치·신규 포크 자동 편입·README 카드 1:1 대조) 및 rsvg-convert PNG 육안 검수로 확인한다.
 # [한계] docsync 종합 판정과 공개 저장소 수·목록·활동·언어·릴리스·병합 요청은 커밋된 JSON 스냅샷에서 동적으로 읽으나, 프로젝트 수·문헌 수는 선언 상수이고 신규 저장소의 맞춤 한국어 분류는 docs/stats/repo-directory.json 갱신 전까지 원격 설명으로 자동 편입된다.
 """GitHub 프로필 대문용 라이트·다크 정적 SVG 히어로, Bento·GraphQL 카드 및 최근 활동 슬롯 렌더러."""
@@ -35,6 +35,9 @@ REPO_DIRECTORY_PATH = REPO_ROOT / "docs" / "stats" / "repo-directory.json"
 
 HERO_WIDTH = 880
 HERO_HEIGHT = 216
+
+AUDIT_CARD_WIDTH = 880
+AUDIT_CARD_HEIGHT = 228
 
 CARD_WIDTH = 432
 CARD_HEIGHT = 140
@@ -333,10 +336,11 @@ BENTO_CARDS: tuple[BentoCardSpec, ...] = (
 )
 
 METRIC_CARD_SLUGS: tuple[str, ...] = ("github-activity", "github-languages")
+WIDE_CARD_SLUGS: tuple[str, ...] = ("workspace-audit",)
 
 
 def all_card_slugs() -> set[str]:
-    return {card.slug for card in BENTO_CARDS} | set(METRIC_CARD_SLUGS)
+    return {card.slug for card in BENTO_CARDS} | set(METRIC_CARD_SLUGS) | set(WIDE_CARD_SLUGS)
 
 
 def load_hub_overall_status(summary_path: Path = HUB_SUMMARY_PATH) -> str:
@@ -520,6 +524,102 @@ def render_hero_svg(
         f'  <polygon points="750.5,119 757.5,119 754,124" fill="{t.connector}"/>\n'
         f"{nodes_svg}\n"
         f"{chips_svg}\n"
+        f"</svg>\n"
+    )
+
+
+def render_workspace_audit_card_svg(theme: ThemePalette) -> str:
+    """Render full-width self-audit summary card placed between the hero banner and main projects."""
+    t = theme
+    tone_fg, tone_bg, tone_border = t.tones["red"]
+    amber_fg = t.tones["amber"][0]
+    cid = f"workspace-audit-{t.name}"
+    w = AUDIT_CARD_WIDTH
+    h = AUDIT_CARD_HEIGHT
+
+    badge = "AUDIT · 6 ISSUES"
+    badge_w = max(96, int(len(badge) * 6.8 + 20))
+    badge_x = w - 24 - 18 - badge_w
+
+    chips = [
+        (24, 194, amber_fg, "META · LEARN", "33/43 (76.7%)"),
+        (230, 194, tone_fg, "NO WORKFLOW", "27/43 (62.8%)"),
+        (436, 194, amber_fg, "DOCSYNC 0/0", "30/40 (75.0%)"),
+        (642, 214, tone_fg, "UNCOMMITTED", "11 repos · 2,259"),
+    ]
+    chip_elements = []
+    for x, cw, dot_color, label, value in chips:
+        chip_elements.append(
+            f'  <g transform="translate({x}, 72)">\n'
+            f'    <rect width="{cw}" height="26" rx="6" fill="{t.chip_bg}" stroke="{t.chip_border}" stroke-width="1"/>\n'
+            f'    <circle cx="12" cy="13" r="3" fill="{dot_color}"/>\n'
+            f'    <text x="22" y="16.5" font-family="{MONO_FONT}" font-size="9.5" font-weight="600" fill="{t.chip_label}">{escape(label)}</text>\n'
+            f'    <text x="{cw - 10}" y="16.5" text-anchor="end" font-family="{MONO_FONT}" font-size="10" font-weight="600" fill="{t.chip_value}">{escape(value)}</text>\n'
+            f"  </g>"
+        )
+    chips_svg = "\n".join(chip_elements)
+
+    issues = (
+        (24, 122, "1. 수단·목적 역전", "메타·학습 45.6만 줄(50.9%) · 빈 트랙 16/17 · 풀이 0/151"),
+        (450, 122, "4. 파편화·중복", "3중 잠금 수정 · build-diagrams 4분기 · 중복 저장소 쌍"),
+        (24, 146, "2. 통과(PASS) 착시", "스텁 4/10 · 보안 우회 7건 · erp-toy 코드 0줄 · 실측 0회"),
+        (450, 146, "5. 미커밋·문서 모순", "2,259건 방치 · .gitignore 훼손 · 911줄 README · 10브랜치"),
+        (24, 170, "3. 핵심 가설 미실증", "실험 1 2단 파이프라인 중단 · 실험 2 모델 호출 0회"),
+        (450, 170, "6. 인공지능 감가상각", "임시 하네스·도서 공장 29/43(67%) · 핵심 7개 집중 권고"),
+    )
+    issue_elements = []
+    for x, y, label, detail in issues:
+        issue_elements.append(
+            f'  <circle cx="{x + 4}" cy="{y - 3.5}" r="2.6" fill="{tone_fg}"/>\n'
+            f'  <text x="{x + 13}" y="{y}" font-family="{SANS_FONT}" font-size="11.2" font-weight="700" fill="{t.subtitle_main}">{escape(label)}</text>\n'
+            f'  <text x="{x + 122}" y="{y}" font-family="{SANS_FONT}" font-size="10.8" font-weight="400" fill="{t.subtitle_muted}">{escape(detail)}</text>'
+        )
+    issues_svg = "\n".join(issue_elements)
+
+    footer = "43 repos · 895,800 tracked LOC · Durable core: enclave-ssh-queue · settlebook · ebpf · canary-rollout-lab · docsync"
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
+        f'viewBox="0 0 {w} {h}" role="img" '
+        f'aria-label="이 레포지토리의 문제점 — 43개 등록 저장소 전수 감사 요약 및 6대 구조적 문제">\n'
+        f"  <title>이 레포지토리의 문제점 (coralstay/workspace-audit)</title>\n"
+        f"  <defs>\n"
+        f'    <clipPath id="clip-{cid}">\n'
+        f'      <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="12"/>\n'
+        f"    </clipPath>\n"
+        f'    <linearGradient id="cbg-{cid}" x1="0%" y1="0%" x2="100%" y2="100%">\n'
+        f'      <stop offset="0%" stop-color="{t.card_bg_start}"/>\n'
+        f'      <stop offset="100%" stop-color="{t.card_bg_end}"/>\n'
+        f"    </linearGradient>\n"
+        f'    <linearGradient id="cbar-{cid}" x1="0%" y1="0%" x2="100%" y2="0%">\n'
+        f'      <stop offset="0%" stop-color="{tone_fg}"/>\n'
+        f'      <stop offset="55%" stop-color="{amber_fg}" stop-opacity="0.55"/>\n'
+        f'      <stop offset="100%" stop-color="{tone_fg}" stop-opacity="0"/>\n'
+        f"    </linearGradient>\n"
+        f'    <radialGradient id="cglow-{cid}" cx="92%" cy="10%" r="48%">\n'
+        f'      <stop offset="0%" stop-color="{tone_fg}" stop-opacity="{"0.11" if t.name == "dark" else "0.06"}"/>\n'
+        f'      <stop offset="100%" stop-color="{tone_fg}" stop-opacity="0"/>\n'
+        f"    </radialGradient>\n"
+        f"  </defs>\n"
+        f'  <g clip-path="url(#clip-{cid})">\n'
+        f'    <rect width="{w}" height="{h}" fill="url(#cbg-{cid})"/>\n'
+        f'    <rect width="{w}" height="{h}" fill="url(#cglow-{cid})"/>\n'
+        f'    <rect x="0" y="0" width="{w}" height="2.5" fill="url(#cbar-{cid})"/>\n'
+        f"  </g>\n"
+        f'  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="12" fill="none" stroke="{t.border}" stroke-width="1"/>\n'
+        f'  <circle cx="28" cy="24" r="3.4" fill="{tone_fg}"/>\n'
+        f'  <text x="39" y="27.5" font-family="{MONO_FONT}" font-size="9.8" font-weight="600" letter-spacing="1.0" fill="{tone_fg}">WORKSPACE SELF-AUDIT · 43 REPOS · 2026-12-20</text>\n'
+        f'  <g transform="translate({badge_x}, 14)">\n'
+        f'    <rect width="{badge_w}" height="20" rx="10" fill="{tone_bg}" stroke="{tone_border}" stroke-width="1"/>\n'
+        f'    <text x="{badge_w / 2:.1f}" y="13.5" text-anchor="middle" font-family="{MONO_FONT}" font-size="9.5" font-weight="600" fill="{tone_fg}">{escape(badge)}</text>\n'
+        f"  </g>\n"
+        f'  <text x="{w - 24}" y="28" text-anchor="end" font-family="{SANS_FONT}" font-size="13" font-weight="600" fill="{t.arrow_color}">&#x2197;</text>\n'
+        f'  <text x="24" y="57" font-family="{SANS_FONT}" font-size="18.5" font-weight="700" letter-spacing="-0.3" fill="{t.title}">이 레포지토리의 문제점</text>\n'
+        f'  <text x="{w - 24}" y="56" text-anchor="end" font-family="{MONO_FONT}" font-size="10" font-weight="500" fill="{t.subtitle_muted}">coralstay/workspace-audit · 상세 7편 전문 보기</text>\n'
+        f"{chips_svg}\n"
+        f'  <line x1="436" y1="109" x2="436" y2="177" stroke="{t.divider}" stroke-width="1"/>\n'
+        f"{issues_svg}\n"
+        f'  <line x1="24" y1="191" x2="{w - 24}" y2="191" stroke="{t.divider}" stroke-width="1"/>\n'
+        f'  <text x="24" y="211" font-family="{MONO_FONT}" font-size="9.8" font-weight="500" fill="{t.footer_text}">{escape(footer)}</text>\n'
         f"</svg>\n"
     )
 
@@ -864,6 +964,8 @@ def expected_outputs(
     outputs: dict[Path, str] = {
         ASSETS_DIR / "hero-dark.svg": render_hero_svg(DARK_THEME, hub_status=status, metrics=metrics_data),
         ASSETS_DIR / "hero-light.svg": render_hero_svg(LIGHT_THEME, hub_status=status, metrics=metrics_data),
+        CARDS_DIR / "workspace-audit-dark.svg": render_workspace_audit_card_svg(DARK_THEME),
+        CARDS_DIR / "workspace-audit-light.svg": render_workspace_audit_card_svg(LIGHT_THEME),
         CARDS_DIR / "github-activity-dark.svg": render_activity_card_svg(DARK_THEME, metrics_data),
         CARDS_DIR / "github-activity-light.svg": render_activity_card_svg(LIGHT_THEME, metrics_data),
         CARDS_DIR / "github-languages-dark.svg": render_languages_card_svg(DARK_THEME, metrics_data),
