@@ -26,7 +26,7 @@ updated_date: '2026-12-19'
 | **docsync** | `AGPL-3.0-only` | `PASS` | `2/2` | `c4bcefa3dfd3c8ec...` |
 | **ebpf-wire-to-code-tracer** | `GPL-2.0-only` | `PASS` | `1/1` | `b36fc1867a058d9c...` |
 | **enclave-ssh-queue** | `AGPL-3.0-only` | `PASS` | `3/3` | `2bc8e9a10705d0d1...` |
-| **must-read-papers** | `AGPL-3.0-only` | `PASS` | `0/0` | `6986e2dad401567a...` |
+| **papers-i-must-read** | `AGPL-3.0-only` | `PASS` | `0/0` | `5a548522753e4e17...` |
 | **pdf-flow-markdown** | `Apache-2.0` | `PASS` | `2/2` | `f71b6d5a1e18c8de...` |
 | **pdf-flow-server** | `AGPL-3.0-only` | `PASS` | `13/13` | `fdb6dc6d162dca46...` |
 | **pg-orm-boundary-lab** | `Apache-2.0` | `PASS` | `0/0` | `d8a180a5d0ddfa0b...` |
@@ -69,7 +69,7 @@ updated_date: '2026-12-19'
 | **Swift 6 단위·정책·스트레스·OpenSSH 종단 테스트 (swift test)** | `PASS` | 41/41 통과 (1 스위트) |
 | **기술 스택 카탈로그 추적성 단위 테스트 (unittest)** | `PASS` | 3/3 통과 (1 스위트) |
 
-## 7. `must-read-papers` 상세 스냅샷
+## 7. `papers-i-must-read` 상세 스냅샷
 
 - *(원시 스냅샷 수집기 없음 — 실시간 코드·매니페스트 검증 모드)*
 

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="186" viewBox="0 0 880 186" role="img" aria-label="papers-i-must-read — 13대 기둥 72편 필독 문헌, 56편 공개 PDF 직통 및 52편 origin/main 실제 코드 대조">
+  <title>papers-i-must-read — Featured Reading Canon &amp; Code Evidence (coralstay)</title>
+  <defs>
+    <clipPath id="clip-papers-i-must-read-light">
+      <rect x="0.5" y="0.5" width="879" height="185" rx="12"/>
+    </clipPath>
+    <linearGradient id="cbg-papers-i-must-read-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f6f8fa"/>
+    </linearGradient>
+    <linearGradient id="cbar-papers-i-must-read-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8250df"/>
+      <stop offset="55%" stop-color="#0969da" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#1a7f37" stop-opacity="0.25"/>
+    </linearGradient>
+    <radialGradient id="cglow-papers-i-must-read-light" cx="92%" cy="10%" r="52%">
+      <stop offset="0%" stop-color="#8250df" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#8250df" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots-papers-i-must-read-light" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#cbd5e1" fill-opacity="0.36"/>
+    </pattern>
+  </defs>
+  <g clip-path="url(#clip-papers-i-must-read-light)">
+    <rect width="880" height="186" fill="url(#cbg-papers-i-must-read-light)"/>
+    <rect width="880" height="186" fill="url(#dots-papers-i-must-read-light)"/>
+    <rect width="880" height="186" fill="url(#cglow-papers-i-must-read-light)"/>
+    <rect x="0" y="0" width="880" height="3" fill="url(#cbar-papers-i-must-read-light)"/>
+  </g>
+  <rect x="0.6" y="0.6" width="878.8" height="184.8" rx="12" fill="none" stroke="#a475f9" stroke-width="1.2"/>
+  <circle cx="28" cy="24" r="3.6" fill="#8250df"/>
+  <text x="39" y="27.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.8" font-weight="600" letter-spacing="1.0" fill="#8250df">FEATURED READING CANON · 13 PILLARS · 44 REPOS MAPPED · CODE-VERIFIED</text>
+  <g transform="translate(682, 14)">
+    <rect width="156" height="20" rx="10" fill="#fbefff" stroke="#a475f9" stroke-width="1"/>
+    <text x="78.0" y="13.5" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.5" font-weight="700" fill="#8250df">FEATURED · 72 PAPERS</text>
+  </g>
+  <text x="856" y="28" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13" font-weight="600" fill="#8250df">&#x2197;</text>
+  <text x="24" y="57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="19" font-weight="700" letter-spacing="-0.3" fill="#1f2328">읽어야 할 문서 · papers-i-must-read</text>
+  <text x="856" y="56" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="10.4" font-weight="500" fill="#57606a">필독 문헌 72편 · 공개 PDF 56편 · origin/main 실제 코드 대조 52편</text>
+  <g transform="translate(24, 72)">
+    <rect width="196" height="26" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+    <circle cx="12" cy="13" r="3" fill="#8250df"/>
+    <text x="22" y="16.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.5" font-weight="600" fill="#57606a">CANON</text>
+    <text x="186" y="16.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="10" font-weight="600" fill="#1f2328">72 (13 pillars)</text>
+  </g>
+  <g transform="translate(232, 72)">
+    <rect width="196" height="26" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+    <circle cx="12" cy="13" r="3" fill="#0969da"/>
+    <text x="22" y="16.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.5" font-weight="600" fill="#57606a">DIRECT PDF</text>
+    <text x="186" y="16.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="10" font-weight="600" fill="#1f2328">56/72 open</text>
+  </g>
+  <g transform="translate(440, 72)">
+    <rect width="206" height="26" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+    <circle cx="12" cy="13" r="3" fill="#1a7f37"/>
+    <text x="22" y="16.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.5" font-weight="600" fill="#57606a">CODE LINKS</text>
+    <text x="196" y="16.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="10" font-weight="600" fill="#1f2328">52 / 146 refs</text>
+  </g>
+  <g transform="translate(658, 72)">
+    <rect width="198" height="26" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+    <circle cx="12" cy="13" r="3" fill="#9a6700"/>
+    <text x="22" y="16.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.5" font-weight="600" fill="#57606a">PLAYBOOK</text>
+    <text x="188" y="16.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="10" font-weight="600" fill="#1f2328">19 SE · 10 ECC+</text>
+  </g>
+  <text x="24" y="121" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.2" font-weight="600" fill="#24292f">우선 읽기 12선(P1~P8) + 실전 공학 24편(P9~P13): 원문·공개 PDF 직통과 origin/main 실제 소스 코드 링크 1:1 대조</text>
+  <text x="24" y="140" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="10.8" font-weight="400" fill="#57606a">과장·미구현 경계 투명 분리(직접 구현 2 · 부분·변형 29 · 규격·테스트 7 · 반증·대조 14) · 20저장소 42건 인용 감사 원장</text>
+  <line x1="24" y1="154" x2="856" y2="154" stroke="#e5e9ef" stroke-width="1"/>
+  <text x="24" y="172" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.8" font-weight="500" fill="#57606a">Peer-Reviewed 56 (77.8%) · Preprint 16 · Direct PDF 56 · origin/main Code Links 146 · Zero Hallucinated Citations</text>
+</svg>

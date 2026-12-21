@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # ---
 # title: render_hero_svg
-# description: GitHub 프로필 대문용 라이트·다크 테마 대응 정적 SVG 히어로 배너, 문제점·검증된 강점 와이드 배너 카드 2종, 14종 Bento 카드, GraphQL 활동·언어 카드 2종 생성 및 README 최근 활동 슬롯 동기화·검증 스크립트
+# description: GitHub 프로필 대문용 라이트·다크 테마 대응 정적 SVG 히어로 배너, 와이드 강조 카드 3종(papers-i-must-read·문제점·검증된 강점), 13종 Bento 카드, GraphQL 활동·언어 카드 2종 생성 및 README 최근 활동 슬롯 동기화·검증 스크립트
 # authors: [coralstay, ai-antigravity]
 # license: AGPL-3.0-only
 # status: draft
@@ -9,7 +9,7 @@
 # updated_date: '2026-12-21'
 # ---
 # [왜] GitHub 프로필 README는 인라인 CSS와 외부 스크립트를 차단하므로 외부 배지·통계 서버 의존 없이 라이트·다크 테마에 자동 대응하는 정적 SVG 히어로·문제점·검증된 강점 와이드 카드·Bento 카드·GraphQL 활동·언어 카드와 최근 활동 표를 단일 디자인 시스템으로 결정론적 생성·검증하기 위해 필요하다.
-# [동작] 입력: 테마 팔레트(dark/light), docs/docsync/hub-summary.v1.json(overall_status), docs/stats/github-metrics.v1.json(GraphQL 공개 스냅샷), docs/stats/repo-directory.json(공개 저장소 소개 사전), 14종 Bento 카드 선언 -> 처리: 스크립트·원격 URL 0건의 순수 정적 SVG 38장(히어로 2 + 문제점·검증된 강점 와이드 카드 4 + 프로젝트·랩 카드 28 + GraphQL 카드 4) 및 README 최근 활동·공개 저장소 디렉터리 슬롯 조립 -> 출력: assets/hero-*.svg, assets/cards/*.svg, README.md 슬롯 갱신 또는 --check 바이트 일치 검증.
+# [동작] 입력: 테마 팔레트(dark/light), docs/docsync/hub-summary.v1.json(overall_status), docs/stats/github-metrics.v1.json(GraphQL 공개 스냅샷), docs/stats/repo-directory.json(공개 저장소 소개 사전), 13종 Bento 카드 선언 -> 처리: 스크립트·원격 URL 0건의 순수 정적 SVG 38장(히어로 2 + 와이드 강조 카드 6 + 프로젝트·랩 카드 26 + GraphQL 카드 4) 및 README 최근 활동·공개 저장소 디렉터리 슬롯 조립 -> 출력: assets/hero-*.svg, assets/cards/*.svg, README.md 슬롯 갱신 또는 --check 바이트 일치 검증.
 # [확인] python3 -B scripts/render_hero_svg.py --check 종료 코드 0, unittest 통과(PASS/FAIL·공개 저장소 단일 기준 동적 수치·신규 포크 자동 편입·README 카드 1:1 대조) 및 rsvg-convert PNG 육안 검수로 확인한다.
 # [한계] docsync 종합 판정과 공개 저장소 수·목록·활동·언어·릴리스·병합 요청은 커밋된 JSON 스냅샷에서 동적으로 읽으나, 프로젝트 수·문헌 수는 선언 상수이고 신규 저장소의 맞춤 한국어 분류는 docs/stats/repo-directory.json 갱신 전까지 원격 설명으로 자동 편입된다.
 """GitHub 프로필 대문용 라이트·다크 정적 SVG 히어로, Bento·GraphQL 카드 및 최근 활동 슬롯 렌더러."""
@@ -41,6 +41,9 @@ AUDIT_CARD_HEIGHT = 228
 
 STRENGTHS_CARD_WIDTH = 880
 STRENGTHS_CARD_HEIGHT = 368
+
+PAPERS_CARD_WIDTH = 880
+PAPERS_CARD_HEIGHT = 186
 
 CARD_WIDTH = 432
 CARD_HEIGHT = 140
@@ -326,20 +329,10 @@ BENTO_CARDS: tuple[BentoCardSpec, ...] = (
         line2="Strict·Standard·Baseline 3단계 보호 및 리뷰 폴백",
         stack="Rulesets · ADR-0001/0002 · Drift Audit · Fail-Closed",
     ),
-    BentoCardSpec(
-        slug="must-read-papers",
-        category="READING CANON",
-        badge="48 PAPERS",
-        tone="purple",
-        title="읽어야 할 문서 · must-read-papers",
-        line1="무중복 문헌 48편 · 19대 방법론 · 11개 기업 사례",
-        line2="실무 하네스(affaan-m/ECC · 로렌 탄 @poteto) 비교",
-        stack="Canon 48 · 10 Harnesses · Audit 42 · Hypotheses H1~H4",
-    ),
 )
 
 METRIC_CARD_SLUGS: tuple[str, ...] = ("github-activity", "github-languages")
-WIDE_CARD_SLUGS: tuple[str, ...] = ("workspace-audit", "verified-strengths")
+WIDE_CARD_SLUGS: tuple[str, ...] = ("workspace-audit", "verified-strengths", "papers-i-must-read")
 
 
 def all_card_slugs() -> set[str]:
@@ -442,7 +435,7 @@ def render_hero_svg(
         (38, 192, dot_blue, "REPOS", f"{public_total} public"),
         (242, 192, dot_green, "PROJECTS", "7 · 2 labs"),
         (446, 192, dot_amber, "AI LAB", "2 ongoing"),
-        (650, 192, dot_purple, "CANON", "48 papers"),
+        (650, 192, dot_purple, "CANON", "72 papers"),
     ]
     chip_elements = []
     for x, width, dot_color, label, value in chips:
@@ -527,6 +520,93 @@ def render_hero_svg(
         f'  <polygon points="750.5,119 757.5,119 754,124" fill="{t.connector}"/>\n'
         f"{nodes_svg}\n"
         f"{chips_svg}\n"
+        f"</svg>\n"
+    )
+
+
+def render_papers_featured_card_svg(theme: ThemePalette) -> str:
+    """Render full-width featured spotlight card for coralstay/papers-i-must-read."""
+    t = theme
+    purple_fg, purple_bg, purple_border = t.tones["purple"]
+    blue_fg = t.tones["blue"][0]
+    green_fg = t.tones["green"][0]
+    amber_fg = t.tones["amber"][0]
+    cid = f"papers-i-must-read-{t.name}"
+    w = PAPERS_CARD_WIDTH
+    h = PAPERS_CARD_HEIGHT
+
+    badge = "FEATURED · 72 PAPERS"
+    badge_w = max(124, int(len(badge) * 6.8 + 20))
+    badge_x = w - 24 - 18 - badge_w
+
+    chips = (
+        (24, 196, purple_fg, "CANON", "72 (13 pillars)"),
+        (232, 196, blue_fg, "DIRECT PDF", "56/72 open"),
+        (440, 206, green_fg, "CODE LINKS", "52 / 146 refs"),
+        (658, 198, amber_fg, "PLAYBOOK", "19 SE · 10 ECC+"),
+    )
+    chip_elements = []
+    for x, cw, dot_color, label, value in chips:
+        chip_elements.append(
+            f'  <g transform="translate({x}, 72)">\n'
+            f'    <rect width="{cw}" height="26" rx="6" fill="{t.chip_bg}" stroke="{t.chip_border}" stroke-width="1"/>\n'
+            f'    <circle cx="12" cy="13" r="3" fill="{dot_color}"/>\n'
+            f'    <text x="22" y="16.5" font-family="{MONO_FONT}" font-size="9.5" font-weight="600" fill="{t.chip_label}">{escape(label)}</text>\n'
+            f'    <text x="{cw - 10}" y="16.5" text-anchor="end" font-family="{MONO_FONT}" font-size="10" font-weight="600" fill="{t.chip_value}">{escape(value)}</text>\n'
+            f"  </g>"
+        )
+    chips_svg = "\n".join(chip_elements)
+
+    line1 = "우선 읽기 12선(P1~P8) + 실전 공학 24편(P9~P13): 원문·공개 PDF 직통과 origin/main 실제 소스 코드 링크 1:1 대조"
+    line2 = "과장·미구현 경계 투명 분리(직접 구현 2 · 부분·변형 29 · 규격·테스트 7 · 반증·대조 14) · 20저장소 42건 인용 감사 원장"
+    footer = "Peer-Reviewed 56 (77.8%) · Preprint 16 · Direct PDF 56 · origin/main Code Links 146 · Zero Hallucinated Citations"
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
+        f'viewBox="0 0 {w} {h}" role="img" '
+        f'aria-label="papers-i-must-read — 13대 기둥 72편 필독 문헌, 56편 공개 PDF 직통 및 52편 origin/main 실제 코드 대조">\n'
+        f"  <title>papers-i-must-read — Featured Reading Canon &amp; Code Evidence (coralstay)</title>\n"
+        f"  <defs>\n"
+        f'    <clipPath id="clip-{cid}">\n'
+        f'      <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="12"/>\n'
+        f"    </clipPath>\n"
+        f'    <linearGradient id="cbg-{cid}" x1="0%" y1="0%" x2="100%" y2="100%">\n'
+        f'      <stop offset="0%" stop-color="{t.card_bg_start}"/>\n'
+        f'      <stop offset="100%" stop-color="{t.card_bg_end}"/>\n'
+        f"    </linearGradient>\n"
+        f'    <linearGradient id="cbar-{cid}" x1="0%" y1="0%" x2="100%" y2="0%">\n'
+        f'      <stop offset="0%" stop-color="{purple_fg}"/>\n'
+        f'      <stop offset="55%" stop-color="{blue_fg}" stop-opacity="0.8"/>\n'
+        f'      <stop offset="100%" stop-color="{green_fg}" stop-opacity="0.25"/>\n'
+        f"    </linearGradient>\n"
+        f'    <radialGradient id="cglow-{cid}" cx="92%" cy="10%" r="52%">\n'
+        f'      <stop offset="0%" stop-color="{purple_fg}" stop-opacity="{"0.16" if t.name == "dark" else "0.09"}"/>\n'
+        f'      <stop offset="100%" stop-color="{purple_fg}" stop-opacity="0"/>\n'
+        f"    </radialGradient>\n"
+        f'    <pattern id="dots-{cid}" width="24" height="24" patternUnits="userSpaceOnUse">\n'
+        f'      <circle cx="2" cy="2" r="0.9" fill="{t.dot_grid}" fill-opacity="{"0.30" if t.name == "dark" else "0.36"}"/>\n'
+        f"    </pattern>\n"
+        f"  </defs>\n"
+        f'  <g clip-path="url(#clip-{cid})">\n'
+        f'    <rect width="{w}" height="{h}" fill="url(#cbg-{cid})"/>\n'
+        f'    <rect width="{w}" height="{h}" fill="url(#dots-{cid})"/>\n'
+        f'    <rect width="{w}" height="{h}" fill="url(#cglow-{cid})"/>\n'
+        f'    <rect x="0" y="0" width="{w}" height="3" fill="url(#cbar-{cid})"/>\n'
+        f"  </g>\n"
+        f'  <rect x="0.6" y="0.6" width="{w - 1.2}" height="{h - 1.2}" rx="12" fill="none" stroke="{purple_border}" stroke-width="1.2"/>\n'
+        f'  <circle cx="28" cy="24" r="3.6" fill="{purple_fg}"/>\n'
+        f'  <text x="39" y="27.5" font-family="{MONO_FONT}" font-size="9.8" font-weight="600" letter-spacing="1.0" fill="{purple_fg}">FEATURED READING CANON · 13 PILLARS · 44 REPOS MAPPED · CODE-VERIFIED</text>\n'
+        f'  <g transform="translate({badge_x}, 14)">\n'
+        f'    <rect width="{badge_w}" height="20" rx="10" fill="{purple_bg}" stroke="{purple_border}" stroke-width="1"/>\n'
+        f'    <text x="{badge_w / 2:.1f}" y="13.5" text-anchor="middle" font-family="{MONO_FONT}" font-size="9.5" font-weight="700" fill="{purple_fg}">{escape(badge)}</text>\n'
+        f"  </g>\n"
+        f'  <text x="{w - 24}" y="28" text-anchor="end" font-family="{SANS_FONT}" font-size="13" font-weight="600" fill="{purple_fg}">&#x2197;</text>\n'
+        f'  <text x="24" y="57" font-family="{SANS_FONT}" font-size="19" font-weight="700" letter-spacing="-0.3" fill="{t.title}">읽어야 할 문서 · papers-i-must-read</text>\n'
+        f'  <text x="{w - 24}" y="56" text-anchor="end" font-family="{SANS_FONT}" font-size="10.4" font-weight="500" fill="{t.subtitle_muted}">필독 문헌 72편 · 공개 PDF 56편 · origin/main 실제 코드 대조 52편</text>\n'
+        f"{chips_svg}\n"
+        f'  <text x="24" y="121" font-family="{SANS_FONT}" font-size="11.2" font-weight="600" fill="{t.subtitle_main}">{escape(line1)}</text>\n'
+        f'  <text x="24" y="140" font-family="{SANS_FONT}" font-size="10.8" font-weight="400" fill="{t.subtitle_muted}">{escape(line2)}</text>\n'
+        f'  <line x1="24" y1="154" x2="{w - 24}" y2="154" stroke="{t.divider}" stroke-width="1"/>\n'
+        f'  <text x="24" y="172" font-family="{MONO_FONT}" font-size="9.8" font-weight="500" fill="{t.footer_text}">{escape(footer)}</text>\n'
         f"</svg>\n"
     )
 
@@ -693,7 +773,7 @@ def render_verified_strengths_card_svg(theme: ThemePalette, metrics: dict[str, A
             "실커널 실측 · 코드 기반 운영 표준화",
             "kray eBPF L2~L7 나노초 실커널 추적(54 BPF · 100/100 랩 · v2.0.4)",
             "dev-toolchain 44저장소·126링크(0불일치) · bin 60종 CLI 단일 정본",
-            "Rulesets 11보호·29위생 · docsync 원시 파싱 10곳 · 문헌 48/서재 234",
+            "Rulesets 11보호·29위생 · docsync 원시 파싱 10곳 · 문헌 72/서재 234",
             "kray (eBPF) · dev-toolchain (170 OK) · .github Rulesets · docsync",
         ),
     )
@@ -1115,6 +1195,8 @@ def expected_outputs(
         CARDS_DIR / "workspace-audit-light.svg": render_workspace_audit_card_svg(LIGHT_THEME),
         CARDS_DIR / "verified-strengths-dark.svg": render_verified_strengths_card_svg(DARK_THEME, metrics=metrics_data),
         CARDS_DIR / "verified-strengths-light.svg": render_verified_strengths_card_svg(LIGHT_THEME, metrics=metrics_data),
+        CARDS_DIR / "papers-i-must-read-dark.svg": render_papers_featured_card_svg(DARK_THEME),
+        CARDS_DIR / "papers-i-must-read-light.svg": render_papers_featured_card_svg(LIGHT_THEME),
         CARDS_DIR / "github-activity-dark.svg": render_activity_card_svg(DARK_THEME, metrics_data),
         CARDS_DIR / "github-activity-light.svg": render_activity_card_svg(LIGHT_THEME, metrics_data),
         CARDS_DIR / "github-languages-dark.svg": render_languages_card_svg(DARK_THEME, metrics_data),

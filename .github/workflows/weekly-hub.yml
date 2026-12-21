@@ -56,7 +56,7 @@ jobs:
           git clone --depth 1 https://github.com/coralstay/refactoring-mechanical.git "$RUNNER_TEMP/workspace/dev-tools/refactoring-mechanical"
           git clone --depth 1 https://github.com/coralstay/refactoring-domain.git "$RUNNER_TEMP/workspace/dev-tools/refactoring-domain"
           git clone --depth 1 https://github.com/coralstay/cli-showcase.git "$RUNNER_TEMP/workspace/cli-showcase"
-          git clone --depth 1 https://github.com/coralstay/must-read-papers.git "$RUNNER_TEMP/workspace/must-read-papers"
+          git clone --depth 1 https://github.com/coralstay/papers-i-must-read.git "$RUNNER_TEMP/workspace/papers-i-must-read"
           ALL_FACTS_OK="true"
           for rel in \
             "toy-project/pdf-flow-server" \
@@ -70,7 +70,7 @@ jobs:
             "dev-tools/refactoring-mechanical" \
             "dev-tools/refactoring-domain" \
             "cli-showcase" \
-            "must-read-papers"; do
+            "papers-i-must-read"; do
             if [ ! -f "$RUNNER_TEMP/workspace/$rel/docs/docsync/facts.v1.json" ]; then
               ALL_FACTS_OK="false"
             fi

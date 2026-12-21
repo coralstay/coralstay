@@ -183,13 +183,13 @@
       ]
     },
     {
-      "facts_sha256": "6986e2dad401567a217314486c6853d11cb61b574ac1db6514611a7448c7a716",
+      "facts_sha256": "5a548522753e4e1709d192314196be30e5eef55bf5eff90a2a811e4c4e3cacb6",
       "license": "AGPL-3.0-only",
       "live_code": {},
       "overall_status": "PASS",
       "passed_snapshots": 0,
-      "repository": "coralstay/must-read-papers",
-      "slug": "must-read-papers",
+      "repository": "coralstay/papers-i-must-read",
+      "slug": "papers-i-must-read",
       "snapshot_count": 0,
       "snapshots": []
     },
