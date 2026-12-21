@@ -195,7 +195,7 @@
 <summary><strong>최근 릴리스 · 공개 코드 병합 요청</strong> · <code>GraphQL 스냅샷</code> — 최신 태그 · 최근 코드 변경</summary>
 
 <!-- github-metrics:start id="recent.activity" -->
-> **기준일**: `2026-12-20` · GitHub GraphQL 공개 스냅샷([`docs/stats/github-metrics.v1.json`](./docs/stats/github-metrics.v1.json)) 기준이며, 비공개 저장소와 프로필 메타 저장소(`coralstay`) 자체 문서 병합 요청은 제외했습니다.
+> **기준일**: `2026-12-21` · GitHub GraphQL 공개 스냅샷([`docs/stats/github-metrics.v1.json`](./docs/stats/github-metrics.v1.json)) 기준이며, 비공개 저장소와 프로필 메타 저장소(`coralstay`) 자체 문서 병합 요청은 제외했습니다.
 
 ### 최신 태그 릴리스
 
@@ -208,21 +208,21 @@
 
 | 저장소 | 병합 요청 | 병합일 |
 | :--- | :--- | :---: |
+| **`ebpf-wire-to-code-tracer`** | [#1 fix(cli): align kray --help sections with CLI-08 6-section contract](https://github.com/coralstay/ebpf-wire-to-code-tracer/pull/1) | `2026-12-20` |
+| **`dev-toolchain`** | [#20 chore(workspace): point bin/krayctl link to bin/kray and drop stale ign…](https://github.com/coralstay/dev-toolchain/pull/20) | `2026-12-20` |
+| **`settlebook`** | [#62 fix(ops,ci): pre-warm stable baseline before canary-fill and raise defa…](https://github.com/coralstay/settlebook/pull/62) | `2026-12-20` |
 | **`enclave-ssh-queue`** | [#2 docs(docsync): add swift test, tech-stack unittest, and gitleaks raw co…](https://github.com/coralstay/enclave-ssh-queue/pull/2) | `2026-12-20` |
 | **`docsync`** | [#1 docs(docsync): add unittest JUnit XML and gitleaks raw collectors (28/2…](https://github.com/coralstay/docsync/pull/1) | `2026-12-20` |
 | **`.github`** | [#4 docs(governance): exclude langgraph and llama_index forks in catalog](https://github.com/coralstay/.github/pull/4) | `2026-12-20` |
-| **`canary-rollout-lab`** | [#9 docs(docsync): add unittest JUnit XML and gitleaks raw collectors (23/2…](https://github.com/coralstay/canary-rollout-lab/pull/9) | `2026-12-20` |
-| **`pdf-flow-markdown`** | [#3 docs(docsync): add unittest JUnit XML and gitleaks raw collectors (16/1…](https://github.com/coralstay/pdf-flow-markdown/pull/3) | `2026-12-20` |
-| **`settlebook`** | [#60 feat: add tenant admin console, webhook HMAC secret rotation, and ops s…](https://github.com/coralstay/settlebook/pull/60) | `2026-12-20` |
 <!-- github-metrics:end id="recent.activity" -->
 
 </details>
 
 <!-- github-metrics:start id="repo.directory" -->
 <details>
-<summary><strong>공개 저장소 전체 목록</strong> · <code>46 (비포크 43 · 포크 3)</code> — 주제별 coralstay 공개 저장소 디렉터리</summary>
+<summary><strong>공개 저장소 전체 목록</strong> · <code>47 (비포크 44 · 포크 3)</code> — 주제별 coralstay 공개 저장소 디렉터리</summary>
 
-> GitHub `GraphQL` 공개 스냅샷([`docs/stats/github-metrics.v1.json`](./docs/stats/github-metrics.v1.json), 기준일 `2026-12-20`) 기준 공개 저장소 **`46`개**(`비포크 43` · `포크 3`)를 자동 집계했습니다 *(비공개 저장소는 제외하며, 신규 공개 저장소·포크는 일일 자동 동기화로 자동 편입됩니다)*.
+> GitHub `GraphQL` 공개 스냅샷([`docs/stats/github-metrics.v1.json`](./docs/stats/github-metrics.v1.json), 기준일 `2026-12-21`) 기준 공개 저장소 **`47`개**(`비포크 44` · `포크 3`)를 자동 집계했습니다 *(비공개 저장소는 제외하며, 신규 공개 저장소·포크는 일일 자동 동기화로 자동 편입됩니다)*.
 
 ### 토이 프로젝트 · 파일럿 · 경계 검증 (9개)
 - [**`settlebook`**](https://github.com/coralstay/settlebook): 외식 프랜차이즈·다점포의 배달 매출을 통합 정산하고 불변 복식부기 원장과 회계 전표를 발행·대사하는 백엔드·웹 플랫폼입니다. `Java 25`, `Spring Boot 4.2`, `PostgreSQL 18` 행 수준 보안, `Next.js` 운영 콘솔 및 `Cloud Run v2` 서버리스 배포 구성을 포함합니다.
@@ -277,6 +277,9 @@
 
 ### 읽어야 할 문서 (1개)
 - [**`must-read-papers`**](https://github.com/coralstay/must-read-papers): 실험 1·2와 에이전트 공학 작업을 진행하며 함께 읽어 두어야 할 논문·고전 원전 48편, 19대 소프트웨어 공학 방법론, 실무 하네스 및 11개 기업 사례를 정리한 문서 저장소입니다. 20개 저장소 42건의 인용·방법론 감사 원장과 반증 가능한 실험 가설을 함께 관리합니다.
+
+### 기타 공개 저장소 (1개)
+- [**`workspace-audit`**](https://github.com/coralstay/workspace-audit): 43개 등록 Git 저장소 전수 구조 감사, 문제점 목록 및 인공지능 발전 내구성 평가
 
 ### 외부 포크 · 참조 저장소 (2개)
 - [**`langgraph`**](https://github.com/coralstay/langgraph): Build resilient agents.
