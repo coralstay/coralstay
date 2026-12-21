@@ -617,7 +617,7 @@ def render_workspace_audit_card_svg(theme: ThemePalette) -> str:
         f"  </g>\n"
         f'  <text x="{w - 24}" y="28" text-anchor="end" font-family="{SANS_FONT}" font-size="13" font-weight="600" fill="{t.arrow_color}">&#x2197;</text>\n'
         f'  <text x="24" y="57" font-family="{SANS_FONT}" font-size="18.5" font-weight="700" letter-spacing="-0.3" fill="{t.title}">이 레포지토리의 문제점</text>\n'
-        f'  <text x="{w - 24}" y="56" text-anchor="end" font-family="{SANS_FONT}" font-size="10.2" font-weight="500" fill="{t.subtitle_muted}">에이전트 프롬프트 실험 저장소를 상용 기준으로 집계(평가 지표로는 무의미) · workspace-audit</text>\n'
+        f'  <text x="{w - 24}" y="56" text-anchor="end" font-family="{SANS_FONT}" font-size="10.2" font-weight="500" fill="{t.subtitle_muted}">의도적 프롬프팅 실험 저장소를 상용 기준으로 집계(평가 지표로 무의미) · workspace-audit</text>\n'
         f"{chips_svg}\n"
         f'  <line x1="436" y1="109" x2="436" y2="177" stroke="{t.divider}" stroke-width="1"/>\n'
         f"{issues_svg}\n"

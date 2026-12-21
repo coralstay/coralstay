@@ -160,7 +160,8 @@ class RenderHeroSvgUnitTest(unittest.TestCase):
             self.assertIn("11 repos · 2,259", svg)
             self.assertIn("build-diagrams 5곳(팩토리 4)", svg)
             self.assertIn("docs/07 평가", svg)
-            self.assertIn("평가 지표로는 무의미", svg)
+            self.assertIn("의도적 프롬프팅 실험", svg)
+            self.assertIn("평가 지표로 무의미", svg)
 
     def test_verified_strengths_card_contains_four_axes_and_dynamic_metrics(self) -> None:
         base_metrics = render_hero_svg.load_github_metrics()
