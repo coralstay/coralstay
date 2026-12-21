@@ -617,7 +617,7 @@ def render_workspace_audit_card_svg(theme: ThemePalette) -> str:
         f"  </g>\n"
         f'  <text x="{w - 24}" y="28" text-anchor="end" font-family="{SANS_FONT}" font-size="13" font-weight="600" fill="{t.arrow_color}">&#x2197;</text>\n'
         f'  <text x="24" y="57" font-family="{SANS_FONT}" font-size="18.5" font-weight="700" letter-spacing="-0.3" fill="{t.title}">이 레포지토리의 문제점</text>\n'
-        f'  <text x="{w - 24}" y="56" text-anchor="end" font-family="{MONO_FONT}" font-size="10" font-weight="500" fill="{t.subtitle_muted}">coralstay/workspace-audit · 상세 7편 전문 보기</text>\n'
+        f'  <text x="{w - 24}" y="56" text-anchor="end" font-family="{SANS_FONT}" font-size="10.2" font-weight="500" fill="{t.subtitle_muted}">에이전트 프롬프트 실험 저장소를 상용 기준으로 집계(평가 지표로는 무의미) · workspace-audit</text>\n'
         f"{chips_svg}\n"
         f'  <line x1="436" y1="109" x2="436" y2="177" stroke="{t.divider}" stroke-width="1"/>\n'
         f"{issues_svg}\n"
@@ -657,8 +657,8 @@ def render_verified_strengths_card_svg(theme: ThemePalette, metrics: dict[str, A
             "빠른 실무 구현 · 짧은 완결 주기",
             "이론 연구보다 설계·구현·테스트·배포를 빠르게 쳐내는 실행력",
             "Settlebook 7일(97커밋) · pdf-flow 8일(63커밋) · enclave 5일",
-            f"최근 {active_weeks}활성 주 {commits:,}커밋 · {pull_requests:,} PR · 프롬프트 5,217건·63세션 공개",
-            "settlebook (7d) · pdf-flow-server (8d) · central-docs (5,217 prompts)",
+            f"최근 {active_weeks}활성 주 {commits:,}커밋 · {pull_requests:,} PR · 에이전트 프롬프트 실험 5,217건",
+            "settlebook (7d) · pdf-flow-server (8d) · prompt experiments (5,217)",
         ),
         (
             446,
@@ -720,7 +720,7 @@ def render_verified_strengths_card_svg(theme: ThemePalette, metrics: dict[str, A
         )
     panels_svg = "\n".join(panel_elements)
 
-    footer_left = f"{public_total} public repos · {commits:,} commits · 5,217 prompts · 63 sessions"
+    footer_left = f"{public_total} public repos · {commits:,} commits · 5,217 prompt experiments · 63 sessions"
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
         f'viewBox="0 0 {w} {h}" role="img" '
@@ -766,7 +766,7 @@ def render_verified_strengths_card_svg(theme: ThemePalette, metrics: dict[str, A
         f"{panels_svg}\n"
         f'  <line x1="24" y1="338" x2="{w - 24}" y2="338" stroke="{t.divider}" stroke-width="1"/>\n'
         f'  <text x="24" y="356" font-family="{MONO_FONT}" font-size="9.6" font-weight="500" fill="{t.footer_text}">{escape(footer_left)}</text>\n'
-        f'  <text x="{w - 24}" y="356" text-anchor="end" font-family="{SANS_FONT}" font-size="9.6" font-weight="500" fill="{t.subtitle_muted}">아래 실제 프롬프트 · 1차 근거 링크 보기</text>\n'
+        f'  <text x="{w - 24}" y="356" text-anchor="end" font-family="{SANS_FONT}" font-size="9.6" font-weight="500" fill="{t.subtitle_muted}">아래 프롬프트 실험 · 1차 근거 링크 보기</text>\n'
         f"</svg>\n"
     )
 
