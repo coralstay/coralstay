@@ -7,7 +7,7 @@
 </a>
 
 <p align="center">
-  <sub>바로가기 · <a href="#주요-프로젝트">주요 프로젝트 (7)</a> · <a href="#검증-랩--리팩토링--ai-개발-실험--기준과-문헌">검증 랩 · 리팩토링 · AI 실험</a> · <a href="#github-활동--언어-비중-graphql-스냅샷">활동 · 언어 (GraphQL)</a> · <a href="#상세-탐색--공개-저장소">상세 탐색 · 공개 저장소</a> · <a href="./docs/docsync/HUB.md">통합 검증 허브</a> · <a href="./docs/README.md">문서 색인</a> · <a href="https://github.com/coralstay/workspace-audit"><strong>이 레포지토리의 문제점</strong></a></sub>
+  <sub>바로가기 · <a href="https://github.com/coralstay/workspace-audit"><strong>이 프로젝트의 문제점</strong></a> · <a href="#주요-프로젝트">주요 프로젝트 (7)</a> · <a href="#검증-랩--리팩토링--ai-개발-실험--기준과-문헌">검증 랩 · 리팩토링 · AI 실험</a> · <a href="#github-활동--언어-비중-graphql-스냅샷">활동 · 언어 (GraphQL)</a> · <a href="#상세-탐색--공개-저장소">상세 탐색 · 공개 저장소</a> · <a href="./docs/docsync/HUB.md">통합 검증 허브</a> · <a href="./docs/README.md">문서 색인</a></sub>
 </p>
 
 <p align="center">
