@@ -160,6 +160,7 @@ class RenderHeroSvgUnitTest(unittest.TestCase):
             self.assertIn("11 repos · 2,259", svg)
             self.assertIn("build-diagrams 5곳(팩토리 4)", svg)
             self.assertIn("docs/07 평가", svg)
+            self.assertIn("평가 지표로는 무의미", svg)
 
     def test_verified_strengths_card_contains_four_axes_and_dynamic_metrics(self) -> None:
         base_metrics = render_hero_svg.load_github_metrics()
@@ -172,8 +173,8 @@ class RenderHeroSvgUnitTest(unittest.TestCase):
             svg = render_hero_svg.render_verified_strengths_card_svg(theme, metrics=alt_metrics)
             self.assertIn("실제 검증된 강점과 작업 방식", svg)
             self.assertIn("빠른 실무 구현 · 짧은 완결 주기", svg)
-            self.assertIn("24활성 주 5,432커밋 · 456 PR", svg)
-            self.assertIn("51 public repos · 5,432 commits", svg)
+            self.assertIn("24활성 주 5,432커밋 · 456 PR · 에이전트 프롬프트 실험 5,217건", svg)
+            self.assertIn("51 public repos · 5,432 commits · 5,217 prompt experiments", svg)
             self.assertIn("enclave-ssh-queue", svg)
             self.assertIn("pg-orm-boundary-lab", svg)
             self.assertIn("dev-toolchain 44저장소·126링크(0불일치)", svg)
