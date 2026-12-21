@@ -542,7 +542,7 @@ def render_papers_featured_card_svg(theme: ThemePalette) -> str:
     chips = (
         (24, 196, purple_fg, "CANON", "72 (13 pillars)"),
         (232, 196, blue_fg, "DIRECT PDF", "56/72 open"),
-        (440, 206, green_fg, "CODE LINKS", "52 / 146 refs"),
+        (440, 206, green_fg, "CODE LINKS", "72 / 187 refs"),
         (658, 198, amber_fg, "PLAYBOOK", "19 SE · 10 ECC+"),
     )
     chip_elements = []
@@ -558,12 +558,12 @@ def render_papers_featured_card_svg(theme: ThemePalette) -> str:
     chips_svg = "\n".join(chip_elements)
 
     line1 = "우선 읽기 12선(P1~P8) + 실전 공학 24편(P9~P13): 원문·공개 PDF 직통과 origin/main 실제 소스 코드 링크 1:1 대조"
-    line2 = "과장·미구현 경계 투명 분리(직접 구현 2 · 부분·변형 29 · 규격·테스트 7 · 반증·대조 14) · 20저장소 42건 인용 감사 원장"
-    footer = "Peer-Reviewed 56 (77.8%) · Preprint 16 · Direct PDF 56 · origin/main Code Links 146 · Zero Hallucinated Citations"
+    line2 = "과장·미구현 경계 투명 분리(직접 구현 2 · 부분·변형 36 · 규격·테스트 8 · 반증·대조 26) · 20저장소 42건 인용 감사 원장"
+    footer = "Peer-Reviewed 56 (77.8%) · Preprint 16 · Direct PDF 56 · origin/main Code Links 187 (72/72) · Zero Hallucinated Citations"
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
         f'viewBox="0 0 {w} {h}" role="img" '
-        f'aria-label="papers-i-must-read — 13대 기둥 72편 필독 문헌, 56편 공개 PDF 직통 및 52편 origin/main 실제 코드 대조">\n'
+        f'aria-label="papers-i-must-read — 13대 기둥 72편 필독 문헌, 56편 공개 PDF 직통 및 72편 전수 origin/main 실제 코드 대조">\n'
         f"  <title>papers-i-must-read — Featured Reading Canon &amp; Code Evidence (coralstay)</title>\n"
         f"  <defs>\n"
         f'    <clipPath id="clip-{cid}">\n'
@@ -601,7 +601,7 @@ def render_papers_featured_card_svg(theme: ThemePalette) -> str:
         f"  </g>\n"
         f'  <text x="{w - 24}" y="28" text-anchor="end" font-family="{SANS_FONT}" font-size="13" font-weight="600" fill="{purple_fg}">&#x2197;</text>\n'
         f'  <text x="24" y="57" font-family="{SANS_FONT}" font-size="19" font-weight="700" letter-spacing="-0.3" fill="{t.title}">읽어야 할 문서 · papers-i-must-read</text>\n'
-        f'  <text x="{w - 24}" y="56" text-anchor="end" font-family="{SANS_FONT}" font-size="10.4" font-weight="500" fill="{t.subtitle_muted}">필독 문헌 72편 · 공개 PDF 56편 · origin/main 실제 코드 대조 52편</text>\n'
+        f'  <text x="{w - 24}" y="56" text-anchor="end" font-family="{SANS_FONT}" font-size="10.4" font-weight="500" fill="{t.subtitle_muted}">필독 문헌 72편 · 공개 PDF 56편 · origin/main 실제 코드 대조 72편 전수</text>\n'
         f"{chips_svg}\n"
         f'  <text x="24" y="121" font-family="{SANS_FONT}" font-size="11.2" font-weight="600" fill="{t.subtitle_main}">{escape(line1)}</text>\n'
         f'  <text x="24" y="140" font-family="{SANS_FONT}" font-size="10.8" font-weight="400" fill="{t.subtitle_muted}">{escape(line2)}</text>\n'

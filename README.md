@@ -34,7 +34,7 @@
 ## 검증 랩 · 리팩토링 · AI 개발 실험 · 기준과 문헌
 
 <p align="center">
-  <a href="https://github.com/coralstay/papers-i-must-read"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/papers-i-must-read-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/papers-i-must-read-light.svg"><img alt="읽어야 할 문서 — papers-i-must-read 13대 기둥 72편 · 56편 공개 PDF 직통 · 52편 origin/main 실제 코드 대조 링크 · 19대 방법론" src="./assets/cards/papers-i-must-read-light.svg" width="100%"></picture></a>
+  <a href="https://github.com/coralstay/papers-i-must-read"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/papers-i-must-read-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/papers-i-must-read-light.svg"><img alt="읽어야 할 문서 — papers-i-must-read 13대 기둥 72편 · 56편 공개 PDF 직통 · 72편 전수 origin/main 실제 코드 대조 링크 187건 · 19대 방법론" src="./assets/cards/papers-i-must-read-light.svg" width="100%"></picture></a>
 </p>
 
 <p align="center">
@@ -185,12 +185,12 @@
 </details>
 
 <details>
-<summary><strong>읽어야 할 문서 상세</strong> · <code>13대 기둥 72편 · 56편 공개 PDF · 52편 실제 코드 대조 · 19대 방법론</code> — papers-i-must-read</summary>
+<summary><strong>읽어야 할 문서 상세</strong> · <code>13대 기둥 72편 · 56편 공개 PDF · 72편 전수 실제 코드 대조 · 19대 방법론</code> — papers-i-must-read</summary>
 
 실험 1·2와 토이 프로젝트를 진행하면서 함께 읽어 두어야 할 논문, 고전 원전, 소프트웨어 공학 방법론, 실무 사례 및 인용 감사 기록을 한곳에 정리했습니다.
 
-- [**`papers-i-must-read`**](https://github.com/coralstay/papers-i-must-read): `~/githubs` 44개 전 저장소 매핑 13대 기둥 무중복 문헌 72편(동료 심사·원전 56 · 프리프린트 16 · 56편 공개 PDF 직통 · 52편 `origin/main` 실제 코드 대조 링크 146건), 19대 소프트웨어 공학 방법론, 실무 하네스([`affaan-m/ECC`](https://github.com/affaan-m/ECC) · 로렌 탄 [`@poteto`](https://github.com/poteto) [`pstack`](https://github.com/cursor/plugins/tree/main/pstack)·[`noodle`](https://github.com/poteto/noodle)·[`brainmaxxing`](https://github.com/poteto/brainmaxxing)), 11개 기업 사례, 20개 저장소 42건 인용·방법론 감사 원장 및 반증 가능한 실험 가설을 정리했습니다.
-  - 바로가기: [핵심 읽어야 할 문서 72편 & 52편 코드 대조](https://github.com/coralstay/papers-i-must-read/blob/main/docs/01-ESSENTIAL_CANON_TOP_TIER.md) · [방법론·하네스·기업 사례](https://github.com/coralstay/papers-i-must-read/blob/main/docs/02-SE_METHODOLOGIES_AND_INDUSTRY_PLAYBOOK.md) · [인용 감사 원장](https://github.com/coralstay/papers-i-must-read/blob/main/docs/03-ADVERSARIAL_AUDIT_AND_CLEANUP_LEDGER.md) · [이론·실험 가설](https://github.com/coralstay/papers-i-must-read/blob/main/docs/04-THEORY_HYPOTHESES_AND_OPEN_PROBLEMS.md)
+- [**`papers-i-must-read`**](https://github.com/coralstay/papers-i-must-read): `~/githubs` 44개 전 저장소 매핑 13대 기둥 무중복 문헌 72편(동료 심사·원전 56 · 프리프린트 16 · 56편 공개 PDF 직통 · 72편 전수 `origin/main` 실제 코드 대조 링크 187건), 19대 소프트웨어 공학 방법론, 실무 하네스([`affaan-m/ECC`](https://github.com/affaan-m/ECC) · 로렌 탄 [`@poteto`](https://github.com/poteto) [`pstack`](https://github.com/cursor/plugins/tree/main/pstack)·[`noodle`](https://github.com/poteto/noodle)·[`brainmaxxing`](https://github.com/poteto/brainmaxxing)), 11개 기업 사례, 20개 저장소 42건 인용·방법론 감사 원장 및 반증 가능한 실험 가설을 정리했습니다.
+  - 바로가기: [핵심 읽어야 할 문서 72편 & 전수 코드 대조](https://github.com/coralstay/papers-i-must-read/blob/main/docs/01-ESSENTIAL_CANON_TOP_TIER.md) · [방법론·하네스·기업 사례](https://github.com/coralstay/papers-i-must-read/blob/main/docs/02-SE_METHODOLOGIES_AND_INDUSTRY_PLAYBOOK.md) · [인용 감사 원장](https://github.com/coralstay/papers-i-must-read/blob/main/docs/03-ADVERSARIAL_AUDIT_AND_CLEANUP_LEDGER.md) · [이론·실험 가설](https://github.com/coralstay/papers-i-must-read/blob/main/docs/04-THEORY_HYPOTHESES_AND_OPEN_PROBLEMS.md)
 
 </details>
 
@@ -279,7 +279,7 @@
 - [**`coding-style-refactoring-principles`**](https://github.com/coralstay/coding-style-refactoring-principles): 클린 코드, 리팩토링, 단위 테스트, 도메인 주도 설계 원칙을 다국어 예제와 테스트 스위트로 훈련하는 트랙입니다.
 
 ### 읽어야 할 문서 (1개)
-- [**`papers-i-must-read`**](https://github.com/coralstay/papers-i-must-read): 실험 1·2와 에이전트 공학·실전 시스템 작업을 진행하며 함께 읽어 두어야 할 13대 기둥 무중복 문헌 72편(56편 공개 PDF 직통 · 52편 origin/main 실제 코드 대조 링크 · 44개 저장소 매핑), 19대 소프트웨어 공학 방법론, 실무 하네스 및 11개 기업 사례를 정리한 문서 저장소입니다. 20개 저장소 42건의 인용·방법론 감사 원장과 반증 가능한 실험 가설을 함께 관리합니다.
+- [**`papers-i-must-read`**](https://github.com/coralstay/papers-i-must-read): 실험 1·2와 에이전트 공학·실전 시스템 작업을 진행하며 함께 읽어 두어야 할 13대 기둥 무중복 문헌 72편(56편 공개 PDF 직통 · 72편 전수 origin/main 실제 코드 대조 링크 187건 · 44개 저장소 매핑), 19대 소프트웨어 공학 방법론, 실무 하네스 및 11개 기업 사례를 정리한 문서 저장소입니다. 20개 저장소 42건의 인용·방법론 감사 원장과 반증 가능한 실험 가설을 함께 관리합니다.
 
 ### 외부 포크 · 참조 저장소 (2개)
 - [**`langgraph`**](https://github.com/coralstay/langgraph): Build resilient agents.

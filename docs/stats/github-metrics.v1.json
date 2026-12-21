@@ -228,7 +228,7 @@
       },
       {
         "name": "papers-i-must-read",
-        "description": "13대 기둥 72편 무중복 필독 문헌(56편 공개 PDF 직통 · 52편 origin/main 실제 코드 대조 링크 · 44개 저장소 매핑), 19대 개발 방법론·10종 실무 하네스·11개 기업 사례 및 20개 저장소 42건 적대적 감사 원장",
+        "description": "13대 기둥 72편 무중복 필독 문헌(56편 공개 PDF 직통 · 72편 전수 origin/main 실제 코드 대조 링크 187건 · 44개 저장소 매핑), 19대 개발 방법론·10종 실무 하네스·11개 기업 사례 및 20개 저장소 42건 적대적 감사 원장",
         "url": "https://github.com/coralstay/papers-i-must-read",
         "is_fork": false,
         "is_archived": false
