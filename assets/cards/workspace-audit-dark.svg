@@ -63,7 +63,7 @@
   <text x="146" y="122" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="10.8" font-weight="400" fill="#8b949e">메타·학습 45.6만 줄(50.9%) · 빈 트랙 16/17 · 풀이 0/151</text>
   <circle cx="454" cy="118.5" r="2.6" fill="#f85149"/>
   <text x="463" y="122" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.2" font-weight="700" fill="#e6edf3">4. 파편화·중복</text>
-  <text x="572" y="122" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="10.8" font-weight="400" fill="#8b949e">3중 잠금 수정 · build-diagrams 4분기 · 중복 저장소 쌍</text>
+  <text x="572" y="122" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="10.8" font-weight="400" fill="#8b949e">3중 잠금 수정 · build-diagrams 5곳(팩토리 4) · 중복 쌍</text>
   <circle cx="28" cy="142.5" r="2.6" fill="#f85149"/>
   <text x="37" y="146" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.2" font-weight="700" fill="#e6edf3">2. 통과(PASS) 착시</text>
   <text x="146" y="146" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="10.8" font-weight="400" fill="#8b949e">스텁 4/10 · 보안 우회 7건 · erp-toy 코드 0줄 · 실측 0회</text>
@@ -74,8 +74,8 @@
   <text x="37" y="170" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.2" font-weight="700" fill="#e6edf3">3. 핵심 가설 미실증</text>
   <text x="146" y="170" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="10.8" font-weight="400" fill="#8b949e">실험 1 2단 파이프라인 중단 · 실험 2 모델 호출 0회</text>
   <circle cx="454" cy="166.5" r="2.6" fill="#f85149"/>
-  <text x="463" y="170" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.2" font-weight="700" fill="#e6edf3">6. 인공지능 감가상각</text>
-  <text x="572" y="170" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="10.8" font-weight="400" fill="#8b949e">임시 하네스·도서 공장 29/43(67%) · 핵심 7개 집중 권고</text>
+  <text x="463" y="170" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.2" font-weight="700" fill="#e6edf3">6. 종속·내구 평가</text>
+  <text x="572" y="170" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="10.8" font-weight="400" fill="#8b949e">단일 머신 종속 · docs/07 평가 고위험 29/43 · 핵심 7</text>
   <line x1="24" y1="191" x2="856" y2="191" stroke="#21262d" stroke-width="1"/>
-  <text x="24" y="211" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.8" font-weight="500" fill="#8b949e">43 repos · 895,800 tracked LOC · Durable core: enclave-ssh-queue · settlebook · ebpf · canary-rollout-lab · docsync</text>
+  <text x="24" y="211" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.8" font-weight="500" fill="#8b949e">43 audited repos · 895,800 tracked LOC · Core: enclave-ssh-queue · settlebook · ebpf · canary-rollout-lab · docsync</text>
 </svg>

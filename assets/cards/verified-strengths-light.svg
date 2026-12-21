@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="368" viewBox="0 0 880 368" role="img" aria-label="실제 검증된 강점과 작업 방식 — 빠른 실무 구현, 비결정적 AI 통제 안전장치, 실측 검증, 실커널·운영 표준화 4축">
+  <title>실제 검증된 강점과 작업 방식 (coralstay)</title>
+  <defs>
+    <clipPath id="clip-verified-strengths-light">
+      <rect x="0.5" y="0.5" width="879" height="367" rx="12"/>
+    </clipPath>
+    <linearGradient id="cbg-verified-strengths-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f6f8fa"/>
+    </linearGradient>
+    <linearGradient id="cbar-verified-strengths-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0969da"/>
+      <stop offset="55%" stop-color="#1a7f37" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#1a7f37" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="cglow-verified-strengths-light" cx="92%" cy="8%" r="48%">
+      <stop offset="0%" stop-color="#0969da" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0969da" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots-verified-strengths-light" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#cbd5e1" fill-opacity="0.35"/>
+    </pattern>
+  </defs>
+  <g clip-path="url(#clip-verified-strengths-light)">
+    <rect width="880" height="368" fill="url(#cbg-verified-strengths-light)"/>
+    <rect width="880" height="368" fill="url(#dots-verified-strengths-light)"/>
+    <rect width="880" height="368" fill="url(#cglow-verified-strengths-light)"/>
+    <rect x="0" y="0" width="880" height="2.5" fill="url(#cbar-verified-strengths-light)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="879" height="367" rx="12" fill="none" stroke="#d0d7de" stroke-width="1"/>
+  <circle cx="28" cy="24" r="3.4" fill="#0969da"/>
+  <text x="39" y="27.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.8" font-weight="600" letter-spacing="1.0" fill="#0969da">FACT-CHECKED PROFILE · FAST DELIVERY · AI CONTROL · EVIDENCE</text>
+  <g transform="translate(703, 14)">
+    <rect width="135" height="20" rx="10" fill="#dafbe1" stroke="#2da44e" stroke-width="1"/>
+    <text x="67.5" y="13.5" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.5" font-weight="600" fill="#1a7f37">VERIFIED · 4 AXES</text>
+  </g>
+  <text x="856" y="28" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13" font-weight="600" fill="#8c959f">&#x2197;</text>
+  <text x="24" y="57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="18.5" font-weight="700" letter-spacing="-0.3" fill="#1f2328">실제 검증된 강점과 작업 방식</text>
+  <text x="856" y="56" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="10.5" font-weight="500" fill="#57606a">연구자형 아키텍트가 아닌 빠른 실무 전달 · AI 통제 · 실측 근거 4축</text>
+  <g transform="translate(24, 74)">
+    <rect width="410" height="119" rx="9" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+    <rect x="1" y="14" width="3" height="91" rx="1.5" fill="#0969da"/>
+    <rect x="14" y="13" width="24" height="17" rx="5" fill="#ddf4ff" stroke="#54aeff" stroke-width="1"/>
+    <text x="26" y="24.8" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.2" font-weight="700" fill="#0969da">01</text>
+    <text x="46" y="25.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12.2" font-weight="700" letter-spacing="-0.2" fill="#1f2328">빠른 실무 구현 · 짧은 완결 주기</text>
+    <text x="396" y="24.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="8.6" font-weight="600" letter-spacing="0.6" fill="#0969da">FAST DELIVERY</text>
+    <text x="15" y="46" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="10.4" font-weight="600" fill="#24292f">이론 연구보다 설계·구현·테스트·배포를 빠르게 쳐내는 실행력</text>
+    <text x="15" y="63" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="10.2" font-weight="400" fill="#57606a">Settlebook 7일(97커밋) · pdf-flow 8일(63커밋) · enclave 5일</text>
+    <text x="15" y="80" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="10.2" font-weight="400" fill="#57606a">최근 20활성 주 4,157커밋 · 399 PR · 프롬프트 5,217건·63세션 공개</text>
+    <line x1="15" y1="92" x2="395" y2="92" stroke="#e5e9ef" stroke-width="1"/>
+    <text x="15" y="108" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.2" font-weight="500" fill="#57606a">settlebook (7d) · pdf-flow-server (8d) · central-docs (5,217 prompts)</text>
+  </g>
+  <g transform="translate(446, 74)">
+    <rect width="410" height="119" rx="9" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+    <rect x="1" y="14" width="3" height="91" rx="1.5" fill="#8250df"/>
+    <rect x="14" y="13" width="24" height="17" rx="5" fill="#fbefff" stroke="#a475f9" stroke-width="1"/>
+    <text x="26" y="24.8" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.2" font-weight="700" fill="#8250df">02</text>
+    <text x="46" y="25.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12.2" font-weight="700" letter-spacing="-0.2" fill="#1f2328">비결정적 AI를 통제하는 안전장치</text>
+    <text x="396" y="24.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="8.6" font-weight="600" letter-spacing="0.6" fill="#8250df">AI CONTROL</text>
+    <text x="15" y="46" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="10.4" font-weight="600" fill="#24292f">"AI는 확률적으로 실수한다"는 전제로 승인·검증 경계를 직접 개발</text>
+    <text x="15" y="63" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="10.2" font-weight="400" fill="#57606a">폭발 반경·Diff 확인 후 Touch ID 승인 macOS 앱(enclave v0.5.2)</text>
+    <text x="15" y="80" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="10.2" font-weight="400" fill="#57606a">39개 커밋·테스트 훅(agile-hooks) · 반례 차분 검증기(refactoring-domain)</text>
+    <line x1="15" y1="92" x2="395" y2="92" stroke="#e5e9ef" stroke-width="1"/>
+    <text x="15" y="108" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.2" font-weight="500" fill="#57606a">enclave-ssh-queue · agile-hooks (39) · refactoring-domain</text>
+  </g>
+  <g transform="translate(24, 205)">
+    <rect width="410" height="119" rx="9" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+    <rect x="1" y="14" width="3" height="91" rx="1.5" fill="#1a7f37"/>
+    <rect x="14" y="13" width="24" height="17" rx="5" fill="#dafbe1" stroke="#2da44e" stroke-width="1"/>
+    <text x="26" y="24.8" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.2" font-weight="700" fill="#1a7f37">03</text>
+    <text x="46" y="25.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12.2" font-weight="700" letter-spacing="-0.2" fill="#1f2328">실측 검증 · 미검증 한계 투명 공개</text>
+    <text x="396" y="24.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="8.6" font-weight="600" letter-spacing="0.6" fill="#1a7f37">VERIFIED OPS</text>
+    <text x="15" y="46" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="10.4" font-weight="600" fill="#24292f">핵심 서비스에 복식부기·RLS·변이·아키텍처·카나리 자동 롤백 적용</text>
+    <text x="15" y="63" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="10.2" font-weight="400" fill="#57606a">Settlebook(JUnit 287·PIT 84.2%) · pdf-flow(pytest 93·86.1%)</text>
+    <text x="15" y="80" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="10.2" font-weight="400" fill="#57606a">비용 중단 pg-orm-boundary-lab도 "1계층 미검증" 감사 리포트 공개</text>
+    <line x1="15" y1="92" x2="395" y2="92" stroke="#e5e9ef" stroke-width="1"/>
+    <text x="15" y="108" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.2" font-weight="500" fill="#57606a">settlebook · pdf-flow · canary-rollout-lab · pg-orm-boundary-lab</text>
+  </g>
+  <g transform="translate(446, 205)">
+    <rect width="410" height="119" rx="9" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+    <rect x="1" y="14" width="3" height="91" rx="1.5" fill="#0e7490"/>
+    <rect x="14" y="13" width="24" height="17" rx="5" fill="#e0f7fa" stroke="#22a6b3" stroke-width="1"/>
+    <text x="26" y="24.8" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.2" font-weight="700" fill="#0e7490">04</text>
+    <text x="46" y="25.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12.2" font-weight="700" letter-spacing="-0.2" fill="#1f2328">실커널 실측 · 코드 기반 운영 표준화</text>
+    <text x="396" y="24.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="8.6" font-weight="600" letter-spacing="0.6" fill="#0e7490">SYSTEMS &amp; OPS</text>
+    <text x="15" y="46" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="10.4" font-weight="600" fill="#24292f">kray eBPF L2~L7 나노초 실커널 추적(54 BPF · 100/100 랩 · v2.0.4)</text>
+    <text x="15" y="63" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="10.2" font-weight="400" fill="#57606a">dev-toolchain 44저장소·126링크(0불일치) · bin 60종 CLI 단일 정본</text>
+    <text x="15" y="80" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="10.2" font-weight="400" fill="#57606a">Rulesets 11보호·29위생 · docsync 원시 파싱 10곳 · 문헌 48/서재 234</text>
+    <line x1="15" y1="92" x2="395" y2="92" stroke="#e5e9ef" stroke-width="1"/>
+    <text x="15" y="108" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.2" font-weight="500" fill="#57606a">kray (eBPF) · dev-toolchain (170 OK) · .github Rulesets · docsync</text>
+  </g>
+  <line x1="24" y1="338" x2="856" y2="338" stroke="#e5e9ef" stroke-width="1"/>
+  <text x="24" y="356" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.6" font-weight="500" fill="#57606a">46 public repos · 4,157 commits · 5,217 prompts · 63 sessions</text>
+  <text x="856" y="356" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="9.6" font-weight="500" fill="#57606a">아래 실제 프롬프트 · 1차 근거 링크 보기</text>
+</svg>

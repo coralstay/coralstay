@@ -158,6 +158,28 @@ class RenderHeroSvgUnitTest(unittest.TestCase):
             self.assertIn("27/43 (62.8%)", svg)
             self.assertIn("30/40 (75.0%)", svg)
             self.assertIn("11 repos · 2,259", svg)
+            self.assertIn("build-diagrams 5곳(팩토리 4)", svg)
+            self.assertIn("docs/07 평가", svg)
+
+    def test_verified_strengths_card_contains_four_axes_and_dynamic_metrics(self) -> None:
+        base_metrics = render_hero_svg.load_github_metrics()
+        alt_metrics = copy.deepcopy(base_metrics)
+        alt_metrics["repositories"]["public_total"] = 51
+        alt_metrics["contributions_1y"]["commits"] = 5432
+        alt_metrics["contributions_1y"]["pull_requests"] = 456
+        alt_metrics["contributions_1y"]["active_weeks"] = 24
+        for theme in (render_hero_svg.DARK_THEME, render_hero_svg.LIGHT_THEME):
+            svg = render_hero_svg.render_verified_strengths_card_svg(theme, metrics=alt_metrics)
+            self.assertIn("실제 검증된 강점과 작업 방식", svg)
+            self.assertIn("빠른 실무 구현 · 짧은 완결 주기", svg)
+            self.assertIn("24활성 주 5,432커밋 · 456 PR", svg)
+            self.assertIn("51 public repos · 5,432 commits", svg)
+            self.assertIn("enclave-ssh-queue", svg)
+            self.assertIn("pg-orm-boundary-lab", svg)
+            self.assertIn("dev-toolchain 44저장소·126링크(0불일치)", svg)
+            self.assertNotIn("그럼에도 불구하고", svg)
+            self.assertNotIn("C/C++ 메모리 모델", svg)
+            self.assertNotIn("JVM 내부", svg)
 
 
 if __name__ == "__main__":
