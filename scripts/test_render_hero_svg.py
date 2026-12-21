@@ -183,6 +183,17 @@ class RenderHeroSvgUnitTest(unittest.TestCase):
             self.assertNotIn("C/C++ 메모리 모델", svg)
             self.assertNotIn("JVM 내부", svg)
 
+    def test_papers_featured_card_contains_verified_metrics_and_zero_external_urls(self) -> None:
+        for theme in (render_hero_svg.DARK_THEME, render_hero_svg.LIGHT_THEME):
+            svg = render_hero_svg.render_papers_featured_card_svg(theme)
+            self.assertIn("papers-i-must-read", svg)
+            self.assertIn("FEATURED · 72 PAPERS", svg)
+            self.assertIn("72 (13 pillars)", svg)
+            self.assertIn("56/72 open", svg)
+            self.assertIn("52 / 146 refs", svg)
+            self.assertIn("19 SE · 10 ECC+", svg)
+            self.assertNotIn("https://", svg.lower())
+
 
 if __name__ == "__main__":
     unittest.main()

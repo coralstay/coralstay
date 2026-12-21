@@ -34,6 +34,10 @@
 ## 검증 랩 · 리팩토링 · AI 개발 실험 · 기준과 문헌
 
 <p align="center">
+  <a href="https://github.com/coralstay/papers-i-must-read"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/papers-i-must-read-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/papers-i-must-read-light.svg"><img alt="읽어야 할 문서 — papers-i-must-read 13대 기둥 72편 · 56편 공개 PDF 직통 · 52편 origin/main 실제 코드 대조 링크 · 19대 방법론" src="./assets/cards/papers-i-must-read-light.svg" width="100%"></picture></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/coralstay/canary-rollout-lab"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/canary-rollout-lab-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/canary-rollout-lab-light.svg"><img alt="canary-rollout-lab — Cloud Run v2 점진적 카나리 배포 제어 엔진" src="./assets/cards/canary-rollout-lab-light.svg" width="49%"></picture></a>
   <a href="https://github.com/coralstay/pg-orm-boundary-lab"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/pg-orm-boundary-lab-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/pg-orm-boundary-lab-light.svg"><img alt="pg-orm-boundary-lab — PostgreSQL 18 × Hibernate 7 영속성 경계 랩" src="./assets/cards/pg-orm-boundary-lab-light.svg" width="49%"></picture></a>
 </p>
@@ -50,7 +54,6 @@
 
 <p align="center">
   <a href="https://github.com/coralstay/.github"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/governance-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/governance-light.svg"><img alt="저장소 거버넌스 — coralstay/.github 규칙 집합 및 3단계 보호 수준" src="./assets/cards/governance-light.svg" width="49%"></picture></a>
-  <a href="https://github.com/coralstay/must-read-papers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/must-read-papers-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/must-read-papers-light.svg"><img alt="읽어야 할 문서 — must-read-papers 13대 기둥 72편 · 56편 공개 PDF 직통 · 19대 방법론 · 10종 하네스" src="./assets/cards/must-read-papers-light.svg" width="49%"></picture></a>
 </p>
 
 ## GitHub 활동 · 언어 비중 (GraphQL 스냅샷)
@@ -81,7 +84,7 @@
 | **01 · 빠른 실무 구현 · 짧은 완결 주기** | [`settlebook` 커밋 (`7`일 · `97`커밋)](https://github.com/coralstay/settlebook/commits/main) · [병합 요청 `#60`](https://github.com/coralstay/settlebook/pull/60) · [`pdf-flow-server` 커밋 (`8`일 · `63`커밋)](https://github.com/coralstay/pdf-flow-server/commits/main) · [`enclave-ssh-queue` (`5`일 · `v0.5.2`)](https://github.com/coralstay/enclave-ssh-queue/releases/tag/v0.5.2) · [`canary-rollout-lab` (`4`일 · `14`시나리오)](https://github.com/coralstay/canary-rollout-lab/blob/main/docs/scenarios/README.md) · [`docsync` (`2`일 · 검증 리포트)](https://github.com/coralstay/docsync/blob/main/docs/docsync/VERIFICATION.md) · [공개 활동 스냅샷 (`4,157`커밋 · `399` PR)](./docs/stats/github-metrics.v1.json) |
 | **02 · 비결정적 AI 통제 안전장치** | [`enclave-ssh-queue` 아키텍처](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/architecture/ARCHITECTURE.md) · [위협 모델·보안 감사](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/security/THREAT_MODEL_AND_AUDIT.md) · [`claude-code-agile-hooks` 가이드](https://github.com/coralstay/claude-code-agile-hooks/blob/main/docs/GUIDE.md) · [39개 훅 프로필 (`profiles.tsv`)](https://github.com/coralstay/claude-code-agile-hooks/blob/main/profiles.tsv) · [`refactoring-domain` 가이드](https://github.com/coralstay/refactoring-domain/blob/main/docs/GUIDE.md) · [형식 검증 템플릿 (`templates/`)](https://github.com/coralstay/refactoring-domain/tree/main/templates) · [템플릿 스모크 테스트](https://github.com/coralstay/refactoring-domain/blob/main/tests/test_templates.py) |
 | **03 · 실측 검증 · 미검증 한계 투명 공개** | [`settlebook` 실측 리포트](https://github.com/coralstay/settlebook/blob/main/docs/docsync/VERIFICATION.md) · [동시성·대사 리포트](https://github.com/coralstay/settlebook/blob/main/docs/reports/CONCURRENCY_AND_RECONCILIATION_REPORT.md) · [`pdf-flow-server` 실측 리포트](https://github.com/coralstay/pdf-flow-server/blob/main/docs/docsync/VERIFICATION.md) · [`canary-rollout-lab` 시나리오](https://github.com/coralstay/canary-rollout-lab/blob/main/docs/scenarios/README.md) · [`pg-orm-boundary-lab` 미검증 감사](https://github.com/coralstay/pg-orm-boundary-lab/blob/main/docs/reports/VERIFICATION_REPORT.md) · [비용 중단 운영 보고](https://github.com/coralstay/pg-orm-boundary-lab/blob/main/docs/ops-reports/OPS_REPORT.md) · [통합 검증 허브 (`HUB.md`)](./docs/docsync/HUB.md) |
-| **04 · 실커널 실측 · 코드 기반 운영 표준화** | [`kray` (`v2.0.4`)](https://github.com/coralstay/ebpf-wire-to-code-tracer/releases/tag/v2.0.4) · [BPF 프로파일링 · Zero-Drop SLA](https://github.com/coralstay/ebpf-wire-to-code-tracer/blob/main/docs/audit_and_verification/03_bpf_profiling_and_zero_drop_sla_benchmark.md) · [`dev-toolchain` 저장소 원장 (`repos.tsv`)](https://github.com/coralstay/dev-toolchain/blob/main/workspace/repos.tsv) · [`bin` 통합 명령줄 허브 (`60`종)](https://github.com/coralstay/bin/blob/main/README.md) · [`coralstay/.github` 보호 등급 표](https://github.com/coralstay/.github/blob/main/docs/TIERS_AND_INVENTORY.md) · [`must-read-papers` 72편](https://github.com/coralstay/must-read-papers/blob/main/docs/01-ESSENTIAL_CANON_TOP_TIER.md) · [인용 감사 원장](https://github.com/coralstay/must-read-papers/blob/main/docs/03-ADVERSARIAL_AUDIT_AND_CLEANUP_LEDGER.md) · [`central-docs` 의사결정 (`995`건)](https://github.com/coralstay/central-docs/blob/main/DECISIONS_INDEX.md) · [서지 검증 (`234`권)](https://github.com/coralstay/central-docs/blob/main/references/verified-library-catalog.md) |
+| **04 · 실커널 실측 · 코드 기반 운영 표준화** | [`kray` (`v2.0.4`)](https://github.com/coralstay/ebpf-wire-to-code-tracer/releases/tag/v2.0.4) · [BPF 프로파일링 · Zero-Drop SLA](https://github.com/coralstay/ebpf-wire-to-code-tracer/blob/main/docs/audit_and_verification/03_bpf_profiling_and_zero_drop_sla_benchmark.md) · [`dev-toolchain` 저장소 원장 (`repos.tsv`)](https://github.com/coralstay/dev-toolchain/blob/main/workspace/repos.tsv) · [`bin` 통합 명령줄 허브 (`60`종)](https://github.com/coralstay/bin/blob/main/README.md) · [`coralstay/.github` 보호 등급 표](https://github.com/coralstay/.github/blob/main/docs/TIERS_AND_INVENTORY.md) · [`papers-i-must-read` 72편](https://github.com/coralstay/papers-i-must-read/blob/main/docs/01-ESSENTIAL_CANON_TOP_TIER.md) · [인용 감사 원장](https://github.com/coralstay/papers-i-must-read/blob/main/docs/03-ADVERSARIAL_AUDIT_AND_CLEANUP_LEDGER.md) · [`central-docs` 의사결정 (`995`건)](https://github.com/coralstay/central-docs/blob/main/DECISIONS_INDEX.md) · [서지 검증 (`234`권)](https://github.com/coralstay/central-docs/blob/main/references/verified-library-catalog.md) |
 
 ## 상세 탐색 · 공개 저장소
 
@@ -182,12 +185,12 @@
 </details>
 
 <details>
-<summary><strong>읽어야 할 문서 상세</strong> · <code>13대 기둥 72편 · 56편 공개 PDF · 19대 방법론 · 10종 하네스 · 11개 기업</code> — must-read-papers</summary>
+<summary><strong>읽어야 할 문서 상세</strong> · <code>13대 기둥 72편 · 56편 공개 PDF · 52편 실제 코드 대조 · 19대 방법론</code> — papers-i-must-read</summary>
 
 실험 1·2와 토이 프로젝트를 진행하면서 함께 읽어 두어야 할 논문, 고전 원전, 소프트웨어 공학 방법론, 실무 사례 및 인용 감사 기록을 한곳에 정리했습니다.
 
-- [**`must-read-papers`**](https://github.com/coralstay/must-read-papers): `~/githubs` 44개 전 저장소 매핑 13대 기둥 무중복 문헌 72편(동료 심사·원전 56 · 프리프린트 16 · 56편 공개 PDF 직통), 19대 소프트웨어 공학 방법론, 실무 하네스([`affaan-m/ECC`](https://github.com/affaan-m/ECC) · 로렌 탄 [`@poteto`](https://github.com/poteto) [`pstack`](https://github.com/cursor/plugins/tree/main/pstack)·[`noodle`](https://github.com/poteto/noodle)·[`brainmaxxing`](https://github.com/poteto/brainmaxxing)), 11개 기업 사례, 20개 저장소 42건 인용·방법론 감사 원장 및 반증 가능한 실험 가설을 정리했습니다.
-  - 바로가기: [핵심 읽어야 할 문서 72편](https://github.com/coralstay/must-read-papers/blob/main/docs/01-ESSENTIAL_CANON_TOP_TIER.md) · [방법론·하네스·기업 사례](https://github.com/coralstay/must-read-papers/blob/main/docs/02-SE_METHODOLOGIES_AND_INDUSTRY_PLAYBOOK.md) · [인용 감사 원장](https://github.com/coralstay/must-read-papers/blob/main/docs/03-ADVERSARIAL_AUDIT_AND_CLEANUP_LEDGER.md) · [이론·실험 가설](https://github.com/coralstay/must-read-papers/blob/main/docs/04-THEORY_HYPOTHESES_AND_OPEN_PROBLEMS.md)
+- [**`papers-i-must-read`**](https://github.com/coralstay/papers-i-must-read): `~/githubs` 44개 전 저장소 매핑 13대 기둥 무중복 문헌 72편(동료 심사·원전 56 · 프리프린트 16 · 56편 공개 PDF 직통 · 52편 `origin/main` 실제 코드 대조 링크 146건), 19대 소프트웨어 공학 방법론, 실무 하네스([`affaan-m/ECC`](https://github.com/affaan-m/ECC) · 로렌 탄 [`@poteto`](https://github.com/poteto) [`pstack`](https://github.com/cursor/plugins/tree/main/pstack)·[`noodle`](https://github.com/poteto/noodle)·[`brainmaxxing`](https://github.com/poteto/brainmaxxing)), 11개 기업 사례, 20개 저장소 42건 인용·방법론 감사 원장 및 반증 가능한 실험 가설을 정리했습니다.
+  - 바로가기: [핵심 읽어야 할 문서 72편 & 52편 코드 대조](https://github.com/coralstay/papers-i-must-read/blob/main/docs/01-ESSENTIAL_CANON_TOP_TIER.md) · [방법론·하네스·기업 사례](https://github.com/coralstay/papers-i-must-read/blob/main/docs/02-SE_METHODOLOGIES_AND_INDUSTRY_PLAYBOOK.md) · [인용 감사 원장](https://github.com/coralstay/papers-i-must-read/blob/main/docs/03-ADVERSARIAL_AUDIT_AND_CLEANUP_LEDGER.md) · [이론·실험 가설](https://github.com/coralstay/papers-i-must-read/blob/main/docs/04-THEORY_HYPOTHESES_AND_OPEN_PROBLEMS.md)
 
 </details>
 
@@ -276,7 +279,7 @@
 - [**`coding-style-refactoring-principles`**](https://github.com/coralstay/coding-style-refactoring-principles): 클린 코드, 리팩토링, 단위 테스트, 도메인 주도 설계 원칙을 다국어 예제와 테스트 스위트로 훈련하는 트랙입니다.
 
 ### 읽어야 할 문서 (1개)
-- [**`must-read-papers`**](https://github.com/coralstay/must-read-papers): 실험 1·2와 에이전트 공학·실전 시스템 작업을 진행하며 함께 읽어 두어야 할 13대 기둥 무중복 문헌 72편(56편 공개 PDF 직통 · 44개 저장소 매핑), 19대 소프트웨어 공학 방법론, 실무 하네스 및 11개 기업 사례를 정리한 문서 저장소입니다. 20개 저장소 42건의 인용·방법론 감사 원장과 반증 가능한 실험 가설을 함께 관리합니다.
+- [**`papers-i-must-read`**](https://github.com/coralstay/papers-i-must-read): 실험 1·2와 에이전트 공학·실전 시스템 작업을 진행하며 함께 읽어 두어야 할 13대 기둥 무중복 문헌 72편(56편 공개 PDF 직통 · 52편 origin/main 실제 코드 대조 링크 · 44개 저장소 매핑), 19대 소프트웨어 공학 방법론, 실무 하네스 및 11개 기업 사례를 정리한 문서 저장소입니다. 20개 저장소 42건의 인용·방법론 감사 원장과 반증 가능한 실험 가설을 함께 관리합니다.
 
 ### 외부 포크 · 참조 저장소 (2개)
 - [**`langgraph`**](https://github.com/coralstay/langgraph): Build resilient agents.

@@ -88,9 +88,9 @@
         "facts_relpath": "docs/docsync/facts.v1.json"
       },
       {
-        "slug": "must-read-papers",
-        "repository": "coralstay/must-read-papers",
-        "local_relpath": "must-read-papers",
+        "slug": "papers-i-must-read",
+        "repository": "coralstay/papers-i-must-read",
+        "local_relpath": "papers-i-must-read",
         "facts_relpath": "docs/docsync/facts.v1.json"
       }
     ]
