@@ -329,12 +329,12 @@ BENTO_CARDS: tuple[BentoCardSpec, ...] = (
     BentoCardSpec(
         slug="must-read-papers",
         category="READING CANON",
-        badge="48 PAPERS",
+        badge="72 PAPERS",
         tone="purple",
         title="읽어야 할 문서 · must-read-papers",
-        line1="무중복 문헌 48편 · 19대 방법론 · 11개 기업 사례",
-        line2="실무 하네스(affaan-m/ECC · 로렌 탄 @poteto) 비교",
-        stack="Canon 48 · 10 Harnesses · Audit 42 · Hypotheses H1~H4",
+        line1="13대 기둥 72편 · 44저장소 · 56편 공개 PDF 직통",
+        line2="19대 방법론 · 11개 기업 · 실무 하네스(ECC·@poteto)",
+        stack="Canon 72 · 56 PDF · 10 Harnesses · Audit 42 · H1~H4",
     ),
 )
 
@@ -442,7 +442,7 @@ def render_hero_svg(
         (38, 192, dot_blue, "REPOS", f"{public_total} public"),
         (242, 192, dot_green, "PROJECTS", "7 · 2 labs"),
         (446, 192, dot_amber, "AI LAB", "2 ongoing"),
-        (650, 192, dot_purple, "CANON", "48 papers"),
+        (650, 192, dot_purple, "CANON", "72 papers"),
     ]
     chip_elements = []
     for x, width, dot_color, label, value in chips:
@@ -693,7 +693,7 @@ def render_verified_strengths_card_svg(theme: ThemePalette, metrics: dict[str, A
             "실커널 실측 · 코드 기반 운영 표준화",
             "kray eBPF L2~L7 나노초 실커널 추적(54 BPF · 100/100 랩 · v2.0.4)",
             "dev-toolchain 44저장소·126링크(0불일치) · bin 60종 CLI 단일 정본",
-            "Rulesets 11보호·29위생 · docsync 원시 파싱 10곳 · 문헌 48/서재 234",
+            "Rulesets 11보호·29위생 · docsync 원시 파싱 10곳 · 문헌 72/서재 234",
             "kray (eBPF) · dev-toolchain (170 OK) · .github Rulesets · docsync",
         ),
     )
