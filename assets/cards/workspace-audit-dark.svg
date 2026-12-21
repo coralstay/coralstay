@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="228" viewBox="0 0 880 228" role="img" aria-label="이 레포지토리의 문제점 — 43개 등록 저장소 전수 감사 요약 및 6대 구조적 문제">
+  <title>이 레포지토리의 문제점 (coralstay/workspace-audit)</title>
+  <defs>
+    <clipPath id="clip-workspace-audit-dark">
+      <rect x="0.5" y="0.5" width="879" height="227" rx="12"/>
+    </clipPath>
+    <linearGradient id="cbg-workspace-audit-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#121822"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="cbar-workspace-audit-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f85149"/>
+      <stop offset="55%" stop-color="#e3b341" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#f85149" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="cglow-workspace-audit-dark" cx="92%" cy="10%" r="48%">
+      <stop offset="0%" stop-color="#f85149" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#f85149" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#clip-workspace-audit-dark)">
+    <rect width="880" height="228" fill="url(#cbg-workspace-audit-dark)"/>
+    <rect width="880" height="228" fill="url(#cglow-workspace-audit-dark)"/>
+    <rect x="0" y="0" width="880" height="2.5" fill="url(#cbar-workspace-audit-dark)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="879" height="227" rx="12" fill="none" stroke="#30363d" stroke-width="1"/>
+  <circle cx="28" cy="24" r="3.4" fill="#f85149"/>
+  <text x="39" y="27.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.8" font-weight="600" letter-spacing="1.0" fill="#f85149">WORKSPACE SELF-AUDIT · 43 REPOS · 2026-12-20</text>
+  <g transform="translate(710, 14)">
+    <rect width="128" height="20" rx="10" fill="#341517" stroke="#da3633" stroke-width="1"/>
+    <text x="64.0" y="13.5" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.5" font-weight="600" fill="#f85149">AUDIT · 6 ISSUES</text>
+  </g>
+  <text x="856" y="28" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13" font-weight="600" fill="#6e7681">&#x2197;</text>
+  <text x="24" y="57" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="18.5" font-weight="700" letter-spacing="-0.3" fill="#f0f6fc">이 레포지토리의 문제점</text>
+  <text x="856" y="56" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="10" font-weight="500" fill="#8b949e">coralstay/workspace-audit · 상세 7편 전문 보기</text>
+  <g transform="translate(24, 72)">
+    <rect width="194" height="26" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <circle cx="12" cy="13" r="3" fill="#e3b341"/>
+    <text x="22" y="16.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.5" font-weight="600" fill="#8b949e">META · LEARN</text>
+    <text x="184" y="16.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="10" font-weight="600" fill="#e6edf3">33/43 (76.7%)</text>
+  </g>
+  <g transform="translate(230, 72)">
+    <rect width="194" height="26" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <circle cx="12" cy="13" r="3" fill="#f85149"/>
+    <text x="22" y="16.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.5" font-weight="600" fill="#8b949e">NO WORKFLOW</text>
+    <text x="184" y="16.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="10" font-weight="600" fill="#e6edf3">27/43 (62.8%)</text>
+  </g>
+  <g transform="translate(436, 72)">
+    <rect width="194" height="26" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <circle cx="12" cy="13" r="3" fill="#e3b341"/>
+    <text x="22" y="16.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.5" font-weight="600" fill="#8b949e">DOCSYNC 0/0</text>
+    <text x="184" y="16.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="10" font-weight="600" fill="#e6edf3">30/40 (75.0%)</text>
+  </g>
+  <g transform="translate(642, 72)">
+    <rect width="214" height="26" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <circle cx="12" cy="13" r="3" fill="#f85149"/>
+    <text x="22" y="16.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.5" font-weight="600" fill="#8b949e">UNCOMMITTED</text>
+    <text x="204" y="16.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="10" font-weight="600" fill="#e6edf3">11 repos · 2,259</text>
+  </g>
+  <line x1="436" y1="109" x2="436" y2="177" stroke="#21262d" stroke-width="1"/>
+  <circle cx="28" cy="118.5" r="2.6" fill="#f85149"/>
+  <text x="37" y="122" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.2" font-weight="700" fill="#e6edf3">1. 수단·목적 역전</text>
+  <text x="146" y="122" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="10.8" font-weight="400" fill="#8b949e">메타·학습 45.6만 줄(50.9%) · 빈 트랙 16/17 · 풀이 0/151</text>
+  <circle cx="454" cy="118.5" r="2.6" fill="#f85149"/>
+  <text x="463" y="122" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.2" font-weight="700" fill="#e6edf3">4. 파편화·중복</text>
+  <text x="572" y="122" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="10.8" font-weight="400" fill="#8b949e">3중 잠금 수정 · build-diagrams 4분기 · 중복 저장소 쌍</text>
+  <circle cx="28" cy="142.5" r="2.6" fill="#f85149"/>
+  <text x="37" y="146" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.2" font-weight="700" fill="#e6edf3">2. 통과(PASS) 착시</text>
+  <text x="146" y="146" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="10.8" font-weight="400" fill="#8b949e">스텁 4/10 · 보안 우회 7건 · erp-toy 코드 0줄 · 실측 0회</text>
+  <circle cx="454" cy="142.5" r="2.6" fill="#f85149"/>
+  <text x="463" y="146" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.2" font-weight="700" fill="#e6edf3">5. 미커밋·문서 모순</text>
+  <text x="572" y="146" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="10.8" font-weight="400" fill="#8b949e">2,259건 방치 · .gitignore 훼손 · 911줄 README · 10브랜치</text>
+  <circle cx="28" cy="166.5" r="2.6" fill="#f85149"/>
+  <text x="37" y="170" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.2" font-weight="700" fill="#e6edf3">3. 핵심 가설 미실증</text>
+  <text x="146" y="170" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="10.8" font-weight="400" fill="#8b949e">실험 1 2단 파이프라인 중단 · 실험 2 모델 호출 0회</text>
+  <circle cx="454" cy="166.5" r="2.6" fill="#f85149"/>
+  <text x="463" y="170" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.2" font-weight="700" fill="#e6edf3">6. 인공지능 감가상각</text>
+  <text x="572" y="170" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="10.8" font-weight="400" fill="#8b949e">임시 하네스·도서 공장 29/43(67%) · 핵심 7개 집중 권고</text>
+  <line x1="24" y1="191" x2="856" y2="191" stroke="#21262d" stroke-width="1"/>
+  <text x="24" y="211" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.8" font-weight="500" fill="#8b949e">43 repos · 895,800 tracked LOC · Durable core: enclave-ssh-queue · settlebook · ebpf · canary-rollout-lab · docsync</text>
+</svg>

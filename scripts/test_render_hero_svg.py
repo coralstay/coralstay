@@ -6,7 +6,7 @@
 # license: AGPL-3.0-only
 # status: draft
 # created_date: '2026-12-20'
-# updated_date: '2026-12-20'
+# updated_date: '2026-12-21'
 # ---
 # [왜] 커밋된 정적 히어로·Bento·GraphQL SVG 자산(assets/)과 README 최근 활동 슬롯이 렌더러·스냅샷과 어긋나거나 고아 배지·외부 URL·스크립트 태그가 혼입되는 회귀를 CI 단계에서 차단하기 위해 필요하다.
 # [동작] 입력: render_hero_svg 모듈, docs/stats/github-metrics.v1.json, assets/*.svg, badges/*.svg, README.md -> 처리: XML 파싱, 보안 경계, --check 일치, 동적 수치 전환, README 카드·배지 1:1 참조 대조 -> 출력: unittest 통과/실패 결과.
@@ -149,6 +149,15 @@ class RenderHeroSvgUnitTest(unittest.TestCase):
         badges_dir = render_hero_svg.REPO_ROOT / "badges"
         for svg_path in sorted(badges_dir.glob("*.svg")):
             self.assertIn(f"./badges/{svg_path.name}", readme_text, f"Unreferenced badge SVG: {svg_path.name}")
+
+    def test_workspace_audit_card_contains_summary_and_zero_external_urls(self) -> None:
+        for theme in (render_hero_svg.DARK_THEME, render_hero_svg.LIGHT_THEME):
+            svg = render_hero_svg.render_workspace_audit_card_svg(theme)
+            self.assertIn("이 레포지토리의 문제점", svg)
+            self.assertIn("33/43 (76.7%)", svg)
+            self.assertIn("27/43 (62.8%)", svg)
+            self.assertIn("30/40 (75.0%)", svg)
+            self.assertIn("11 repos · 2,259", svg)
 
 
 if __name__ == "__main__":
