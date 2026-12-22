@@ -3,35 +3,35 @@
   "sections": [
     {
       "id": "toy-and-labs",
-      "title": "토이 프로젝트 · 파일럿 · 경계 검증",
+      "title": "핵심 프로젝트 · 파일럿 · 경계 검증",
       "repos": [
         {
           "name": "settlebook",
           "summary": "외식 프랜차이즈·다점포의 배달 매출을 통합 정산하고 불변 복식부기 원장과 회계 전표를 발행·대사하는 백엔드·웹 플랫폼입니다. `Java 25`, `Spring Boot 4.2`, `PostgreSQL 18` 행 수준 보안, `Next.js` 운영 콘솔 및 `Cloud Run v2` 서버리스 배포 구성을 포함합니다."
         },
         {
-          "name": "pdf-flow-server",
-          "summary": "PDF 문서를 검증·추출해 포터블 마크다운(`.pmd.md`)과 구조화 JSON으로 변환하는 비동기 문서 처리 서버입니다. `FastAPI`, `Celery`, `RabbitMQ`, `PostgreSQL` 파이프라인과 9계층 자동 검증 및 월 `$10` 비용 가드레일을 제공합니다."
-        },
-        {
-          "name": "pdf-flow-markdown",
-          "summary": "이미지 기반 PDF에서 사람 기준 읽기 흐름을 보존하는 표준 중간 표현(`flow.ir.v1`)과 포터블 마크다운(`pmd.v2`) 규격 저장소입니다. 통제 비교 실험 설계(`ADR-0002`), JSON Schema 검증기 및 `OmniDocBench` 정렬 무의존 채점 하네스를 포함합니다."
-        },
-        {
           "name": "ebpf-wire-to-code-tracer",
-          "summary": "리눅스 네트워크 카드 수신(`L2 XDP`)부터 커널 스택과 사용자 함수(`L7 Uprobe`)까지 단일 64비트 요청 식별자로 나노초 지연을 추적하는 커널 관측 도구(`kray`)입니다. 정적 `musl` C 데몬, 무의존 Python 제어 평면, 실커널 검증과 3단계 학습 쇼케이스를 함께 공개합니다."
+          "summary": "리눅스 네트워크 카드 수신(`L2 XDP`)부터 커널 스택과 사용자 함수(`L7 Uprobe`)까지 단일 64비트 요청 식별자로 나노초 지연을 추적하는 커널 관측 도구(`kray`, `v2.0.4`)입니다. 정적 `musl` C 데몬, 무의존 Python 제어 평면, `Rocky Linux 9.8` 실커널 검증과 3단계 학습 쇼케이스를 함께 공개합니다 *(M:N 코루틴·Ubuntu 미검증)*."
+        },
+        {
+          "name": "pdf-flow-server",
+          "summary": "PDF 문서를 검증·추출해 포터블 마크다운(`.pmd.md`)과 구조화 JSON으로 변환하기 위해 만들고 있는 비동기 문서 처리 서버입니다 *(미완성 · 개발 진행 중 — 핵심 변환 코어를 `pdf-flow-markdown` 기반으로 교체·고도화 진행 중)*. `FastAPI`, `Celery`, `RabbitMQ`, `PostgreSQL` 파이프라인과 9계층 자동 검증 및 월 `$10` 비용 가드레일을 제공합니다."
         },
         {
           "name": "enclave-ssh-queue",
-          "summary": "AI 코딩 에이전트가 어디서 얼마나 코드를 수정했는지 파악하기 어려운 문제를 풀기 위해 개발 중인 **개발자용 승인 버튼(macOS 다운로드·설치형 메뉴바 SSH 에이전트, 미완성 · 개발 진행 중)**입니다. Apple Secure Enclave 하드웨어 키, `SQLite3 WAL` 영속 아웃박스, 1-depth 폭발 반경·내장 Diff 뷰어와 Touch ID 1회 토글 승인 흐름을 외부 패키지 0개로 구현하고 있습니다."
+          "summary": "AI 코딩 에이전트가 어디서 얼마나 코드를 수정했는지 파악하기 어려운 문제를 풀기 위해 개발 중인 **개발자용 승인 버튼(macOS 설치형 메뉴바 SSH 에이전트, 미완성 · 개발 진행 중)**입니다. Apple Secure Enclave 하드웨어 키, `SQLite3 WAL` 영속 아웃박스, 1-depth 폭발 반경·내장 Diff 뷰어와 Touch ID 1회 토글 승인 흐름을 외부 패키지 0개로 구현하고 있습니다."
+        },
+        {
+          "name": "pdf-flow-markdown",
+          "summary": "이미지 기반 PDF에서 사람 기준 읽기 흐름을 보존하는 표준 중간 표현(`flow.ir.v1`)과 포터블 마크다운(`pmd.v2`) 규격·변환 저장소입니다 *(미완성 · 개발 진행 중 — 1·2단계 규격 및 3단계 통제 비교 실험 설계 완료, 라이브 엔진 실측 및 코어 구현 대기)*."
         },
         {
           "name": "erp-toy",
-          "summary": "`C#` / `.NET 8`, `Oracle Database Free 23ai`, `ASP.NET Core` + `CoreWCF`, `Blazor Web App`, `Terraform`, `Google Cloud Run` 기반 전사적 자원 관리(Enterprise Resource Planning) 학습·검증 프로젝트입니다. 16개 물리 테이블 설계 명세, `HTTP JSON`·`CoreWCF SOAP` API 계약, 실물 `Oracle` 통합 테스트·운영 절차서와 레퍼런스 허브를 포함합니다."
+          "summary": "`C#` / `.NET 8`, `Oracle Database Free 23ai`, `ASP.NET Core` + `CoreWCF`, `Blazor Web App`, `Terraform`, `Google Cloud Run` 기반 전사적 자원 관리(Enterprise Resource Planning) 설계 저장소입니다 *(코드 구현 전 설계 단계 · 애플리케이션 코드 0줄)*. 16개 물리 테이블 설계 명세, `HTTP JSON`·`CoreWCF SOAP` API 계약, 통합 테스트 전략·운영 절차서와 레퍼런스 허브를 포함합니다."
         },
         {
           "name": "react-next-spring-postgresql-terraform-aws",
-          "summary": "`Next.js`, `Spring Boot`, `PostgreSQL`, `Terraform`, `AWS` 스택으로 구성한 풀스택 게시판 웹 애플리케이션입니다. 프론트엔드·백엔드·인프라 계층 분리와 단위·접근성·변이 테스트 구성을 다룹니다."
+          "summary": "`Next.js`, `Spring Boot`, `PostgreSQL`, `Terraform`, `AWS` 스택으로 구성한 게시판 웹 애플리케이션 토이 프로젝트입니다. 프론트엔드·백엔드·인프라 계층 분리와 단위·접근성·변이 테스트 구성을 다룹니다."
         },
         {
           "name": "canary-rollout-lab",
@@ -39,7 +39,7 @@
         },
         {
           "name": "pg-orm-boundary-lab",
-          "summary": "`PostgreSQL 18`과 `Hibernate 7` 간 영속성 경계를 6개 단일 변인 축(`EXP-01~EXP-06`)으로 설계한 비교 랩 저장소입니다. 전용 클라우드 벤치마크 비용 부담으로 1계층 성능 실측은 중단했으며 0계층 기능 스모크와 무결성 감사를 투명하게 공개합니다."
+          "summary": "`PostgreSQL 18`과 `Hibernate 7` 간 영속성 경계를 6개 단일 변인 축(`EXP-01~EXP-06`)으로 설계한 비교 랩 저장소입니다. 전용 클라우드 벤치마크 비용 부담으로 1계층 성능 실측은 중단했으며(`$0.00/월`), 0계층 기능 스모크와 무결성 감사를 투명하게 공개합니다."
         }
       ]
     },
@@ -57,7 +57,7 @@
         },
         {
           "name": "claude-code-agile-hooks",
-          "summary": "Claude Code 세션에 테스트 게이트, 상태 전이 정책, 커밋 범위 검사를 강제하는 결정론적 훅 규율 레이어입니다. 보안 우회 차단과 650건 이상의 회귀·속성 테스트를 포함합니다."
+          "summary": "Claude Code 세션에 테스트 게이트, 상태 전이 정책, 커밋 범위 검사를 강제하는 39종 독립 Python 훅 규율 레이어입니다. 3,300건 이상의 단위·회귀 테스트를 포함하며, 터미널 문자열 검사의 미결 우회 벡터(`03-미결-사항.md`)를 별도로 추적합니다."
         },
         {
           "name": "coding-agent-git-commit-tool",
@@ -76,6 +76,10 @@
           "summary": "워크스페이스 전반에 흩어진 설계·보안·운영 문서와 에이전트 지침·프롬프트 이력을 수집해 `central-docs`로 정리하는 명령줄 도구입니다. 반복 가능한 오프라인 수집 파이프라인을 제공합니다."
         },
         {
+          "name": "workspace-audit",
+          "summary": "로컬 워크스페이스 43개 등록 저장소의 코드·문서·검증 착시·미커밋 상태를 동일 기준으로 전수 점검한 자가 감사 리포트 저장소입니다."
+        },
+        {
           "name": "github-gardenning",
           "summary": "다중 저장소를 읽기 전용으로 관측해 3×3 운영 매트릭스, 프롬프트→코드 인과 분석, 통합 한계 기록을 정리하는 관측 저장소입니다. 프로젝트 전반의 미해결 과제와 회귀 지점을 추적합니다."
         }
@@ -87,7 +91,7 @@
       "repos": [
         {
           "name": "cli-showcase",
-          "summary": "결정론적 명령줄 도구 제어 평면의 4대 아키텍처 패턴, 18종 실측 `GIF`, 오프라인 타입 파이프 경로 탐색 시제품(80종 카탈로그 · 1,689 유효 경로)을 공개하는 쇼케이스 저장소입니다. GitHub Pages로 라이브 문서를 함께 제공합니다."
+          "summary": "결정론적 명령줄 도구 제어 평면의 4대 아키텍처 패턴, 18종 실측 `GIF`, 오프라인 타입 파이프 경로 탐색 시제품(총 80종 카탈로그[`bin` 60종 + 운영체제 기본 20종] · 1,689 유효 경로)을 공개하는 쇼케이스 저장소입니다 *(라이브 모델 호출 평가는 대기 중)*."
         },
         {
           "name": "docsync",
@@ -115,7 +119,7 @@
         },
         {
           "name": "refactoring-domain",
-          "summary": "`req-lint`와 `refactoring-mechanical` 이후의 도메인 로직 리팩토링(Domain Refactoring)을 반례 주도 이중 진화 루프로 검증하는 보편 명령줄 도구입니다. 도메인 코어 비결정성 5요소 정적 진단, 100% 시드 재현 줄 단위 `JSON` 차분 오라클, `TLA+`·`Alloy 6`·`Lean 4`·`Z3` 연계, 사람 불변식 승인 해시와 외부 루프 도구 코퍼스 검증을 제공합니다."
+          "summary": "`req-lint`와 `refactoring-mechanical` 이후의 도메인 로직 리팩토링(Domain Refactoring)을 반례 주도 이중 진화 루프로 검증하는 보편 명령줄 도구입니다. 도메인 코어 비결정성 5요소 정적 진단, 100% 시드 재현 줄 단위 `JSON` 차분 오라클, `TLA+`·`Quint`·`Alloy 6`·`Lean 4`·`Z3` 연계, 사람 불변식 승인 해시와 외부 루프 도구 코퍼스 검증을 제공합니다."
         },
         {
           "name": "source-header",
@@ -127,7 +131,7 @@
         },
         {
           "name": "engineering-standards",
-          "summary": "`SWEBOK V4.0a`, `PMBOK 8th`, `ISO 29119` · `ISTQB` · `IEEE 1012` · `OWASP ASVS` 등 3대 공학 표준을 정리하고 검증하는 저장소입니다. 토이 프로젝트와 도구 설계의 공통 표준 참조점으로 사용합니다."
+          "summary": "`SWEBOK V4.0a`, `PMBOK 8th`, `ISO 29119` · `ISTQB` · `IEEE 1012` · `OWASP ASVS` 등 3대 공학 표준을 정리하고 검증하는 저장소입니다. 프로젝트와 도구 설계의 공통 표준 참조점으로 사용합니다."
         },
         {
           "name": "homebrew-tap",
@@ -153,11 +157,11 @@
     },
     {
       "id": "freeride",
-      "title": "학습 · 실습 트랙 · `freeride`",
+      "title": "학습 설계 · 스캐폴딩 트랙 · `freeride` (대부분 풀이 미채움)",
       "repos": [
         {
           "name": "freeride",
-          "summary": "보유 원서와 공식 문서를 기반으로 실습 카타와 출처 색인을 통합 관리하는 마스터 워크스페이스입니다. 하위 9개 도메인 트랙의 공통 레이아웃과 스크립트 규격을 정의합니다."
+          "summary": "보유 원서와 공식 문서를 기반으로 실습 카타 스캐폴딩과 출처 색인을 통합 관리하는 마스터 워크스페이스입니다 *(하위 트랙 대부분은 스캐폴딩 단계이며 풀이 코드는 미채움 상태)*."
         },
         {
           "name": "doctree",
@@ -165,35 +169,35 @@
         },
         {
           "name": "handcrafted-python",
-          "summary": "Python 언어 내부 동작, 데이터과학, 알고리즘, AI 응용 실습과 OCR·VLM 벤치마크를 다루는 수련 트랙입니다."
+          "summary": "Python·데이터과학·AI 학습 스캐폴딩과 100쪽 대응표본 광학문자인식(OCR)·시각-언어 모델 2단 파이프라인 비교 실험 기록(실측 열세로 중단)을 보관하는 트랙입니다."
         },
         {
           "name": "handcrafted-java",
-          "summary": "Java Language Specification과 JVM 동시성·가비지 컬렉션·백엔드 생태계 원리를 직접 구현하며 익히는 실습 트랙입니다."
+          "summary": "Java Language Specification과 JVM 동시성·가비지 컬렉션·백엔드 주제를 다루는 학습 스캐폴딩 트랙입니다 *(카타 풀이 미채움)*."
         },
         {
           "name": "handcrafted-cpp",
-          "summary": "C/C++ 메모리 모델, Linux 시스템 프로그래밍, 자료구조·알고리즘을 직접 구현해 검증하는 실습 트랙입니다."
+          "summary": "C/C++ 메모리 모델, Linux 시스템 프로그래밍, 자료구조·알고리즘 주제를 다루는 학습 스캐폴딩 트랙입니다 *(카타 풀이 미채움)*."
         },
         {
           "name": "databases",
-          "summary": "관계형 데이터베이스 모델링, SQL 튜닝, 인덱스·조인 실행 계획, 트랜잭션 격리 수준을 실습하는 트랙입니다."
+          "summary": "관계형 데이터베이스 모델링, SQL 튜닝, 인덱스·조인 실행 계획, 트랜잭션 격리 수준 주제를 다루는 학습 스캐폴딩 트랙입니다 *(카타 풀이 미채움)*."
         },
         {
           "name": "networking",
-          "summary": "TCP/IP, HTTP, 데이터 통신과 네트워크 프로토콜 동작 원리를 패킷·소켓 수준에서 실습하는 트랙입니다."
+          "summary": "TCP/IP, HTTP, 데이터 통신과 네트워크 프로토콜 동작 원리를 다루는 학습 스캐폴딩 트랙입니다 *(카타 풀이 미채움)*."
         },
         {
           "name": "cloud-devops",
-          "summary": "AWS 클라우드, Docker·Podman·Kubernetes 컨테이너 오케스트레이션, CI/CD 및 관측성 구성을 실습하는 트랙입니다."
+          "summary": "AWS 클라우드, Docker·Podman·Kubernetes 컨테이너 오케스트레이션, CI/CD 및 관측성 주제를 다루는 학습 스캐폴딩 트랙입니다 *(카타 풀이 미채움)*."
         },
         {
           "name": "software-architecture",
-          "summary": "분산 시스템, 확장성, 데이터 중심 설계, API 아키텍처 패턴을 카타와 설계 문서로 수련하는 트랙입니다."
+          "summary": "분산 시스템, 확장성, 데이터 중심 설계, API 아키텍처 패턴 주제를 다루는 학습 스캐폴딩 트랙입니다 *(카타 풀이 미채움)*."
         },
         {
           "name": "coding-style-refactoring-principles",
-          "summary": "클린 코드, 리팩토링, 단위 테스트, 도메인 주도 설계 원칙을 다국어 예제와 테스트 스위트로 훈련하는 트랙입니다."
+          "summary": "클린 코드, 리팩토링, 단위 테스트, 도메인 주도 설계 원칙 주제를 다루는 학습 스캐폴딩 트랙입니다 *(카타 풀이 미채움)*."
         }
       ]
     },

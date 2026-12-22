@@ -10,10 +10,9 @@
     </linearGradient>
     <linearGradient id="cbar-github-languages-light" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#0969da"/>
-      <stop offset="65%" stop-color="#0969da" stop-opacity="0.25"/>
       <stop offset="100%" stop-color="#0969da" stop-opacity="0"/>
     </linearGradient>
-    <radialGradient id="cglow-github-languages-light" cx="95%" cy="10%" r="55%">
+    <radialGradient id="cglow-github-languages-light" cx="95%" cy="5%" r="55%">
       <stop offset="0%" stop-color="#0969da" stop-opacity="0.06"/>
       <stop offset="100%" stop-color="#0969da" stop-opacity="0"/>
     </radialGradient>
@@ -24,17 +23,17 @@
   <g clip-path="url(#clip-github-languages-light)">
     <rect width="432" height="140" fill="url(#cbg-github-languages-light)"/>
     <rect width="432" height="140" fill="url(#cglow-github-languages-light)"/>
-    <rect x="0" y="0" width="432" height="2" fill="url(#cbar-github-languages-light)"/>
+    <rect x="0" y="0" width="432" height="2.5" fill="url(#cbar-github-languages-light)"/>
   </g>
   <rect x="0.5" y="0.5" width="431" height="139" rx="12" fill="none" stroke="#d0d7de" stroke-width="1"/>
-  <circle cx="26" cy="24" r="3.2" fill="#0969da"/>
-  <text x="36" y="27.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.5" font-weight="600" letter-spacing="1.0" fill="#0969da">LANGUAGE MIX · GRAPHQL</text>
-  <g transform="translate(323, 14)">
-    <rect width="69" height="20" rx="10" fill="#ddf4ff" stroke="#54aeff" stroke-width="1"/>
-    <text x="34.5" y="13.5" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.5" font-weight="600" fill="#0969da">33.3 MB</text>
+  <circle cx="24" cy="24" r="3.2" fill="#0969da"/>
+  <text x="34" y="27.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.5" font-weight="600" letter-spacing="0.9" fill="#0969da">LANGUAGE MIX · GRAPHQL</text>
+  <g transform="translate(327, 14)">
+    <rect width="65" height="20" rx="10" fill="#ddf4ff" stroke="#54aeff" stroke-width="1"/>
+    <text x="32.5" y="13.5" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.2" font-weight="600" fill="#0969da">33.3 MB</text>
   </g>
   <text x="410" y="28" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13" font-weight="600" fill="#8c959f">&#x2197;</text>
-  <text x="22" y="51" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14.5" font-weight="700" letter-spacing="-0.2" fill="#1f2328">공개 비포크 저장소 언어 비중 (43개)</text>
+  <text x="22" y="51" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14.5" font-weight="700" letter-spacing="-0.2" fill="#1f2328">공개 비포크 언어 비중 (상위 6 · 43개)</text>
   <g clip-path="url(#bar-clip-github-languages-light)">
     <rect x="22" y="61" width="388" height="10" fill="#e5e9ef"/>
     <rect x="22.0" y="61" width="281.7" height="10" fill="#3572A5"/>
@@ -64,5 +63,5 @@
   <text x="302" y="101" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.8" font-weight="600" fill="#24292f">C</text>
   <text x="410" y="101" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.5" font-weight="500" fill="#57606a">1.2%</text>
   <line x1="22" y1="109" x2="410" y2="109" stroke="#e5e9ef" stroke-width="1"/>
-  <text x="22" y="126" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.5" font-weight="500" fill="#57606a">Latest Release: ebpf-wire-to-code-tracer v2.0.4 (+1) · 2026-12-20</text>
+  <text x="22" y="126" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.5" font-weight="500" fill="#57606a">Release: ebpf-wire-to-code-tracer v2.0.4 (+1) · 2026-12-19</text>
 </svg>
