@@ -72,7 +72,7 @@
 </p>
 
 <p align="center">
-  <a href="#실제-프롬프트--1차-근거-링크-프롬프트-실험-저장소를-상용-기준으로-집계해-평가-지표로는-무의미한-참고-데이터--코딩-에이전트에-다양한-프롬프트를-입력해-진행-방향출력물을-확인한-실험-기록"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/verified-strengths-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/verified-strengths-light.svg"><img alt="실제 검증된 강점과 작업 방식 — 빠른 실무 구현, 비결정적 AI 통제 안전장치, 실측 검증, 실커널·운영 표준화 4축" src="./assets/cards/verified-strengths-light.svg" width="100%"></picture></a>
+  <a href="#실제-프롬프트--1차-근거-링크-프롬프트-실험-저장소를-상용-기준으로-집계해-평가-지표로는-무의미한-참고-데이터--코딩-에이전트에-다양한-프롬프트를-입력해-진행-방향출력물을-확인한-실험-기록"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/verified-strengths-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/verified-strengths-light.svg"><img alt="이 레포지토리의 문제점에도 불구하고 — 빠른 실무 구현, 비결정적 AI 통제 안전장치, 실측 검증, 실커널·운영 표준화 4축" src="./assets/cards/verified-strengths-light.svg" width="100%"></picture></a>
 </p>
 
 ### 실제 프롬프트 · 1차 근거 링크 *(프롬프트 실험 저장소를 상용 기준으로 집계해 평가 지표로는 무의미한 참고 데이터 · 코딩 에이전트에 다양한 프롬프트를 입력해 진행 방향·출력물을 확인한 실험 기록)*

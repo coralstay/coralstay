@@ -172,7 +172,7 @@ class RenderHeroSvgUnitTest(unittest.TestCase):
         alt_metrics["contributions_1y"]["active_weeks"] = 24
         for theme in (render_hero_svg.DARK_THEME, render_hero_svg.LIGHT_THEME):
             svg = render_hero_svg.render_verified_strengths_card_svg(theme, metrics=alt_metrics)
-            self.assertIn("실제 검증된 강점과 작업 방식", svg)
+            self.assertIn("이 레포지토리의 문제점에도 불구하고", svg)
             self.assertIn("빠른 실무 구현 · 짧은 완결 주기", svg)
             self.assertIn("24활성 주 5,432커밋 · 456 PR · 에이전트 프롬프트 실험 5,217건", svg)
             self.assertIn("51 public repos · 5,432 commits · 5,217 prompt experiments", svg)

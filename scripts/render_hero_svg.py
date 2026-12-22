@@ -804,8 +804,8 @@ def render_verified_strengths_card_svg(theme: ThemePalette, metrics: dict[str, A
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
         f'viewBox="0 0 {w} {h}" role="img" '
-        f'aria-label="실제 검증된 강점과 작업 방식 — 빠른 실무 구현, 비결정적 AI 통제 안전장치, 실측 검증, 실커널·운영 표준화 4축">\n'
-        f"  <title>실제 검증된 강점과 작업 방식 (coralstay)</title>\n"
+        f'aria-label="이 레포지토리의 문제점에도 불구하고 — 빠른 실무 구현, 비결정적 AI 통제 안전장치, 실측 검증, 실커널·운영 표준화 4축">\n'
+        f"  <title>이 레포지토리의 문제점에도 불구하고 (coralstay)</title>\n"
         f"  <defs>\n"
         f'    <clipPath id="clip-{cid}">\n'
         f'      <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="12"/>\n'
@@ -841,7 +841,7 @@ def render_verified_strengths_card_svg(theme: ThemePalette, metrics: dict[str, A
         f'    <text x="{badge_w / 2:.1f}" y="13.5" text-anchor="middle" font-family="{MONO_FONT}" font-size="9.5" font-weight="600" fill="{green_fg}">{escape(badge)}</text>\n'
         f"  </g>\n"
         f'  <text x="{w - 24}" y="28" text-anchor="end" font-family="{SANS_FONT}" font-size="13" font-weight="600" fill="{t.arrow_color}">&#x2197;</text>\n'
-        f'  <text x="24" y="57" font-family="{SANS_FONT}" font-size="18.5" font-weight="700" letter-spacing="-0.3" fill="{t.title}">실제 검증된 강점과 작업 방식</text>\n'
+        f'  <text x="24" y="57" font-family="{SANS_FONT}" font-size="18.5" font-weight="700" letter-spacing="-0.3" fill="{t.title}">이 레포지토리의 문제점에도 불구하고</text>\n'
         f'  <text x="{w - 24}" y="56" text-anchor="end" font-family="{SANS_FONT}" font-size="10.5" font-weight="500" fill="{t.subtitle_muted}">연구자형 아키텍트가 아닌 빠른 실무 전달 · AI 통제 · 실측 근거 4축</text>\n'
         f"{panels_svg}\n"
         f'  <line x1="24" y1="338" x2="{w - 24}" y2="338" stroke="{t.divider}" stroke-width="1"/>\n'
