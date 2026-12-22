@@ -10,7 +10,7 @@
   <sub>바로가기 · <a href="#핵심-프로젝트">핵심 프로젝트</a> · <a href="#검증--도구--ai-실험--문헌">검증·실험·문헌</a> · <a href="#github-활동--언어-비중-graphql-스냅샷">활동·언어</a> · <a href="#자가-감사와-검증된-근거">자가 감사</a> · <a href="#상세-탐색--공개-저장소">상세 탐색</a> · <a href="./docs/docsync/HUB.md">검증 허브</a></sub>
 </p>
 
-**Ai-Native-Junior 김성훈입니다.** 아키텍처 논의에서는 닐 포드(Neal Ford), 마틴 파울러(Martin Fowler) 등 여러 대가의 원칙과 표준을 따르지만, 실무에서는 팀이 더 소중합니다. 주어진 환경과 맥락에 맞춰 대응합니다.
+**Ai-Native-Junior.** Too nice to fight, too clean to miss. Five-star sleep, one-way trip — brick or bit.
 
 ---
 
