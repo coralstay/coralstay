@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 # ---
 # title: test_render_hero_svg
-# description: 라이트·다크 GraphQL 활동·언어 정적 SVG 차트 렌더러 및 README 슬롯의 결정론·XML 유효성·보안 경계·드리프트 검사 단위 테스트
+# description: 라이트·다크 슬림 헤더 및 GraphQL 활동·언어 정적 SVG 렌더러와 README 슬롯의 결정론·XML 유효성·보안 경계·드리프트 검사 단위 테스트
 # authors: [coralstay, ai-antigravity]
 # license: AGPL-3.0-only
 # status: draft
 # created_date: '2026-12-20'
 # updated_date: '2026-12-22'
 # ---
-# [왜] 커밋된 GraphQL 활동·언어 정적 SVG 차트(assets/cards/)와 README 최근 활동·공개 저장소 디렉터리 슬롯이 렌더러·스냅샷과 어긋나거나 고아 SVG·배지·외부 URL·스크립트 태그가 혼입되는 회귀를 CI 단계에서 차단하기 위해 필요하다.
-# [동작] 입력: render_hero_svg 모듈, docs/stats/github-metrics.v1.json, assets/cards/*.svg, badges/*.svg, README.md -> 처리: XML 파싱, 보안 경계, --check 일치, 동적 스냅샷 전환, README 차트·배지 1:1 참조 대조 -> 출력: unittest 통과/실패 결과.
+# [왜] 커밋된 슬림 헤더(assets/header-*.svg)·GraphQL 차트(assets/cards/*.svg)와 README 최근 활동·공개 저장소 디렉터리 슬롯이 렌더러·스냅샷과 어긋나거나 고아 SVG·배지·외부 URL·스크립트 태그가 혼입되는 회귀를 CI 단계에서 차단하기 위해 필요하다.
+# [동작] 입력: render_hero_svg 모듈, docs/stats/github-metrics.v1.json, assets/*.svg, assets/cards/*.svg, badges/*.svg, README.md -> 처리: XML 파싱, 보안 경계, --check 일치, 동적 PASS/FAIL 및 수치 전환, README 자산·배지 1:1 참조 대조 -> 출력: unittest 통과/실패 결과.
 # [확인] python3 -B -m unittest discover -s scripts -p "test_*.py" -v 실행 결과 통과.
-# [한계] 실제 브라우저·운영체제별 픽셀 단위 시각 렌더링 차이는 본 단위 테스트 범위 밖이며 헤드리스 Chrome PNG 캡처로 별도 확인한다.
-"""라이트·다크 GraphQL 활동·언어 SVG 차트 및 README 슬롯 단위 테스트."""
+# [한계] 실제 브라우저·운영체제별 픽셀 단위 시각 렌더링 차이는 본 단위 테스트 범위 밖이며 rsvg-convert PNG 육안 검수로 별도 확인한다.
+"""라이트·다크 슬림 헤더, GraphQL 활동·언어 SVG 차트 및 README 슬롯 단위 테스트."""
 
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ class RenderHeroSvgUnitTest(unittest.TestCase):
     def test_committed_svgs_and_readme_slot_match_renderer_and_are_valid_static_xml(self) -> None:
         self.assertEqual(render_hero_svg.main(["--check"]), 0)
         outputs = render_hero_svg.expected_outputs()
-        self.assertEqual(len(outputs), len(render_hero_svg.all_card_slugs()) * 2)
+        self.assertEqual(len(outputs), 2 + len(render_hero_svg.all_card_slugs()) * 2)
         for path, content in outputs.items():
             self.assertTrue(path.is_file(), f"Missing SVG asset: {path}")
             self.assertEqual(path.read_text(encoding="utf-8"), content)
@@ -40,7 +40,7 @@ class RenderHeroSvgUnitTest(unittest.TestCase):
             self.assertNotIn("https://", lowered)
             self.assertNotIn("http://", lowered.replace("http://www.w3.org/2000/svg", ""))
 
-    def test_graphql_charts_reflect_dynamic_metrics(self) -> None:
+    def test_slim_header_and_graphql_charts_reflect_dynamic_metrics(self) -> None:
         base_metrics = render_hero_svg.load_github_metrics()
         alt_metrics = copy.deepcopy(base_metrics)
         alt_metrics["repositories"]["public_total"] = 51
@@ -48,6 +48,17 @@ class RenderHeroSvgUnitTest(unittest.TestCase):
         alt_metrics["contributions_1y"]["total"] = 5432
         alt_metrics["contributions_1y"]["commits"] = 4999
         alt_metrics["contributions_1y"]["pull_requests"] = 421
+
+        pass_header = render_hero_svg.render_slim_header_svg(
+            render_hero_svg.DARK_THEME, hub_status="PASS", metrics=alt_metrics
+        )
+        fail_header = render_hero_svg.render_slim_header_svg(
+            render_hero_svg.LIGHT_THEME, hub_status="FAIL", metrics=alt_metrics
+        )
+        self.assertIn("docsync v2 PASS", pass_header)
+        self.assertIn("51 public repos", pass_header)
+        self.assertIn("docsync v2 FAIL", fail_header)
+        self.assertIn(render_hero_svg.LIGHT_THEME.tones["red"][0], fail_header)
 
         for theme in (render_hero_svg.DARK_THEME, render_hero_svg.LIGHT_THEME):
             activity_svg = render_hero_svg.render_activity_card_svg(theme, alt_metrics)
@@ -144,6 +155,11 @@ class RenderHeroSvgUnitTest(unittest.TestCase):
 
     def test_readme_cards_and_assets_are_bijective(self) -> None:
         readme_text = (render_hero_svg.REPO_ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("./assets/header-dark.svg", readme_text)
+        self.assertIn("./assets/header-light.svg", readme_text)
+        root_asset_svgs = {p.name for p in render_hero_svg.ASSETS_DIR.glob("*.svg")}
+        self.assertEqual(root_asset_svgs, {"header-dark.svg", "header-light.svg"})
+
         referenced = re.findall(r"\./assets/cards/([a-z0-9-]+)-(dark|light)\.svg", readme_text)
         dark_slugs = {slug for slug, mode in referenced if mode == "dark"}
         light_slugs = {slug for slug, mode in referenced if mode == "light"}
@@ -158,8 +174,6 @@ class RenderHeroSvgUnitTest(unittest.TestCase):
             for mode in ("dark", "light")
         }
         self.assertEqual(committed_card_files, expected_card_files)
-        root_asset_svgs = list(render_hero_svg.ASSETS_DIR.glob("*.svg"))
-        self.assertEqual(root_asset_svgs, [], f"Unexpected orphan SVGs in assets/: {root_asset_svgs}")
 
     def test_all_badges_in_badges_dir_are_referenced(self) -> None:
         readme_text = (render_hero_svg.REPO_ROOT / "README.md").read_text(encoding="utf-8")

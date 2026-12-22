@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 # ---
 # title: render_hero_svg
-# description: GitHub 프로필 대문용 라이트·다크 테마 대응 GraphQL 활동·언어 차트 SVG 2종 생성 및 README 최근 활동·공개 저장소 디렉터리 슬롯 동기화·검증 스크립트
+# description: GitHub 프로필 대문용 라이트·다크 슬림 헤더 SVG 1종(880×110)과 GraphQL 활동·언어 차트 SVG 2종 생성 및 README 슬롯 동기화·검증 스크립트
 # authors: [coralstay, ai-antigravity]
 # license: AGPL-3.0-only
 # status: draft
 # created_date: '2026-12-20'
 # updated_date: '2026-12-22'
 # ---
-# [왜] GitHub 프로필 대문을 마크다운 기술 명세서 구조로 유지하되, 텍스트만으로 표현하기 어려운 16주 활동 스파크라인과 언어 바이트 비중 막대 차트 2종을 외부 통계 서버 의존 없이 라이트·다크 정적 SVG로 생성하고 README 자동 슬롯과 바이트 단위로 동기화하기 위해 필요하다.
-# [동작] 입력: 테마 팔레트(dark/light), docs/stats/github-metrics.v1.json(GraphQL 공개 스냅샷), docs/stats/repo-directory.json(공개 저장소 소개 사전) -> 처리: 스크립트·원격 URL 0건의 GraphQL 활동·언어 정적 SVG 4장(다크 2 + 라이트 2) 및 README 최근 활동·공개 저장소 디렉터리 슬롯 조립 -> 출력: assets/cards/github-activity-*.svg, assets/cards/github-languages-*.svg, README.md 슬롯 갱신 또는 --check 바이트 일치 검증.
-# [확인] python3 -B scripts/render_hero_svg.py --check 종료 코드 0, unittest 통과(XML 유효성·보안 경계·동적 수치·신규 포크 자동 편입·README 카드·배지 1:1 대조) 및 헤드리스 Chrome PNG 육안 검수로 확인한다.
-# [한계] 활동·언어·릴리스·병합 요청·공개 저장소 목록은 커밋된 GraphQL JSON 스냅샷 기준이며, 스냅샷 기준일 이후 신규 공개된 저장소는 다음 일일 자동 동기화 실행 시 자동 편입된다.
-"""GitHub 프로필 대문용 라이트·다크 GraphQL 활동·언어 차트 SVG 및 README 슬롯 렌더러."""
+# [왜] 표와 2열 Bento 격자를 제거한 1열 에디토리얼 대문에서 상단 정체성 요약(슬림 헤더 880×110)과 텍스트만으로 표현하기 어려운 16주 활동 스파크라인·언어 비중 차트 2종을 외부 통계 서버 의존 없이 라이트·다크 정적 SVG로 생성하고 README 자동 슬롯과 바이트 단위로 동기화하기 위해 필요하다.
+# [동작] 입력: 테마 팔레트(dark/light), docs/docsync/hub-summary.v1.json(overall_status·스냅샷 수), docs/stats/github-metrics.v1.json(GraphQL 공개 스냅샷), docs/stats/repo-directory.json(공개 저장소 소개 사전) -> 처리: 스크립트·원격 URL 0건의 슬림 헤더 2장 + GraphQL 활동·언어 차트 4장(총 6장) 및 README 최근 활동·공개 저장소 디렉터리 슬롯 조립 -> 출력: assets/header-*.svg, assets/cards/github-*.svg, README.md 슬롯 갱신 또는 --check 바이트 일치 검증.
+# [확인] python3 -B scripts/render_hero_svg.py --check 종료 코드 0, unittest 통과(XML 유효성·보안 경계·PASS/FAIL 동적 수치·신규 포크 자동 편입·README 자산·배지 1:1 대조) 및 rsvg-convert PNG 육안 검수로 확인한다.
+# [한계] docsync 판정·스냅샷 수와 활동·언어·릴리스·병합 요청·공개 저장소 목록은 커밋된 JSON 스냅샷 기준이며, 스냅샷 기준일 이후 신규 공개 저장소는 다음 일일 자동 동기화 실행 시 자동 편입된다.
+"""GitHub 프로필 대문용 라이트·다크 슬림 헤더, GraphQL 활동·언어 차트 SVG 및 README 슬롯 렌더러."""
 
 from __future__ import annotations
 
@@ -33,6 +33,8 @@ HUB_SUMMARY_PATH = REPO_ROOT / "docs" / "docsync" / "hub-summary.v1.json"
 GITHUB_METRICS_PATH = REPO_ROOT / "docs" / "stats" / "github-metrics.v1.json"
 REPO_DIRECTORY_PATH = REPO_ROOT / "docs" / "stats" / "repo-directory.json"
 
+HEADER_WIDTH = 880
+HEADER_HEIGHT = 110
 CARD_WIDTH = 432
 CARD_HEIGHT = 140
 
@@ -76,6 +78,8 @@ DARK_THEME = ThemePalette(
     tones={
         "green": ("#3fb950", "#132a1c", "#2ea043"),
         "blue": ("#58a6ff", "#122136", "#388bfd"),
+        "amber": ("#e3b341", "#2c220f", "#bb8009"),
+        "red": ("#f85149", "#341517", "#da3633"),
     },
 )
 
@@ -93,22 +97,45 @@ LIGHT_THEME = ThemePalette(
     tones={
         "green": ("#1a7f37", "#dafbe1", "#2da44e"),
         "blue": ("#0969da", "#ddf4ff", "#54aeff"),
+        "amber": ("#9a6700", "#fff8c5", "#d4a72c"),
+        "red": ("#cf222e", "#ffebe9", "#fa4549"),
     },
 )
 
 
 def all_card_slugs() -> set[str]:
-    """Return every chart SVG slug managed by this renderer."""
+    """Return every chart SVG slug managed under assets/cards/."""
     return set(GRAPHQL_CARD_SLUGS)
+
+
+def load_hub_summary(summary_path: Path = HUB_SUMMARY_PATH) -> dict[str, Any]:
+    """Read docsync hub verdict and snapshot totals from committed JSON summary."""
+    if not summary_path.is_file():
+        return {"overall_status": "UNKNOWN", "repository_count": 0, "passed_snapshots": 0, "total_snapshots": 0}
+    data = json.loads(summary_path.read_text(encoding="utf-8"))
+    verdict = str(data.get("overall_status", "UNKNOWN")).strip().upper()
+    if verdict not in {"PASS", "FAIL", "WARN"}:
+        verdict = "UNKNOWN"
+    repos = data.get("repositories")
+    repo_count = len(repos) if isinstance(repos, (dict, list)) else int(data.get("repository_count", 0))
+    passed = int(data.get("passed_snapshots", 0))
+    total = int(data.get("total_snapshots", 0))
+    if isinstance(repos, dict) and total == 0:
+        for entry in repos.values():
+            if isinstance(entry, dict):
+                passed += int(entry.get("passed_snapshots", 0))
+                total += int(entry.get("total_snapshots", 0))
+    return {
+        "overall_status": verdict,
+        "repository_count": repo_count,
+        "passed_snapshots": passed,
+        "total_snapshots": total,
+    }
 
 
 def load_hub_overall_status(summary_path: Path = HUB_SUMMARY_PATH) -> str:
     """Read overall docsync hub verdict from committed JSON summary."""
-    if not summary_path.is_file():
-        return "UNKNOWN"
-    data = json.loads(summary_path.read_text(encoding="utf-8"))
-    verdict = str(data.get("overall_status", "UNKNOWN")).strip().upper()
-    return verdict if verdict in {"PASS", "FAIL", "WARN"} else "UNKNOWN"
+    return str(load_hub_summary(summary_path)["overall_status"])
 
 
 def load_github_metrics(metrics_path: Path = GITHUB_METRICS_PATH) -> dict[str, Any]:
@@ -123,6 +150,85 @@ def load_repo_directory(directory_path: Path = REPO_DIRECTORY_PATH) -> dict[str,
     if not directory_path.is_file():
         raise FileNotFoundError(f"Missing repo directory catalog: {directory_path}")
     return json.loads(directory_path.read_text(encoding="utf-8"))
+
+
+def render_slim_header_svg(
+    theme: ThemePalette,
+    hub_status: str | None = None,
+    metrics: dict[str, Any] | None = None,
+    hub_summary: dict[str, Any] | None = None,
+) -> str:
+    """Render compact 880x110 profile header SVG for the table-free editorial layout."""
+    t = theme
+    summary = hub_summary if hub_summary is not None else load_hub_summary()
+    verdict = (hub_status or str(summary.get("overall_status") or "UNKNOWN")).upper()
+    metrics_data = metrics if metrics is not None else load_github_metrics()
+    repos = metrics_data.get("repositories") or {}
+    public_total = int(repos.get("public_total", 46))
+    observed_date = str(metrics_data.get("observed_date") or "")
+
+    hub_repos = int(summary.get("repository_count", 12))
+    hub_passed = int(summary.get("passed_snapshots", 41))
+    hub_total = int(summary.get("total_snapshots", 41))
+
+    blue_fg = t.tones["blue"][0]
+    green_fg = t.tones["green"][0]
+    pill_tone = "green" if verdict == "PASS" else ("red" if verdict == "FAIL" else "amber")
+    pill_fg, pill_bg, pill_border = t.tones[pill_tone]
+
+    cid = f"slim-header-{t.name}"
+    badge = f"docsync v2 {verdict}"
+    badge_w = max(112, int(len(badge) * 6.8 + 20))
+    badge_x = HEADER_WIDTH - 24 - 18 - badge_w
+    footer_left = (
+        f"4 core systems · {hub_repos} hub repos ({hub_passed}/{hub_total} {verdict})"
+        f" · {public_total} public repos · 5,217 prompt experiments"
+    )
+    footer_right = f"snapshot {observed_date}" if observed_date else "docs/docsync/HUB.md"
+
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{HEADER_WIDTH}" height="{HEADER_HEIGHT}" '
+        f'viewBox="0 0 {HEADER_WIDTH} {HEADER_HEIGHT}" role="img" '
+        f'aria-label="coralstay — 실무 백엔드·커널 계측·AI 제어 실험 워크스페이스 ({escape(badge)})">\n'
+        f"  <title>coralstay ({escape(badge)})</title>\n"
+        f"  <defs>\n"
+        f'    <clipPath id="clip-{cid}">\n'
+        f'      <rect x="0.5" y="0.5" width="{HEADER_WIDTH - 1}" height="{HEADER_HEIGHT - 1}" rx="12"/>\n'
+        f"    </clipPath>\n"
+        f'    <linearGradient id="bg-{cid}" x1="0%" y1="0%" x2="100%" y2="100%">\n'
+        f'      <stop offset="0%" stop-color="{t.card_bg_start}"/>\n'
+        f'      <stop offset="100%" stop-color="{t.card_bg_end}"/>\n'
+        f"    </linearGradient>\n"
+        f'    <linearGradient id="bar-{cid}" x1="0%" y1="0%" x2="100%" y2="0%">\n'
+        f'      <stop offset="0%" stop-color="{blue_fg}"/>\n'
+        f'      <stop offset="55%" stop-color="{green_fg}" stop-opacity="0.75"/>\n'
+        f'      <stop offset="100%" stop-color="{green_fg}" stop-opacity="0"/>\n'
+        f"    </linearGradient>\n"
+        f'    <radialGradient id="glow-{cid}" cx="95%" cy="10%" r="48%">\n'
+        f'      <stop offset="0%" stop-color="{blue_fg}" stop-opacity="{"0.11" if t.name == "dark" else "0.06"}"/>\n'
+        f'      <stop offset="100%" stop-color="{blue_fg}" stop-opacity="0"/>\n'
+        f"    </radialGradient>\n"
+        f"  </defs>\n"
+        f'  <g clip-path="url(#clip-{cid})">\n'
+        f'    <rect width="{HEADER_WIDTH}" height="{HEADER_HEIGHT}" fill="url(#bg-{cid})"/>\n'
+        f'    <rect width="{HEADER_WIDTH}" height="{HEADER_HEIGHT}" fill="url(#glow-{cid})"/>\n'
+        f'    <rect x="0" y="0" width="{HEADER_WIDTH}" height="2.5" fill="url(#bar-{cid})"/>\n'
+        f"  </g>\n"
+        f'  <rect x="0.5" y="0.5" width="{HEADER_WIDTH - 1}" height="{HEADER_HEIGHT - 1}" rx="12" fill="none" stroke="{t.border}" stroke-width="1"/>\n'
+        f'  <circle cx="26" cy="24" r="3.2" fill="{blue_fg}"/>\n'
+        f'  <text x="36" y="27.5" font-family="{MONO_FONT}" font-size="9.5" font-weight="600" letter-spacing="0.9" fill="{blue_fg}">BACKEND · KERNEL TRACING · DETERMINISTIC AI CONTROL</text>\n'
+        f'  <g transform="translate({badge_x}, 14)">\n'
+        f'    <rect width="{badge_w}" height="20" rx="10" fill="{pill_bg}" stroke="{pill_border}" stroke-width="1"/>\n'
+        f'    <text x="{badge_w / 2:.1f}" y="13.5" text-anchor="middle" font-family="{MONO_FONT}" font-size="9.3" font-weight="600" fill="{pill_fg}">{escape(badge)}</text>\n'
+        f"  </g>\n"
+        f'  <text x="{HEADER_WIDTH - 24}" y="28" text-anchor="end" font-family="{SANS_FONT}" font-size="13" font-weight="600" fill="{t.arrow_color}">&#x2197;</text>\n'
+        f'  <text x="24" y="60" font-family="{SANS_FONT}" font-size="22" font-weight="800" letter-spacing="-0.4" fill="{t.title}">coralstay</text>\n'
+        f'  <text x="136" y="59" font-family="{SANS_FONT}" font-size="11.8" font-weight="500" fill="{t.subtitle_muted}">실무 백엔드·시스템 도구 · 대형 언어 모델 제어·검증 실험 워크스페이스</text>\n'
+        f'  <line x1="24" y1="75" x2="{HEADER_WIDTH - 24}" y2="75" stroke="{t.divider}" stroke-width="1"/>\n'
+        f'  <text x="24" y="94" font-family="{MONO_FONT}" font-size="9.8" font-weight="500" fill="{t.footer_text}">{escape(footer_left)}</text>\n'
+        f'  <text x="{HEADER_WIDTH - 24}" y="94" text-anchor="end" font-family="{MONO_FONT}" font-size="9.5" font-weight="500" fill="{t.subtitle_muted}">{escape(footer_right)}</text>\n'
+        f"</svg>\n"
+    )
 
 
 def _card_frame_prefix(cid: str, t: ThemePalette, tone_fg: str, aria_label: str, title_text: str) -> str:
@@ -305,7 +411,7 @@ def render_languages_card_svg(theme: ThemePalette, metrics: dict[str, Any]) -> s
             cid,
             t,
             tone_fg,
-            f"공개 비포크 저장소 {non_fork_total}개 언어 비중 ({mb_badge})",
+            f"공개 비포크 언어 비중 상위 6 ({non_fork_total}개 · {mb_badge})",
             f"Language Mix ({mb_badge})",
         )
         + f'    <clipPath id="bar-clip-{cid}">\n'
@@ -499,10 +605,19 @@ def sync_readme_slots(
 
 
 def expected_outputs(
+    hub_status: str | None = None,
     metrics: dict[str, Any] | None = None,
 ) -> dict[Path, str]:
+    summary = load_hub_summary()
+    status = hub_status or str(summary["overall_status"])
     metrics_data = metrics if metrics is not None else load_github_metrics()
     return {
+        ASSETS_DIR / "header-dark.svg": render_slim_header_svg(
+            DARK_THEME, hub_status=status, metrics=metrics_data, hub_summary=summary
+        ),
+        ASSETS_DIR / "header-light.svg": render_slim_header_svg(
+            LIGHT_THEME, hub_status=status, metrics=metrics_data, hub_summary=summary
+        ),
         CARDS_DIR / "github-activity-dark.svg": render_activity_card_svg(DARK_THEME, metrics_data),
         CARDS_DIR / "github-activity-light.svg": render_activity_card_svg(LIGHT_THEME, metrics_data),
         CARDS_DIR / "github-languages-dark.svg": render_languages_card_svg(DARK_THEME, metrics_data),
@@ -511,7 +626,7 @@ def expected_outputs(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Render or check GraphQL chart SVGs and README managed slots.")
+    parser = argparse.ArgumentParser(description="Render or check slim header, GraphQL chart SVGs, and README slots.")
     parser.add_argument("--check", action="store_true", help="Verify committed SVGs and README slots match renderer output.")
     args = parser.parse_args(argv)
 
@@ -531,7 +646,7 @@ def main(argv: list[str] | None = None) -> int:
         if mismatches:
             print(f"[hero-svg] DRIFT ({len(mismatches)}): {', '.join(mismatches)}", file=sys.stderr)
             return 1
-        print(f"[hero-svg] PASS: {len(outputs)} GraphQL SVG charts and README github-metrics slots match renderer output")
+        print(f"[hero-svg] PASS: {len(outputs)} SVG assets (slim header + 2 GraphQL charts) and README slots match renderer")
         return 0
 
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
@@ -540,7 +655,7 @@ def main(argv: list[str] | None = None) -> int:
         path.write_text(content, encoding="utf-8")
     if current_readme != expected_readme:
         README_PATH.write_text(expected_readme, encoding="utf-8")
-    print(f"[hero-svg] WROTE: {len(outputs)} GraphQL SVG charts and synced README github-metrics slots")
+    print(f"[hero-svg] WROTE: {len(outputs)} SVG assets (slim header + 2 GraphQL charts) and synced README slots")
     return 0
 
 
