@@ -6,7 +6,7 @@
 # license: AGPL-3.0-only
 # status: draft
 # created_date: '2026-12-20'
-# updated_date: '2026-12-21'
+# updated_date: '2026-12-22'
 # ---
 # [왜] GitHub 프로필 README는 인라인 CSS와 외부 스크립트를 차단하므로 외부 배지·통계 서버 의존 없이 라이트·다크 테마에 자동 대응하는 정적 SVG 히어로·문제점·검증된 강점 와이드 카드·Bento 카드·GraphQL 활동·언어 카드와 최근 활동 표를 단일 디자인 시스템으로 결정론적 생성·검증하기 위해 필요하다.
 # [동작] 입력: 테마 팔레트(dark/light), docs/docsync/hub-summary.v1.json(overall_status), docs/stats/github-metrics.v1.json(GraphQL 공개 스냅샷), docs/stats/repo-directory.json(공개 저장소 소개 사전), 13종 Bento 카드 선언 -> 처리: 스크립트·원격 URL 0건의 순수 정적 SVG 38장(히어로 2 + 와이드 강조 카드 6 + 프로젝트·랩 카드 26 + GraphQL 카드 4) 및 README 최근 활동·공개 저장소 디렉터리 슬롯 조립 -> 출력: assets/hero-*.svg, assets/cards/*.svg, README.md 슬롯 갱신 또는 --check 바이트 일치 검증.
@@ -211,13 +211,13 @@ BENTO_CARDS: tuple[BentoCardSpec, ...] = (
     ),
     BentoCardSpec(
         slug="pdf-flow-server",
-        category="TOY PROJECT",
-        badge="LIVE WEB",
-        tone="green",
+        category="TOY PROJECT · WIP",
+        badge="IN PROGRESS",
+        tone="amber",
         title="pdf-flow-server",
         line1="PDF 검증·추출 및 포터블 마크다운·JSON 변환",
-        line2="순수 코어 · 악성 PDF 차단 · 월 $10 비용 가드레일",
-        stack="FastAPI · Celery · RabbitMQ · PostgreSQL · Cloud Run",
+        line2="라이브 웹 운영 · 코어 재구축·고도화 진행 중 (미완성)",
+        stack="FastAPI · Celery · RabbitMQ · PostgreSQL · WIP",
     ),
     BentoCardSpec(
         slug="kray",
@@ -251,13 +251,13 @@ BENTO_CARDS: tuple[BentoCardSpec, ...] = (
     ),
     BentoCardSpec(
         slug="pdf-flow-markdown",
-        category="SPEC & BENCHMARK",
-        badge="SPEC",
-        tone="cyan",
+        category="SPEC & BENCHMARK · WIP",
+        badge="IN PROGRESS",
+        tone="amber",
         title="pdf-flow-markdown",
         line1="이미지 PDF 사람 기준 읽기 흐름 보존 표준 규격",
-        line2="flow.ir.v1 · pmd.v2 · 통제 비교 실험 설계 완료",
-        stack="JSON Schema 2020-12 · 12 Invariants · OmniDocBench",
+        line2="규격·평가 설계 완료 · 코어 구현 진행 중 (미완성)",
+        stack="Python · flow.ir.v1 · OmniDocBench · WIP",
     ),
     BentoCardSpec(
         slug="canary-rollout-lab",

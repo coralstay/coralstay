@@ -11,11 +11,11 @@
         },
         {
           "name": "pdf-flow-server",
-          "summary": "PDF 문서를 검증·추출해 포터블 마크다운(`.pmd.md`)과 구조화 JSON으로 변환하는 비동기 문서 처리 서버입니다. `FastAPI`, `Celery`, `RabbitMQ`, `PostgreSQL` 파이프라인과 9계층 자동 검증 및 월 `$10` 비용 가드레일을 제공합니다."
+          "summary": "PDF 문서를 검증·추출해 포터블 마크다운(`.pmd.md`)과 구조화 JSON으로 변환하기 위해 개발 중인 비동기 문서 처리 서버입니다**(미완성 · 개발 진행 중)**. `FastAPI`, `Celery`, `RabbitMQ`, `PostgreSQL` 파이프라인과 9계층 자동 검증 및 월 `$10` 비용 가드레일을 운영하며 핵심 변환 코어를 `pdf-flow-markdown` 기반으로 교체·고도화하고 있습니다."
         },
         {
           "name": "pdf-flow-markdown",
-          "summary": "이미지 기반 PDF에서 사람 기준 읽기 흐름을 보존하는 표준 중간 표현(`flow.ir.v1`)과 포터블 마크다운(`pmd.v2`) 규격 저장소입니다. 통제 비교 실험 설계(`ADR-0002`), JSON Schema 검증기 및 `OmniDocBench` 정렬 무의존 채점 하네스를 포함합니다."
+          "summary": "이미지 기반 PDF에서 사람 기준 읽기 흐름을 보존하는 표준 중간 표현(`flow.ir.v1`)과 포터블 마크다운(`pmd.v2`) 규격·변환 도구 저장소입니다**(미완성 · 개발 진행 중)**. 1·2단계 규격과 3단계 통제 비교 실험 설계(`ADR-0002`), JSON Schema 검증기 및 `OmniDocBench` 정렬 무의존 채점 하네스까지 구현했으며 라이브 엔진 실측과 코어 변환 구현을 진행 중입니다."
         },
         {
           "name": "ebpf-wire-to-code-tracer",
