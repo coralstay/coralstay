@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="110" viewBox="0 0 880 110" role="img" aria-label="coralstay — 실무 백엔드·커널 계측·AI 제어 실험 워크스페이스 (docsync v2 PASS)">
+  <title>coralstay (docsync v2 PASS)</title>
+  <defs>
+    <clipPath id="clip-slim-header-dark">
+      <rect x="0.5" y="0.5" width="879" height="109" rx="12"/>
+    </clipPath>
+    <linearGradient id="bg-slim-header-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#121822"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="bar-slim-header-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#58a6ff"/>
+      <stop offset="55%" stop-color="#3fb950" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#3fb950" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow-slim-header-dark" cx="95%" cy="10%" r="48%">
+      <stop offset="0%" stop-color="#58a6ff" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#58a6ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#clip-slim-header-dark)">
+    <rect width="880" height="110" fill="url(#bg-slim-header-dark)"/>
+    <rect width="880" height="110" fill="url(#glow-slim-header-dark)"/>
+    <rect x="0" y="0" width="880" height="2.5" fill="url(#bar-slim-header-dark)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="879" height="109" rx="12" fill="none" stroke="#30363d" stroke-width="1"/>
+  <circle cx="26" cy="24" r="3.2" fill="#58a6ff"/>
+  <text x="36" y="27.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.5" font-weight="600" letter-spacing="0.9" fill="#58a6ff">BACKEND · KERNEL TRACING · DETERMINISTIC AI CONTROL</text>
+  <g transform="translate(716, 14)">
+    <rect width="122" height="20" rx="10" fill="#132a1c" stroke="#2ea043" stroke-width="1"/>
+    <text x="61.0" y="13.5" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.3" font-weight="600" fill="#3fb950">docsync v2 PASS</text>
+  </g>
+  <text x="856" y="28" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13" font-weight="600" fill="#6e7681">&#x2197;</text>
+  <text x="24" y="60" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="22" font-weight="800" letter-spacing="-0.4" fill="#f0f6fc">coralstay</text>
+  <text x="136" y="59" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.8" font-weight="500" fill="#8b949e">실무 백엔드·시스템 도구 · 대형 언어 모델 제어·검증 실험 워크스페이스</text>
+  <line x1="24" y1="75" x2="856" y2="75" stroke="#21262d" stroke-width="1"/>
+  <text x="24" y="94" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.8" font-weight="500" fill="#8b949e">4 core systems · 12 hub repos (41/41 PASS) · 46 public repos · 5,217 prompt experiments</text>
+  <text x="856" y="94" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.5" font-weight="500" fill="#8b949e">snapshot 2026-12-20</text>
+</svg>
