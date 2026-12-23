@@ -6,9 +6,9 @@
 # license: AGPL-3.0-only
 # status: draft
 # created_date: '2026-12-14'
-# updated_date: '2026-12-19'
+# updated_date: '2026-12-23'
 # ---
-# [왜] GitHub 프로필 통합 검증 허브의 원시 파일 해시 대조 및 매주 월요일 10:00 KST 자동 동기화 워크플로가
+# [왜] GitHub 프로필 통합 검증 허브의 원시 파일 해시 대조 및 매일 10:00 KST·이벤트 기반 자동 동기화·자동 병합 워크플로가
 #   수동 편집이나 설정 드리프트로 깨지지 않도록 표준 라이브러리 단위 테스트로 상시 검증한다.
 # [동작] 커밋된 reports/의 56개 원시 파일 무결성 통과, 임시 복사본에서 마크다운·원시 파일 변조 시 실패 반환,
 #   그리고 .github/workflows/ci.yml 및 weekly-hub.yml의 스케줄·러너·PR 기반 동기화 계약을 단언한다.
@@ -87,7 +87,9 @@ class VerificationHubUnitTest(unittest.TestCase):
         self.assertTrue(wf_path.is_file())
         text = wf_path.read_text(encoding="utf-8")
         for token in (
-            'cron: "0 1 * * 1"',
+            'cron: "0 1 * * *"',
+            "repository_dispatch:",
+            "downstream-metrics-updated",
             "dry_run",
             "runs-on: ubuntu-24.04",
             "actions/checkout@",
@@ -98,10 +100,12 @@ class VerificationHubUnitTest(unittest.TestCase):
             "https://github.com/coralstay/pdf-flow-server.git",
             "https://github.com/coralstay/settlebook.git",
             "build_verification_hub.py --check",
+            "render_hero_svg.py --check",
             "unittest discover",
             "WEEKLY_PR_BOT_TOKEN",
             "gh pr create",
             "gh pr edit",
+            "--auto --squash --delete-branch",
         ):
             self.assertIn(token, text, f"weekly-hub.yml missing {token}")
 

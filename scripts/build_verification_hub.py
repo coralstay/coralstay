@@ -6,7 +6,7 @@
 # license: AGPL-3.0-only
 # status: draft
 # created_date: '2026-12-14'
-# updated_date: '2026-12-19'
+# updated_date: '2026-12-23'
 # ---
 # [왜] 이력서와 GitHub 프로필에 인용된 코드·테스트·보안 실측 수치를 수동 전사 없이 GitHub 안 한곳에서 원시 XML/JSON/SARIF로 대조할 수 있게 한다.
 # [동작] pdf-flow-server(12종)·settlebook(11종+JUnit 19종) 및 시스템 저장소의 원시 리포트를 reports/raw/<저장소>/에 동기화하고 SHA-256과 파싱 수치를 계산해 VERIFICATION_HUB.md를 생성한다.
@@ -381,7 +381,7 @@ def render_hub_markdown(hub: dict[str, Any]) -> str:
         "> 이 문서는 각 저장소의 검증 도구(`JUnit XML`, `JaCoCo XML`, `PIT mutations.xml`, `coverage.py JSON`, `mut-audit AST JSON`, `Ruff JSON`, `gitleaks JSON/SARIF`, `Trivy JSON`, `kubeconform JSON`, `Helm lint JSON`, `Terraform test/validate JSON`, `오프라인 $10 비용 가드레일`, `Vitest JSON`, `cli-audit JSON`)가 직접 생성한 **네이티브 원시 리포트(`reports/raw/`)를 한곳에 모아 기계적으로 파싱**한 검증 허브입니다.",
         "",
         f"- **생성 시각 (`UTC`)**: `{hub['generated_at_utc']}`",
-        "- **자동 갱신 주기**: 매주 월요일 09:00(기계 검증 `weekly-report.yml`) · 09:15(서비스 운영 `weekly-ops-report.yml`) · 09:30(코파일럿 코드 리뷰 `weekly-copilot-review.yml`) · 10:00(프로필 허브 `weekly-hub.yml`) 한국 표준시",
+        "- **자동 갱신 주기**: 매주 월요일 09:00(기계 검증 `weekly-report.yml`) · 09:15(서비스 운영 `weekly-ops-report.yml`) · 09:30(코파일럿 코드 리뷰 `weekly-copilot-review.yml`) · 매일 10:00 및 `downstream-metrics-updated` 이벤트(프로필 허브 `weekly-hub.yml`, 자동 병합) 한국 표준시",
         "- **재생성 · 무결성 검증**: `python3 scripts/build_verification_hub.py --check`",
         "",
         "---",
