@@ -149,12 +149,12 @@ AI 코딩 에이전트의 변경 폭발 반경·Diff를 확인한 뒤 Apple Secu
 
 | 저장소 | 병합 요청 | 병합일 |
 | :--- | :--- | :---: |
+| **`.github`** | [#6 feat(governance): adopt ADR-0003 daily metrics sync registry and daily-…](https://github.com/coralstay/.github/pull/6) | `2026-12-23` |
 | **`settlebook`** | [#72 fix(settlement): harden 9 settlement business model breaks and Pass-3 c…](https://github.com/coralstay/settlebook/pull/72) | `2026-12-23` |
 | **`enclave-ssh-queue`** | [#7 fix(call-graph): filter Python/TS depth-2 local self-calls and Swift In…](https://github.com/coralstay/enclave-ssh-queue/pull/7) | `2026-12-23` |
 | **`enclave-ssh-queue`** | [#6 feat(blast,core): 3-tier hybrid call-graph engine and 2nd-pass design r…](https://github.com/coralstay/enclave-ssh-queue/pull/6) | `2026-12-23` |
 | **`settlebook`** | [#71 refactor: Code Complete 2 backend complexity reduction, analytics persi…](https://github.com/coralstay/settlebook/pull/71) | `2026-12-23` |
 | **`enclave-ssh-queue`** | [#5 refactor(core,cli,scripts): full mechanical decomposition and Sendable…](https://github.com/coralstay/enclave-ssh-queue/pull/5) | `2026-12-23` |
-| **`enclave-ssh-queue`** | [#4 refactor(diff): replace built-in and external diff viewers with P4Merge…](https://github.com/coralstay/enclave-ssh-queue/pull/4) | `2026-12-23` |
 <!-- github-metrics:end id="recent.activity" -->
 
 </details>
