@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.settlebook.api.UxAnalyticsIntegrationTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-23T05:55:17.746Z" hostname="M1PRO-13.local" time="1.777">
+  <properties/>
+  <testcase name="ingestsUxTelemetryAttributesOpenFeatureVariantEnforcesRlsImmutabilityAndNeutralizesCsv()" classname="com.settlebook.api.UxAnalyticsIntegrationTest" time="0.424"/>
+  <testcase name="dynamicPerTenantExperimentCreationIsolatesTenantsEvaluatesOpenFeatureAndGeneratesTenantBundle()" classname="com.settlebook.api.UxAnalyticsIntegrationTest" time="0.809"/>
+  <testcase name="runtimeExperimentRolloutControlUpdatesOpenFeatureImmediatelyIsolatesTenantsAndAuditsChanges()" classname="com.settlebook.api.UxAnalyticsIntegrationTest" time="0.539"/>
+  <system-out><![CDATA[2026-12-23T14:55:17.747+09:00  INFO 64078 --- [    Test worker] [                                                 ] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.settlebook.api.UxAnalyticsIntegrationTest]: UxAnalyticsIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-23T14:55:17.750+09:00  INFO 64078 --- [    Test worker] [                                                 ] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.settlebook.api.SettlebookApiApplication for test class com.settlebook.api.UxAnalyticsIntegrationTest
+2026-12-23T14:55:18.170+09:00  INFO 64078 --- [    Test worker] [ecd43861ccb53b1703fc4febfc4fa5c1-e90ec748c1caf0df] c.s.a.m.MaintenanceRetentionWorker       : Retention purge completed: tenantScope=d19326f3-c822-4ae5-861b-9c933156bb19 expiredRefreshTokens=0 publishedOutboxEvents=0 expiredUxTelemetryEvents=1
+2026-12-23T14:55:18.828+09:00  WARN 64078 --- [    Test worker] [6f96699cc7225ad3de2c9a398b973995-18b57f9117adb593] c.s.api.config.GlobalExceptionHandler    : Access denied: path=/api/v1/analytics/experiments message=Access Denied
+2026-12-23T14:55:18.939+09:00  WARN 64078 --- [    Test worker] [598497ed8a7c0ef068a10d040c8d722b-ae2360b826c4f3b0] c.s.api.config.GlobalExceptionHandler    : Domain state conflict: Archived experiment must be restored before editing: refund_cta_test
+2026-12-23T14:55:19.477+09:00  WARN 64078 --- [    Test worker] [3fea22327003749b37dcff5730fbec2f-001287e797abcf1c] c.s.api.config.GlobalExceptionHandler    : Access denied: path=/api/v1/analytics/experiments/dashboard_insight_layout/control message=Access Denied
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
