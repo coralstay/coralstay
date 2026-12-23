@@ -21,7 +21,7 @@
 
 ### [Settlebook](https://github.com/coralstay/settlebook) &nbsp; `운영 중`
 복잡한 정산 과정을 소재로 삼아 **실제 작은 코드베이스에서 인지부하를 낮춰 빠르게 파악하는 구조**와 **AI가 코드를 작성할 때 어디까지 위임하고 어디를 경계로 막아야 하는지**를 실험 중인 백엔드·웹 플랫폼 (`Java 25` · `Spring Boot 4.2` · `PostgreSQL 18 FORCE RLS` · `Cloud Run v2`).
-- **기계 실측**: <!-- ds:settlebook.metrics -->`JUnit 494/494`, `ArchUnit 43/43`, `JaCoCo 91.9%`, `PIT` 변이 `82.43%`(`802/973`), `Vitest 294/294`<!-- /ds:settlebook.metrics -->
+- **기계 실측**: <!-- ds:settlebook.metrics -->`JUnit 500/500`, `ArchUnit 43/43`, `JaCoCo 92.15%`, `PIT` 변이 `84.39%`(`838/993`), `Vitest 294/294`<!-- /ds:settlebook.metrics -->
 - **바로가기 · 기술 추적**: [라이브 웹](https://settlebook-web-nwdgfa6bwq-du.a.run.app) · [코드](https://github.com/coralstay/settlebook) · [**기술 스택 63종 추적 허브**](https://github.com/coralstay/settlebook/blob/main/docs/tech-stack/README.md) *(코드→공식 문서 세부 절 105건→오픈소스 고정 퍼머링크 94건)* · [전체 문서 색인](https://github.com/coralstay/settlebook/blob/main/docs/README.md)
 - **종류별 문서**: [아키텍처 (`ADR-0001`)](https://github.com/coralstay/settlebook/blob/main/docs/adr/0001-architecture-and-tech-stack.md) · [DB 파티셔닝·키셋 (`ADR-0002`)](https://github.com/coralstay/settlebook/blob/main/docs/adr/0002-postgresql-partitioning-and-keyset-benchmark.md) · [OpenAPI 3.1 계약](https://github.com/coralstay/settlebook/tree/main/contracts/openapi) · [배포 전략](https://github.com/coralstay/settlebook/blob/main/docs/DEPLOYMENT_STRATEGY.md) · [장애 런북](https://github.com/coralstay/settlebook/blob/main/docs/runbooks/incident-response.md) · [OWASP 감사](https://github.com/coralstay/settlebook/blob/main/docs/security/owasp-audit-report.md) · [실측 리포트](https://github.com/coralstay/settlebook/blob/main/docs/docsync/VERIFICATION.md) · [동시성·대사 실측](https://github.com/coralstay/settlebook/blob/main/docs/reports/CONCURRENCY_AND_RECONCILIATION_REPORT.md) · [운영 리포트](https://github.com/coralstay/settlebook/blob/main/docs/ops-reports/OPS_REPORT.md)
 
@@ -136,7 +136,7 @@ AI 코딩 에이전트의 변경 폭발 반경·Diff를 확인한 뒤 Apple Secu
 <summary><strong>최근 릴리스 · 공개 코드 병합 요청</strong> · <code>GraphQL 스냅샷</code> — 최신 태그 · 최근 코드 변경</summary>
 
 <!-- github-metrics:start id="recent.activity" -->
-> **기준일**: `2026-12-22` · GitHub GraphQL 공개 스냅샷([`docs/stats/github-metrics.v1.json`](./docs/stats/github-metrics.v1.json)) 기준이며, 비공개 저장소와 프로필 메타 저장소(`coralstay`) 자체 문서 병합 요청은 제외했습니다.
+> **기준일**: `2026-12-23` · GitHub GraphQL 공개 스냅샷([`docs/stats/github-metrics.v1.json`](./docs/stats/github-metrics.v1.json)) 기준이며, 비공개 저장소와 프로필 메타 저장소(`coralstay`) 자체 문서 병합 요청은 제외했습니다.
 
 ### 최신 태그 릴리스
 
@@ -149,12 +149,12 @@ AI 코딩 에이전트의 변경 폭발 반경·Diff를 확인한 뒤 Apple Secu
 
 | 저장소 | 병합 요청 | 병합일 |
 | :--- | :--- | :---: |
-| **`settlebook`** | [#67 Feat/concurrency lab and context guides](https://github.com/coralstay/settlebook/pull/67) | `2026-12-22` |
-| **`.github`** | [#5 chore(governance): rename must-read-papers to papers-i-must-read in bas…](https://github.com/coralstay/.github/pull/5) | `2026-12-21` |
-| **`dev-toolchain`** | [#22 chore(workspace): rename must-read-papers to papers-i-must-read in repo…](https://github.com/coralstay/dev-toolchain/pull/22) | `2026-12-21` |
-| **`ebpf-wire-to-code-tracer`** | [#1 fix(cli): align kray --help sections with CLI-08 6-section contract](https://github.com/coralstay/ebpf-wire-to-code-tracer/pull/1) | `2026-12-20` |
-| **`dev-toolchain`** | [#20 chore(workspace): point bin/krayctl link to bin/kray and drop stale ign…](https://github.com/coralstay/dev-toolchain/pull/20) | `2026-12-20` |
-| **`settlebook`** | [#62 fix(ops,ci): pre-warm stable baseline before canary-fill and raise defa…](https://github.com/coralstay/settlebook/pull/62) | `2026-12-20` |
+| **`settlebook`** | [#72 fix(settlement): harden 9 settlement business model breaks and Pass-3 c…](https://github.com/coralstay/settlebook/pull/72) | `2026-12-23` |
+| **`enclave-ssh-queue`** | [#7 fix(call-graph): filter Python/TS depth-2 local self-calls and Swift In…](https://github.com/coralstay/enclave-ssh-queue/pull/7) | `2026-12-23` |
+| **`enclave-ssh-queue`** | [#6 feat(blast,core): 3-tier hybrid call-graph engine and 2nd-pass design r…](https://github.com/coralstay/enclave-ssh-queue/pull/6) | `2026-12-23` |
+| **`settlebook`** | [#71 refactor: Code Complete 2 backend complexity reduction, analytics persi…](https://github.com/coralstay/settlebook/pull/71) | `2026-12-23` |
+| **`enclave-ssh-queue`** | [#5 refactor(core,cli,scripts): full mechanical decomposition and Sendable…](https://github.com/coralstay/enclave-ssh-queue/pull/5) | `2026-12-23` |
+| **`enclave-ssh-queue`** | [#4 refactor(diff): replace built-in and external diff viewers with P4Merge…](https://github.com/coralstay/enclave-ssh-queue/pull/4) | `2026-12-23` |
 <!-- github-metrics:end id="recent.activity" -->
 
 </details>
@@ -163,7 +163,7 @@ AI 코딩 에이전트의 변경 폭발 반경·Diff를 확인한 뒤 Apple Secu
 <details>
 <summary><strong>공개 저장소 전체 목록</strong> · <code>47 (비포크 44 · 포크 3)</code> — 주제별 coralstay 공개 저장소 디렉터리</summary>
 
-> GitHub `GraphQL` 공개 스냅샷([`docs/stats/github-metrics.v1.json`](./docs/stats/github-metrics.v1.json), 기준일 `2026-12-22`) 기준 공개 저장소 **`47`개**(`비포크 44` · `포크 3`, `Backlog.md` 포크 1개는 AI 개발 실험 1에 포함)를 자동 집계했습니다 *(비공개 저장소는 제외하며, 스냅샷 기준일 이후 공개된 `workspace-audit` 등 신규 저장소는 다음 일일 자동 동기화에서 자동 편입됩니다)*.
+> GitHub `GraphQL` 공개 스냅샷([`docs/stats/github-metrics.v1.json`](./docs/stats/github-metrics.v1.json), 기준일 `2026-12-23`) 기준 공개 저장소 **`47`개**(`비포크 44` · `포크 3`, `Backlog.md` 포크 1개는 AI 개발 실험 1에 포함)를 자동 집계했습니다 *(비공개 저장소는 제외하며, 스냅샷 기준일 이후 공개된 `workspace-audit` 등 신규 저장소는 다음 일일 자동 동기화에서 자동 편입됩니다)*.
 
 ### 핵심 프로젝트 · 파일럿 · 경계 검증 (9개)
 - [**`settlebook`**](https://github.com/coralstay/settlebook): 외식 프랜차이즈·다점포의 배달 매출을 통합 정산하고 불변 복식부기 원장과 회계 전표를 발행·대사하는 백엔드·웹 플랫폼입니다. `Java 25`, `Spring Boot 4.2`, `PostgreSQL 18` 행 수준 보안, `Next.js` 운영 콘솔 및 `Cloud Run v2` 서버리스 배포 구성을 포함합니다.
