@@ -12,6 +12,8 @@
 
 **Ai-Native-Junior.** Too nice to fight, too clean to miss. Five-star sleep, one-way trip — brick or bit.
 
+**작업·학습 방식**: 구현 코드는 AI가 작성하고 결정론적 도구·테스트·린터로 완성도를 끌어올린 뒤, 일정 수준 완성된 저장소는 모든 코드를 직접 타이핑해 가며 동작과 설계를 전수 검증하는 방식으로 일합니다.
+
 ---
 
 # 핵심 프로젝트
