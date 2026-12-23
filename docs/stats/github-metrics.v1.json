@@ -2,7 +2,7 @@
   "schema_version": 1,
   "source": "github_graphql_public",
   "login": "coralstay",
-  "observed_at_utc": "2026-12-23T07:56:06Z",
+  "observed_at_utc": "2026-12-23T08:15:17Z",
   "observed_date": "2026-12-23",
   "repositories": {
     "public_total": 47,
@@ -341,9 +341,9 @@
     ]
   },
   "contributions_1y": {
-    "total": 4702,
-    "commits": 4217,
-    "pull_requests": 436,
+    "total": 4704,
+    "commits": 4218,
+    "pull_requests": 437,
     "issues": 0,
     "repositories": 47,
     "active_weeks": 20,
@@ -363,7 +363,7 @@
       174,
       373,
       613,
-      229
+      231
     ]
   },
   "languages": {
@@ -429,6 +429,13 @@
   ],
   "recent_merged_prs": [
     {
+      "repo": ".github",
+      "number": 6,
+      "title": "feat(governance): adopt ADR-0003 daily metrics sync registry and daily-automation-audit workflow",
+      "merged_date": "2026-12-23",
+      "url": "https://github.com/coralstay/.github/pull/6"
+    },
+    {
       "repo": "settlebook",
       "number": 72,
       "title": "fix(settlement): harden 9 settlement business model breaks and Pass-3 cognitive-load refactor",
@@ -462,13 +469,6 @@
       "title": "refactor(core,cli,scripts): full mechanical decomposition and Sendable lock hardening",
       "merged_date": "2026-12-23",
       "url": "https://github.com/coralstay/enclave-ssh-queue/pull/5"
-    },
-    {
-      "repo": "enclave-ssh-queue",
-      "number": 4,
-      "title": "refactor(diff): replace built-in and external diff viewers with P4Merge-only launcher",
-      "merged_date": "2026-12-23",
-      "url": "https://github.com/coralstay/enclave-ssh-queue/pull/4"
     }
   ]
 }
