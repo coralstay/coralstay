@@ -36,7 +36,7 @@
 
 ### [enclave-ssh-queue](https://github.com/coralstay/enclave-ssh-queue) &nbsp; `개발 진행 중`
 AI 코딩 에이전트의 변경 폭발 반경·Diff를 확인한 뒤 Apple Secure Enclave Touch ID로 승인하는 macOS 설치형 메뉴바 앱 (`v0.6.0`).
-- **기계 실측 · 한계**: 외부 Swift 패키지 `0`개 · `Swift 41/41` · `SQLite3 WAL` · TOCTOU 차단 *(macOS 전용·미완성)*
+- **기계 실측 · 한계**: 외부 Swift 패키지 `0`개 · `Swift 55/55` · `SQLite3 WAL` · TOCTOU 차단 *(macOS 전용·미완성)*
 - **바로가기 · 기술 추적**: [코드](https://github.com/coralstay/enclave-ssh-queue) · [**기술 스택 20종 추적 허브**](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/tech-stack/README.md) *(코드→공식 문서 세부 절 24건→표준/오픈소스 14건)* · [전체 문서 색인](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/README.md)
 - **종류별 문서**: [가이드](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/GUIDE.md) · [아키텍처](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/architecture/ARCHITECTURE.md) · [아웃박스·동시성](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/architecture/OUTBOX_AND_CONCURRENCY_DESIGN.md) · [SSH 프로토콜](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/architecture/SSH_AGENT_PROTOCOL_AND_CLI.md) · [위협 모델](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/security/THREAT_MODEL_AND_AUDIT.md) · [지원 환경·한계](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/compatibility.md) · [실측 리포트](https://github.com/coralstay/enclave-ssh-queue/blob/main/docs/docsync/VERIFICATION.md)
 
