@@ -26,8 +26,8 @@
           "summary": "이미지 기반 PDF에서 사람 기준 읽기 흐름을 보존하는 표준 중간 표현(`flow.ir.v1`)과 포터블 마크다운(`pmd.v2`) 규격·변환 저장소입니다 *(미완성 · 개발 진행 중 — 1·2단계 규격 및 3단계 통제 비교 실험 설계 완료, 라이브 엔진 실측 및 코어 구현 대기)*."
         },
         {
-          "name": "erp-toy",
-          "summary": "`C#` / `.NET 8`, `Oracle Database Free 23ai`, `ASP.NET Core` + `CoreWCF`, `Blazor Web App`, `Terraform`, `Google Cloud Run` 기반 전사적 자원 관리(Enterprise Resource Planning) 설계 저장소입니다 *(코드 구현 전 설계 단계 · 애플리케이션 코드 0줄)*. 16개 물리 테이블 설계 명세, `HTTP JSON`·`CoreWCF SOAP` API 계약, 통합 테스트 전략·운영 절차서와 레퍼런스 허브를 포함합니다."
+          "name": "crawl-forge",
+          "summary": "`robots.txt`·`llms.txt`·이용약관 준수 경계, `Python 3.12`·`PostgreSQL 18`·`Playwright` 기반 적응형 웹 수집·자동 복구·관측성 설계 정본 저장소입니다 *(설계 단계 · 애플리케이션 코드 0줄 · 7회전 독립 3-에이전트 교차 검증 만장일치 GO)*."
         },
         {
           "name": "react-next-spring-postgresql-terraform-aws",
@@ -77,7 +77,7 @@
         },
         {
           "name": "workspace-audit",
-          "summary": "로컬 워크스페이스 43개 등록 저장소의 코드·문서·검증 착시·미커밋 상태를 동일 기준으로 전수 점검한 자가 감사 리포트 저장소입니다."
+          "summary": "로컬 워크스페이스 42개 등록 저장소의 코드·문서·검증 착시·미커밋 상태를 동일 기준으로 전수 점검한 자가 감사 리포트 저장소입니다."
         },
         {
           "name": "github-gardenning",

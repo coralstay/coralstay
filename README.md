@@ -10,7 +10,9 @@
   <sub>바로가기 · <a href="#핵심-프로젝트">핵심 프로젝트</a> · <a href="#검증--도구--ai-실험--문헌">검증·실험·문헌</a> · <a href="#github-활동--언어-비중-graphql-스냅샷">활동·언어</a> · <a href="#자가-감사와-검증된-근거">자가 감사</a> · <a href="#상세-탐색--공개-저장소">상세 탐색</a> · <a href="./docs/docsync/HUB.md">검증 허브</a></sub>
 </p>
 
-**업무 방식**: 구현은 AI와 결정론적 도구·테스트·린터로 빠르게 완성도를 끌어올립니다. 자동 도구만으로는 놓치는 맥락이 있어, 일정 수준 완성된 저장소는 실행 흐름을 따라 직접 코드를 치며 기술·업무 맥락을 익히고 자유롭게 대화하며 코드 워크스루·인스펙션을 진행합니다.
+> **AI-native Junior** — 소프트웨어 엔지니어링을 바탕으로 다양한 산업을 이해하려합니다.
+
+**업무 방식**: 출력물과 결정론적 도구·테스트·린터 결과를 확인하며 AI와 반복 상호작용해 일정 수준까지 완성합니다. AI 생성 비중이 커질수록 이해가 비는 인지 부채(Cognitive Debt)가 생기므로, 핵심 실행 흐름은 직접 추적·수정·디버깅하며 기술·업무 맥락을 검증하고, 질문·논의·코드 인스펙션을 진행합니다. 기술·산업 도메인에서 직접 설명하고 검증할 수 있는 범위에서 소프트웨어를 도구로 문제를 풀어냅니다 ([근거 원장 63건](./docs/AI_NATIVE_SOFTWARE_ENGINEERING_EVIDENCE.md)).
 
 ---
 
@@ -165,12 +167,13 @@ AI 코딩 에이전트의 변경 폭발 반경·Diff를 확인한 뒤 Apple Secu
 
 > GitHub `GraphQL` 공개 스냅샷([`docs/stats/github-metrics.v1.json`](./docs/stats/github-metrics.v1.json), 기준일 `2026-12-24`) 기준 공개 저장소 **`47`개**(`비포크 44` · `포크 3`, `Backlog.md` 포크 1개는 AI 개발 실험 1에 포함)를 자동 집계했습니다 *(비공개 저장소는 제외하며, 스냅샷 기준일 이후 공개된 `workspace-audit` 등 신규 저장소는 다음 일일 자동 동기화에서 자동 편입됩니다)*.
 
-### 핵심 프로젝트 · 파일럿 · 경계 검증 (8개)
+### 핵심 프로젝트 · 파일럿 · 경계 검증 (9개)
 - [**`settlebook`**](https://github.com/coralstay/settlebook): 외식 프랜차이즈·다점포의 배달 매출을 통합 정산하고 불변 복식부기 원장과 회계 전표를 발행·대사하는 백엔드·웹 플랫폼입니다. `Java 25`, `Spring Boot 4.2`, `PostgreSQL 18` 행 수준 보안, `Next.js` 운영 콘솔 및 `Cloud Run v2` 서버리스 배포 구성을 포함합니다.
 - [**`ebpf-wire-to-code-tracer`**](https://github.com/coralstay/ebpf-wire-to-code-tracer): 리눅스 네트워크 카드 수신(`L2 XDP`)부터 커널 스택과 사용자 함수(`L7 Uprobe`)까지 단일 64비트 요청 식별자로 나노초 지연을 추적하는 커널 관측 도구(`kray`, `v2.0.4`)입니다. 정적 `musl` C 데몬, 무의존 Python 제어 평면, `Rocky Linux 9.8` 실커널 검증과 3단계 학습 쇼케이스를 함께 공개합니다 *(M:N 코루틴·Ubuntu 미검증)*.
 - [**`pdf-flow-server`**](https://github.com/coralstay/pdf-flow-server): PDF 문서를 검증·추출해 포터블 마크다운(`.pmd.md`)과 구조화 JSON으로 변환하기 위해 만들고 있는 비동기 문서 처리 서버입니다 *(미완성 · 개발 진행 중 — 핵심 변환 코어를 `pdf-flow-markdown` 기반으로 교체·고도화 진행 중)*. `FastAPI`, `Celery`, `RabbitMQ`, `PostgreSQL` 파이프라인과 9계층 자동 검증 및 월 `$10` 비용 가드레일을 제공합니다.
 - [**`enclave-ssh-queue`**](https://github.com/coralstay/enclave-ssh-queue): AI 코딩 에이전트가 어디서 얼마나 코드를 수정했는지 파악하기 어려운 문제를 풀기 위해 개발 중인 **개발자용 승인 버튼(macOS 설치형 메뉴바 SSH 에이전트, 미완성 · 개발 진행 중)**입니다. Apple Secure Enclave 하드웨어 키, `SQLite3 WAL` 영속 아웃박스, 1-depth 폭발 반경·내장 Diff 뷰어와 Touch ID 1회 토글 승인 흐름을 외부 패키지 0개로 구현하고 있습니다.
 - [**`pdf-flow-markdown`**](https://github.com/coralstay/pdf-flow-markdown): 이미지 기반 PDF에서 사람 기준 읽기 흐름을 보존하는 표준 중간 표현(`flow.ir.v1`)과 포터블 마크다운(`pmd.v2`) 규격·변환 저장소입니다 *(미완성 · 개발 진행 중 — 1·2단계 규격 및 3단계 통제 비교 실험 설계 완료, 라이브 엔진 실측 및 코어 구현 대기)*.
+- [**`crawl-forge`**](https://github.com/coralstay/crawl-forge): `robots.txt`·`llms.txt`·이용약관 준수 경계, `Python 3.12`·`PostgreSQL 18`·`Playwright` 기반 적응형 웹 수집·자동 복구·관측성 설계 정본 저장소입니다 *(설계 단계 · 애플리케이션 코드 0줄 · 7회전 독립 3-에이전트 교차 검증 만장일치 GO)*.
 - [**`react-next-spring-postgresql-terraform-aws`**](https://github.com/coralstay/react-next-spring-postgresql-terraform-aws): `Next.js`, `Spring Boot`, `PostgreSQL`, `Terraform`, `AWS` 스택으로 구성한 게시판 웹 애플리케이션 토이 프로젝트입니다. 프론트엔드·백엔드·인프라 계층 분리와 단위·접근성·변이 테스트 구성을 다룹니다.
 - [**`canary-rollout-lab`**](https://github.com/coralstay/canary-rollout-lab): `Google Cloud Run v2` 서버리스 서비스를 대상으로 점진적 카나리 배포와 30분 감시 자동 롤백을 수행하는 순수 Python 제어 엔진입니다. 14대 배포·장애 시나리오(`S01~S14`)와 파괴적 SQL 마이그레이션 정적 차단을 포함하며 `Settlebook`과 `pdf-flow-server`에 고정 연동되어 있습니다.
 - [**`pg-orm-boundary-lab`**](https://github.com/coralstay/pg-orm-boundary-lab): `PostgreSQL 18`과 `Hibernate 7` 간 영속성 경계를 6개 단일 변인 축(`EXP-01~EXP-06`)으로 설계한 비교 랩 저장소입니다. 전용 클라우드 벤치마크 비용 부담으로 1계층 성능 실측은 중단했으며(`$0.00/월`), 0계층 기능 스모크와 무결성 감사를 투명하게 공개합니다.
@@ -183,7 +186,7 @@ AI 코딩 에이전트의 변경 폭발 반경·Diff를 확인한 뒤 Apple Secu
 - [**`Backlog.md`**](https://github.com/coralstay/Backlog.md): 사람과 AI 에이전트가 Git 저장소 안에서 태스크와 드래프트를 공유·추적하기 위한 백로그 관리 도구입니다. 저장소별 담당 에이전트 간 작업 인계 단위로 활용합니다. *(포크)*
 - [**`central-docs`**](https://github.com/coralstay/central-docs): 코딩 에이전트에 다양한 프롬프트를 입력해 프로젝트·프로그램의 진행 방향과 출력물을 확인한 실험 프롬프트 시계열(`5,217`건 · `63`세션), 소프트웨어 공학 의사결정 기록(`995`건), 보유 도서 `234`권 서지 검증 결과를 모은 중앙 아카이브입니다.
 - [**`central-docs-collector`**](https://github.com/coralstay/central-docs-collector): 워크스페이스 전반에 흩어진 설계·보안·운영 문서와 에이전트 지침·프롬프트 이력을 수집해 `central-docs`로 정리하는 명령줄 도구입니다. 반복 가능한 오프라인 수집 파이프라인을 제공합니다.
-- [**`workspace-audit`**](https://github.com/coralstay/workspace-audit): 로컬 워크스페이스 43개 등록 저장소의 코드·문서·검증 착시·미커밋 상태를 동일 기준으로 전수 점검한 자가 감사 리포트 저장소입니다.
+- [**`workspace-audit`**](https://github.com/coralstay/workspace-audit): 로컬 워크스페이스 42개 등록 저장소의 코드·문서·검증 착시·미커밋 상태를 동일 기준으로 전수 점검한 자가 감사 리포트 저장소입니다.
 - [**`github-gardenning`**](https://github.com/coralstay/github-gardenning): 다중 저장소를 읽기 전용으로 관측해 3×3 운영 매트릭스, 프롬프트→코드 인과 분석, 통합 한계 기록을 정리하는 관측 저장소입니다. 프로젝트 전반의 미해결 과제와 회귀 지점을 추적합니다.
 
 ### AI 개발 실험 2 — 명령줄 제어 평면 · 개발·품질·운영 도구 (16개)
@@ -218,9 +221,6 @@ AI 코딩 에이전트의 변경 폭발 반경·Diff를 확인한 뒤 Apple Secu
 
 ### 읽어야 할 문서 (1개)
 - [**`papers-i-must-read`**](https://github.com/coralstay/papers-i-must-read): 실험 1·2와 에이전트 공학·실전 시스템 작업을 진행하며 함께 읽어 두어야 할 13대 기둥 무중복 문헌 72편(56편 공개 PDF 직통 · 52편 origin/main 실제 코드 대조 링크 · 44개 저장소 매핑), 19대 소프트웨어 공학 방법론, 실무 하네스 및 11개 기업 사례를 정리한 문서 저장소입니다. 20개 저장소 42건의 인용·방법론 감사 원장과 반증 가능한 실험 가설을 함께 관리합니다.
-
-### 기타 공개 저장소 (1개)
-- [**`crawl-forge`**](https://github.com/coralstay/crawl-forge): Design-only specification for a compliance-first web scraping platform (0 lines of app code, 7-round cross-verified)
 
 ### 외부 포크 · 참조 저장소 (2개)
 - [**`langgraph`**](https://github.com/coralstay/langgraph): Build resilient agents.
