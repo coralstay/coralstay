@@ -2,8 +2,8 @@
   "schema_version": 1,
   "source": "github_graphql_public",
   "login": "coralstay",
-  "observed_at_utc": "2026-12-23T08:15:17Z",
-  "observed_date": "2026-12-23",
+  "observed_at_utc": "2026-12-24T05:39:08Z",
+  "observed_date": "2026-12-24",
   "repositories": {
     "public_total": 47,
     "public_non_fork_total": 44,
@@ -108,6 +108,13 @@
         "is_archived": false
       },
       {
+        "name": "crawl-forge",
+        "description": "Design-only specification for a compliance-first web scraping platform (0 lines of app code, 7-round cross-verified)",
+        "url": "https://github.com/coralstay/crawl-forge",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
         "name": "databases",
         "description": "[freeride] 데이터베이스 18권 SQL·스키마·실행계획 튜닝 실습 프레임워크",
         "url": "https://github.com/coralstay/databases",
@@ -160,13 +167,6 @@
         "name": "engineering-standards",
         "description": "[dev-tools] SWEBOK Guide V4.0a · PMBOK Guide 8th · Software Testing(ISO 29119 · ISTQB CTFL v4.0.1 / CT-AI v2.0 · IEEE 1012-2024 · OWASP ASVS v5.0) 원서 기반 3대 공학 표준 저장소",
         "url": "https://github.com/coralstay/engineering-standards",
-        "is_fork": false,
-        "is_archived": false
-      },
-      {
-        "name": "erp-toy",
-        "description": "C# .NET 8, Oracle Database Free 23ai, Blazor Web App, CoreWCF, and Google Cloud Platform ERP project",
-        "url": "https://github.com/coralstay/erp-toy",
         "is_fork": false,
         "is_archived": false
       },
@@ -341,11 +341,11 @@
     ]
   },
   "contributions_1y": {
-    "total": 4704,
-    "commits": 4218,
-    "pull_requests": 437,
+    "total": 4920,
+    "commits": 4401,
+    "pull_requests": 467,
     "issues": 0,
-    "repositories": 47,
+    "repositories": 49,
     "active_weeks": 20,
     "weekly_last_16": [
       41,
@@ -356,59 +356,59 @@
       290,
       420,
       471,
-      249,
-      188,
+      307,
+      190,
       120,
-      84,
-      174,
-      373,
-      613,
-      231
+      130,
+      192,
+      392,
+      633,
+      284
     ]
   },
   "languages": {
-    "total_bytes": 38814021,
+    "total_bytes": 39694022,
     "items": [
       {
         "name": "Python",
-        "bytes": 26766387,
-        "percent": 68.96,
+        "bytes": 27005623,
+        "percent": 68.03,
         "color": "#3572A5"
       },
       {
         "name": "Java",
-        "bytes": 4824199,
-        "percent": 12.43,
+        "bytes": 5050318,
+        "percent": 12.72,
         "color": "#b07219"
       },
       {
         "name": "Shell",
-        "bytes": 2632638,
-        "percent": 6.78,
+        "bytes": 2639112,
+        "percent": 6.65,
         "color": "#89e051"
       },
       {
         "name": "TypeScript",
-        "bytes": 2318397,
-        "percent": 5.97,
+        "bytes": 2434352,
+        "percent": 6.13,
         "color": "#3178c6"
       },
       {
         "name": "Swift",
-        "bytes": 920823,
-        "percent": 2.37,
+        "bytes": 1088543,
+        "percent": 2.74,
         "color": "#F05138"
       },
       {
         "name": "C",
-        "bytes": 402481,
-        "percent": 1.04,
+        "bytes": 523132,
+        "percent": 1.32,
         "color": "#555555"
       },
       {
         "name": "Other",
-        "bytes": 949096,
-        "percent": 2.45,
+        "bytes": 952942,
+        "percent": 2.4,
         "color": "#8b949e"
       }
     ]
@@ -429,46 +429,46 @@
   ],
   "recent_merged_prs": [
     {
-      "repo": ".github",
-      "number": 6,
-      "title": "feat(governance): adopt ADR-0003 daily metrics sync registry and daily-automation-audit workflow",
-      "merged_date": "2026-12-23",
-      "url": "https://github.com/coralstay/.github/pull/6"
+      "repo": "settlebook",
+      "number": 77,
+      "title": "docs(references): collect caching-strategy (33) and http-rest-useful-patterns (27) primary references",
+      "merged_date": "2026-12-24",
+      "url": "https://github.com/coralstay/settlebook/pull/77"
+    },
+    {
+      "repo": "enclave-ssh-queue",
+      "number": 13,
+      "title": "chore(release): prepare v0.6.0",
+      "merged_date": "2026-12-24",
+      "url": "https://github.com/coralstay/enclave-ssh-queue/pull/13"
+    },
+    {
+      "repo": "ebpf-wire-to-code-tracer",
+      "number": 3,
+      "title": "feat: ADR-02 Step 0 CO-RE, Phase 1 M:N + tail stack, and DRAFT-4 SLO snapshot",
+      "merged_date": "2026-12-24",
+      "url": "https://github.com/coralstay/ebpf-wire-to-code-tracer/pull/3"
     },
     {
       "repo": "settlebook",
-      "number": 72,
-      "title": "fix(settlement): harden 9 settlement business model breaks and Pass-3 cognitive-load refactor",
-      "merged_date": "2026-12-23",
-      "url": "https://github.com/coralstay/settlebook/pull/72"
+      "number": 76,
+      "title": "fix(frontend): serve non-cacheable 307 + Cache-Control: no-store for legacy lab redirects and add RFC 7538 reference",
+      "merged_date": "2026-12-24",
+      "url": "https://github.com/coralstay/settlebook/pull/76"
     },
     {
       "repo": "enclave-ssh-queue",
-      "number": 7,
-      "title": "fix(call-graph): filter Python/TS depth-2 local self-calls and Swift IndexStore parameter/accessor noise",
-      "merged_date": "2026-12-23",
-      "url": "https://github.com/coralstay/enclave-ssh-queue/pull/7"
+      "number": 12,
+      "title": "feat(ui,core): add macOS arrival alerts and read/write/high-risk Git push badges",
+      "merged_date": "2026-12-24",
+      "url": "https://github.com/coralstay/enclave-ssh-queue/pull/12"
     },
     {
-      "repo": "enclave-ssh-queue",
-      "number": 6,
-      "title": "feat(blast,core): 3-tier hybrid call-graph engine and 2nd-pass design refactoring",
-      "merged_date": "2026-12-23",
-      "url": "https://github.com/coralstay/enclave-ssh-queue/pull/6"
-    },
-    {
-      "repo": "settlebook",
-      "number": 71,
-      "title": "refactor: Code Complete 2 backend complexity reduction, analytics persistence port (ArchUnit #43), and Lauren Tan frontend hooks",
-      "merged_date": "2026-12-23",
-      "url": "https://github.com/coralstay/settlebook/pull/71"
-    },
-    {
-      "repo": "enclave-ssh-queue",
-      "number": 5,
-      "title": "refactor(core,cli,scripts): full mechanical decomposition and Sendable lock hardening",
-      "merged_date": "2026-12-23",
-      "url": "https://github.com/coralstay/enclave-ssh-queue/pull/5"
+      "repo": "ebpf-wire-to-code-tracer",
+      "number": 2,
+      "title": "refactor: Modern C17 small modules, glibc migration, live packets, and synced 200-file curriculum",
+      "merged_date": "2026-12-24",
+      "url": "https://github.com/coralstay/ebpf-wire-to-code-tracer/pull/2"
     }
   ]
 }
