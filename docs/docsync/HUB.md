@@ -24,15 +24,15 @@ updated_date: '2026-12-19'
 | **canary-rollout-lab** | `AGPL-3.0-only` | `PASS` | `2/2` | `b50db96b2f4d856c...` |
 | **cli-showcase** | `AGPL-3.0-only` | `PASS` | `2/2` | `eb64942681a537f0...` |
 | **docsync** | `AGPL-3.0-only` | `PASS` | `2/2` | `c4bcefa3dfd3c8ec...` |
-| **ebpf-wire-to-code-tracer** | `GPL-2.0-only` | `PASS` | `1/1` | `b36fc1867a058d9c...` |
-| **enclave-ssh-queue** | `AGPL-3.0-only` | `PASS` | `3/3` | `2bc8e9a10705d0d1...` |
+| **ebpf-wire-to-code-tracer** | `GPL-2.0-only` | `PASS` | `1/1` | `4c2f23f53993cfba...` |
+| **enclave-ssh-queue** | `AGPL-3.0-only` | `PASS` | `3/3` | `95b2a2ac288d6125...` |
 | **papers-i-must-read** | `AGPL-3.0-only` | `PASS` | `0/0` | `5a548522753e4e17...` |
 | **pdf-flow-markdown** | `Apache-2.0` | `PASS` | `2/2` | `f71b6d5a1e18c8de...` |
 | **pdf-flow-server** | `AGPL-3.0-only` | `PASS` | `13/13` | `fdb6dc6d162dca46...` |
 | **pg-orm-boundary-lab** | `Apache-2.0` | `PASS` | `0/0` | `d8a180a5d0ddfa0b...` |
 | **refactoring-domain** | `AGPL-3.0-only` | `PASS` | `2/2` | `b3102cf5a6b408b0...` |
 | **refactoring-mechanical** | `AGPL-3.0-only` | `PASS` | `2/2` | `c9722753ea6b5a7b...` |
-| **settlebook** | `Apache-2.0` | `PASS` | `12/12` | `e74995e391d5a0de...` |
+| **settlebook** | `Apache-2.0` | `PASS` | `12/12` | `406438ed6392c94e...` |
 
 ## 2. `canary-rollout-lab` 상세 스냅샷
 
@@ -59,14 +59,14 @@ updated_date: '2026-12-19'
 
 | 검증 항목 | 판정 | 기계 추출 수치 |
 | :--- | :---: | :--- |
-| **커널 BPF 프로파일링 및 Open-Loop SLA 벤치마크** | `PASS` | 드롭 0건 · kretprobe 누락 0=True · 정격 1000 RPS (최대 8000 RPS) · BPF 21.21 MiB |
+| **커널 BPF 프로파일링 및 Open-Loop SLA 벤치마크** | `PASS` | 드롭 0건 · kretprobe 누락 0=True · 정격 1000 RPS (최대 8000 RPS) · BPF 23.08 MiB |
 
 ## 6. `enclave-ssh-queue` 상세 스냅샷
 
 | 검증 항목 | 판정 | 기계 추출 수치 |
 | :--- | :---: | :--- |
 | **비밀 키 유출 감사 (gitleaks)** | `PASS` | 발견 0건 |
-| **Swift 6 단위·정책·스트레스·OpenSSH 종단 테스트 (swift test)** | `PASS` | 41/41 통과 (1 스위트) |
+| **Swift 6 단위·정책·스트레스·OpenSSH 종단 테스트 (swift test)** | `PASS` | 55/55 통과 (1 스위트) |
 | **기술 스택 카탈로그 추적성 단위 테스트 (unittest)** | `PASS` | 3/3 통과 (1 스위트) |
 
 ## 7. `papers-i-must-read` 상세 스냅샷
@@ -124,11 +124,11 @@ updated_date: '2026-12-19'
 | **오프라인 $10 실부담 비용 가드레일** | `PASS` | exit_code=0 |
 | **비밀 키 유출 감사 (gitleaks)** | `PASS` | 발견 0건 |
 | **Helm 프로덕션 차트 린트 (helm lint)** | `PASS` | failed=0, passed=3, total=3 |
-| **L9 줄·분기 커버리지 (JaCoCo XML)** | `PASS` | 줄 92.15% (12170/13207) · 분기 72.48% |
+| **L9 줄·분기 커버리지 (JaCoCo XML)** | `PASS` | 줄 92.95% (12454/13398) · 분기 74.11% |
 | **백엔드 9계층 JUnit·ArchUnit·Testcontainers 테스트** | `PASS` | 500/500 통과 (69 스위트) · ArchUnit 43/43 |
 | **주간 서비스 운영 스냅샷** | `PASS` | 운영 5/5 · 월 정가 $15.04 / 실부담 $0.0 |
-| **L8 변이 테스트 (PIT mutations.xml)** | `PASS` | 변이 84.39% (838/993 사멸) |
+| **L8 변이 테스트 (PIT mutations.xml)** | `PASS` | 변이 83.4% (789/946 사멸) |
 | **소스·문서 4절 헤더 정합성 (source-header)** | `PASS` | exit_code=0 |
 | **GCP Terraform 구성 검증 (terraform validate)** | `PASS` | errors=0, valid=True, warnings=0 |
 | **인프라·Helm·Dockerfile 보안 감사 (Trivy)** | `PASS` | 통과 303건 · CRITICAL 0 / HIGH 0 |
-| **프론트엔드 단위·컴포넌트 테스트 (Vitest)** | `PASS` | 294/294 통과 (93 스위트) |
+| **프론트엔드 단위·컴포넌트 테스트 (Vitest)** | `PASS` | 296/296 통과 (93 스위트) |
