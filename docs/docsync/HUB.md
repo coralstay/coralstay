@@ -32,7 +32,7 @@ updated_date: '2026-12-19'
 | **pg-orm-boundary-lab** | `Apache-2.0` | `PASS` | `0/0` | `d8a180a5d0ddfa0b...` |
 | **refactoring-domain** | `AGPL-3.0-only` | `PASS` | `2/2` | `b3102cf5a6b408b0...` |
 | **refactoring-mechanical** | `AGPL-3.0-only` | `PASS` | `2/2` | `c9722753ea6b5a7b...` |
-| **settlebook** | `Apache-2.0` | `PASS` | `12/12` | `406438ed6392c94e...` |
+| **settlebook** | `Apache-2.0` | `PASS` | `12/12` | `5a3dc56f8cdda30e...` |
 
 ## 2. `canary-rollout-lab` 상세 스냅샷
 
@@ -124,11 +124,11 @@ updated_date: '2026-12-19'
 | **오프라인 $10 실부담 비용 가드레일** | `PASS` | exit_code=0 |
 | **비밀 키 유출 감사 (gitleaks)** | `PASS` | 발견 0건 |
 | **Helm 프로덕션 차트 린트 (helm lint)** | `PASS` | failed=0, passed=3, total=3 |
-| **L9 줄·분기 커버리지 (JaCoCo XML)** | `PASS` | 줄 92.95% (12454/13398) · 분기 74.11% |
-| **백엔드 9계층 JUnit·ArchUnit·Testcontainers 테스트** | `PASS` | 500/500 통과 (69 스위트) · ArchUnit 43/43 |
+| **L9 줄·분기 커버리지 (JaCoCo XML)** | `PASS` | 줄 92.8% (13154/14174) · 분기 73.98% |
+| **백엔드 9계층 JUnit·ArchUnit·Testcontainers 테스트** | `PASS` | 523/523 통과 (71 스위트) · ArchUnit 49/49 |
 | **주간 서비스 운영 스냅샷** | `PASS` | 운영 5/5 · 월 정가 $15.04 / 실부담 $0.0 |
-| **L8 변이 테스트 (PIT mutations.xml)** | `PASS` | 변이 83.4% (789/946 사멸) |
+| **L8 변이 테스트 (PIT mutations.xml)** | `PASS` | 변이 83.72% (792/946 사멸) |
 | **소스·문서 4절 헤더 정합성 (source-header)** | `PASS` | exit_code=0 |
 | **GCP Terraform 구성 검증 (terraform validate)** | `PASS` | errors=0, valid=True, warnings=0 |
 | **인프라·Helm·Dockerfile 보안 감사 (Trivy)** | `PASS` | 통과 303건 · CRITICAL 0 / HIGH 0 |
-| **프론트엔드 단위·컴포넌트 테스트 (Vitest)** | `PASS` | 296/296 통과 (93 스위트) |
+| **프론트엔드 단위·컴포넌트 테스트 (Vitest)** | `PASS` | 307/307 통과 (95 스위트) |
