@@ -143,7 +143,7 @@
         },
         {
           "name": "troubleshooting",
-          "summary": "실제 시스템·네트워크 개발 과정에서 겪은 장애의 원인 분석, 최소 재현 코드, 해결 절차를 기록하는 저장소입니다. 재현 가능한 테스트로 동일한 오류 재발을 방지합니다."
+          "summary": "실제 시스템·네트워크 개발 과정에서 겪은 장애의 원인 분석, 최소 재현 코드, 해결 절차 및 [공용 진단 명령어 기준표](https://github.com/coralstay/troubleshooting/blob/main/docs/FREQUENT_DIAGNOSTIC_COMMANDS.md)를 기록하는 저장소입니다([`#1` Secretive SSH agent `short read`](https://github.com/coralstay/troubleshooting/blob/main/troubleshooting-1.md) · [`#2` 2009 Oracle `ORA-01000` · Java `Exception Propagation` 및 `2009`/`2026` 런타임 교체 재현](https://github.com/coralstay/troubleshooting/blob/main/troubleshooting-2.md)). 재현 가능한 테스트로 동일한 오류 재발을 방지합니다."
         },
         {
           "name": "coralstay",
