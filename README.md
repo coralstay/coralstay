@@ -10,8 +10,6 @@
   <sub>바로가기 · <a href="#핵심-프로젝트">핵심 프로젝트</a> · <a href="#검증--도구--ai-실험--문헌">검증·실험·문헌</a> · <a href="#github-활동--언어-비중-graphql-스냅샷">활동·언어</a> · <a href="#자가-감사와-검증된-근거">자가 감사</a> · <a href="#상세-탐색--공개-저장소">상세 탐색</a> · <a href="./docs/docsync/HUB.md">검증 허브</a></sub>
 </p>
 
-**Ai-Native-Junior.** Too nice to fight, too clean to miss. Five-star sleep, one-way trip — brick or bit.
-
 **작업·코드 인스펙션 방식**: 구현 코드는 AI가 작성하고 결정론적 도구·테스트·린터로 완성도를 끌어올립니다. 코드 인스펙션 도구가 많지만 자동 도구만으로는 놓치거나 실패한 경우도 직접 겪었기 때문에, 일정 수준 완성된 저장소는 모든 코드를 직접 타이핑해 가며 학습·공유하고 서로 피드백을 주고받는 전수 코드 인스펙션 방식으로 일합니다.
 
 ---
