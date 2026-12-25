@@ -35,5 +35,5 @@
   <text x="136" y="59" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.8" font-weight="500" fill="#57606a">실무 백엔드·시스템 도구 · 대형 언어 모델 제어·검증 실험 워크스페이스</text>
   <line x1="24" y1="75" x2="856" y2="75" stroke="#e5e9ef" stroke-width="1"/>
   <text x="24" y="94" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.8" font-weight="500" fill="#57606a">4 core systems · 12 hub repos (41/41 PASS) · 47 public repos · 5,217 prompt experiments</text>
-  <text x="856" y="94" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.5" font-weight="500" fill="#57606a">snapshot 2026-12-24</text>
+  <text x="856" y="94" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="9.5" font-weight="500" fill="#57606a">snapshot 2026-12-25</text>
 </svg>

@@ -2,8 +2,8 @@
   "schema_version": 1,
   "source": "github_graphql_public",
   "login": "coralstay",
-  "observed_at_utc": "2026-12-24T07:09:59Z",
-  "observed_date": "2026-12-24",
+  "observed_at_utc": "2026-12-25T07:29:56Z",
+  "observed_date": "2026-12-25",
   "repositories": {
     "public_total": 47,
     "public_non_fork_total": 44,
@@ -341,9 +341,9 @@
     ]
   },
   "contributions_1y": {
-    "total": 4762,
-    "commits": 4248,
-    "pull_requests": 464,
+    "total": 4862,
+    "commits": 4299,
+    "pull_requests": 513,
     "issues": 0,
     "repositories": 47,
     "active_weeks": 20,
@@ -363,52 +363,52 @@
       174,
       373,
       612,
-      290
+      390
     ]
   },
   "languages": {
-    "total_bytes": 39884572,
+    "total_bytes": 40760660,
     "items": [
       {
         "name": "Python",
-        "bytes": 27109444,
-        "percent": 67.97,
+        "bytes": 27509660,
+        "percent": 67.49,
         "color": "#3572A5"
       },
       {
         "name": "Java",
-        "bytes": 5050318,
-        "percent": 12.66,
+        "bytes": 5331173,
+        "percent": 13.08,
         "color": "#b07219"
       },
       {
         "name": "Shell",
         "bytes": 2639112,
-        "percent": 6.62,
+        "percent": 6.47,
         "color": "#89e051"
       },
       {
         "name": "TypeScript",
-        "bytes": 2436258,
-        "percent": 6.11,
+        "bytes": 2625372,
+        "percent": 6.44,
         "color": "#3178c6"
       },
       {
         "name": "Swift",
         "bytes": 1088543,
-        "percent": 2.73,
+        "percent": 2.67,
         "color": "#F05138"
       },
       {
         "name": "C",
-        "bytes": 607422,
-        "percent": 1.52,
+        "bytes": 607502,
+        "percent": 1.49,
         "color": "#555555"
       },
       {
         "name": "Other",
-        "bytes": 953475,
-        "percent": 2.39,
+        "bytes": 959298,
+        "percent": 2.35,
         "color": "#8b949e"
       }
     ]
@@ -429,46 +429,46 @@
   ],
   "recent_merged_prs": [
     {
-      "repo": "ebpf-wire-to-code-tracer",
-      "number": 4,
-      "title": "refactor(daemon,progs): multi-PID perf-map LRU, multi-TU kray_daemon_ctx, dual ringbuf",
-      "merged_date": "2026-12-24",
-      "url": "https://github.com/coralstay/ebpf-wire-to-code-tracer/pull/4"
+      "repo": "settlebook",
+      "number": 90,
+      "title": "docs(caching): add 4 Mermaid cache flows, post-PR89 k6 benchmarks, and 5-stage stampede scale-out strategy",
+      "merged_date": "2026-12-25",
+      "url": "https://github.com/coralstay/settlebook/pull/90"
     },
     {
       "repo": "settlebook",
-      "number": 77,
-      "title": "docs(references): collect caching-strategy (33) and http-rest-useful-patterns (27) primary references",
-      "merged_date": "2026-12-24",
-      "url": "https://github.com/coralstay/settlebook/pull/77"
-    },
-    {
-      "repo": "enclave-ssh-queue",
-      "number": 13,
-      "title": "chore(release): prepare v0.6.0",
-      "merged_date": "2026-12-24",
-      "url": "https://github.com/coralstay/enclave-ssh-queue/pull/13"
-    },
-    {
-      "repo": "ebpf-wire-to-code-tracer",
-      "number": 3,
-      "title": "feat: ADR-02 Step 0 CO-RE, Phase 1 M:N + tail stack, and DRAFT-4 SLO snapshot",
-      "merged_date": "2026-12-24",
-      "url": "https://github.com/coralstay/ebpf-wire-to-code-tracer/pull/3"
+      "number": 89,
+      "title": "feat(caching): Cloud CDN tag purge, refresh coalescing, and 5-minute hit-ratio governance",
+      "merged_date": "2026-12-25",
+      "url": "https://github.com/coralstay/settlebook/pull/89"
     },
     {
       "repo": "settlebook",
-      "number": 76,
-      "title": "fix(frontend): serve non-cacheable 307 + Cache-Control: no-store for legacy lab redirects and add RFC 7538 reference",
-      "merged_date": "2026-12-24",
-      "url": "https://github.com/coralstay/settlebook/pull/76"
+      "number": 88,
+      "title": "refactor: enforce uniform DDD layers across all backend/frontend modules and document ADR-0008 evidence",
+      "merged_date": "2026-12-25",
+      "url": "https://github.com/coralstay/settlebook/pull/88"
     },
     {
-      "repo": "enclave-ssh-queue",
-      "number": 12,
-      "title": "feat(ui,core): add macOS arrival alerts and read/write/high-risk Git push badges",
-      "merged_date": "2026-12-24",
-      "url": "https://github.com/coralstay/enclave-ssh-queue/pull/12"
+      "repo": "settlebook",
+      "number": 86,
+      "title": "feat(docs): add static GitHub Pages showcase and 9-chapter codebase anatomy hub",
+      "merged_date": "2026-12-25",
+      "url": "https://github.com/coralstay/settlebook/pull/86"
+    },
+    {
+      "repo": "settlebook",
+      "number": 87,
+      "title": "feat(frontend): add snapshot refresh controls and KST timestamps across settlement screens",
+      "merged_date": "2026-12-25",
+      "url": "https://github.com/coralstay/settlebook/pull/87"
+    },
+    {
+      "repo": "settlebook",
+      "number": 85,
+      "title": "feat(frontend): split /login route, dynamically split console chrome, and support CDN assetPrefix",
+      "merged_date": "2026-12-25",
+      "url": "https://github.com/coralstay/settlebook/pull/85"
     }
   ]
 }
