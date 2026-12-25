@@ -3,43 +3,23 @@
   "sections": [
     {
       "id": "toy-and-labs",
-      "title": "핵심 프로젝트 · 파일럿 · 경계 검증",
+      "title": "핵심 프로젝트 · 배포 검증 랩",
       "repos": [
         {
           "name": "settlebook",
-          "summary": "외식 프랜차이즈·다점포의 배달 매출을 통합 정산하고 불변 복식부기 원장과 회계 전표를 발행·대사하는 백엔드·웹 플랫폼입니다. `Java 25`, `Spring Boot 4.2`, `PostgreSQL 18` 행 수준 보안, `Next.js` 운영 콘솔 및 `Cloud Run v2` 서버리스 배포 구성을 포함합니다."
+          "summary": "외식 프랜차이즈·다점포의 배달 매출을 통합 정산하고 불변 복식부기 원장과 회계 전표를 발행·대사하는 백엔드·웹 플랫폼입니다. `Java 25`, `Spring Boot 4.2`, `PostgreSQL 18` 행 수준 보안, `Next.js` 운영 콘솔, `Cloud Run v2` 서버리스 배포 및 반증 기반 코드베이스 해부 9장 쇼케이스를 포함합니다."
         },
         {
           "name": "ebpf-wire-to-code-tracer",
           "summary": "리눅스 네트워크 카드 수신(`L2 XDP`)부터 커널 스택과 사용자 함수(`L7 Uprobe`)까지 단일 64비트 요청 식별자로 나노초 지연을 추적하는 커널 관측 도구(`kray`, `v2.0.4`)입니다. `GNU C Library (glibc 2.34+)` C 데몬, 무의존 Python 제어 평면, `Rocky Linux 9.8` 실커널 검증과 반증 기반 코드베이스 해부 9장 쇼케이스를 함께 공개합니다 *(M:N 코루틴·Ubuntu 미검증)*."
         },
         {
-          "name": "pdf-flow-server",
-          "summary": "PDF 문서를 검증·추출해 포터블 마크다운(`.pmd.md`)과 구조화 JSON으로 변환하기 위해 만들고 있는 비동기 문서 처리 서버입니다 *(미완성 · 개발 진행 중 — 핵심 변환 코어를 `pdf-flow-markdown` 기반으로 교체·고도화 진행 중)*. `FastAPI`, `Celery`, `RabbitMQ`, `PostgreSQL` 파이프라인과 9계층 자동 검증 및 월 `$10` 비용 가드레일을 제공합니다."
-        },
-        {
-          "name": "enclave-ssh-queue",
-          "summary": "AI 코딩 에이전트가 어디서 얼마나 코드를 수정했는지 파악하기 어려운 문제를 풀기 위해 개발 중인 **개발자용 승인 버튼(macOS 설치형 메뉴바 SSH 에이전트, 바이브코딩 · 미완성 · 개발 진행 중)**입니다. Apple Secure Enclave 하드웨어 키, `SQLite3 WAL` 영속 아웃박스, 3계층 호출 그래프 영향 범위·P4Merge 불변 Diff 뷰어·하루 단위 감사 로그·도착 알림과 Touch ID 1회 토글 승인 흐름을 외부 패키지 0개로 구현하고 있습니다."
-        },
-        {
-          "name": "pdf-flow-markdown",
-          "summary": "이미지 기반 PDF에서 사람 기준 읽기 흐름을 보존하는 표준 중간 표현(`flow.ir.v1`)과 포터블 마크다운(`pmd.v2`) 규격·변환 저장소입니다 *(미완성 · 개발 진행 중 — 1·2단계 규격 및 3단계 통제 비교 실험 설계 완료, 라이브 엔진 실측 및 코어 구현 대기)*."
-        },
-        {
-          "name": "crawl-forge",
-          "summary": "`robots.txt`·`llms.txt`·이용약관 준수 경계, `Python 3.12`·`PostgreSQL 18`·`Playwright` 기반 적응형 웹 수집·자동 복구·관측성 설계 정본 저장소입니다 *(설계 단계 · 애플리케이션 코드 0줄 · 7회전 독립 3-에이전트 교차 검증 만장일치 GO)*."
+          "name": "canary-rollout-lab",
+          "summary": "`Google Cloud Run v2` 서버리스 서비스를 대상으로 점진적 카나리 배포와 30분 감시 자동 롤백을 수행하는 순수 Python 제어 엔진입니다. 14대 배포·장애 시나리오(`S01~S14`)와 파괴적 SQL 마이그레이션 정적 차단을 포함하며 `Settlebook` 배포 파이프라인에 고정 연동되어 있습니다."
         },
         {
           "name": "react-next-spring-postgresql-terraform-aws",
           "summary": "`Next.js`, `Spring Boot`, `PostgreSQL`, `Terraform`, `AWS` 스택으로 구성한 게시판 웹 애플리케이션 토이 프로젝트입니다. 프론트엔드·백엔드·인프라 계층 분리와 단위·접근성·변이 테스트 구성을 다룹니다."
-        },
-        {
-          "name": "canary-rollout-lab",
-          "summary": "`Google Cloud Run v2` 서버리스 서비스를 대상으로 점진적 카나리 배포와 30분 감시 자동 롤백을 수행하는 순수 Python 제어 엔진입니다. 14대 배포·장애 시나리오(`S01~S14`)와 파괴적 SQL 마이그레이션 정적 차단을 포함하며 `Settlebook`과 `pdf-flow-server`에 고정 연동되어 있습니다."
-        },
-        {
-          "name": "pg-orm-boundary-lab",
-          "summary": "`PostgreSQL 18`과 `Hibernate 7` 간 영속성 경계를 6개 단일 변인 축(`EXP-01~EXP-06`)으로 설계한 비교 랩 저장소입니다. 전용 클라우드 벤치마크 비용 부담으로 1계층 성능 실측은 중단했으며(`$0.00/월`), 0계층 기능 스모크와 무결성 감사를 공개합니다."
         }
       ]
     },
@@ -135,7 +115,7 @@
         },
         {
           "name": "homebrew-tap",
-          "summary": "`enclave-ssh-queue`를 포함한 `coralstay` macOS 앱과 명령줄 도구를 배포하는 공식 Homebrew Tap 저장소입니다. 릴리스 파이프라인에서 버전과 `SHA-256` 해시를 자동 동기화합니다."
+          "summary": "`coralstay` macOS 앱과 명령줄 도구를 배포하는 공식 Homebrew Tap 저장소입니다. 릴리스 파이프라인에서 버전과 `SHA-256` 해시를 자동 동기화합니다."
         },
         {
           "name": "omnivim",
@@ -208,6 +188,32 @@
         {
           "name": "papers-i-must-read",
           "summary": "실험 1·2와 에이전트 공학·실전 시스템 작업을 진행하며 함께 읽어 두어야 할 13대 기둥 무중복 문헌 72편(56편 공개 PDF 직통 · 52편 origin/main 실제 코드 대조 링크 · 44개 저장소 매핑), 19대 소프트웨어 공학 방법론, 실무 하네스 및 11개 기업 사례를 정리한 문서 저장소입니다. 20개 저장소 42건의 인용·방법론 감사 원장과 반증 가능한 실험 가설을 함께 관리합니다."
+        }
+      ]
+    },
+    {
+      "id": "vibecoding-demoted",
+      "title": "바이브코딩 · 미완성 · 설계·중단 저장소",
+      "repos": [
+        {
+          "name": "pdf-flow-server",
+          "summary": "*(바이브코딩 · 미완성 · 개발 진행 중)* PDF 문서를 포터블 마크다운(`.pmd.md`)과 구조화 JSON으로 변환하기 위해 실험한 비동기 문서 처리 서버입니다. 핵심 변환 코어 미완성 및 바이브코딩 실험 단계로 핵심 포트폴리오에서 제외했습니다."
+        },
+        {
+          "name": "pdf-flow-markdown",
+          "summary": "*(바이브코딩 · 미완성 · 규격·하네스)* 이미지 기반 PDF 읽기 흐름 보존 중간 표현(`flow.ir.v1`)과 포터블 마크다운(`pmd.v2`) 규격·하네스 실험 저장소입니다. 코어 구현 미착수로 핵심 목록에서 제외했습니다."
+        },
+        {
+          "name": "crawl-forge",
+          "summary": "*(바이브코딩 · 설계 전용 · 코드 0줄)* `robots.txt`·`llms.txt` 준수 경계 기반 적응형 웹 수집 플랫폼 설계 명세 저장소입니다. 애플리케이션 구현 코드가 없어 핵심 목록에서 제외했습니다."
+        },
+        {
+          "name": "enclave-ssh-queue",
+          "summary": "*(바이브코딩 · 미완성 · macOS 전용)* AI 코딩 에이전트 변경 영향 범위·P4Merge Diff 확인과 Apple Secure Enclave Touch ID 승인을 실험 중인 메뉴바 SSH 에이전트입니다. 바이브코딩·미완성 상태로 핵심 목록에서 제외했습니다."
+        },
+        {
+          "name": "pg-orm-boundary-lab",
+          "summary": "*(바이브코딩 · 비용 중단 · 1계층 미검증)* `PostgreSQL 18`과 `Hibernate 7` 간 영속성 경계 비교 랩 저장소입니다. 전용 클라우드 벤치마크 비용 부담으로 1계층 성능 실측을 중단해(`$0.00/월`) 핵심 목록에서 제외했습니다."
         }
       ]
     }
