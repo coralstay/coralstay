@@ -121,7 +121,7 @@
 <summary><strong>최근 릴리스 · 공개 코드 병합 요청</strong> · <code>GraphQL 스냅샷</code> — 최신 태그 · 최근 코드 변경</summary>
 
 <!-- github-metrics:start id="recent.activity" -->
-> **기준일**: `2026-12-24` · GitHub GraphQL 공개 스냅샷([`docs/stats/github-metrics.v1.json`](./docs/stats/github-metrics.v1.json)) 기준이며, 비공개 저장소와 프로필 메타 저장소(`coralstay`) 자체 문서 병합 요청은 제외했습니다.
+> **기준일**: `2026-12-25` · GitHub GraphQL 공개 스냅샷([`docs/stats/github-metrics.v1.json`](./docs/stats/github-metrics.v1.json)) 기준이며, 비공개 저장소와 프로필 메타 저장소(`coralstay`) 자체 문서 병합 요청은 제외했습니다.
 
 ### 최신 태그 릴리스
 
@@ -134,12 +134,12 @@
 
 | 저장소 | 병합 요청 | 병합일 |
 | :--- | :--- | :---: |
-| **`ebpf-wire-to-code-tracer`** | [#4 refactor(daemon,progs): multi-PID perf-map LRU, multi-TU kray_daemon_ct…](https://github.com/coralstay/ebpf-wire-to-code-tracer/pull/4) | `2026-12-24` |
-| **`settlebook`** | [#77 docs(references): collect caching-strategy (33) and http-rest-useful-pa…](https://github.com/coralstay/settlebook/pull/77) | `2026-12-24` |
-| **`enclave-ssh-queue`** | [#13 chore(release): prepare v0.6.0](https://github.com/coralstay/enclave-ssh-queue/pull/13) | `2026-12-24` |
-| **`ebpf-wire-to-code-tracer`** | [#3 feat: ADR-02 Step 0 CO-RE, Phase 1 M:N + tail stack, and DRAFT-4 SLO sn…](https://github.com/coralstay/ebpf-wire-to-code-tracer/pull/3) | `2026-12-24` |
-| **`settlebook`** | [#76 fix(frontend): serve non-cacheable 307 + Cache-Control: no-store for le…](https://github.com/coralstay/settlebook/pull/76) | `2026-12-24` |
-| **`enclave-ssh-queue`** | [#12 feat(ui,core): add macOS arrival alerts and read/write/high-risk Git pu…](https://github.com/coralstay/enclave-ssh-queue/pull/12) | `2026-12-24` |
+| **`settlebook`** | [#90 docs(caching): add 4 Mermaid cache flows, post-PR89 k6 benchmarks, and…](https://github.com/coralstay/settlebook/pull/90) | `2026-12-25` |
+| **`settlebook`** | [#89 feat(caching): Cloud CDN tag purge, refresh coalescing, and 5-minute hi…](https://github.com/coralstay/settlebook/pull/89) | `2026-12-25` |
+| **`settlebook`** | [#88 refactor: enforce uniform DDD layers across all backend/frontend module…](https://github.com/coralstay/settlebook/pull/88) | `2026-12-25` |
+| **`settlebook`** | [#86 feat(docs): add static GitHub Pages showcase and 9-chapter codebase ana…](https://github.com/coralstay/settlebook/pull/86) | `2026-12-25` |
+| **`settlebook`** | [#87 feat(frontend): add snapshot refresh controls and KST timestamps across…](https://github.com/coralstay/settlebook/pull/87) | `2026-12-25` |
+| **`settlebook`** | [#85 feat(frontend): split /login route, dynamically split console chrome, a…](https://github.com/coralstay/settlebook/pull/85) | `2026-12-25` |
 <!-- github-metrics:end id="recent.activity" -->
 
 </details>
@@ -148,7 +148,7 @@
 <details>
 <summary><strong>공개 저장소 전체 목록</strong> · <code>47 (비포크 44 · 포크 3)</code> — 주제별 coralstay 공개 저장소 디렉터리</summary>
 
-> GitHub `GraphQL` 공개 스냅샷([`docs/stats/github-metrics.v1.json`](./docs/stats/github-metrics.v1.json), 기준일 `2026-12-24`) 기준 공개 저장소 **`47`개**(`비포크 44` · `포크 3`, `Backlog.md` 포크 1개는 AI 개발 실험 1에 포함)를 자동 집계했습니다 *(비공개 저장소는 제외하며, 스냅샷 기준일 이후 공개된 `workspace-audit` 등 신규 저장소는 다음 일일 자동 동기화에서 자동 편입됩니다)*.
+> GitHub `GraphQL` 공개 스냅샷([`docs/stats/github-metrics.v1.json`](./docs/stats/github-metrics.v1.json), 기준일 `2026-12-25`) 기준 공개 저장소 **`47`개**(`비포크 44` · `포크 3`, `Backlog.md` 포크 1개는 AI 개발 실험 1에 포함)를 자동 집계했습니다 *(비공개 저장소는 제외하며, 스냅샷 기준일 이후 공개된 `workspace-audit` 등 신규 저장소는 다음 일일 자동 동기화에서 자동 편입됩니다)*.
 
 ### 핵심 프로젝트 · 배포 검증 랩 (4개)
 - [**`settlebook`**](https://github.com/coralstay/settlebook): 외식 프랜차이즈·다점포의 배달 매출을 통합 정산하고 불변 복식부기 원장과 회계 전표를 발행·대사하는 백엔드·웹 플랫폼입니다. `Java 25`, `Spring Boot 4.2`, `PostgreSQL 18` 행 수준 보안, `Next.js` 운영 콘솔, `Cloud Run v2` 서버리스 배포 및 반증 기반 코드베이스 해부 9장 쇼케이스를 포함합니다.
