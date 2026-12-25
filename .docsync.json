@@ -106,10 +106,6 @@
         "settlebook.metrics": {
           "kind": "inline",
           "template": "`JUnit {repositories.settlebook.snapshots.junit_backend.metrics.passed}/{repositories.settlebook.snapshots.junit_backend.metrics.tests}`, `ArchUnit {repositories.settlebook.snapshots.junit_backend.metrics.archunit_passed}/{repositories.settlebook.snapshots.junit_backend.metrics.archunit_total}`, `JaCoCo {repositories.settlebook.snapshots.jacoco.metrics.line_percent}%`, `PIT` 변이 `{repositories.settlebook.snapshots.pitest.metrics.score_percent}%`(`{repositories.settlebook.snapshots.pitest.metrics.killed}/{repositories.settlebook.snapshots.pitest.metrics.total_mutants}`), `Vitest {repositories.settlebook.snapshots.vitest_frontend.metrics.passed}/{repositories.settlebook.snapshots.vitest_frontend.metrics.tests}`"
-        },
-        "pdf_flow_server.metrics": {
-          "kind": "inline",
-          "template": "`pytest {repositories.pdf-flow-server.snapshots.pytest_l1_l4.metrics.passed}/{repositories.pdf-flow-server.snapshots.pytest_l1_l4.metrics.tests}`, 변이 `{repositories.pdf-flow-server.snapshots.mutation_l8.metrics.score_percent}%`(`{repositories.pdf-flow-server.snapshots.mutation_l8.metrics.killed}/{repositories.pdf-flow-server.snapshots.mutation_l8.metrics.total_mutants}`), 종합 커버리지 `{repositories.pdf-flow-server.snapshots.coverage_l9.metrics.combined_percent}%` *(분기 `{repositories.pdf-flow-server.snapshots.coverage_l9.metrics.branch_percent}%`)*, `Vitest {repositories.pdf-flow-server.snapshots.vitest_frontend.metrics.passed}/{repositories.pdf-flow-server.snapshots.vitest_frontend.metrics.tests}`"
         }
       }
     }
