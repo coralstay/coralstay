@@ -121,7 +121,7 @@
 <summary><strong>최근 릴리스 · 공개 코드 병합 요청</strong> · <code>GraphQL 스냅샷</code> — 최신 태그 · 최근 코드 변경</summary>
 
 <!-- github-metrics:start id="recent.activity" -->
-> **기준일**: `2026-12-25` · GitHub GraphQL 공개 스냅샷([`docs/stats/github-metrics.v1.json`](./docs/stats/github-metrics.v1.json)) 기준이며, 비공개 저장소와 프로필 메타 저장소(`coralstay`) 자체 문서 병합 요청은 제외했습니다.
+> **기준일**: `2026-12-26` · GitHub GraphQL 공개 스냅샷([`docs/stats/github-metrics.v1.json`](./docs/stats/github-metrics.v1.json)) 기준이며, 비공개 저장소와 프로필 메타 저장소(`coralstay`) 자체 문서 병합 요청은 제외했습니다.
 
 ### 최신 태그 릴리스
 
@@ -134,21 +134,21 @@
 
 | 저장소 | 병합 요청 | 병합일 |
 | :--- | :--- | :---: |
+| **`dev-toolchain`** | [#25 chore(workspace): restore 8 hook-linked repos to claude ownership](https://github.com/coralstay/dev-toolchain/pull/25) | `2026-12-26` |
+| **`settlebook`** | [#93 fix(caching): enforce 1000ms HikariCP timeout, race-free Valkey generat…](https://github.com/coralstay/settlebook/pull/93) | `2026-12-26` |
+| **`settlebook`** | [#92 feat(infra): add Option A Terraform capacity tiers, Valkey 8.0, and cos…](https://github.com/coralstay/settlebook/pull/92) | `2026-12-26` |
+| **`settlebook`** | [#91 feat(caching): unify single-tier cache authority, 4 hardening fixes, an…](https://github.com/coralstay/settlebook/pull/91) | `2026-12-25` |
 | **`settlebook`** | [#90 docs(caching): add 4 Mermaid cache flows, post-PR89 k6 benchmarks, and…](https://github.com/coralstay/settlebook/pull/90) | `2026-12-25` |
 | **`settlebook`** | [#89 feat(caching): Cloud CDN tag purge, refresh coalescing, and 5-minute hi…](https://github.com/coralstay/settlebook/pull/89) | `2026-12-25` |
-| **`settlebook`** | [#88 refactor: enforce uniform DDD layers across all backend/frontend module…](https://github.com/coralstay/settlebook/pull/88) | `2026-12-25` |
-| **`settlebook`** | [#86 feat(docs): add static GitHub Pages showcase and 9-chapter codebase ana…](https://github.com/coralstay/settlebook/pull/86) | `2026-12-25` |
-| **`settlebook`** | [#87 feat(frontend): add snapshot refresh controls and KST timestamps across…](https://github.com/coralstay/settlebook/pull/87) | `2026-12-25` |
-| **`settlebook`** | [#85 feat(frontend): split /login route, dynamically split console chrome, a…](https://github.com/coralstay/settlebook/pull/85) | `2026-12-25` |
 <!-- github-metrics:end id="recent.activity" -->
 
 </details>
 
 <!-- github-metrics:start id="repo.directory" -->
 <details>
-<summary><strong>공개 저장소 전체 목록</strong> · <code>47 (비포크 44 · 포크 3)</code> — 주제별 coralstay 공개 저장소 디렉터리</summary>
+<summary><strong>공개 저장소 전체 목록</strong> · <code>46 (비포크 43 · 포크 3)</code> — 주제별 coralstay 공개 저장소 디렉터리</summary>
 
-> GitHub `GraphQL` 공개 스냅샷([`docs/stats/github-metrics.v1.json`](./docs/stats/github-metrics.v1.json), 기준일 `2026-12-25`) 기준 공개 저장소 **`47`개**(`비포크 44` · `포크 3`, `Backlog.md` 포크 1개는 AI 개발 실험 1에 포함)를 자동 집계했습니다 *(비공개 저장소는 제외하며, 스냅샷 기준일 이후 공개된 `workspace-audit` 등 신규 저장소는 다음 일일 자동 동기화에서 자동 편입됩니다)*.
+> GitHub `GraphQL` 공개 스냅샷([`docs/stats/github-metrics.v1.json`](./docs/stats/github-metrics.v1.json), 기준일 `2026-12-26`) 기준 공개 저장소 **`46`개**(`비포크 43` · `포크 3`, `Backlog.md` 포크 1개는 AI 개발 실험 1에 포함)를 자동 집계했습니다 *(비공개 저장소는 제외하며, 스냅샷 기준일 이후 공개된 `workspace-audit` 등 신규 저장소는 다음 일일 자동 동기화에서 자동 편입됩니다)*.
 
 ### 핵심 프로젝트 · 배포 검증 랩 (4개)
 - [**`settlebook`**](https://github.com/coralstay/settlebook): 외식 프랜차이즈·다점포의 배달 매출을 통합 정산하고 불변 복식부기 원장과 회계 전표를 발행·대사하는 백엔드·웹 플랫폼입니다. `Java 25`, `Spring Boot 4.2`, `PostgreSQL 18` 행 수준 보안, `Next.js` 운영 콘솔, `Cloud Run v2` 서버리스 배포 및 반증 기반 코드베이스 해부 9장 쇼케이스를 포함합니다.
@@ -156,13 +156,12 @@
 - [**`canary-rollout-lab`**](https://github.com/coralstay/canary-rollout-lab): `Google Cloud Run v2` 서버리스 서비스를 대상으로 점진적 카나리 배포와 30분 감시 자동 롤백을 수행하는 순수 Python 제어 엔진입니다. 14대 배포·장애 시나리오(`S01~S14`)와 파괴적 SQL 마이그레이션 정적 차단을 포함하며 `Settlebook` 배포 파이프라인에 고정 연동되어 있습니다.
 - [**`react-next-spring-postgresql-terraform-aws`**](https://github.com/coralstay/react-next-spring-postgresql-terraform-aws): `Next.js`, `Spring Boot`, `PostgreSQL`, `Terraform`, `AWS` 스택으로 구성한 게시판 웹 애플리케이션 토이 프로젝트입니다. 프론트엔드·백엔드·인프라 계층 분리와 단위·접근성·변이 테스트 구성을 다룹니다.
 
-### AI 개발 실험 1 — 소프트웨어 팩토리 · 에이전트 제어 · 아카이브 (9개)
+### AI 개발 실험 1 — 소프트웨어 팩토리 · 에이전트 제어 · 아카이브 (8개)
 - [**`coralstay-software-factory`**](https://github.com/coralstay/coralstay-software-factory): 역할 격리 기반 소프트웨어 팩토리(`Sigkill Foundry`)의 아키텍처와 명세 주도 설계 문서를 관리하는 상위 저장소입니다. 에이전트 오케스트레이션, 훅 규율, 커밋 도구 등 하위 컴포넌트 간 계약을 정의합니다.
 - [**`agent-orchestrator`**](https://github.com/coralstay/agent-orchestrator): 작업 단위별로 역할형 코딩 에이전트 프로세스를 생성하고 회수하는 JVM 기반 오케스트레이터입니다. 문맥 오염을 막기 위해 프로세스 경계에서 세션을 격리·관리하는 구조를 검증합니다.
 - [**`claude-code-agile-hooks`**](https://github.com/coralstay/claude-code-agile-hooks): Claude Code 세션에 테스트 게이트, 상태 전이 정책, 커밋 범위 검사를 강제하는 39종 독립 Python 훅 규율 레이어입니다. 3,300건 이상의 단위·회귀 테스트를 포함하며, 터미널 문자열 검사의 미결 우회 벡터(`03-미결-사항.md`)를 별도로 추적합니다.
 - [**`coding-agent-git-commit-tool`**](https://github.com/coralstay/coding-agent-git-commit-tool): 코딩 에이전트가 작성하는 Git 커밋 메시지의 형식을 검사하고 모델·태스크 트레일러를 자동 기록하는 훅 도구입니다. 커밋 범위 일관성과 개행·트레일러 주입 차단을 강제합니다.
 - [**`Backlog.md`**](https://github.com/coralstay/Backlog.md): 사람과 AI 에이전트가 Git 저장소 안에서 태스크와 드래프트를 공유·추적하기 위한 백로그 관리 도구입니다. 저장소별 담당 에이전트 간 작업 인계 단위로 활용합니다. *(포크)*
-- [**`central-docs`**](https://github.com/coralstay/central-docs): 코딩 에이전트에 다양한 프롬프트를 입력해 프로젝트·프로그램의 진행 방향과 출력물을 확인한 실험 프롬프트 시계열(`5,217`건 · `63`세션), 소프트웨어 공학 의사결정 기록(`995`건), 보유 도서 `234`권 서지 검증 결과를 모은 중앙 아카이브입니다.
 - [**`central-docs-collector`**](https://github.com/coralstay/central-docs-collector): 워크스페이스 전반에 흩어진 설계·보안·운영 문서와 에이전트 지침·프롬프트 이력을 수집해 `central-docs`로 정리하는 명령줄 도구입니다. 반복 가능한 오프라인 수집 파이프라인을 제공합니다.
 - [**`workspace-audit`**](https://github.com/coralstay/workspace-audit): 로컬 워크스페이스 42개 등록 저장소의 코드·문서·검증 착시·미커밋 상태를 동일 기준으로 전수 점검한 자가 감사 리포트 저장소입니다.
 - [**`github-gardenning`**](https://github.com/coralstay/github-gardenning): 다중 저장소를 읽기 전용으로 관측해 3×3 운영 매트릭스, 프롬프트→코드 인과 분석, 통합 한계 기록을 정리하는 관측 저장소입니다. 프로젝트 전반의 미해결 과제와 회귀 지점을 추적합니다.
