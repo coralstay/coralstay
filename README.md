@@ -134,12 +134,12 @@
 
 | 저장소 | 병합 요청 | 병합일 |
 | :--- | :--- | :---: |
+| **`settlebook`** | [#95 fix(cycle1): harden pool/Valkey/proxy unhappy paths, add 15-strategy ro…](https://github.com/coralstay/settlebook/pull/95) | `2026-12-26` |
 | **`dev-toolchain`** | [#25 chore(workspace): restore 8 hook-linked repos to claude ownership](https://github.com/coralstay/dev-toolchain/pull/25) | `2026-12-26` |
 | **`settlebook`** | [#93 fix(caching): enforce 1000ms HikariCP timeout, race-free Valkey generat…](https://github.com/coralstay/settlebook/pull/93) | `2026-12-26` |
 | **`settlebook`** | [#92 feat(infra): add Option A Terraform capacity tiers, Valkey 8.0, and cos…](https://github.com/coralstay/settlebook/pull/92) | `2026-12-26` |
 | **`settlebook`** | [#91 feat(caching): unify single-tier cache authority, 4 hardening fixes, an…](https://github.com/coralstay/settlebook/pull/91) | `2026-12-25` |
 | **`settlebook`** | [#90 docs(caching): add 4 Mermaid cache flows, post-PR89 k6 benchmarks, and…](https://github.com/coralstay/settlebook/pull/90) | `2026-12-25` |
-| **`settlebook`** | [#89 feat(caching): Cloud CDN tag purge, refresh coalescing, and 5-minute hi…](https://github.com/coralstay/settlebook/pull/89) | `2026-12-25` |
 <!-- github-metrics:end id="recent.activity" -->
 
 </details>
