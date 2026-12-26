@@ -2,7 +2,7 @@
   "schema_version": 1,
   "source": "github_graphql_public",
   "login": "coralstay",
-  "observed_at_utc": "2026-12-26T07:03:27Z",
+  "observed_at_utc": "2026-12-26T08:05:14Z",
   "observed_date": "2026-12-26",
   "repositories": {
     "public_total": 46,
@@ -334,9 +334,9 @@
     ]
   },
   "contributions_1y": {
-    "total": 4866,
-    "commits": 4300,
-    "pull_requests": 517,
+    "total": 4868,
+    "commits": 4301,
+    "pull_requests": 518,
     "issues": 0,
     "repositories": 46,
     "active_weeks": 20,
@@ -356,15 +356,15 @@
       172,
       369,
       612,
-      400
+      402
     ]
   },
   "languages": {
-    "total_bytes": 35301878,
+    "total_bytes": 35301891,
     "items": [
       {
         "name": "Python",
-        "bytes": 21870483,
+        "bytes": 21870496,
         "percent": 61.95,
         "color": "#3572A5"
       },
@@ -422,6 +422,13 @@
   ],
   "recent_merged_prs": [
     {
+      "repo": "settlebook",
+      "number": 95,
+      "title": "fix(cycle1): harden pool/Valkey/proxy unhappy paths, add 15-strategy roadmap, and update learning site",
+      "merged_date": "2026-12-26",
+      "url": "https://github.com/coralstay/settlebook/pull/95"
+    },
+    {
       "repo": "dev-toolchain",
       "number": 25,
       "title": "chore(workspace): restore 8 hook-linked repos to claude ownership",
@@ -455,13 +462,6 @@
       "title": "docs(caching): add 4 Mermaid cache flows, post-PR89 k6 benchmarks, and 5-stage stampede scale-out strategy",
       "merged_date": "2026-12-25",
       "url": "https://github.com/coralstay/settlebook/pull/90"
-    },
-    {
-      "repo": "settlebook",
-      "number": 89,
-      "title": "feat(caching): Cloud CDN tag purge, refresh coalescing, and 5-minute hit-ratio governance",
-      "merged_date": "2026-12-25",
-      "url": "https://github.com/coralstay/settlebook/pull/89"
     }
   ]
 }
