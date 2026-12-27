@@ -121,7 +121,7 @@
 <summary><strong>최근 릴리스 · 공개 코드 병합 요청</strong> · <code>GraphQL 스냅샷</code> — 최신 태그 · 최근 코드 변경</summary>
 
 <!-- github-metrics:start id="recent.activity" -->
-> **기준일**: `2026-12-26` · GitHub GraphQL 공개 스냅샷([`docs/stats/github-metrics.v1.json`](./docs/stats/github-metrics.v1.json)) 기준이며, 비공개 저장소와 프로필 메타 저장소(`coralstay`) 자체 문서 병합 요청은 제외했습니다.
+> **기준일**: `2026-12-27` · GitHub GraphQL 공개 스냅샷([`docs/stats/github-metrics.v1.json`](./docs/stats/github-metrics.v1.json)) 기준이며, 비공개 저장소와 프로필 메타 저장소(`coralstay`) 자체 문서 병합 요청은 제외했습니다.
 
 ### 최신 태그 릴리스
 
@@ -134,12 +134,12 @@
 
 | 저장소 | 병합 요청 | 병합일 |
 | :--- | :--- | :---: |
+| **`settlebook`** | [#98 fix(cycle4): harden frontend runtime proxy, StrictMode session sync, SU…](https://github.com/coralstay/settlebook/pull/98) | `2026-12-27` |
+| **`settlebook`** | [#97 fix(cycle3): harden Cloud Run/SQL Tier 2 pooling, GKE/WAF ingress, depl…](https://github.com/coralstay/settlebook/pull/97) | `2026-12-26` |
+| **`settlebook`** | [#96 fix(cycle2): harden live JWT revocation, MFA concurrency, PubSub recove…](https://github.com/coralstay/settlebook/pull/96) | `2026-12-26` |
 | **`settlebook`** | [#95 fix(cycle1): harden pool/Valkey/proxy unhappy paths, add 15-strategy ro…](https://github.com/coralstay/settlebook/pull/95) | `2026-12-26` |
 | **`dev-toolchain`** | [#25 chore(workspace): restore 8 hook-linked repos to claude ownership](https://github.com/coralstay/dev-toolchain/pull/25) | `2026-12-26` |
 | **`settlebook`** | [#93 fix(caching): enforce 1000ms HikariCP timeout, race-free Valkey generat…](https://github.com/coralstay/settlebook/pull/93) | `2026-12-26` |
-| **`settlebook`** | [#92 feat(infra): add Option A Terraform capacity tiers, Valkey 8.0, and cos…](https://github.com/coralstay/settlebook/pull/92) | `2026-12-26` |
-| **`settlebook`** | [#91 feat(caching): unify single-tier cache authority, 4 hardening fixes, an…](https://github.com/coralstay/settlebook/pull/91) | `2026-12-25` |
-| **`settlebook`** | [#90 docs(caching): add 4 Mermaid cache flows, post-PR89 k6 benchmarks, and…](https://github.com/coralstay/settlebook/pull/90) | `2026-12-25` |
 <!-- github-metrics:end id="recent.activity" -->
 
 </details>
@@ -148,7 +148,7 @@
 <details>
 <summary><strong>공개 저장소 전체 목록</strong> · <code>46 (비포크 43 · 포크 3)</code> — 주제별 coralstay 공개 저장소 디렉터리</summary>
 
-> GitHub `GraphQL` 공개 스냅샷([`docs/stats/github-metrics.v1.json`](./docs/stats/github-metrics.v1.json), 기준일 `2026-12-26`) 기준 공개 저장소 **`46`개**(`비포크 43` · `포크 3`, `Backlog.md` 포크 1개는 AI 개발 실험 1에 포함)를 자동 집계했습니다 *(비공개 저장소는 제외하며, 스냅샷 기준일 이후 공개된 `workspace-audit` 등 신규 저장소는 다음 일일 자동 동기화에서 자동 편입됩니다)*.
+> GitHub `GraphQL` 공개 스냅샷([`docs/stats/github-metrics.v1.json`](./docs/stats/github-metrics.v1.json), 기준일 `2026-12-27`) 기준 공개 저장소 **`46`개**(`비포크 43` · `포크 3`, `Backlog.md` 포크 1개는 AI 개발 실험 1에 포함)를 자동 집계했습니다 *(비공개 저장소는 제외하며, 스냅샷 기준일 이후 공개된 `workspace-audit` 등 신규 저장소는 다음 일일 자동 동기화에서 자동 편입됩니다)*.
 
 ### 핵심 프로젝트 · 배포 검증 랩 (4개)
 - [**`settlebook`**](https://github.com/coralstay/settlebook): 외식 프랜차이즈·다점포의 배달 매출을 통합 정산하고 불변 복식부기 원장과 회계 전표를 발행·대사하는 백엔드·웹 플랫폼입니다. `Java 25`, `Spring Boot 4.2`, `PostgreSQL 18` 행 수준 보안, `Next.js` 운영 콘솔, `Cloud Run v2` 서버리스 배포 및 반증 기반 코드베이스 해부 9장 쇼케이스를 포함합니다.
