@@ -2,7 +2,7 @@
   "schema_version": 1,
   "source": "github_graphql_public",
   "login": "coralstay",
-  "observed_at_utc": "2026-12-28T07:51:40Z",
+  "observed_at_utc": "2026-12-28T09:17:16Z",
   "observed_date": "2026-12-28",
   "repositories": {
     "public_total": 47,
@@ -367,48 +367,48 @@
     ]
   },
   "languages": {
-    "total_bytes": 36840336,
+    "total_bytes": 36970569,
     "items": [
       {
         "name": "Python",
-        "bytes": 22720353,
-        "percent": 61.67,
+        "bytes": 22756408,
+        "percent": 61.55,
         "color": "#3572A5"
       },
       {
         "name": "Java",
-        "bytes": 5965272,
-        "percent": 16.19,
+        "bytes": 6023493,
+        "percent": 16.29,
         "color": "#b07219"
       },
       {
         "name": "TypeScript",
-        "bytes": 2748195,
-        "percent": 7.46,
+        "bytes": 2776463,
+        "percent": 7.51,
         "color": "#3178c6"
       },
       {
         "name": "Shell",
         "bytes": 2639112,
-        "percent": 7.16,
+        "percent": 7.14,
         "color": "#89e051"
       },
       {
         "name": "Swift",
         "bytes": 1088543,
-        "percent": 2.95,
+        "percent": 2.94,
         "color": "#F05138"
       },
       {
         "name": "C",
         "bytes": 607502,
-        "percent": 1.65,
+        "percent": 1.64,
         "color": "#555555"
       },
       {
         "name": "Other",
-        "bytes": 1071359,
-        "percent": 2.91,
+        "bytes": 1079048,
+        "percent": 2.92,
         "color": "#8b949e"
       }
     ]
