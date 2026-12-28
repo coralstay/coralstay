@@ -106,6 +106,34 @@
         "settlebook.metrics": {
           "kind": "inline",
           "template": "`JUnit {repositories.settlebook.snapshots.junit_backend.metrics.passed}/{repositories.settlebook.snapshots.junit_backend.metrics.tests}`, `ArchUnit {repositories.settlebook.snapshots.junit_backend.metrics.archunit_passed}/{repositories.settlebook.snapshots.junit_backend.metrics.archunit_total}`, `JaCoCo {repositories.settlebook.snapshots.jacoco.metrics.line_percent}%`, `PIT` 변이 `{repositories.settlebook.snapshots.pitest.metrics.score_percent}%`(`{repositories.settlebook.snapshots.pitest.metrics.killed}/{repositories.settlebook.snapshots.pitest.metrics.total_mutants}`), `Vitest {repositories.settlebook.snapshots.vitest_frontend.metrics.passed}/{repositories.settlebook.snapshots.vitest_frontend.metrics.tests}`"
+        },
+        "settlebook.archunit": {
+          "kind": "inline",
+          "template": "`ArchUnit {repositories.settlebook.snapshots.junit_backend.metrics.archunit_passed}/{repositories.settlebook.snapshots.junit_backend.metrics.archunit_total}`"
+        },
+        "ebpf.sla": {
+          "kind": "inline",
+          "template": "최대 `{repositories.ebpf-wire-to-code-tracer.snapshots.ebpf_sla.metrics.max_zero_drop_rps} RPS` 드롭 `{repositories.ebpf-wire-to-code-tracer.snapshots.ebpf_sla.metrics.ringbuf_drops}`"
+        },
+        "refactoring-mechanical.tests": {
+          "kind": "inline",
+          "template": "`{repositories.refactoring-mechanical.snapshots.unittest_suite.metrics.passed}/{repositories.refactoring-mechanical.snapshots.unittest_suite.metrics.tests}`"
+        },
+        "refactoring-domain.tests": {
+          "kind": "inline",
+          "template": "`{repositories.refactoring-domain.snapshots.unittest_suite.metrics.passed}/{repositories.refactoring-domain.snapshots.unittest_suite.metrics.tests}` [건너뜀 `{repositories.refactoring-domain.snapshots.unittest_suite.metrics.skipped}`]"
+        },
+        "canary-rollout-lab.tests": {
+          "kind": "inline",
+          "template": "`{repositories.canary-rollout-lab.snapshots.unittest_suite.metrics.passed}/{repositories.canary-rollout-lab.snapshots.unittest_suite.metrics.tests}`"
+        },
+        "hub.counts": {
+          "kind": "inline",
+          "template": "`{repository_count}`개 `{passed_snapshots}/{total_snapshots} {overall_status}`"
+        },
+        "hub.counts.legend": {
+          "kind": "inline",
+          "template": "**`{repository_count}`개**(`{passed_snapshots}/{total_snapshots} {overall_status}`)"
         }
       }
     }
