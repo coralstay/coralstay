@@ -5,7 +5,7 @@ authors: [coralstay, ai-antigravity]
 license: AGPL-3.0-only
 status: draft
 created_date: '2026-12-16'
-updated_date: '2026-12-20'
+updated_date: '2026-12-28'
 ---
 
 # AI로 개발하기 · 실험 1 상세 아카이브 · 동작 흐름 · 전체 저장소 카탈로그
@@ -25,15 +25,15 @@ updated_date: '2026-12-20'
 
 ## 공유 프롬프트 · 의사결정 · 서지 공개 아카이브
 
-개발 과정에서 주고받은 **자연어 프롬프트 원문(PII·시크릿 정화 완료)**, **프롬프트·맥락 5계층·의사결정 계보**, **프롬프트 ➔ 코드 인과 분석**, **234권 서재 재검증 Record**는 모두 공개 저장소로 공유합니다 *(수집은 주기적 백그라운드 알림 없이 필요 시 `central-docs` 수동 스냅샷으로 갱신합니다)*.
+개발 과정에서 주고받은 **자연어 프롬프트 원문**, **프롬프트·맥락 5계층·의사결정 계보**, **234권 서재 재검증 Record**는 원래 `central-docs`에 수집했으며 현재 `central-docs`는 개인 로그·내부 문맥 보호를 위해 비공개(`private`) 저장소로 전환 관리합니다 *(수집 파이프라인 구현은 공개 저장소 [`central-docs-collector`](https://github.com/coralstay/central-docs-collector), 프롬프트 ➔ 코드 인과 분석은 공개 저장소 [`github-gardenning`](https://github.com/coralstay/github-gardenning)에 유지합니다)*.
 
-| 공개 자산 | 바로가기 | 포함된 내용 |
+| 아카이브 자산 | 위치 · 공개 여부 | 포함된 내용 |
 | :--- | :--- | :--- |
-| **Claude · Antigravity 프롬프트 쇼케이스** | [`prompts/README.md`](https://github.com/coralstay/central-docs/tree/main/prompts) · [`claude-and-antigravity.jsonl`](https://github.com/coralstay/central-docs/blob/main/prompts/data/claude-and-antigravity.jsonl) | Claude Code + Antigravity 전체 사용자 프롬프트(`5,000+건`, 최신 건수는 `prompts/README.md` 참조) — GitHub 웹 즉시 열람용 400 KB 이하 월별 분할 마크다운 + 정화 Raw JSONL ([`claude.jsonl`](https://github.com/coralstay/central-docs/blob/main/prompts/data/claude.jsonl) · [`antigravity.jsonl`](https://github.com/coralstay/central-docs/blob/main/prompts/data/antigravity.jsonl)) |
-| **전체 4도구 통합 시계열 Record** | [`ALL_PROMPTS_TIMELINE.md`](https://github.com/coralstay/central-docs/blob/main/prompt__EXTRACTED__ALL_PROMPTS_TIMELINE.md) · [`DATASET.jsonl`](https://github.com/coralstay/central-docs/blob/main/prompt__EXTRACTED__ALL_PROMPTS_DATASET.jsonl) | Claude · Antigravity · Codex · Cursor 4대 도구 통합 시계열 프롬프트 원문(`5,000+건`) |
-| **5계층 맥락 · 저장소별 프롬프트** | [`PROMPT_HIERARCHY.md`](https://github.com/coralstay/central-docs/blob/main/PROMPT_HIERARCHY.md) · [`by-repo/`](https://github.com/coralstay/central-docs/tree/main/by-repo) | 시스템 정책(`L0`)~실행 궤적(`L4`) 계층 분류 및 저장소별 프롬프트·ADR·커밋 로그 |
+| **Claude · Antigravity 프롬프트 원장** | `central-docs` *(비공개 전환)* | Claude Code + Antigravity 사용자 프롬프트(`5,217`건) 월별 분할 마크다운 및 정화 JSONL |
+| **전체 4도구 통합 시계열 Record** | `central-docs` *(비공개 전환)* | Claude · Antigravity · Codex · Cursor 4대 도구 통합 시계열 프롬프트 원문 |
+| **5계층 맥락 · 저장소별 프롬프트** | `central-docs` *(비공개 전환)* | 시스템 정책(`L0`)~실행 궤적(`L4`) 계층 분류 및 저장소별 프롬프트·ADR·커밋 로그 |
 | **프롬프트 ➔ 코드 인과 분석** | [`github-gardenning/prompt-methods/`](https://github.com/coralstay/github-gardenning/tree/main/prompt-methods) | 프롬프트 의도가 실제 코드 결정·테스트·게이트 구현으로 이어진 9편의 분석 보고서 |
-| **234권 서재 판권지 재검증 Record** | [`verified-library-catalog.md`](https://github.com/coralstay/central-docs/blob/main/references/verified-library-catalog.md) | 보유 도서·논문 234건(`111,056p`) 전수 판권지 Vision OCR(`206권`)·`ISBN-13`·소장 추정 구간 |
+| **234권 서재 판권지 재검증 Record** | `central-docs` *(비공개 전환)* | 보유 도서·논문 234건(`111,056p`) 전수 판권지 Vision OCR(`206권`)·`ISBN-13`·소장 추정 구간 |
 | **doctree 2트랙 지식 · 참조 허브** | [`OFFICIAL_DOCS_AND_SOURCES.md`](https://github.com/coralstay/freeride/blob/main/references/OFFICIAL_DOCS_AND_SOURCES.md) · [`index.json`](https://github.com/coralstay/freeride/blob/main/references/index.json) · [`registry.yaml`](https://github.com/coralstay/freeride/blob/main/references/registry.yaml) | `doctree` 라이브 SSOT 포인터(`81개 정준 category_id` · Drive 스냅샷 + 로컬 코퍼스 전수 동적 연동) × **트랙 1 로컬 도서 부록(`7종`, `.book-sources/` 불변)** · **트랙 2 외부 OSS·공식문서(`63종`, `.opensource/` 릴리즈 추적)** · 국제/국가 표준(`54종`) 및 `doctree oss find\|check\|sync` 허브 |
 
 ---
@@ -195,7 +195,7 @@ flowchart TD
 | **26** [ebpf-wire-to-code-tracer](https://github.com/coralstay/ebpf-wire-to-code-tracer) | `4계층` 워크로드 | ← `24·25` 커널 실측(연동 예정) ➔ `3계층` 병목 태스크 환류 | `kray`, `krayctl`, `kray-daemon` *(`v2.0.4` 릴리스)* |
 | **27** [troubleshooting](https://github.com/coralstay/troubleshooting) | `4계층` 워크로드 | ← `03` 등 실전 장애 ➔ `1·3계층` 설계·가드 환류 | `troubleshooting-1/secretive_repro.py`, `framing_demo` *(C 릴레이)* |
 | **28** [central-docs-collector](https://github.com/coralstay/central-docs-collector) | `4계층` 워크로드 | ← `01~27` 로그·프롬프트 수집 ➔ `29` 발행 | `central-docs` *(`--git-snapshot`, `--test`, `-f`)* |
-| └─▶ **29** [central-docs](https://github.com/coralstay/central-docs) | `4계층` 워크로드 | `28` 발행 공개 Record ➔ `30` 분석 입력 | — *(`central-docs` CLI가 발행·검증)* |
+| └─▶ **29** `central-docs` *(비공개 전환)* | `4계층` 워크로드 | `28` 발행 아카이브 Record ➔ `30` 분석 입력 | — *(`central-docs` CLI가 발행·검증)* |
 | **30** [github-gardenning](https://github.com/coralstay/github-gardenning) | `4계층` 워크로드 | ← `29`·전 저장소 참조 ➔ `04`·백로그 환류 | `python3 -m metrics` *(+ `trace_dashboard.html` 뷰어)* |
 
 </details>
@@ -446,15 +446,15 @@ flowchart TD
 - **설계 배경**: 로컬 세션 만료(30일)로 휘발되는 프롬프트와 백로그 의사결정·커밋 이력을 민감정보 노출 없이 영구 수집
 - **핵심 책임**: 4대 AI 클라이언트 세션 로그 Append-only 병합, 다계층 PII·시크릿·저작권 정화 파이프라인, 권한·맥락 5계층(시스템 정책~실행 결과) 분류 및 수동 온디맨드 스냅샷 발행 *(알림 기본 OFF)*
 - **참조 · 트리거**: 전 저장소 문서·`Backlog.md` 아티팩트·Git 로그 및 로컬 에이전트 트랜스크립트
-- **산출물**: 정화 완료된 공개 중앙 아카이브([`central-docs`](https://github.com/coralstay/central-docs)) 스냅샷 및 수집 커버리지 감사표
+- **산출물**: 정화 완료된 중앙 아카이브(`central-docs`, 현재 비공개 전환) 스냅샷 및 수집 커버리지 감사표
 - **To-do (`P0·P1·P2`)**: [`PROJECT_LIMITS_AND_IDEAS.md #28-central-docs-collector`](https://github.com/coralstay/github-gardenning/blob/main/PROJECT_LIMITS_AND_IDEAS.md#28-central-docs-collector)
 
-#### └─▶ 29. [central-docs](https://github.com/coralstay/central-docs) · `[28 발행 Record]` · *(`central-docs` CLI가 발행·검증)*
-- **위계 · 종속**: `4계층 공개 발행 Record (28 central-docs-collector 발행)` · ← **`28 central-docs-collector`** 수동 스냅샷 발행 ➔ **`30 github-gardenning`** 분석 입력 및 외부 공개 Record 호스팅
-- **설계 배경**: 참조 문헌·자연어 프롬프트·아키텍처 결정이 시스템 변화로 이어진 전 과정을 외부 검증 가능한 공개 Record로 제공
-- **핵심 책임**: 설계·태스크·규칙 자산(5단계 맥락 계층), 정화 프롬프트 Record, `234`건(`111,056p`) 보유 도서·논문 전수 판권지 Vision OCR(`206권`)·`ISBN-13`(`211권` 체크섬 100%)·`DOI`/`arXiv`(`13편`) 및 구매·소장 추정 구간(전자책 열람증빙 `42건` 포함) Record 호스팅
+#### └─▶ 29. `central-docs` *(비공개 전환)* · `[28 발행 Record]` · *(`central-docs` CLI가 발행·검증)*
+- **위계 · 종속**: `4계층 아카이브 Record (28 central-docs-collector 발행, 현재 private)` · ← **`28 central-docs-collector`** 수동 스냅샷 발행 ➔ **`30 github-gardenning`** 분석 입력
+- **설계 배경**: 참조 문헌·자연어 프롬프트·아키텍처 결정이 시스템 변화로 이어진 전 과정을 추적 가능한 Record로 보관
+- **핵심 책임**: 설계·태스크·규칙 자산(5단계 맥락 계층), 정화 프롬프트 Record, `234`건(`111,056p`) 보유 도서·논문 전수 판권지 Vision OCR(`206권`)·`ISBN-13`(`211권` 체크섬 100%)·`DOI`/`arXiv`(`13편`) 및 구매·소장 추정 구간(전자책 열람증빙 `42건` 포함) Record 보관
 - **참조 · 트리거**: `central-docs-collector` 정화 파이프라인 출력 및 전수 재검증 서지 메타데이터
-- **산출물**: 저장소별 `by-repo/`, 계층별 `prompt-hierarchy/`, [`ALL_PROMPTS_TIMELINE.md`](https://github.com/coralstay/central-docs/blob/main/prompt__EXTRACTED__ALL_PROMPTS_TIMELINE.md), [`verified-library-catalog.md`](https://github.com/coralstay/central-docs/blob/main/references/verified-library-catalog.md)
+- **산출물**: 저장소별 `by-repo/`, 계층별 `prompt-hierarchy/`, `ALL_PROMPTS_TIMELINE.md`, `verified-library-catalog.md` *(비공개 저장소 보관)*
 - **To-do (`P0·P1·P2`)**: [`PROJECT_LIMITS_AND_IDEAS.md #29-central-docs`](https://github.com/coralstay/github-gardenning/blob/main/PROJECT_LIMITS_AND_IDEAS.md#29-central-docs)
 
 #### 30. [github-gardenning](https://github.com/coralstay/github-gardenning) · CLI: `python3 -m metrics` *(관측 지표 계산기 + `trace_dashboard.html` 뷰어)*
@@ -503,4 +503,4 @@ flowchart TD
 └── upkeep/                      # [03] 하드웨어 서명 신원 분리 · 저장소 운영 가드 (비공개 저장소)
 ```
 
-*(공개 발행 Record `[29] central-docs`와 분석·한계 Record `[30] github-gardenning`은 `~/githubs` 외부 형제 저장소로 분리되어 있습니다.)*
+*(아카이브 Record `[29] central-docs`(현재 비공개)와 분석·한계 Record `[30] github-gardenning`은 `~/githubs` 외부 형제 저장소로 분리되어 있습니다.)*

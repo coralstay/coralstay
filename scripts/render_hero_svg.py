@@ -1,23 +1,24 @@
 #!/usr/bin/env python3
 # ---
 # title: render_hero_svg
-# description: GitHub 프로필 대문용 라이트·다크 슬림 헤더 SVG 1종(880×110)과 GraphQL 활동·언어 차트 SVG 2종 생성 및 README 슬롯 동기화·검증 스크립트
+# description: GitHub 프로필 대문용 라이트·다크 슬림 헤더 SVG 1종(880×110)과 GraphQL 활동·언어 차트 SVG 2종 생성 및 README 블록·인라인 슬롯 동기화·추적 검증 스크립트
 # authors: [coralstay, ai-antigravity]
 # license: AGPL-3.0-only
 # status: draft
 # created_date: '2026-12-20'
-# updated_date: '2026-12-22'
+# updated_date: '2026-12-28'
 # ---
-# [왜] 표와 2열 Bento 격자를 제거한 1열 에디토리얼 대문에서 상단 정체성 요약(슬림 헤더 880×110)과 텍스트만으로 표현하기 어려운 16주 활동 스파크라인·언어 비중 차트 2종을 외부 통계 서버 의존 없이 라이트·다크 정적 SVG로 생성하고 README 자동 슬롯과 바이트 단위로 동기화하기 위해 필요하다.
-# [동작] 입력: 테마 팔레트(dark/light), docs/docsync/hub-summary.v1.json(overall_status·스냅샷 수), docs/stats/github-metrics.v1.json(GraphQL 공개 스냅샷), docs/stats/repo-directory.json(공개 저장소 소개 사전) -> 처리: 스크립트·원격 URL 0건의 슬림 헤더 2장 + GraphQL 활동·언어 차트 4장(총 6장) 및 README 최근 활동·공개 저장소 디렉터리 슬롯 조립 -> 출력: assets/header-*.svg, assets/cards/github-*.svg, README.md 슬롯 갱신 또는 --check 바이트 일치 검증.
-# [확인] python3 -B scripts/render_hero_svg.py --check 종료 코드 0, unittest 통과(XML 유효성·보안 경계·PASS/FAIL 동적 수치·신규 포크 자동 편입·README 자산·배지 1:1 대조) 및 rsvg-convert PNG 육안 검수로 확인한다.
-# [한계] docsync 판정·스냅샷 수와 활동·언어·릴리스·병합 요청·공개 저장소 목록은 커밋된 JSON 스냅샷 기준이며, 스냅샷 기준일 이후 신규 공개 저장소는 다음 일일 자동 동기화 실행 시 자동 편입된다.
+# [왜] 표와 2열 Bento 격자를 제거한 1열 에디토리얼 대문에서 상단 정체성 요약(슬림 헤더 880×110)과 텍스트만으로 표현하기 어려운 16주 활동 스파크라인·언어 비중 차트 2종을 외부 통계 서버 의존 없이 라이트·다크 정적 SVG로 생성하고, README.md의 모든 동적 수치를 블록·인라인 슬롯(github-metrics, tracked-values)으로 바이트 단위 동기화·추적하기 위해 필요하다.
+# [동작] 입력: 테마 팔레트(dark/light), docs/docsync/hub-summary.v1.json, docs/stats/github-metrics.v1.json, docs/stats/repo-directory.json, docs/stats/tracked-values.v1.json -> 처리: 스크립트·원격 URL 0건의 SVG 6장 조립, github-metrics 블록·인라인 슬롯(<!-- gm:id -->)과 tracked-values 인라인 슬롯(<!-- tv:id -->) 양방향 검증·치환, --list-tracked 추적표 출력 및 --refresh-local 로컬 원장 재계산 -> 출력: assets/*.svg, README.md, tracked-values.v1.json 갱신 또는 --check 바이트 일치 검증.
+# [확인] python3 -B scripts/render_hero_svg.py --check 종료 코드 0, unittest 통과(XML 유효성·보안 경계·PASS/FAIL 동적 수치·인라인 슬롯 드리프트·미선언/미사용 차단·신규 포크 자동 편입·README 자산·배지 1:1 대조)로 확인한다.
+# [한계] GraphQL 공개 지표와 docsync 허브 판정은 커밋된 스냅샷 기준이며, tracked-values.v1.json의 manual 항목은 원본 저장소 변경 시 수동 갱신하고 local_* 항목은 --refresh-local 실행 시 로컬 형제 저장소에서 재계산한다.
 """GitHub 프로필 대문용 라이트·다크 슬림 헤더, GraphQL 활동·언어 차트 SVG 및 README 슬롯 렌더러."""
 
 from __future__ import annotations
 
 import argparse
 from dataclasses import dataclass
+from datetime import date
 import json
 from pathlib import Path
 import re
@@ -32,6 +33,8 @@ README_PATH = REPO_ROOT / "README.md"
 HUB_SUMMARY_PATH = REPO_ROOT / "docs" / "docsync" / "hub-summary.v1.json"
 GITHUB_METRICS_PATH = REPO_ROOT / "docs" / "stats" / "github-metrics.v1.json"
 REPO_DIRECTORY_PATH = REPO_ROOT / "docs" / "stats" / "repo-directory.json"
+TRACKED_VALUES_PATH = REPO_ROOT / "docs" / "stats" / "tracked-values.v1.json"
+DOCSYNC_CONFIG_PATH = REPO_ROOT / ".docsync.json"
 
 HEADER_WIDTH = 880
 HEADER_HEIGHT = 110
@@ -42,6 +45,8 @@ METRICS_SLOT_START = '<!-- github-metrics:start id="recent.activity" -->'
 METRICS_SLOT_END = '<!-- github-metrics:end id="recent.activity" -->'
 REPO_DIRECTORY_SLOT_START = '<!-- github-metrics:start id="repo.directory" -->'
 REPO_DIRECTORY_SLOT_END = '<!-- github-metrics:end id="repo.directory" -->'
+SAFE_PLACEHOLDER_PATTERN = re.compile(r"\{([a-z0-9_]+)(:,)?\}")
+FENCE_OPEN_PATTERN = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 
 SANS_FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif"
 MONO_FONT = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace"
@@ -152,17 +157,31 @@ def load_repo_directory(directory_path: Path = REPO_DIRECTORY_PATH) -> dict[str,
     return json.loads(directory_path.read_text(encoding="utf-8"))
 
 
+def load_tracked_values(tracked_path: Path = TRACKED_VALUES_PATH) -> dict[str, Any]:
+    """Load declarative tracked profile values ledger."""
+    if not tracked_path.is_file():
+        raise FileNotFoundError(f"Missing tracked values ledger: {tracked_path}")
+    return json.loads(tracked_path.read_text(encoding="utf-8"))
+
+
 def render_slim_header_svg(
     theme: ThemePalette,
     hub_status: str | None = None,
     metrics: dict[str, Any] | None = None,
     hub_summary: dict[str, Any] | None = None,
+    tracked_values: dict[str, Any] | None = None,
 ) -> str:
     """Render compact 880x110 profile header SVG for the table-free editorial layout."""
     t = theme
     summary = hub_summary if hub_summary is not None else load_hub_summary()
     verdict = (hub_status or str(summary.get("overall_status") or "UNKNOWN")).upper()
     metrics_data = metrics if metrics is not None else load_github_metrics()
+    tracked_data = tracked_values if tracked_values is not None else load_tracked_values()
+    tracked_entries = tracked_data.get("values") or {}
+    core_systems_fields = (tracked_entries.get("profile.core_systems") or {}).get("fields") or {}
+    archive_fields = (tracked_entries.get("central_docs.private_archive") or {}).get("fields") or {}
+    core_systems_count = int(core_systems_fields.get("count", 2))
+    prompt_experiments_count = int(archive_fields.get("prompts", 5217))
     repos = metrics_data.get("repositories") or {}
     public_total = int(repos.get("public_total", 46))
     observed_date = str(metrics_data.get("observed_date") or "")
@@ -181,8 +200,8 @@ def render_slim_header_svg(
     badge_w = max(112, int(len(badge) * 6.8 + 20))
     badge_x = HEADER_WIDTH - 24 - 18 - badge_w
     footer_left = (
-        f"4 core systems · {hub_repos} hub repos ({hub_passed}/{hub_total} {verdict})"
-        f" · {public_total} public repos · 5,217 prompt experiments"
+        f"{core_systems_count} core systems · {hub_repos} hub repos ({hub_passed}/{hub_total} {verdict})"
+        f" · {public_total} public repos · {prompt_experiments_count:,} prompt experiments"
     )
     footer_right = f"snapshot {observed_date}" if observed_date else "docs/docsync/HUB.md"
 
@@ -505,6 +524,11 @@ def render_repo_directory_markdown(
     live_by_name: dict[str, dict[str, Any]] = {
         str(item["name"]): item for item in public_items if isinstance(item, dict) and item.get("name")
     }
+    release_tag_by_repo: dict[str, str] = {
+        str(release["repo"]): str(release["tag"])
+        for release in (metrics.get("latest_releases") or [])
+        if isinstance(release, dict) and release.get("repo") and release.get("tag")
+    }
     assigned: set[str] = set()
     rendered_sections: list[tuple[str, list[str]]] = []
 
@@ -519,6 +543,9 @@ def render_repo_directory_markdown(
             assigned.add(name)
             url = str(live.get("url") or f"https://github.com/coralstay/{name}")
             summary = str(entry.get("summary") or "").strip()
+            if "{latest_release_tag}" in summary:
+                latest_release_tag = release_tag_by_repo.get(name, "unreleased")
+                summary = summary.replace("{latest_release_tag}", latest_release_tag)
             if not summary:
                 summary = _sanitize_remote_description(str(live.get("description") or ""), "공개 저장소입니다.")
             tags: list[str] = []
@@ -556,7 +583,7 @@ def render_repo_directory_markdown(
         "<details>",
         f"<summary><strong>공개 저장소 전체 목록</strong> · <code>{public_total} (비포크 {public_non_fork} · 포크 {public_fork})</code> — 주제별 coralstay 공개 저장소 디렉터리</summary>",
         "",
-        f"> GitHub `GraphQL` 공개 스냅샷([`docs/stats/github-metrics.v1.json`](./docs/stats/github-metrics.v1.json), 기준일 `{observed}`) 기준 공개 저장소 **`{public_total}`개**(`비포크 {public_non_fork}` · `포크 {public_fork}`, `Backlog.md` 포크 1개는 AI 개발 실험 1에 포함)를 자동 집계했습니다 *(비공개 저장소는 제외하며, 스냅샷 기준일 이후 공개된 `workspace-audit` 등 신규 저장소는 다음 일일 자동 동기화에서 자동 편입됩니다)*.",
+        f"> GitHub `GraphQL` 공개 스냅샷([`docs/stats/github-metrics.v1.json`](./docs/stats/github-metrics.v1.json), 기준일 `{observed}`) 기준 공개 저장소 **`{public_total}`개**(`비포크 {public_non_fork}` · `포크 {public_fork}`, `Backlog.md` 포크 1개는 AI 개발 실험 1에 포함)를 자동 집계했습니다 *(비공개 저장소는 제외하며, 스냅샷 기준일 이후 공개·비공개 전환된 저장소는 다음 일일 자동 동기화에서 자동 반영됩니다)*.",
     ]
     for title, bullets in rendered_sections:
         lines.extend(["", f"### {title} ({len(bullets)}개)", *bullets])
@@ -594,29 +621,287 @@ def inject_repo_directory_slot(
     return pattern.sub(lambda _: replacement, readme_text, count=1)
 
 
+def _format_slot_template(template_text: str, field_values: dict[str, Any]) -> str:
+    """Render {field} or {field:,} placeholders safely without arbitrary attribute access."""
+
+    def _replace_placeholder(match: re.Match[str]) -> str:
+        field_name = match.group(1)
+        use_grouping = bool(match.group(2))
+        if field_name not in field_values:
+            raise KeyError(f"Missing placeholder field '{field_name}' in template: {template_text}")
+        raw_value = field_values[field_name]
+        if use_grouping:
+            if not isinstance(raw_value, int) or isinstance(raw_value, bool):
+                raise ValueError(f"Comma format requires integer field '{field_name}', got {raw_value!r}")
+            return f"{raw_value:,}"
+        return str(raw_value)
+
+    rendered_value = SAFE_PLACEHOLDER_PATTERN.sub(_replace_placeholder, template_text)
+    if "\n" in rendered_value or "\r" in rendered_value:
+        raise ValueError(f"Inline slot template rendered a newline: {rendered_value!r}")
+    return rendered_value
+
+
+def build_github_metrics_inline_slots(metrics: dict[str, Any]) -> dict[str, str]:
+    """Build deterministic inline <!-- gm:id --> slot values from github-metrics.v1.json."""
+    repos_block = metrics.get("repositories") or {}
+    public_total = int(repos_block.get("public_total", 0))
+    public_non_fork = int(repos_block.get("public_non_fork_total", 0))
+    public_fork = int(repos_block.get("public_fork_total", 0))
+
+    contributions_block = metrics.get("contributions_1y") or {}
+    commits_count = int(contributions_block.get("commits", 0))
+    pull_requests_count = int(contributions_block.get("pull_requests", 0))
+
+    releases_by_repo: dict[str, dict[str, Any]] = {
+        str(release["repo"]): release
+        for release in (metrics.get("latest_releases") or [])
+        if isinstance(release, dict) and release.get("repo")
+    }
+    kray_release = releases_by_repo.get("ebpf-wire-to-code-tracer") or {}
+    kray_tag = str(kray_release.get("tag") or "v2.0.4")
+    kray_url = str(
+        kray_release.get("url")
+        or f"https://github.com/coralstay/ebpf-wire-to-code-tracer/releases/tag/{kray_tag}"
+    )
+
+    return {
+        "public.repos": f"**`{public_total}`개**(`비포크 {public_non_fork}` · `포크 {public_fork}`)",
+        "activity.1y.link": (
+            f"[GitHub GraphQL 스냅샷 (`{commits_count:,}`커밋 · `{pull_requests_count:,}` 병합 요청)]"
+            "(./docs/stats/github-metrics.v1.json)"
+        ),
+        "kray.release.badge": f"`릴리스 {kray_tag}`",
+        "kray.release.link": f"[릴리스 `{kray_tag}`]({kray_url})",
+    }
+
+
+def build_tracked_value_inline_slots(tracked_values: dict[str, Any]) -> dict[str, str]:
+    """Build deterministic inline <!-- tv:id[:variant] --> slot values from tracked-values.v1.json."""
+    entries = tracked_values.get("values") or {}
+    if not isinstance(entries, dict):
+        raise ValueError("tracked-values.v1.json 'values' must be an object")
+    rendered_slots: dict[str, str] = {}
+    for entry_id, entry_spec in entries.items():
+        if not isinstance(entry_spec, dict):
+            raise ValueError(f"Tracked entry '{entry_id}' must be an object")
+        field_values = entry_spec.get("fields") or {}
+        template_text = str(entry_spec.get("template") or "")
+        if not template_text:
+            raise ValueError(f"Tracked entry '{entry_id}' is missing 'template'")
+        rendered_slots[entry_id] = _format_slot_template(template_text, field_values)
+        variants = entry_spec.get("variants") or {}
+        for variant_name, variant_template in variants.items():
+            rendered_slots[f"{entry_id}:{variant_name}"] = _format_slot_template(
+                str(variant_template),
+                field_values,
+            )
+    return rendered_slots
+
+
+def _code_span_ranges(line_text: str) -> list[tuple[int, int]]:
+    ranges: list[tuple[int, int]] = []
+    cursor = 0
+    line_length = len(line_text)
+    while cursor < line_length:
+        if line_text[cursor] != "`":
+            cursor += 1
+            continue
+        start_pos = cursor
+        while cursor < line_length and line_text[cursor] == "`":
+            cursor += 1
+        tick_length = cursor - start_pos
+        closing_pos = line_text.find("`" * tick_length, cursor)
+        if closing_pos != -1:
+            ranges.append((start_pos, closing_pos + tick_length))
+            cursor = closing_pos + tick_length
+        else:
+            cursor = start_pos + tick_length
+    return ranges
+
+
+def _position_inside_code_span(start_pos: int, end_pos: int, ranges: list[tuple[int, int]]) -> bool:
+    return any(start_pos >= span_left and end_pos <= span_right for span_left, span_right in ranges)
+
+
+def _replace_inline_marker_slots(
+    markdown_text: str,
+    prefix: str,
+    slot_values: dict[str, str],
+) -> str:
+    """Replace inline <!-- prefix:id -->...<!-- /prefix:id --> slots outside code fences/spans."""
+    slot_pattern = re.compile(
+        rf"<!--\s*{re.escape(prefix)}:([a-z0-9_.:-]+)\s*-->(.*?)<!--\s*/{re.escape(prefix)}:([a-z0-9_.:-]+)\s*-->"
+    )
+    open_pattern = re.compile(rf"<!--\s*{re.escape(prefix)}:([a-z0-9_.:-]+)\s*-->")
+
+    seen_slot_ids: set[str] = set()
+    fence_char = ""
+    fence_length = 0
+    output_lines: list[str] = []
+
+    for line_number, raw_line in enumerate(markdown_text.splitlines(keepends=True), start=1):
+        stripped_line = raw_line.rstrip("\r\n")
+        if not fence_char:
+            fence_match = FENCE_OPEN_PATTERN.match(stripped_line)
+            if fence_match:
+                fence_token = fence_match.group(1)
+                fence_char = fence_token[0]
+                fence_length = len(fence_token)
+                output_lines.append(raw_line)
+                continue
+        else:
+            close_pattern = re.compile(rf"^ {{0,3}}{re.escape(fence_char)}{{{fence_length},}}\s*$")
+            if close_pattern.match(stripped_line):
+                fence_char = ""
+                fence_length = 0
+            output_lines.append(raw_line)
+            continue
+
+        code_ranges = _code_span_ranges(raw_line)
+        matched_spans: list[tuple[int, int]] = []
+        pieces: list[str] = []
+        cursor = 0
+        for match in slot_pattern.finditer(raw_line):
+            if _position_inside_code_span(match.start(), match.end(), code_ranges):
+                continue
+            open_slot_id, _current_body, close_slot_id = match.group(1), match.group(2), match.group(3)
+            if open_slot_id != close_slot_id:
+                raise ValueError(
+                    f"Mismatched {prefix} inline slot tags at line {line_number}: {open_slot_id} vs {close_slot_id}"
+                )
+            if open_slot_id not in slot_values:
+                raise ValueError(f"Undeclared {prefix} inline slot '{open_slot_id}' at line {line_number}")
+            seen_slot_ids.add(open_slot_id)
+            matched_spans.append((match.start(), match.end()))
+            pieces.append(raw_line[cursor : match.start()])
+            pieces.append(f"<!-- {prefix}:{open_slot_id} -->{slot_values[open_slot_id]}<!-- /{prefix}:{open_slot_id} -->")
+            cursor = match.end()
+
+        for open_match in open_pattern.finditer(raw_line):
+            if _position_inside_code_span(open_match.start(), open_match.end(), code_ranges):
+                continue
+            covered = any(
+                open_match.start() >= span_start and open_match.end() <= span_end
+                for span_start, span_end in matched_spans
+            )
+            if not covered:
+                raise ValueError(
+                    f"Unclosed {prefix} inline slot '{open_match.group(1)}' at line {line_number}"
+                )
+
+        pieces.append(raw_line[cursor:])
+        output_lines.append("".join(pieces))
+
+    missing_slot_ids = sorted(set(slot_values) - seen_slot_ids)
+    if missing_slot_ids:
+        raise ValueError(f"Declared {prefix} inline slots missing from README.md: {', '.join(missing_slot_ids)}")
+    return "".join(output_lines)
+
+
 def sync_readme_slots(
     readme_text: str,
     metrics: dict[str, Any],
     directory: dict[str, Any] | None = None,
+    tracked_values: dict[str, Any] | None = None,
 ) -> str:
-    """Apply all github-metrics managed README.md marker slots deterministically."""
+    """Apply all github-metrics and tracked-values managed README.md slots deterministically."""
+    resolved_tracked = tracked_values if tracked_values is not None else load_tracked_values()
     updated = inject_recent_activity_slot(readme_text, metrics)
-    return inject_repo_directory_slot(updated, metrics, directory=directory)
+    updated = inject_repo_directory_slot(updated, metrics, directory=directory)
+    updated = _replace_inline_marker_slots(updated, "gm", build_github_metrics_inline_slots(metrics))
+    return _replace_inline_marker_slots(updated, "tv", build_tracked_value_inline_slots(resolved_tracked))
+
+
+def refresh_local_tracked_values(
+    tracked_values: dict[str, Any],
+    workspace_root: Path,
+    today_iso: str | None = None,
+) -> tuple[dict[str, Any], list[str]]:
+    """Refresh local-countable entries in tracked-values.v1.json from sibling workspace paths."""
+    verified_date = today_iso or date.today().isoformat()
+    refreshed = json.loads(json.dumps(tracked_values, ensure_ascii=False))
+    entries = refreshed.get("values") or {}
+    updated_keys: list[str] = []
+
+    repos_tsv_path = workspace_root / "dev-tools" / "dev-toolchain" / "workspace" / "repos.tsv"
+    if "dev_toolchain.registered_repos" in entries and repos_tsv_path.is_file():
+        registered_rows = [
+            line
+            for line in repos_tsv_path.read_text(encoding="utf-8").splitlines()
+            if line.strip() and not line.strip().startswith("#")
+        ]
+        entries["dev_toolchain.registered_repos"]["fields"]["count"] = len(registered_rows)
+        entries["dev_toolchain.registered_repos"]["last_verified_date"] = verified_date
+        updated_keys.append(f"dev_toolchain.registered_repos={len(registered_rows)}")
+
+    bin_dir = workspace_root / "bin"
+    if "bin.tools_total" in entries and bin_dir.is_dir():
+        symlink_count = sum(1 for item in bin_dir.iterdir() if item.is_symlink())
+        entries["bin.tools_total"]["fields"]["count"] = symlink_count
+        entries["bin.tools_total"]["last_verified_date"] = verified_date
+        updated_keys.append(f"bin.tools_total={symlink_count}")
+
+    return refreshed, updated_keys
+
+
+def format_tracked_inventory(
+    metrics: dict[str, Any],
+    tracked_values: dict[str, Any],
+    docsync_config: dict[str, Any] | None = None,
+) -> str:
+    """Format a human-readable inventory of all interpolated values across all 3 tracking engines."""
+    lines: list[str] = ["[engine=github-metrics (daily GraphQL)]"]
+    for slot_id, rendered in sorted(build_github_metrics_inline_slots(metrics).items()):
+        lines.append(f"  <!-- gm:{slot_id} --> => {rendered}")
+
+    lines.append("[engine=tracked-values (docs/stats/tracked-values.v1.json)]")
+    for entry_id, entry_spec in sorted((tracked_values.get("values") or {}).items()):
+        fields = entry_spec.get("fields") or {}
+        mode = entry_spec.get("refresh_mode", "manual")
+        verified_date = entry_spec.get("last_verified_date", "unknown")
+        source_repo = entry_spec.get("source_repo", "unknown")
+        lines.append(
+            f"  <!-- tv:{entry_id} --> fields={json.dumps(fields, ensure_ascii=False)} "
+            f"mode={mode} verified={verified_date} source={source_repo}"
+        )
+
+    config_data = docsync_config
+    if config_data is None and DOCSYNC_CONFIG_PATH.is_file():
+        config_data = json.loads(DOCSYNC_CONFIG_PATH.read_text(encoding="utf-8"))
+    if isinstance(config_data, dict):
+        lines.append("[engine=docsync (daily/weekly hub-summary.v1.json)]")
+        for slot_group in config_data.get("slots") or []:
+            for slot_id, binding in sorted((slot_group.get("bindings") or {}).items()):
+                kind = binding.get("kind", "block")
+                marker = f"<!-- ds:{slot_id} -->" if kind == "inline" else f'<!-- docsync:start id="{slot_id}" -->'
+                lines.append(f"  {marker} ({kind})")
+    return "\n".join(lines)
 
 
 def expected_outputs(
     hub_status: str | None = None,
     metrics: dict[str, Any] | None = None,
+    tracked_values: dict[str, Any] | None = None,
 ) -> dict[Path, str]:
     summary = load_hub_summary()
     status = hub_status or str(summary["overall_status"])
     metrics_data = metrics if metrics is not None else load_github_metrics()
+    tracked_data = tracked_values if tracked_values is not None else load_tracked_values()
     return {
         ASSETS_DIR / "header-dark.svg": render_slim_header_svg(
-            DARK_THEME, hub_status=status, metrics=metrics_data, hub_summary=summary
+            DARK_THEME,
+            hub_status=status,
+            metrics=metrics_data,
+            hub_summary=summary,
+            tracked_values=tracked_data,
         ),
         ASSETS_DIR / "header-light.svg": render_slim_header_svg(
-            LIGHT_THEME, hub_status=status, metrics=metrics_data, hub_summary=summary
+            LIGHT_THEME,
+            hub_status=status,
+            metrics=metrics_data,
+            hub_summary=summary,
+            tracked_values=tracked_data,
         ),
         CARDS_DIR / "github-activity-dark.svg": render_activity_card_svg(DARK_THEME, metrics_data),
         CARDS_DIR / "github-activity-light.svg": render_activity_card_svg(LIGHT_THEME, metrics_data),
@@ -628,13 +913,41 @@ def expected_outputs(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Render or check slim header, GraphQL chart SVGs, and README slots.")
     parser.add_argument("--check", action="store_true", help="Verify committed SVGs and README slots match renderer output.")
+    parser.add_argument("--list-tracked", action="store_true", help="List all interpolated slots and tracked value sources.")
+    parser.add_argument(
+        "--refresh-local",
+        action="store_true",
+        help="Refresh local-countable entries in docs/stats/tracked-values.v1.json from sibling workspace repos.",
+    )
+    parser.add_argument(
+        "--workspace-root",
+        type=Path,
+        default=REPO_ROOT.parent,
+        help="Sibling workspace root used with --refresh-local (default: parent of profile repo).",
+    )
     args = parser.parse_args(argv)
 
     metrics = load_github_metrics()
     directory = load_repo_directory()
-    outputs = expected_outputs(metrics=metrics)
+    tracked_values = load_tracked_values()
+
+    if args.list_tracked:
+        print(format_tracked_inventory(metrics, tracked_values))
+        return 0
+
+    if args.refresh_local:
+        tracked_values, updated_keys = refresh_local_tracked_values(tracked_values, args.workspace_root)
+        TRACKED_VALUES_PATH.write_text(json.dumps(tracked_values, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"[hero-svg] REFRESHED tracked-values: {', '.join(updated_keys) if updated_keys else 'no local changes'}")
+
+    outputs = expected_outputs(metrics=metrics, tracked_values=tracked_values)
     current_readme = README_PATH.read_text(encoding="utf-8")
-    expected_readme = sync_readme_slots(current_readme, metrics, directory=directory)
+    expected_readme = sync_readme_slots(
+        current_readme,
+        metrics,
+        directory=directory,
+        tracked_values=tracked_values,
+    )
 
     if args.check:
         mismatches = []
@@ -642,7 +955,7 @@ def main(argv: list[str] | None = None) -> int:
             if not path.is_file() or path.read_text(encoding="utf-8") != content:
                 mismatches.append(str(path.relative_to(REPO_ROOT)))
         if current_readme != expected_readme:
-            mismatches.append("README.md (github-metrics slots)")
+            mismatches.append("README.md (github-metrics/tracked-values slots)")
         if mismatches:
             print(f"[hero-svg] DRIFT ({len(mismatches)}): {', '.join(mismatches)}", file=sys.stderr)
             return 1
