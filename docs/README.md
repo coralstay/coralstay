@@ -5,7 +5,7 @@ authors: [coralstay, ai-antigravity]
 license: AGPL-3.0-only
 status: draft
 created_date: '2026-12-20'
-updated_date: '2026-12-24'
+updated_date: '2026-12-28'
 ---
 
 # coralstay 프로필 문서 색인
@@ -22,6 +22,7 @@ updated_date: '2026-12-24'
 | [실험 2 상세 설계 및 선행 근거 (`EXPERIMENT_2_CLI_CONTROL_PLANE.md`)](./EXPERIMENT_2_CLI_CONTROL_PLANE.md) | 명령줄 인터페이스(Command-Line Interface) 제어 평면 기반 자율 도구 활용(실험 2) | 계속 진행 중 |
 | [GitHub GraphQL 공개 지표 스냅샷 (`stats/github-metrics.v1.json`)](./stats/github-metrics.v1.json) | 최근 1년 공개 기여·16주 추세·언어 비중·공개 저장소 목록·최신 릴리스·코드 병합 요청 정본 | `fetch_github_metrics.py` 일일·주간 자동 갱신 |
 | [공개 저장소 소개 사전 (`stats/repo-directory.json`)](./stats/repo-directory.json) | `README.md` 공개 저장소 디렉터리 슬롯용 주제 분류 및 한국어 소개 사전 | 신규 공개 저장소·포크 자동 편입 |
+| [가변 지표 추적 원장 (`stats/tracked-values.v1.json`)](./stats/tracked-values.v1.json) | `README.md`의 `<!-- tv:id -->` 인라인 인터폴레이션 원천 수치·출처·검증일 단일 정본 | `render_hero_svg.py --list-tracked` / `--refresh-local` |
 | [통합 문서일치 검증 허브 (`docsync/HUB.md`)](./docsync/HUB.md) | 12개 공개 저장소의 `facts.v1.json` 제로 트러스트 집계 결과 | `docsync v2` 자동 생성 |
 | [허브 집계 데이터 (`docsync/hub-summary.v1.json`)](./docsync/hub-summary.v1.json) | 히어로 배너 상태 배지 및 `README.md` 슬롯 주입 원천 JSON | 주간 자동 동기화 |
 | [원시 아티팩트 검증 허브 (`../reports/VERIFICATION_HUB.md`)](../reports/VERIFICATION_HUB.md) | 원시 XML·JSON·SARIF 리포트 `SHA-256` 대조표 | `build_verification_hub.py --check` |
