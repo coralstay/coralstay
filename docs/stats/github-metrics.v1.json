@@ -2,11 +2,11 @@
   "schema_version": 1,
   "source": "github_graphql_public",
   "login": "coralstay",
-  "observed_at_utc": "2026-12-24T07:09:59Z",
-  "observed_date": "2026-12-24",
+  "observed_at_utc": "2026-12-27T08:06:46Z",
+  "observed_date": "2026-12-27",
   "repositories": {
-    "public_total": 47,
-    "public_non_fork_total": 44,
+    "public_total": 46,
+    "public_non_fork_total": 43,
     "public_fork_total": 3,
     "public_items": [
       {
@@ -41,13 +41,6 @@
         "name": "canary-rollout-lab",
         "description": "Pure Python 3 Canary & Progressive Rollout Engine + 14 Reference-Grounded Deployment Scenarios for Cloud Run v2",
         "url": "https://github.com/coralstay/canary-rollout-lab",
-        "is_fork": false,
-        "is_archived": false
-      },
-      {
-        "name": "central-docs",
-        "description": "소프트웨어 엔지니어링 · 의사결정 · 프롬프트(L0~L4) · 보유 도서 234권 서지 검증 중앙 아카이브",
-        "url": "https://github.com/coralstay/central-docs",
         "is_fork": false,
         "is_archived": false
       },
@@ -341,14 +334,13 @@
     ]
   },
   "contributions_1y": {
-    "total": 4762,
-    "commits": 4248,
-    "pull_requests": 464,
+    "total": 4875,
+    "commits": 4304,
+    "pull_requests": 522,
     "issues": 0,
-    "repositories": 47,
-    "active_weeks": 20,
+    "repositories": 46,
+    "active_weeks": 21,
     "weekly_last_16": [
-      41,
       114,
       213,
       265,
@@ -360,55 +352,56 @@
       188,
       120,
       84,
-      174,
-      373,
+      172,
+      369,
       612,
-      290
+      404,
+      5
     ]
   },
   "languages": {
-    "total_bytes": 39884572,
+    "total_bytes": 35589081,
     "items": [
       {
         "name": "Python",
-        "bytes": 27109444,
-        "percent": 67.97,
+        "bytes": 21875759,
+        "percent": 61.47,
         "color": "#3572A5"
       },
       {
         "name": "Java",
-        "bytes": 5050318,
-        "percent": 12.66,
+        "bytes": 5648612,
+        "percent": 15.87,
         "color": "#b07219"
+      },
+      {
+        "name": "TypeScript",
+        "bytes": 2700548,
+        "percent": 7.59,
+        "color": "#3178c6"
       },
       {
         "name": "Shell",
         "bytes": 2639112,
-        "percent": 6.62,
+        "percent": 7.42,
         "color": "#89e051"
-      },
-      {
-        "name": "TypeScript",
-        "bytes": 2436258,
-        "percent": 6.11,
-        "color": "#3178c6"
       },
       {
         "name": "Swift",
         "bytes": 1088543,
-        "percent": 2.73,
+        "percent": 3.06,
         "color": "#F05138"
       },
       {
         "name": "C",
-        "bytes": 607422,
-        "percent": 1.52,
+        "bytes": 607502,
+        "percent": 1.71,
         "color": "#555555"
       },
       {
         "name": "Other",
-        "bytes": 953475,
-        "percent": 2.39,
+        "bytes": 1029005,
+        "percent": 2.89,
         "color": "#8b949e"
       }
     ]
@@ -429,46 +422,46 @@
   ],
   "recent_merged_prs": [
     {
-      "repo": "ebpf-wire-to-code-tracer",
-      "number": 4,
-      "title": "refactor(daemon,progs): multi-PID perf-map LRU, multi-TU kray_daemon_ctx, dual ringbuf",
-      "merged_date": "2026-12-24",
-      "url": "https://github.com/coralstay/ebpf-wire-to-code-tracer/pull/4"
+      "repo": "settlebook",
+      "number": 98,
+      "title": "fix(cycle4): harden frontend runtime proxy, StrictMode session sync, SUPER_ADMIN scoping, and render perf",
+      "merged_date": "2026-12-27",
+      "url": "https://github.com/coralstay/settlebook/pull/98"
     },
     {
       "repo": "settlebook",
-      "number": 77,
-      "title": "docs(references): collect caching-strategy (33) and http-rest-useful-patterns (27) primary references",
-      "merged_date": "2026-12-24",
-      "url": "https://github.com/coralstay/settlebook/pull/77"
-    },
-    {
-      "repo": "enclave-ssh-queue",
-      "number": 13,
-      "title": "chore(release): prepare v0.6.0",
-      "merged_date": "2026-12-24",
-      "url": "https://github.com/coralstay/enclave-ssh-queue/pull/13"
-    },
-    {
-      "repo": "ebpf-wire-to-code-tracer",
-      "number": 3,
-      "title": "feat: ADR-02 Step 0 CO-RE, Phase 1 M:N + tail stack, and DRAFT-4 SLO snapshot",
-      "merged_date": "2026-12-24",
-      "url": "https://github.com/coralstay/ebpf-wire-to-code-tracer/pull/3"
+      "number": 97,
+      "title": "fix(cycle3): harden Cloud Run/SQL Tier 2 pooling, GKE/WAF ingress, deploy pipelines, and PostgreSQL V22 scale",
+      "merged_date": "2026-12-26",
+      "url": "https://github.com/coralstay/settlebook/pull/97"
     },
     {
       "repo": "settlebook",
-      "number": 76,
-      "title": "fix(frontend): serve non-cacheable 307 + Cache-Control: no-store for legacy lab redirects and add RFC 7538 reference",
-      "merged_date": "2026-12-24",
-      "url": "https://github.com/coralstay/settlebook/pull/76"
+      "number": 96,
+      "title": "fix(cycle2): harden live JWT revocation, MFA concurrency, PubSub recovery, and two-tier reconciliation",
+      "merged_date": "2026-12-26",
+      "url": "https://github.com/coralstay/settlebook/pull/96"
     },
     {
-      "repo": "enclave-ssh-queue",
-      "number": 12,
-      "title": "feat(ui,core): add macOS arrival alerts and read/write/high-risk Git push badges",
-      "merged_date": "2026-12-24",
-      "url": "https://github.com/coralstay/enclave-ssh-queue/pull/12"
+      "repo": "settlebook",
+      "number": 95,
+      "title": "fix(cycle1): harden pool/Valkey/proxy unhappy paths, add 15-strategy roadmap, and update learning site",
+      "merged_date": "2026-12-26",
+      "url": "https://github.com/coralstay/settlebook/pull/95"
+    },
+    {
+      "repo": "dev-toolchain",
+      "number": 25,
+      "title": "chore(workspace): restore 8 hook-linked repos to claude ownership",
+      "merged_date": "2026-12-26",
+      "url": "https://github.com/coralstay/dev-toolchain/pull/25"
+    },
+    {
+      "repo": "settlebook",
+      "number": 93,
+      "title": "fix(caching): enforce 1000ms HikariCP timeout, race-free Valkey generation invalidation, and unified experiment cache",
+      "merged_date": "2026-12-26",
+      "url": "https://github.com/coralstay/settlebook/pull/93"
     }
   ]
 }

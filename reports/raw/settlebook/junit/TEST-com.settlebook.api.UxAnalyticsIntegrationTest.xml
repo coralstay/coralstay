@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.settlebook.api.UxAnalyticsIntegrationTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-23T14:18:19.574Z" hostname="M1PRO-13.local" time="2.112">
+<testsuite name="com.settlebook.api.UxAnalyticsIntegrationTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-24T10:04:06.410Z" hostname="M1PRO-13.local" time="1.95">
   <properties/>
-  <testcase name="ingestsUxTelemetryAttributesOpenFeatureVariantEnforcesRlsImmutabilityAndNeutralizesCsv()" classname="com.settlebook.api.UxAnalyticsIntegrationTest" time="0.434"/>
-  <testcase name="dynamicPerTenantExperimentCreationIsolatesTenantsEvaluatesOpenFeatureAndGeneratesTenantBundle()" classname="com.settlebook.api.UxAnalyticsIntegrationTest" time="0.888"/>
-  <testcase name="runtimeExperimentRolloutControlUpdatesOpenFeatureImmediatelyIsolatesTenantsAndAuditsChanges()" classname="com.settlebook.api.UxAnalyticsIntegrationTest" time="0.785"/>
-  <system-out><![CDATA[2026-12-23T23:18:19.574+09:00  INFO 70325 --- [    Test worker] [                                                 ] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.settlebook.api.UxAnalyticsIntegrationTest]: UxAnalyticsIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-23T23:18:19.578+09:00  INFO 70325 --- [    Test worker] [                                                 ] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.settlebook.api.SettlebookApiApplication for test class com.settlebook.api.UxAnalyticsIntegrationTest
-2026-12-23T23:18:20.009+09:00  INFO 70325 --- [    Test worker] [26962c9bea1369f7944eb5c01ca657a2-2cdb5562889c6c3f] c.s.a.m.MaintenanceRetentionWorker       : Retention purge completed: tenantScope=26c6d6e3-93f5-4754-b13b-96c85b203d6c expiredRefreshTokens=0 publishedOutboxEvents=0 expiredUxTelemetryEvents=1
-2026-12-23T23:18:20.672+09:00  WARN 70325 --- [    Test worker] [9081b4f50192897c4d48c57c451a75ef-abfe6ae21ef500f6] c.s.api.config.GlobalExceptionHandler    : Access denied: path=/api/v1/analytics/experiments message=Access Denied
-2026-12-23T23:18:20.793+09:00  WARN 70325 --- [    Test worker] [491915bffc31cf8517324dda21b9ef0c-3af01ce27aeb27f0] c.s.api.config.GlobalExceptionHandler    : Domain state conflict: Archived experiment must be restored before editing: refund_cta_test
-2026-12-23T23:18:21.621+09:00  WARN 70325 --- [    Test worker] [ef8b90ee7b774cf06c82132bdbe9e830-6df4abff4adc15fb] c.s.api.config.GlobalExceptionHandler    : Access denied: path=/api/v1/analytics/experiments/dashboard_insight_layout/control message=Access Denied
+  <testcase name="ingestsUxTelemetryAttributesOpenFeatureVariantEnforcesRlsImmutabilityAndNeutralizesCsv()" classname="com.settlebook.api.UxAnalyticsIntegrationTest" time="0.49"/>
+  <testcase name="dynamicPerTenantExperimentCreationIsolatesTenantsEvaluatesOpenFeatureAndGeneratesTenantBundle()" classname="com.settlebook.api.UxAnalyticsIntegrationTest" time="0.877"/>
+  <testcase name="runtimeExperimentRolloutControlUpdatesOpenFeatureImmediatelyIsolatesTenantsAndAuditsChanges()" classname="com.settlebook.api.UxAnalyticsIntegrationTest" time="0.573"/>
+  <system-out><![CDATA[2026-12-24T19:04:06.411+09:00  INFO 35356 --- [    Test worker] [                                                 ] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.settlebook.api.UxAnalyticsIntegrationTest]: UxAnalyticsIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-24T19:04:06.417+09:00  INFO 35356 --- [    Test worker] [                                                 ] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.settlebook.api.SettlebookApiApplication for test class com.settlebook.api.UxAnalyticsIntegrationTest
+2026-12-24T19:04:06.903+09:00  INFO 35356 --- [    Test worker] [5b69a12e2db63115b3d8db57983aaff7-bf46587c8240171d] c.s.a.m.a.MaintenanceRetentionWorker     : Retention purge completed: tenantScope=86ac58f9-72ce-4821-8358-b6f2cd9b290b expiredRefreshTokens=0 publishedOutboxEvents=0 expiredUxTelemetryEvents=1
+2026-12-24T19:04:07.600+09:00  WARN 35356 --- [    Test worker] [2621b69dba09bb5c2beabbdbcf32834b-84e70489ae3d5126] c.s.api.config.GlobalExceptionHandler    : Access denied: path=/api/v1/analytics/experiments message=Access Denied
+2026-12-24T19:04:07.733+09:00  WARN 35356 --- [    Test worker] [8d68f3d4443c70f9e26b390753dd8540-2e99bb2fed83415a] c.s.api.config.GlobalExceptionHandler    : Domain state conflict: Archived experiment must be restored before editing: refund_cta_test
+2026-12-24T19:04:08.295+09:00  WARN 35356 --- [    Test worker] [1f22244be816251275c0b6fbdaa13a65-6d8b7fc620306495] c.s.api.config.GlobalExceptionHandler    : Access denied: path=/api/v1/analytics/experiments/dashboard_insight_layout/control message=Access Denied
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
