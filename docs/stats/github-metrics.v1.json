@@ -2,11 +2,11 @@
   "schema_version": 1,
   "source": "github_graphql_public",
   "login": "coralstay",
-  "observed_at_utc": "2026-12-27T08:06:46Z",
-  "observed_date": "2026-12-27",
+  "observed_at_utc": "2026-12-28T07:51:40Z",
+  "observed_date": "2026-12-28",
   "repositories": {
-    "public_total": 46,
-    "public_non_fork_total": 43,
+    "public_total": 47,
+    "public_non_fork_total": 44,
     "public_fork_total": 3,
     "public_items": [
       {
@@ -28,6 +28,13 @@
         "description": "Backlog.md - A tool for managing project collaboration between humans and AI Agents in a git ecosystem",
         "url": "https://github.com/coralstay/Backlog.md",
         "is_fork": true,
+        "is_archived": false
+      },
+      {
+        "name": "basisbook",
+        "description": "Evidence-tracked cost estimation, hotel USALI 12th operations, P0/P1 budget optimization, and PDF-free 7-format deterministic Python engine (in progress)",
+        "url": "https://github.com/coralstay/basisbook",
+        "is_fork": false,
         "is_archived": false
       },
       {
@@ -326,7 +333,7 @@
       },
       {
         "name": "workspace-audit",
-        "description": "43개 등록 Git 저장소 전수 구조 감사, 문제점 목록 및 인공지능 발전 내구성 평가",
+        "description": "42개 등록 Git 저장소 전수 구조 감사, 문제점 목록 및 인공지능 발전 내구성 평가",
         "url": "https://github.com/coralstay/workspace-audit",
         "is_fork": false,
         "is_archived": false
@@ -334,11 +341,11 @@
     ]
   },
   "contributions_1y": {
-    "total": 4875,
-    "commits": 4304,
-    "pull_requests": 522,
+    "total": 4915,
+    "commits": 4327,
+    "pull_requests": 538,
     "issues": 0,
-    "repositories": 46,
+    "repositories": 47,
     "active_weeks": 21,
     "weekly_last_16": [
       114,
@@ -356,52 +363,52 @@
       369,
       612,
       404,
-      5
+      45
     ]
   },
   "languages": {
-    "total_bytes": 35589081,
+    "total_bytes": 36840336,
     "items": [
       {
         "name": "Python",
-        "bytes": 21875759,
-        "percent": 61.47,
+        "bytes": 22720353,
+        "percent": 61.67,
         "color": "#3572A5"
       },
       {
         "name": "Java",
-        "bytes": 5648612,
-        "percent": 15.87,
+        "bytes": 5965272,
+        "percent": 16.19,
         "color": "#b07219"
       },
       {
         "name": "TypeScript",
-        "bytes": 2700548,
-        "percent": 7.59,
+        "bytes": 2748195,
+        "percent": 7.46,
         "color": "#3178c6"
       },
       {
         "name": "Shell",
         "bytes": 2639112,
-        "percent": 7.42,
+        "percent": 7.16,
         "color": "#89e051"
       },
       {
         "name": "Swift",
         "bytes": 1088543,
-        "percent": 3.06,
+        "percent": 2.95,
         "color": "#F05138"
       },
       {
         "name": "C",
         "bytes": 607502,
-        "percent": 1.71,
+        "percent": 1.65,
         "color": "#555555"
       },
       {
         "name": "Other",
-        "bytes": 1029005,
-        "percent": 2.89,
+        "bytes": 1071359,
+        "percent": 2.91,
         "color": "#8b949e"
       }
     ]
@@ -422,46 +429,46 @@
   ],
   "recent_merged_prs": [
     {
-      "repo": "settlebook",
-      "number": 98,
-      "title": "fix(cycle4): harden frontend runtime proxy, StrictMode session sync, SUPER_ADMIN scoping, and render perf",
-      "merged_date": "2026-12-27",
-      "url": "https://github.com/coralstay/settlebook/pull/98"
+      "repo": "basisbook",
+      "number": 7,
+      "title": "feat(spec): complete 28 user use cases, bidirectional code-sync gate, ADR-0002, and license/billing hygiene",
+      "merged_date": "2026-12-28",
+      "url": "https://github.com/coralstay/basisbook/pull/7"
     },
     {
       "repo": "settlebook",
-      "number": 97,
-      "title": "fix(cycle3): harden Cloud Run/SQL Tier 2 pooling, GKE/WAF ingress, deploy pipelines, and PostgreSQL V22 scale",
-      "merged_date": "2026-12-26",
-      "url": "https://github.com/coralstay/settlebook/pull/97"
+      "number": 108,
+      "title": "feat(ingestion,infra,ops): Pub/Sub 원시 웹훅 내구 버퍼와 3대 장애(Valkey·DB·WAS) 실측 훈련·런북 다이어그램",
+      "merged_date": "2026-12-28",
+      "url": "https://github.com/coralstay/settlebook/pull/108"
+    },
+    {
+      "repo": "basisbook",
+      "number": 5,
+      "title": "chore: rename project, package, docs, and infra from factdiff to basisbook",
+      "merged_date": "2026-12-28",
+      "url": "https://github.com/coralstay/basisbook/pull/5"
+    },
+    {
+      "repo": "docsync",
+      "number": 3,
+      "title": "feat(v2.2): add tracked_values_json, json_scalars, multi-doc shared slots, and audit-numbers",
+      "merged_date": "2026-12-28",
+      "url": "https://github.com/coralstay/docsync/pull/3"
     },
     {
       "repo": "settlebook",
-      "number": 96,
-      "title": "fix(cycle2): harden live JWT revocation, MFA concurrency, PubSub recovery, and two-tier reconciliation",
-      "merged_date": "2026-12-26",
-      "url": "https://github.com/coralstay/settlebook/pull/96"
+      "number": 107,
+      "title": "feat(docs,ci): GitHub Pages 교안·코드 엄격 동기화 CI 게이트 및 HTML 폴백·해부 링크 검증 추가",
+      "merged_date": "2026-12-28",
+      "url": "https://github.com/coralstay/settlebook/pull/107"
     },
     {
       "repo": "settlebook",
-      "number": 95,
-      "title": "fix(cycle1): harden pool/Valkey/proxy unhappy paths, add 15-strategy roadmap, and update learning site",
-      "merged_date": "2026-12-26",
-      "url": "https://github.com/coralstay/settlebook/pull/95"
-    },
-    {
-      "repo": "dev-toolchain",
-      "number": 25,
-      "title": "chore(workspace): restore 8 hook-linked repos to claude ownership",
-      "merged_date": "2026-12-26",
-      "url": "https://github.com/coralstay/dev-toolchain/pull/25"
-    },
-    {
-      "repo": "settlebook",
-      "number": 93,
-      "title": "fix(caching): enforce 1000ms HikariCP timeout, race-free Valkey generation invalidation, and unified experiment cache",
-      "merged_date": "2026-12-26",
-      "url": "https://github.com/coralstay/settlebook/pull/93"
+      "number": 106,
+      "title": "feat(infra,ops): Terraform Git 태그(infra-prod-*) 롤백 안전성 게이트·워크트리 CLI 구축 및 Issue #94 사후 회고 최종 마감",
+      "merged_date": "2026-12-28",
+      "url": "https://github.com/coralstay/settlebook/pull/106"
     }
   ]
 }
