@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "description": "README.md에서 GraphQL 공개 스냅샷(github-metrics.v1.json)과 docsync 허브(hub-summary.v1.json) 밖에 존재하는 가변 지표·기준 수치를 단일 정본으로 별도 추적하고 <!-- tv:id --> 인라인 슬롯으로 인터폴레이션하기 위한 원장",
+  "values": {
+    "profile.core_systems": {
+      "fields": {
+        "count": 2
+      },
+      "template": "`{count}`개",
+      "source_repo": "coralstay/coralstay",
+      "source_path": "README.md",
+      "last_verified_date": "2026-12-28",
+      "refresh_mode": "manual",
+      "notes": "프로필 대문 핵심 프로젝트(실행 가능 대표 서비스·시스템 도구) 수 — 슬림 헤더 SVG와 README 본문 공통 정본"
+    },
+    "settlebook.tech_stack": {
+      "fields": {
+        "count": 65
+      },
+      "template": "[**기술 스택 {count}종 추적 허브**](https://github.com/coralstay/settlebook/blob/main/docs/tech-stack/README.md)",
+      "variants": {
+        "short": "[기술 스택 {count}종](https://github.com/coralstay/settlebook/blob/main/docs/tech-stack/README.md)"
+      },
+      "source_repo": "coralstay/settlebook",
+      "source_path": "docs/tech-stack/README.md",
+      "last_verified_date": "2026-12-28",
+      "refresh_mode": "manual",
+      "notes": "Settlebook 기술 스택 추적 허브 항목 수"
+    },
+    "kray.bpf_programs": {
+      "fields": {
+        "count": 54
+      },
+      "template": "`{count}` BPF 프로그램",
+      "source_repo": "coralstay/ebpf-wire-to-code-tracer",
+      "source_path": "docs/README.md",
+      "last_verified_date": "2026-12-28",
+      "refresh_mode": "manual",
+      "notes": "kray 확장 버클리 패킷 필터 프로그램 수"
+    },
+    "kray.tech_stack": {
+      "fields": {
+        "count": 21
+      },
+      "template": "[**기술 스택 {count}종 추적 허브**](https://github.com/coralstay/ebpf-wire-to-code-tracer/blob/main/docs/tech-stack/README.md)",
+      "variants": {
+        "short": "[기술 스택 {count}종](https://github.com/coralstay/ebpf-wire-to-code-tracer/blob/main/docs/tech-stack/README.md)"
+      },
+      "source_repo": "coralstay/ebpf-wire-to-code-tracer",
+      "source_path": "docs/tech-stack/README.md",
+      "last_verified_date": "2026-12-28",
+      "refresh_mode": "manual",
+      "notes": "kray 기술 스택 추적 허브 항목 수"
+    },
+    "kray.external_refs": {
+      "fields": {
+        "count": 116
+      },
+      "template": "[외부 원전 {count}건](https://github.com/coralstay/ebpf-wire-to-code-tracer/blob/main/ref/README.md)",
+      "source_repo": "coralstay/ebpf-wire-to-code-tracer",
+      "source_path": "ref/README.md",
+      "last_verified_date": "2026-12-28",
+      "refresh_mode": "manual",
+      "notes": "kray 외부 원전 색인 건수"
+    },
+    "kray.anatomy_files": {
+      "fields": {
+        "count": 219
+      },
+      "template": "[{count}파일 의존성 역추적 해부도](https://github.com/coralstay/ebpf-wire-to-code-tracer/blob/main/references/05_full_follow_along_blueprint.md)",
+      "source_repo": "coralstay/ebpf-wire-to-code-tracer",
+      "source_path": "references/05_full_follow_along_blueprint.md",
+      "last_verified_date": "2026-12-28",
+      "refresh_mode": "manual",
+      "notes": "kray 전체 의존성 역추적 해부도 대상 파일 수"
+    },
+    "cli_showcase.catalog": {
+      "fields": {
+        "tools": 80,
+        "paths": 1689,
+        "live_calls": 0
+      },
+      "template": "명령줄 제어 평면(`{tools}`종·`{paths:,}` 경로) 시제품 완료, 호출 `{live_calls}`회",
+      "source_repo": "coralstay/cli-showcase",
+      "source_path": "README.md",
+      "last_verified_date": "2026-12-28",
+      "refresh_mode": "manual",
+      "notes": "cli-showcase 카탈로그 도구 수·유효 경로 수·라이브 호출 수"
+    },
+    "papers.canon": {
+      "fields": {
+        "pillars": 13,
+        "papers": 72,
+        "pdf_count": 56,
+        "code_links": 146,
+        "audit_count": 42
+      },
+      "template": "{pillars}대 기둥 `{papers}`편(`{pdf_count}`편 PDF·`{code_links}`건 코드 대조), `{audit_count}`건 인용 감사",
+      "variants": {
+        "count": "문헌 `{papers}`편"
+      },
+      "source_repo": "coralstay/papers-i-must-read",
+      "source_path": "docs/01-ESSENTIAL_CANON_TOP_TIER.md",
+      "last_verified_date": "2026-12-28",
+      "refresh_mode": "manual",
+      "notes": "papers-i-must-read 기둥·편수·PDF·코드 대조·인용 감사 건수"
+    },
+    "dev_toolchain.registered_repos": {
+      "fields": {
+        "count": 44
+      },
+      "template": "**`{count}`개**",
+      "source_repo": "coralstay/dev-toolchain",
+      "source_path": "workspace/repos.tsv",
+      "last_verified_date": "2026-12-28",
+      "refresh_mode": "local_repos_tsv",
+      "notes": "dev-toolchain workspace/repos.tsv 등록 저장소 수(--refresh-local로 자동 갱신 가능)"
+    },
+    "bin.tools_total": {
+      "fields": {
+        "count": 60
+      },
+      "template": "`{count}`종",
+      "source_repo": "coralstay/bin",
+      "source_path": "README.md",
+      "last_verified_date": "2026-12-28",
+      "refresh_mode": "local_bin_symlinks",
+      "notes": "bin 심볼릭 링크 등록 명령줄 도구 수(--refresh-local로 자동 갱신 가능)"
+    },
+    "workspace_audit.snapshot": {
+      "fields": {
+        "audited_repos": 42,
+        "audit_date": "2026-12-20",
+        "meta_learning_repos": 33,
+        "meta_learning_percent": "78.6%",
+        "empty_tracks": 16,
+        "total_tracks": 17,
+        "solved_katas": 0,
+        "total_katas": 151,
+        "empty_facts": 30,
+        "facts_holders": 40,
+        "raw_parsed_repos": 10
+      },
+      "template": "`{audited_repos}`개 감사 · `{audit_date}` 기준",
+      "variants": {
+        "count": "**`{audited_repos}`개**(`{audit_date}` 기준)",
+        "meta_line": "메타·학습이 `{meta_learning_repos}/{audited_repos} ({meta_learning_percent})`. `freeride` 스캐폴딩(`빈 트랙 {empty_tracks}/{total_tracks}`, `풀이 {solved_katas}/{total_katas}`)",
+        "facts_ratio": "`{empty_facts}/{facts_holders}`",
+        "legend_breakdown": "감사 대상 `{audited_repos}`개 중 `facts.v1.json` 보유 `{facts_holders}`개 가운데 `{empty_facts}`개는 스냅샷 배열이 빈 상태(`0/0`)이고 원시 테스트·보안 산출물을 파싱하는 저장소는 `{raw_parsed_repos}`개"
+      },
+      "source_repo": "coralstay/workspace-audit",
+      "source_path": "README.md",
+      "last_verified_date": "2026-12-28",
+      "refresh_mode": "manual",
+      "notes": "workspace-audit 고정 시점 감사 스냅샷 수치"
+    },
+    "central_docs.private_archive": {
+      "fields": {
+        "prompts": 5217,
+        "sessions": 63,
+        "decisions": 995,
+        "books": 234
+      },
+      "template": "프롬프트 원장(`{prompts:,}`건 · `{sessions}`세션), 의사결정(`{decisions:,}`건), 서지 검증(`{books}`권)",
+      "source_repo": "coralstay/central-docs",
+      "source_path": "private repository",
+      "last_verified_date": "2026-12-28",
+      "refresh_mode": "manual",
+      "notes": "비공개 전환된 central-docs 아카이브 요약 수치(외부 공개 링크 제외)"
+    }
+  }
+}

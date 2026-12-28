@@ -6,10 +6,10 @@
 # license: AGPL-3.0-only
 # status: draft
 # created_date: '2026-12-20'
-# updated_date: '2026-12-22'
+# updated_date: '2026-12-28'
 # ---
-# [왜] 커밋된 슬림 헤더(assets/header-*.svg)·GraphQL 차트(assets/cards/*.svg)와 README 최근 활동·공개 저장소 디렉터리 슬롯이 렌더러·스냅샷과 어긋나거나 고아 SVG·배지·외부 URL·스크립트 태그가 혼입되는 회귀를 CI 단계에서 차단하기 위해 필요하다.
-# [동작] 입력: render_hero_svg 모듈, docs/stats/github-metrics.v1.json, assets/*.svg, assets/cards/*.svg, badges/*.svg, README.md -> 처리: XML 파싱, 보안 경계, --check 일치, 동적 PASS/FAIL 및 수치 전환, README 자산·배지 1:1 참조 대조 -> 출력: unittest 통과/실패 결과.
+# [왜] 커밋된 슬림 헤더(assets/header-*.svg)·GraphQL 차트(assets/cards/*.svg)와 README 블록·인라인 슬롯(github-metrics, tracked-values)이 렌더러·스냅샷과 어긋나거나 고아 SVG·배지·외부 URL·스크립트 태그가 혼입되는 회귀를 CI 단계에서 차단하기 위해 필요하다.
+# [동작] 입력: render_hero_svg 모듈, docs/stats/github-metrics.v1.json, docs/stats/tracked-values.v1.json, assets/*.svg, assets/cards/*.svg, badges/*.svg, README.md -> 처리: XML 파싱, 보안 경계, --check 일치, 동적 PASS/FAIL·인라인 슬롯 치환 및 미선언·미사용·미닫힘 거부, 로컬 원장 재계산, README 자산·배지 1:1 참조 대조 -> 출력: unittest 통과/실패 결과.
 # [확인] python3 -B -m unittest discover -s scripts -p "test_*.py" -v 실행 결과 통과.
 # [한계] 실제 브라우저·운영체제별 픽셀 단위 시각 렌더링 차이는 본 단위 테스트 범위 밖이며 rsvg-convert PNG 육안 검수로 별도 확인한다.
 """라이트·다크 슬림 헤더, GraphQL 활동·언어 SVG 차트 및 README 슬롯 단위 테스트."""
@@ -17,7 +17,9 @@
 from __future__ import annotations
 
 import copy
+from pathlib import Path
 import re
+import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 
@@ -56,6 +58,7 @@ class RenderHeroSvgUnitTest(unittest.TestCase):
             render_hero_svg.LIGHT_THEME, hub_status="FAIL", metrics=alt_metrics
         )
         self.assertIn("docsync v2 PASS", pass_header)
+        self.assertIn("2 core systems", pass_header)
         self.assertIn("51 public repos", pass_header)
         self.assertIn("docsync v2 FAIL", fail_header)
         self.assertIn(render_hero_svg.LIGHT_THEME.tones["red"][0], fail_header)
@@ -180,6 +183,170 @@ class RenderHeroSvgUnitTest(unittest.TestCase):
         badges_dir = render_hero_svg.REPO_ROOT / "badges"
         for svg_path in sorted(badges_dir.glob("*.svg")):
             self.assertIn(f"./badges/{svg_path.name}", readme_text, f"Unreferenced badge SVG: {svg_path.name}")
+
+    def test_inline_github_metrics_and_tracked_value_slots_sync_and_reject_drift(self) -> None:
+        sample_metrics = {
+            "observed_date": "2026-12-28",
+            "repositories": {
+                "public_total": 46,
+                "public_non_fork_total": 43,
+                "public_fork_total": 3,
+                "public_items": [
+                    {
+                        "name": "ebpf-wire-to-code-tracer",
+                        "description": "tracer",
+                        "url": "https://github.com/coralstay/ebpf-wire-to-code-tracer",
+                        "is_fork": False,
+                        "is_archived": False,
+                    }
+                ],
+            },
+            "contributions_1y": {"commits": 4304, "pull_requests": 522},
+            "latest_releases": [
+                {
+                    "repo": "ebpf-wire-to-code-tracer",
+                    "tag": "v2.1.0",
+                    "published_date": "2026-12-28",
+                    "url": "https://github.com/coralstay/ebpf-wire-to-code-tracer/releases/tag/v2.1.0",
+                }
+            ],
+            "recent_merged_prs": [],
+        }
+        sample_directory = {
+            "schema_version": 1,
+            "sections": [
+                {
+                    "id": "core",
+                    "title": "핵심",
+                    "repos": [
+                        {
+                            "name": "ebpf-wire-to-code-tracer",
+                            "summary": "커널 관측 도구(`kray`, `{latest_release_tag}`)입니다.",
+                        }
+                    ],
+                }
+            ],
+            "fallback_sections": {"non_fork_title": "기타", "fork_title": "포크"},
+        }
+        sample_tracked = {
+            "schema_version": 1,
+            "values": {
+                "demo.items": {
+                    "fields": {"count": 1234},
+                    "template": "`{count:,}`개",
+                    "variants": {"short": "{count}"},
+                    "source_repo": "coralstay/demo",
+                    "source_path": "README.md",
+                    "last_verified_date": "2026-12-28",
+                    "refresh_mode": "manual",
+                }
+            },
+        }
+        sample_markdown = "\n".join(
+            [
+                "<!-- gm:public.repos -->stale<!-- /gm:public.repos -->",
+                "<!-- gm:activity.1y.link -->stale<!-- /gm:activity.1y.link -->",
+                "<!-- gm:kray.release.badge -->stale<!-- /gm:kray.release.badge -->",
+                "<!-- gm:kray.release.link -->stale<!-- /gm:kray.release.link -->",
+                "<!-- tv:demo.items -->stale<!-- /tv:demo.items --> · <!-- tv:demo.items:short -->stale<!-- /tv:demo.items:short -->",
+                "예시 코드 스팬: `<!-- tv:undeclared -->raw<!-- /tv:undeclared -->`",
+                "```markdown",
+                "<!-- gm:undeclared -->raw<!-- /gm:undeclared -->",
+                "```",
+                render_hero_svg.METRICS_SLOT_START,
+                "old",
+                render_hero_svg.METRICS_SLOT_END,
+                render_hero_svg.REPO_DIRECTORY_SLOT_START,
+                "old",
+                render_hero_svg.REPO_DIRECTORY_SLOT_END,
+            ]
+        ) + "\n"
+
+        synced = render_hero_svg.sync_readme_slots(
+            sample_markdown,
+            sample_metrics,
+            directory=sample_directory,
+            tracked_values=sample_tracked,
+        )
+        self.assertIn("<!-- gm:public.repos -->**`46`개**(`비포크 43` · `포크 3`)<!-- /gm:public.repos -->", synced)
+        self.assertIn("`4,304`커밋 · `522` 병합 요청", synced)
+        self.assertIn("<!-- gm:kray.release.badge -->`릴리스 v2.1.0`<!-- /gm:kray.release.badge -->", synced)
+        self.assertIn("(`kray`, `v2.1.0`)", synced)
+        self.assertIn("<!-- tv:demo.items -->`1,234`개<!-- /tv:demo.items -->", synced)
+        self.assertIn("<!-- tv:demo.items:short -->1234<!-- /tv:demo.items:short -->", synced)
+        self.assertIn("`<!-- tv:undeclared -->raw<!-- /tv:undeclared -->`", synced)
+
+        with self.assertRaises(ValueError):
+            render_hero_svg._replace_inline_marker_slots(
+                "<!-- tv:unknown -->x<!-- /tv:unknown -->\n",
+                "tv",
+                {"demo.items": "1"},
+            )
+        with self.assertRaises(ValueError):
+            render_hero_svg._replace_inline_marker_slots(
+                "<!-- tv:demo.items -->unclosed\n",
+                "tv",
+                {"demo.items": "1"},
+            )
+        with self.assertRaises(ValueError):
+            render_hero_svg._replace_inline_marker_slots(
+                "no slots here\n",
+                "tv",
+                {"demo.items": "1"},
+            )
+
+    def test_refresh_local_tracked_values_and_inventory_report(self) -> None:
+        base_tracked = {
+            "schema_version": 1,
+            "values": {
+                "dev_toolchain.registered_repos": {
+                    "fields": {"count": 0},
+                    "template": "**`{count}`개**",
+                    "source_repo": "coralstay/dev-toolchain",
+                    "source_path": "workspace/repos.tsv",
+                    "last_verified_date": "2026-12-01",
+                    "refresh_mode": "local_repos_tsv",
+                },
+                "bin.tools_total": {
+                    "fields": {"count": 0},
+                    "template": "`{count}`종",
+                    "source_repo": "coralstay/bin",
+                    "source_path": "README.md",
+                    "last_verified_date": "2026-12-01",
+                    "refresh_mode": "local_bin_symlinks",
+                },
+            },
+        }
+        with tempfile.TemporaryDirectory() as temp_dir_name:
+            workspace_root = Path(temp_dir_name)
+            repos_tsv = workspace_root / "dev-tools" / "dev-toolchain" / "workspace" / "repos.tsv"
+            repos_tsv.parent.mkdir(parents=True, exist_ok=True)
+            repos_tsv.write_text("# comment\nrepo-a\turl-a\tantigravity\nrepo-b\turl-b\tclaude\n", encoding="utf-8")
+            bin_dir = workspace_root / "bin"
+            bin_dir.mkdir(parents=True, exist_ok=True)
+            target_file = workspace_root / "tool.py"
+            target_file.write_text("#!/usr/bin/env python3\n", encoding="utf-8")
+            (bin_dir / "tool-a").symlink_to(target_file)
+            (bin_dir / "tool-b").symlink_to(target_file)
+            (bin_dir / "README.md").write_text("not a symlink\n", encoding="utf-8")
+
+            refreshed, updated_keys = render_hero_svg.refresh_local_tracked_values(
+                base_tracked,
+                workspace_root,
+                today_iso="2026-12-28",
+            )
+            self.assertEqual(refreshed["values"]["dev_toolchain.registered_repos"]["fields"]["count"], 2)
+            self.assertEqual(refreshed["values"]["bin.tools_total"]["fields"]["count"], 2)
+            self.assertEqual(refreshed["values"]["bin.tools_total"]["last_verified_date"], "2026-12-28")
+            self.assertEqual(updated_keys, ["dev_toolchain.registered_repos=2", "bin.tools_total=2"])
+
+        inventory_output = render_hero_svg.format_tracked_inventory(
+            render_hero_svg.load_github_metrics(),
+            render_hero_svg.load_tracked_values(),
+        )
+        self.assertIn("[engine=github-metrics (daily GraphQL)]", inventory_output)
+        self.assertIn("[engine=tracked-values (docs/stats/tracked-values.v1.json)]", inventory_output)
+        self.assertIn("[engine=docsync (daily/weekly hub-summary.v1.json)]", inventory_output)
 
 
 if __name__ == "__main__":
