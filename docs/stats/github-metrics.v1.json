@@ -2,11 +2,11 @@
   "schema_version": 1,
   "source": "github_graphql_public",
   "login": "coralstay",
-  "observed_at_utc": "2026-12-28T09:17:16Z",
-  "observed_date": "2026-12-28",
+  "observed_at_utc": "2027-01-01T07:57:23Z",
+  "observed_date": "2027-01-01",
   "repositories": {
-    "public_total": 47,
-    "public_non_fork_total": 44,
+    "public_total": 48,
+    "public_non_fork_total": 45,
     "public_fork_total": 3,
     "public_items": [
       {
@@ -297,6 +297,13 @@
         "is_archived": false
       },
       {
+        "name": "runtime-journey",
+        "description": "",
+        "url": "https://github.com/coralstay/runtime-journey",
+        "is_fork": false,
+        "is_archived": false
+      },
+      {
         "name": "session-checkpoints",
         "description": "Programmable multi-repo agent session checkpoints CLI (ck) & Python SDK",
         "url": "https://github.com/coralstay/session-checkpoints",
@@ -341,11 +348,11 @@
     ]
   },
   "contributions_1y": {
-    "total": 4915,
-    "commits": 4327,
-    "pull_requests": 538,
+    "total": 4962,
+    "commits": 4352,
+    "pull_requests": 559,
     "issues": 0,
-    "repositories": 47,
+    "repositories": 48,
     "active_weeks": 21,
     "weekly_last_16": [
       114,
@@ -363,52 +370,52 @@
       369,
       612,
       404,
-      45
+      92
     ]
   },
   "languages": {
-    "total_bytes": 36970569,
+    "total_bytes": 38119787,
     "items": [
       {
         "name": "Python",
-        "bytes": 22756408,
-        "percent": 61.55,
+        "bytes": 23520744,
+        "percent": 61.7,
         "color": "#3572A5"
       },
       {
         "name": "Java",
-        "bytes": 6023493,
-        "percent": 16.29,
+        "bytes": 6203013,
+        "percent": 16.27,
         "color": "#b07219"
       },
       {
         "name": "TypeScript",
-        "bytes": 2776463,
-        "percent": 7.51,
+        "bytes": 2808799,
+        "percent": 7.37,
         "color": "#3178c6"
       },
       {
         "name": "Shell",
         "bytes": 2639112,
-        "percent": 7.14,
+        "percent": 6.92,
         "color": "#89e051"
       },
       {
         "name": "Swift",
         "bytes": 1088543,
-        "percent": 2.94,
+        "percent": 2.86,
         "color": "#F05138"
       },
       {
         "name": "C",
         "bytes": 607502,
-        "percent": 1.64,
+        "percent": 1.59,
         "color": "#555555"
       },
       {
         "name": "Other",
-        "bytes": 1079048,
-        "percent": 2.92,
+        "bytes": 1252074,
+        "percent": 3.28,
         "color": "#8b949e"
       }
     ]
@@ -429,46 +436,46 @@
   ],
   "recent_merged_prs": [
     {
+      "repo": "settlebook",
+      "number": 121,
+      "title": "feat(ci,docs,ops): Code-as-SSOT·문서 중복·OpenAPI 호환성 게이트 및 주간 통합 메일 리포트",
+      "merged_date": "2027-01-01",
+      "url": "https://github.com/coralstay/settlebook/pull/121"
+    },
+    {
+      "repo": "settlebook",
+      "number": 120,
+      "title": "feat(frontend,docs): 엣지 보안·훅 회복탄력성·전략 14 번들/웹바이탈 게이트 및 온보딩 C4 SVG 보정",
+      "merged_date": "2027-01-01",
+      "url": "https://github.com/coralstay/settlebook/pull/120"
+    },
+    {
+      "repo": "settlebook",
+      "number": 119,
+      "title": "feat(security,concurrency): P0 전략 02·03·04·15 구현 및 멀티-서브에이전트 백엔드 감사 결함 수정",
+      "merged_date": "2027-01-01",
+      "url": "https://github.com/coralstay/settlebook/pull/119"
+    },
+    {
       "repo": "basisbook",
-      "number": 7,
-      "title": "feat(spec): complete 28 user use cases, bidirectional code-sync gate, ADR-0002, and license/billing hygiene",
-      "merged_date": "2026-12-28",
-      "url": "https://github.com/coralstay/basisbook/pull/7"
-    },
-    {
-      "repo": "settlebook",
-      "number": 108,
-      "title": "feat(ingestion,infra,ops): Pub/Sub 원시 웹훅 내구 버퍼와 3대 장애(Valkey·DB·WAS) 실측 훈련·런북 다이어그램",
-      "merged_date": "2026-12-28",
-      "url": "https://github.com/coralstay/settlebook/pull/108"
+      "number": 19,
+      "title": "feat(stage4): wire role workspaces, enterprise EARS SRS, Z3 6-property formal specs, and live integration",
+      "merged_date": "2027-01-01",
+      "url": "https://github.com/coralstay/basisbook/pull/19"
     },
     {
       "repo": "basisbook",
-      "number": 5,
-      "title": "chore: rename project, package, docs, and infra from factdiff to basisbook",
-      "merged_date": "2026-12-28",
-      "url": "https://github.com/coralstay/basisbook/pull/5"
+      "number": 18,
+      "title": "feat(stage3): implement treasury, valuation, Korea tax/K-IFRS, acquisition DD, and audit hash ledger (69/69 UCs)",
+      "merged_date": "2027-01-01",
+      "url": "https://github.com/coralstay/basisbook/pull/18"
     },
     {
-      "repo": "docsync",
-      "number": 3,
-      "title": "feat(v2.2): add tracked_values_json, json_scalars, multi-doc shared slots, and audit-numbers",
-      "merged_date": "2026-12-28",
-      "url": "https://github.com/coralstay/docsync/pull/3"
-    },
-    {
-      "repo": "settlebook",
-      "number": 107,
-      "title": "feat(docs,ci): GitHub Pages 교안·코드 엄격 동기화 CI 게이트 및 HTML 폴백·해부 링크 검증 추가",
-      "merged_date": "2026-12-28",
-      "url": "https://github.com/coralstay/settlebook/pull/107"
-    },
-    {
-      "repo": "settlebook",
-      "number": 106,
-      "title": "feat(infra,ops): Terraform Git 태그(infra-prod-*) 롤백 안전성 게이트·워크트리 CLI 구축 및 Issue #94 사후 회고 최종 마감",
-      "merged_date": "2026-12-28",
-      "url": "https://github.com/coralstay/settlebook/pull/106"
+      "repo": "basisbook",
+      "number": 17,
+      "title": "feat(stage2): add labor_hr_kr, facility_mgmt, and remodeling_permit domains (12 UCs, 12 API routes)",
+      "merged_date": "2027-01-01",
+      "url": "https://github.com/coralstay/basisbook/pull/17"
     }
   ]
 }
