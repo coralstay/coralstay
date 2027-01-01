@@ -113,7 +113,7 @@
 
 - **비공개 아카이브 (`central-docs`, private)**: <!-- tv:central_docs.private_archive -->프롬프트 원장(`5,217`건 · `63`세션), 의사결정(`995`건), 서지 검증(`234`권)<!-- /tv:central_docs.private_archive -->은 개인 로그·내부 문맥이 포함되어 비공개 저장소로 전환 관리합니다 *(수집 파이프라인 구현: [`central-docs-collector`](https://github.com/coralstay/central-docs-collector))*.
 - **자가 감사 · 실행 근거 추가 링크**: [학습 트랙 감사 (`docs/05`)](https://github.com/coralstay/workspace-audit/blob/main/docs/05-freeride-tracks-audit.md) · [훅 보안 한계 (`03-미결-사항.md`)](https://github.com/coralstay/claude-code-agile-hooks/blob/main/design/4-구현-계획서/03-미결-사항.md) · [`agile-hooks` 가이드](https://github.com/coralstay/claude-code-agile-hooks/blob/main/docs/GUIDE.md) · [`repos.tsv`](https://github.com/coralstay/dev-toolchain/blob/main/workspace/repos.tsv) · [`bin` 허브](https://github.com/coralstay/bin/blob/main/README.md)
-- **공개 활동 스냅샷 · 동적 수치 원장 · 허브**: <!-- gm:activity.1y.link -->[GitHub GraphQL 스냅샷 (`4,352`커밋 · `559` 병합 요청)](./docs/stats/github-metrics.v1.json)<!-- /gm:activity.1y.link --> · [가변 지표 추적 원장 (`docs/stats/tracked-values.v1.json`)](./docs/stats/tracked-values.v1.json) · [통합 검증 허브 (`docs/docsync/HUB.md`)](./docs/docsync/HUB.md) · [프로필 문서 색인 (`docs/README.md`)](./docs/README.md)
+- **공개 활동 스냅샷 · 동적 수치 원장 · 허브**: <!-- gm:activity.1y.link -->[GitHub GraphQL 스냅샷 (`4,354`커밋 · `560` 병합 요청)](./docs/stats/github-metrics.v1.json)<!-- /gm:activity.1y.link --> · [가변 지표 추적 원장 (`docs/stats/tracked-values.v1.json`)](./docs/stats/tracked-values.v1.json) · [통합 검증 허브 (`docs/docsync/HUB.md`)](./docs/docsync/HUB.md) · [프로필 문서 색인 (`docs/README.md`)](./docs/README.md)
 
 </details>
 
@@ -143,12 +143,12 @@
 
 | 저장소 | 병합 요청 | 병합일 |
 | :--- | :--- | :---: |
+| **`basisbook`** | [#20 feat(docs): pre-render all 25 Mermaid diagrams to sanitized static SVGs…](https://github.com/coralstay/basisbook/pull/20) | `2027-01-01` |
 | **`settlebook`** | [#121 feat(ci,docs,ops): Code-as-SSOT·문서 중복·OpenAPI 호환성 게이트 및 주간 통합 메일 리포트](https://github.com/coralstay/settlebook/pull/121) | `2027-01-01` |
 | **`settlebook`** | [#120 feat(frontend,docs): 엣지 보안·훅 회복탄력성·전략 14 번들/웹바이탈 게이트 및 온보딩 C4 SVG 보정](https://github.com/coralstay/settlebook/pull/120) | `2027-01-01` |
 | **`settlebook`** | [#119 feat(security,concurrency): P0 전략 02·03·04·15 구현 및 멀티-서브에이전트 백엔드 감사 결함…](https://github.com/coralstay/settlebook/pull/119) | `2027-01-01` |
 | **`basisbook`** | [#19 feat(stage4): wire role workspaces, enterprise EARS SRS, Z3 6-property…](https://github.com/coralstay/basisbook/pull/19) | `2027-01-01` |
 | **`basisbook`** | [#18 feat(stage3): implement treasury, valuation, Korea tax/K-IFRS, acquisit…](https://github.com/coralstay/basisbook/pull/18) | `2027-01-01` |
-| **`basisbook`** | [#17 feat(stage2): add labor_hr_kr, facility_mgmt, and remodeling_permit dom…](https://github.com/coralstay/basisbook/pull/17) | `2027-01-01` |
 <!-- github-metrics:end id="recent.activity" -->
 
 </details>
