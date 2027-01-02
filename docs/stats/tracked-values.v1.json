@@ -92,18 +92,20 @@
         "pillars": 13,
         "papers": 72,
         "pdf_count": 56,
-        "code_links": 146,
+        "code_links": 187,
+        "full_catalog": 254,
+        "external_doi": 81,
         "audit_count": 42
       },
-      "template": "{pillars}대 기둥 `{papers}`편(`{pdf_count}`편 PDF·`{code_links}`건 코드 대조), `{audit_count}`건 인용 감사",
+      "template": "{pillars}대 기둥 `{papers}`편(`{pdf_count}`편 PDF·`{code_links}`건 코드 대조) · 전체 인용 `{full_catalog}`편 + 외부 DOI `{external_doi}`건 · `{audit_count}`건 인용 감사",
       "variants": {
-        "count": "문헌 `{papers}`편"
+        "count": "문헌 `{papers}`편(전체 `{full_catalog}`편)"
       },
       "source_repo": "coralstay/papers-i-must-read",
       "source_path": "docs/01-ESSENTIAL_CANON_TOP_TIER.md",
-      "last_verified_date": "2026-12-28",
+      "last_verified_date": "2027-01-02",
       "refresh_mode": "manual",
-      "notes": "papers-i-must-read 기둥·편수·PDF·코드 대조·인용 감사 건수"
+      "notes": "papers-i-must-read 기둥·핵심 72편·PDF·origin/main 코드 대조 187건·전체 인용 254편·외부 DOI 81건·인용 감사 42건"
     },
     "dev_toolchain.registered_repos": {
       "fields": {
