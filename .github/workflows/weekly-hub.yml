@@ -47,32 +47,28 @@ jobs:
         id: clone-downstream
         run: |
           mkdir -p "$RUNNER_TEMP/workspace/dev-tools" "$RUNNER_TEMP/workspace/toy-project"
-          git clone --depth 1 https://github.com/coralstay/pdf-flow-server.git "$RUNNER_TEMP/workspace/toy-project/pdf-flow-server"
-          git clone --depth 1 https://github.com/coralstay/settlebook.git "$RUNNER_TEMP/workspace/toy-project/settlebook"
-          git clone --depth 1 https://github.com/coralstay/docsync.git "$RUNNER_TEMP/workspace/docsync"
-          git clone --depth 1 https://github.com/coralstay/ebpf-wire-to-code-tracer.git "$RUNNER_TEMP/workspace/dev-tools/ebpf-wire-to-code-tracer"
-          git clone --depth 1 https://github.com/coralstay/enclave-ssh-queue.git "$RUNNER_TEMP/workspace/enclave-ssh-queue"
-          git clone --depth 1 https://github.com/coralstay/canary-rollout-lab.git "$RUNNER_TEMP/workspace/canary-rollout-lab"
-          git clone --depth 1 https://github.com/coralstay/pg-orm-boundary-lab.git "$RUNNER_TEMP/workspace/pg-orm-boundary-lab"
-          git clone --depth 1 https://github.com/coralstay/pdf-flow-markdown.git "$RUNNER_TEMP/workspace/toy-project/pdf-flow-markdown"
-          git clone --depth 1 https://github.com/coralstay/refactoring-mechanical.git "$RUNNER_TEMP/workspace/dev-tools/refactoring-mechanical"
-          git clone --depth 1 https://github.com/coralstay/refactoring-domain.git "$RUNNER_TEMP/workspace/dev-tools/refactoring-domain"
-          git clone --depth 1 https://github.com/coralstay/cli-showcase.git "$RUNNER_TEMP/workspace/cli-showcase"
-          git clone --depth 1 https://github.com/coralstay/papers-i-must-read.git "$RUNNER_TEMP/workspace/papers-i-must-read"
+          git clone --depth 1 https://github.com/coralstay/app-settlebook.git "$RUNNER_TEMP/workspace/toy-project/app-settlebook"
+          git clone --depth 1 https://github.com/coralstay/app-basisbook.git "$RUNNER_TEMP/workspace/app-basisbook"
+          git clone --depth 1 https://github.com/coralstay/cli-docsync-doc-integrity.git "$RUNNER_TEMP/workspace/cli-docsync-doc-integrity"
+          git clone --depth 1 https://github.com/coralstay/cli-krayctl-ebpf-latency-tracer.git "$RUNNER_TEMP/workspace/dev-tools/cli-krayctl-ebpf-latency-tracer"
+          git clone --depth 1 https://github.com/coralstay/cli-enclave-ssh-queue-hardware-gate.git "$RUNNER_TEMP/workspace/cli-enclave-ssh-queue-hardware-gate"
+          git clone --depth 1 https://github.com/coralstay/cli-canary-rollout-cloudrun-deployer.git "$RUNNER_TEMP/workspace/cli-canary-rollout-cloudrun-deployer"
+          git clone --depth 1 https://github.com/coralstay/cli-refactoring-mechanical-plan.git "$RUNNER_TEMP/workspace/dev-tools/cli-refactoring-mechanical-plan"
+          git clone --depth 1 https://github.com/coralstay/cli-refactoring-domain-verifier.git "$RUNNER_TEMP/workspace/dev-tools/cli-refactoring-domain-verifier"
+          git clone --depth 1 https://github.com/coralstay/web-cli-showcase.git "$RUNNER_TEMP/workspace/web-cli-showcase"
+          git clone --depth 1 https://github.com/coralstay/docs-papers-i-must-read.git "$RUNNER_TEMP/workspace/docs-papers-i-must-read"
           ALL_FACTS_OK="true"
           for rel in \
-            "toy-project/pdf-flow-server" \
-            "toy-project/settlebook" \
-            "docsync" \
-            "dev-tools/ebpf-wire-to-code-tracer" \
-            "enclave-ssh-queue" \
-            "canary-rollout-lab" \
-            "pg-orm-boundary-lab" \
-            "toy-project/pdf-flow-markdown" \
-            "dev-tools/refactoring-mechanical" \
-            "dev-tools/refactoring-domain" \
-            "cli-showcase" \
-            "papers-i-must-read"; do
+            "toy-project/app-settlebook" \
+            "app-basisbook" \
+            "cli-docsync-doc-integrity" \
+            "dev-tools/cli-krayctl-ebpf-latency-tracer" \
+            "cli-enclave-ssh-queue-hardware-gate" \
+            "cli-canary-rollout-cloudrun-deployer" \
+            "dev-tools/cli-refactoring-mechanical-plan" \
+            "dev-tools/cli-refactoring-domain-verifier" \
+            "web-cli-showcase" \
+            "docs-papers-i-must-read"; do
             if [ ! -f "$RUNNER_TEMP/workspace/$rel/docs/docsync/facts.v1.json" ]; then
               ALL_FACTS_OK="false"
             fi
@@ -81,7 +77,7 @@ jobs:
 
       - name: Sync zero-trust docsync v2.1 hub and README slots (when downstream facts are merged)
         if: steps.clone-downstream.outputs.docsync_ready == 'true'
-        uses: coralstay/docsync/actions/hub@72af3e40225236dafcda09ea668db8650ca8585f # v2.1.0
+        uses: coralstay/cli-docsync-doc-integrity/actions/hub@72af3e40225236dafcda09ea668db8650ca8585f # v2.1.0
         with:
           target_path: "."
           workspace_root: ${{ runner.temp }}/workspace
