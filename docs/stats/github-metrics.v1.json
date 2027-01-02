@@ -2,12 +2,12 @@
   "schema_version": 1,
   "source": "github_graphql_public",
   "login": "coralstay",
-  "observed_at_utc": "2027-01-01T09:13:56Z",
-  "observed_date": "2027-01-01",
+  "observed_at_utc": "2027-01-02T08:45:27Z",
+  "observed_date": "2027-01-02",
   "repositories": {
-    "public_total": 48,
-    "public_non_fork_total": 45,
-    "public_fork_total": 3,
+    "public_total": 41,
+    "public_non_fork_total": 40,
+    "public_fork_total": 1,
     "public_items": [
       {
         "name": ".github",
@@ -104,13 +104,6 @@
         "name": "coralstay-software-factory",
         "description": "[software-factory] Sigkill Foundry 아키텍처 및 설계 문서(SDD) 저장소",
         "url": "https://github.com/coralstay/coralstay-software-factory",
-        "is_fork": false,
-        "is_archived": false
-      },
-      {
-        "name": "crawl-forge",
-        "description": "Design-only specification for a compliance-first web scraping platform (0 lines of app code, 7-round cross-verified)",
-        "url": "https://github.com/coralstay/crawl-forge",
         "is_fork": false,
         "is_archived": false
       },
@@ -213,20 +206,6 @@
         "is_archived": false
       },
       {
-        "name": "langgraph",
-        "description": "Build resilient agents.",
-        "url": "https://github.com/coralstay/langgraph",
-        "is_fork": true,
-        "is_archived": false
-      },
-      {
-        "name": "llama_index",
-        "description": "LlamaIndex is the document processing platform for AI",
-        "url": "https://github.com/coralstay/llama_index",
-        "is_fork": true,
-        "is_archived": false
-      },
-      {
         "name": "networking",
         "description": "Computer networking, HTTP, data communications, and protocols handcrafted track (freeride)",
         "url": "https://github.com/coralstay/networking",
@@ -234,37 +213,9 @@
         "is_archived": false
       },
       {
-        "name": "omnivim",
-        "description": "[dev-tools] JetBrains·VS Code·CLI 통합 Vim 키바인딩 & 123개 실습 드릴",
-        "url": "https://github.com/coralstay/omnivim",
-        "is_fork": false,
-        "is_archived": false
-      },
-      {
         "name": "papers-i-must-read",
-        "description": "알아가는 즐거움 중심의 논문 읽기 전략 · GoodNotes 5블록 필기 템플릿 · coralstay 전체 49개 저장소(공개 47 · 비공개 2)와 연결된 13대 기둥 72편 원문·코드 대조 아카이브",
+        "description": "직관 반증 훈련 45분 논문 읽기 전략, GoodNotes 벡터 템플릿 3종, coralstay 52개 저장소 연결 72편 핵심 정본 및 전체 인용 254편(+외부 DOI 81건) 정본 아카이브",
         "url": "https://github.com/coralstay/papers-i-must-read",
-        "is_fork": false,
-        "is_archived": false
-      },
-      {
-        "name": "pdf-flow-markdown",
-        "description": "Reading-flow-preserving image-PDF to Portable Markdown specification (flow.ir.v1 / pmd.v2), OmniDocBench benchmark harness, and local CLI",
-        "url": "https://github.com/coralstay/pdf-flow-markdown",
-        "is_fork": false,
-        "is_archived": false
-      },
-      {
-        "name": "pdf-flow-server",
-        "description": "Async PDF-to-Portable-Markdown conversion server (Python 3.14, FastAPI, Celery, RabbitMQ, PostgreSQL 17, Cloud Run v2)",
-        "url": "https://github.com/coralstay/pdf-flow-server",
-        "is_fork": false,
-        "is_archived": false
-      },
-      {
-        "name": "pg-orm-boundary-lab",
-        "description": "[Stopped due to cloud cost] PostgreSQL 18 & Hibernate 7 6-axis persistence boundary lab (V5) — Tier-0 smoke & 9-agent integrity audit published; Tier-1 performance unverified",
-        "url": "https://github.com/coralstay/pg-orm-boundary-lab",
         "is_fork": false,
         "is_archived": false
       },
@@ -348,11 +299,11 @@
     ]
   },
   "contributions_1y": {
-    "total": 4965,
-    "commits": 4354,
-    "pull_requests": 560,
+    "total": 4869,
+    "commits": 4282,
+    "pull_requests": 543,
     "issues": 0,
-    "repositories": 48,
+    "repositories": 41,
     "active_weeks": 21,
     "weekly_last_16": [
       114,
@@ -362,60 +313,60 @@
       290,
       420,
       471,
-      249,
-      188,
-      120,
+      243,
+      181,
+      119,
       84,
       172,
-      369,
-      612,
-      404,
-      95
+      361,
+      509,
+      383,
+      145
     ]
   },
   "languages": {
-    "total_bytes": 38242246,
+    "total_bytes": 36322116,
     "items": [
       {
         "name": "Python",
-        "bytes": 23642422,
-        "percent": 61.82,
+        "bytes": 22013934,
+        "percent": 60.61,
         "color": "#3572A5"
       },
       {
         "name": "Java",
-        "bytes": 6203116,
-        "percent": 16.22,
+        "bytes": 6010849,
+        "percent": 16.55,
         "color": "#b07219"
       },
       {
         "name": "TypeScript",
-        "bytes": 2808799,
-        "percent": 7.34,
+        "bytes": 2757550,
+        "percent": 7.59,
         "color": "#3178c6"
       },
       {
         "name": "Shell",
-        "bytes": 2639112,
-        "percent": 6.9,
+        "bytes": 2600219,
+        "percent": 7.16,
         "color": "#89e051"
       },
       {
         "name": "Swift",
         "bytes": 1088543,
-        "percent": 2.85,
+        "percent": 3.0,
         "color": "#F05138"
       },
       {
         "name": "C",
-        "bytes": 607502,
-        "percent": 1.59,
+        "bytes": 616518,
+        "percent": 1.7,
         "color": "#555555"
       },
       {
         "name": "Other",
-        "bytes": 1252752,
-        "percent": 3.28,
+        "bytes": 1234503,
+        "percent": 3.4,
         "color": "#8b949e"
       }
     ]
@@ -437,45 +388,45 @@
   "recent_merged_prs": [
     {
       "repo": "basisbook",
-      "number": 20,
-      "title": "feat(docs): pre-render all 25 Mermaid diagrams to sanitized static SVGs under strict CSP",
-      "merged_date": "2027-01-01",
-      "url": "https://github.com/coralstay/basisbook/pull/20"
-    },
-    {
-      "repo": "settlebook",
-      "number": 121,
-      "title": "feat(ci,docs,ops): Code-as-SSOT·문서 중복·OpenAPI 호환성 게이트 및 주간 통합 메일 리포트",
-      "merged_date": "2027-01-01",
-      "url": "https://github.com/coralstay/settlebook/pull/121"
-    },
-    {
-      "repo": "settlebook",
-      "number": 120,
-      "title": "feat(frontend,docs): 엣지 보안·훅 회복탄력성·전략 14 번들/웹바이탈 게이트 및 온보딩 C4 SVG 보정",
-      "merged_date": "2027-01-01",
-      "url": "https://github.com/coralstay/settlebook/pull/120"
-    },
-    {
-      "repo": "settlebook",
-      "number": 119,
-      "title": "feat(security,concurrency): P0 전략 02·03·04·15 구현 및 멀티-서브에이전트 백엔드 감사 결함 수정",
-      "merged_date": "2027-01-01",
-      "url": "https://github.com/coralstay/settlebook/pull/119"
+      "number": 34,
+      "title": "docs(agents): add AGENTS.md auto-handoff rule for next-session continuity",
+      "merged_date": "2027-01-02",
+      "url": "https://github.com/coralstay/basisbook/pull/34"
     },
     {
       "repo": "basisbook",
-      "number": 19,
-      "title": "feat(stage4): wire role workspaces, enterprise EARS SRS, Z3 6-property formal specs, and live integration",
-      "merged_date": "2027-01-01",
-      "url": "https://github.com/coralstay/basisbook/pull/19"
+      "number": 33,
+      "title": "docs(handoff): add NEXT_SESSION_HANDOFF memo with resume commands and D01-D38 continuity",
+      "merged_date": "2027-01-02",
+      "url": "https://github.com/coralstay/basisbook/pull/33"
     },
     {
       "repo": "basisbook",
-      "number": 18,
-      "title": "feat(stage3): implement treasury, valuation, Korea tax/K-IFRS, acquisition DD, and audit hash ledger (69/69 UCs)",
+      "number": 32,
+      "title": "docs(actors): add 17 per-actor handbooks (A01-A17) and interactive GitHub Pages actor reader",
+      "merged_date": "2027-01-02",
+      "url": "https://github.com/coralstay/basisbook/pull/32"
+    },
+    {
+      "repo": "basisbook",
+      "number": 31,
+      "title": "docs(api-policy): add TLA+ models (idempotency + VPC JWT rotation) and re-verified ADR-0003 / API_POLICY",
       "merged_date": "2027-01-01",
-      "url": "https://github.com/coralstay/basisbook/pull/18"
+      "url": "https://github.com/coralstay/basisbook/pull/31"
+    },
+    {
+      "repo": "settlebook",
+      "number": 124,
+      "title": "chore(formal,docs): remove TLA+ artifacts and deduplicate docs to single SSOT pointers",
+      "merged_date": "2027-01-01",
+      "url": "https://github.com/coralstay/settlebook/pull/124"
+    },
+    {
+      "repo": "basisbook",
+      "number": 30,
+      "title": "feat(pages): port settlebook 12-dimension GitHub Pages showcase and add 1-page parity inventory",
+      "merged_date": "2027-01-01",
+      "url": "https://github.com/coralstay/basisbook/pull/30"
     }
   ]
 }

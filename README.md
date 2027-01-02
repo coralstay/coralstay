@@ -109,11 +109,11 @@
 <details>
 <summary><strong>집계 기준 범례 · 비공개 아카이브 · 1차 원문 근거</strong> — 저장소 수 대조 · 동적 수치 원장 · 감사 링크</summary>
 
-> **집계 기준 범례**: GitHub 공개 스냅샷 기준 공개 저장소는 <!-- gm:public.repos -->**`48`개**(`비포크 45` · `포크 3`)<!-- /gm:public.repos -->, 로컬 `workspace-audit` 감사 대상은 <!-- tv:workspace_audit.snapshot:count -->**`42`개**(`2026-12-20` 기준)<!-- /tv:workspace_audit.snapshot:count -->, `dev-toolchain` 등록 원장은 <!-- tv:dev_toolchain.registered_repos -->**`44`개**<!-- /tv:dev_toolchain.registered_repos -->입니다. <!-- tv:workspace_audit.snapshot:legend_breakdown -->감사 대상 `42`개 중 `facts.v1.json` 보유 `40`개 가운데 `30`개는 스냅샷 배열이 빈 상태(`0/0`)이고 원시 테스트·보안 산출물을 파싱하는 저장소는 `10`개<!-- /tv:workspace_audit.snapshot:legend_breakdown -->이며, 통합 검증 허브([`HUB.md`](./docs/docsync/HUB.md))는 이 `10`개와 실시간 검증 대상 `2`개(강등 저장소 포함) 총 <!-- ds:hub.counts.legend -->**`12`개**(`41/41 PASS`)<!-- /ds:hub.counts.legend -->를 집계합니다.
+> **집계 기준 범례**: GitHub 공개 스냅샷 기준 공개 저장소는 <!-- gm:public.repos -->**`41`개**(`비포크 40` · `포크 1`)<!-- /gm:public.repos -->, 로컬 `workspace-audit` 감사 대상은 <!-- tv:workspace_audit.snapshot:count -->**`42`개**(`2026-12-20` 기준)<!-- /tv:workspace_audit.snapshot:count -->, `dev-toolchain` 등록 원장은 <!-- tv:dev_toolchain.registered_repos -->**`44`개**<!-- /tv:dev_toolchain.registered_repos -->입니다. <!-- tv:workspace_audit.snapshot:legend_breakdown -->감사 대상 `42`개 중 `facts.v1.json` 보유 `40`개 가운데 `30`개는 스냅샷 배열이 빈 상태(`0/0`)이고 원시 테스트·보안 산출물을 파싱하는 저장소는 `10`개<!-- /tv:workspace_audit.snapshot:legend_breakdown -->이며, 통합 검증 허브([`HUB.md`](./docs/docsync/HUB.md))는 이 `10`개와 실시간 검증 대상 `2`개(강등 저장소 포함) 총 <!-- ds:hub.counts.legend -->**`12`개**(`41/41 PASS`)<!-- /ds:hub.counts.legend -->를 집계합니다.
 
 - **비공개 아카이브 (`central-docs`, private)**: <!-- tv:central_docs.private_archive -->프롬프트 원장(`5,217`건 · `63`세션), 의사결정(`995`건), 서지 검증(`234`권)<!-- /tv:central_docs.private_archive -->은 개인 로그·내부 문맥이 포함되어 비공개 저장소로 전환 관리합니다 *(수집 파이프라인 구현: [`central-docs-collector`](https://github.com/coralstay/central-docs-collector))*.
 - **자가 감사 · 실행 근거 추가 링크**: [학습 트랙 감사 (`docs/05`)](https://github.com/coralstay/workspace-audit/blob/main/docs/05-freeride-tracks-audit.md) · [훅 보안 한계 (`03-미결-사항.md`)](https://github.com/coralstay/claude-code-agile-hooks/blob/main/design/4-구현-계획서/03-미결-사항.md) · [`agile-hooks` 가이드](https://github.com/coralstay/claude-code-agile-hooks/blob/main/docs/GUIDE.md) · [`repos.tsv`](https://github.com/coralstay/dev-toolchain/blob/main/workspace/repos.tsv) · [`bin` 허브](https://github.com/coralstay/bin/blob/main/README.md)
-- **공개 활동 스냅샷 · 동적 수치 원장 · 허브**: <!-- gm:activity.1y.link -->[GitHub GraphQL 스냅샷 (`4,354`커밋 · `560` 병합 요청)](./docs/stats/github-metrics.v1.json)<!-- /gm:activity.1y.link --> · [가변 지표 추적 원장 (`docs/stats/tracked-values.v1.json`)](./docs/stats/tracked-values.v1.json) · [통합 검증 허브 (`docs/docsync/HUB.md`)](./docs/docsync/HUB.md) · [프로필 문서 색인 (`docs/README.md`)](./docs/README.md)
+- **공개 활동 스냅샷 · 동적 수치 원장 · 허브**: <!-- gm:activity.1y.link -->[GitHub GraphQL 스냅샷 (`4,282`커밋 · `543` 병합 요청)](./docs/stats/github-metrics.v1.json)<!-- /gm:activity.1y.link --> · [가변 지표 추적 원장 (`docs/stats/tracked-values.v1.json`)](./docs/stats/tracked-values.v1.json) · [통합 검증 허브 (`docs/docsync/HUB.md`)](./docs/docsync/HUB.md) · [프로필 문서 색인 (`docs/README.md`)](./docs/README.md)
 
 </details>
 
@@ -130,7 +130,7 @@
 <summary><strong>최근 릴리스 · 공개 코드 병합 요청</strong> · <code>GraphQL 스냅샷</code> — 최신 태그 · 최근 코드 변경</summary>
 
 <!-- github-metrics:start id="recent.activity" -->
-> **기준일**: `2027-01-01` · GitHub GraphQL 공개 스냅샷([`docs/stats/github-metrics.v1.json`](./docs/stats/github-metrics.v1.json)) 기준이며, 비공개 저장소와 프로필 메타 저장소(`coralstay`) 자체 문서 병합 요청은 제외했습니다.
+> **기준일**: `2027-01-02` · GitHub GraphQL 공개 스냅샷([`docs/stats/github-metrics.v1.json`](./docs/stats/github-metrics.v1.json)) 기준이며, 비공개 저장소와 프로필 메타 저장소(`coralstay`) 자체 문서 병합 요청은 제외했습니다.
 
 ### 최신 태그 릴리스
 
@@ -143,21 +143,21 @@
 
 | 저장소 | 병합 요청 | 병합일 |
 | :--- | :--- | :---: |
-| **`basisbook`** | [#20 feat(docs): pre-render all 25 Mermaid diagrams to sanitized static SVGs…](https://github.com/coralstay/basisbook/pull/20) | `2027-01-01` |
-| **`settlebook`** | [#121 feat(ci,docs,ops): Code-as-SSOT·문서 중복·OpenAPI 호환성 게이트 및 주간 통합 메일 리포트](https://github.com/coralstay/settlebook/pull/121) | `2027-01-01` |
-| **`settlebook`** | [#120 feat(frontend,docs): 엣지 보안·훅 회복탄력성·전략 14 번들/웹바이탈 게이트 및 온보딩 C4 SVG 보정](https://github.com/coralstay/settlebook/pull/120) | `2027-01-01` |
-| **`settlebook`** | [#119 feat(security,concurrency): P0 전략 02·03·04·15 구현 및 멀티-서브에이전트 백엔드 감사 결함…](https://github.com/coralstay/settlebook/pull/119) | `2027-01-01` |
-| **`basisbook`** | [#19 feat(stage4): wire role workspaces, enterprise EARS SRS, Z3 6-property…](https://github.com/coralstay/basisbook/pull/19) | `2027-01-01` |
-| **`basisbook`** | [#18 feat(stage3): implement treasury, valuation, Korea tax/K-IFRS, acquisit…](https://github.com/coralstay/basisbook/pull/18) | `2027-01-01` |
+| **`basisbook`** | [#34 docs(agents): add AGENTS.md auto-handoff rule for next-session continui…](https://github.com/coralstay/basisbook/pull/34) | `2027-01-02` |
+| **`basisbook`** | [#33 docs(handoff): add NEXT_SESSION_HANDOFF memo with resume commands and D…](https://github.com/coralstay/basisbook/pull/33) | `2027-01-02` |
+| **`basisbook`** | [#32 docs(actors): add 17 per-actor handbooks (A01-A17) and interactive GitH…](https://github.com/coralstay/basisbook/pull/32) | `2027-01-02` |
+| **`basisbook`** | [#31 docs(api-policy): add TLA+ models (idempotency + VPC JWT rotation) and…](https://github.com/coralstay/basisbook/pull/31) | `2027-01-01` |
+| **`settlebook`** | [#124 chore(formal,docs): remove TLA+ artifacts and deduplicate docs to singl…](https://github.com/coralstay/settlebook/pull/124) | `2027-01-01` |
+| **`basisbook`** | [#30 feat(pages): port settlebook 12-dimension GitHub Pages showcase and add…](https://github.com/coralstay/basisbook/pull/30) | `2027-01-01` |
 <!-- github-metrics:end id="recent.activity" -->
 
 </details>
 
 <!-- github-metrics:start id="repo.directory" -->
 <details>
-<summary><strong>공개 저장소 전체 목록</strong> · <code>48 (비포크 45 · 포크 3)</code> — 주제별 coralstay 공개 저장소 디렉터리</summary>
+<summary><strong>공개 저장소 전체 목록</strong> · <code>41 (비포크 40 · 포크 1)</code> — 주제별 coralstay 공개 저장소 디렉터리</summary>
 
-> GitHub `GraphQL` 공개 스냅샷([`docs/stats/github-metrics.v1.json`](./docs/stats/github-metrics.v1.json), 기준일 `2027-01-01`) 기준 공개 저장소 **`48`개**(`비포크 45` · `포크 3`, `Backlog.md` 포크 1개는 AI 개발 실험 1에 포함)를 자동 집계했습니다 *(비공개 저장소는 제외하며, 스냅샷 기준일 이후 공개·비공개 전환된 저장소는 다음 일일 자동 동기화에서 자동 반영됩니다)*.
+> GitHub `GraphQL` 공개 스냅샷([`docs/stats/github-metrics.v1.json`](./docs/stats/github-metrics.v1.json), 기준일 `2027-01-02`) 기준 공개 저장소 **`41`개**(`비포크 40` · `포크 1`, `Backlog.md` 포크 1개는 AI 개발 실험 1에 포함)를 자동 집계했습니다 *(비공개 저장소는 제외하며, 스냅샷 기준일 이후 공개·비공개 전환된 저장소는 다음 일일 자동 동기화에서 자동 반영됩니다)*.
 
 ### 핵심 프로젝트 · 배포 검증 랩 (4개)
 - [**`settlebook`**](https://github.com/coralstay/settlebook): 외식 프랜차이즈·다점포의 배달 매출을 통합 정산하고 불변 복식부기 원장과 회계 전표를 발행·대사하는 백엔드·웹 플랫폼입니다. `Java 25`, `Spring Boot 4.2`, `PostgreSQL 18` 행 수준 보안, `Next.js` 운영 콘솔, `Cloud Run v2` 서버리스 배포 및 반증 기반 코드베이스 해부 9장 쇼케이스를 포함합니다.
@@ -175,7 +175,7 @@
 - [**`workspace-audit`**](https://github.com/coralstay/workspace-audit): 2026-12-20 기준 로컬 워크스페이스 42개 등록 저장소의 코드·문서·검증 착시·미커밋 상태를 동일 기준으로 전수 점검한 자가 감사 리포트 저장소입니다.
 - [**`github-gardenning`**](https://github.com/coralstay/github-gardenning): 다중 저장소를 읽기 전용으로 관측해 3×3 운영 매트릭스, 프롬프트→코드 인과 분석, 통합 한계 기록을 정리하는 관측 저장소입니다. 프로젝트 전반의 미해결 과제와 회귀 지점을 추적합니다.
 
-### AI 개발 실험 2 — 명령줄 제어 평면 · 개발·품질·운영 도구 (16개)
+### AI 개발 실험 2 — 명령줄 제어 평면 · 개발·품질·운영 도구 (15개)
 - [**`cli-showcase`**](https://github.com/coralstay/cli-showcase): 결정론적 명령줄 도구 제어 평면의 4대 아키텍처 패턴, 18종 실측 `GIF`, 오프라인 타입 파이프 경로 탐색 시제품(총 80종 카탈로그[`bin` 60종 + 운영체제 기본 20종] · 1,689 유효 경로)을 공개하는 쇼케이스 저장소입니다 *(라이브 모델 호출 평가는 대기 중)*.
 - [**`docsync`**](https://github.com/coralstay/docsync): 프로젝트 유형별 필수 문서 매트릭스, 통일 5절 `README.md` 가독성 규격, 원시 검증 산출물 재파싱을 오프라인으로 강제하는 문서 일관성 엔진입니다. 다중 저장소 통합 검증 허브 생성과 GitHub Actions 오프라인 검사 액션을 제공합니다.
 - [**`engineering-baselines`**](https://github.com/coralstay/engineering-baselines): 에이전트 친화 명령줄 도구 표준, 워크스페이스 단일 정본 카탈로그(`bin-cli-catalog.json`), 블랙박스 계약 감사기(`cli-audit`)와 매 턴 계측기(`cli-matrix`)를 관리하는 저장소입니다. 실험 1·2 공통 6대 축 평가 루브릭 초안(설계 중)을 보관합니다.
@@ -188,7 +188,6 @@
 - [**`session-checkpoints`**](https://github.com/coralstay/session-checkpoints): 다중 저장소에서 작업 중인 코딩 에이전트 세션의 상태를 결정론적으로 저장·복원하는 체크포인트 CLI(`ck`) 및 Python SDK입니다. 장기 작업 중단 후 컨텍스트 복구를 지원합니다.
 - [**`engineering-standards`**](https://github.com/coralstay/engineering-standards): `SWEBOK V4.0a`, `PMBOK 8th`, `ISO 29119` · `ISTQB` · `IEEE 1012` · `OWASP ASVS` 등 3대 공학 표준을 정리하고 검증하는 저장소입니다. 프로젝트와 도구 설계의 공통 표준 참조점으로 사용합니다.
 - [**`homebrew-tap`**](https://github.com/coralstay/homebrew-tap): `coralstay` macOS 앱과 명령줄 도구를 배포하는 공식 Homebrew Tap 저장소입니다. 릴리스 파이프라인에서 버전과 `SHA-256` 해시를 자동 동기화합니다.
-- [**`omnivim`**](https://github.com/coralstay/omnivim): JetBrains, VS Code, 터미널 환경에서 일관된 Vim 키바인딩을 유지하고 123개 실습 드릴을 제공하는 구성·훈련 저장소입니다. 설정 감사기와 회귀 테스트를 포함합니다.
 - [**`troubleshooting`**](https://github.com/coralstay/troubleshooting): 실제 시스템·네트워크 개발 과정에서 겪은 장애의 원인 분석, 최소 재현 코드, 해결 절차 및 [공용 진단 명령어 기준표](https://github.com/coralstay/troubleshooting/blob/main/docs/FREQUENT_DIAGNOSTIC_COMMANDS.md)를 기록하는 저장소입니다([`#1` Secretive SSH agent `short read`](https://github.com/coralstay/troubleshooting/blob/main/troubleshooting-1.md) · [`#2` 2009 Oracle `ORA-01000` · Java `Exception Propagation` 및 `2009`/`2026` 런타임 교체 재현](https://github.com/coralstay/troubleshooting/blob/main/troubleshooting-2.md)). 재현 가능한 테스트로 동일한 오류 재발을 방지합니다.
 - [**`coralstay`**](https://github.com/coralstay/coralstay): GitHub 프로필 대문(`README.md`)과 다중 저장소 통합 문서일치 검증 허브(`docs/docsync/HUB.md`), 일일·주간 자동 동기화 워크플로를 관리하는 메타 저장소입니다.
 - [**`.github`**](https://github.com/coralstay/.github): `coralstay` 계정 전역 기본 커뮤니티 건강 파일(`SECURITY.md`, `CONTRIBUTING.md`, `pull_request_template.md`)과 GitHub 표준 거버넌스 아키텍처 결정 기록(`ADR`), 3단계 보호 수준(`Strict`·`Standard`·`Baseline`) 규칙 집합 정본 및 원격 드리프트 감사 도구를 관리하는 특수 저장소입니다.
@@ -208,20 +207,12 @@
 ### 읽어야 할 문서 (1개)
 - [**`papers-i-must-read`**](https://github.com/coralstay/papers-i-must-read): 실험 1·2와 에이전트 공학·실전 시스템 작업을 진행하며 함께 읽어 두어야 할 13대 기둥 핵심 정본 72편(56편 공개 PDF 직통 · 72편 전수 187건 origin/main 코드 대조)과 전체 인용 254편 + 외부 DOI 81건(총 335건), GoodNotes 벡터 PDF 템플릿 3종, 19대 소프트웨어 공학 방법론, 실무 하네스 및 11개 기업 사례를 정리한 문서 저장소입니다. 20개 저장소 42건의 인용·방법론 감사 원장, 반증 가능한 실험 가설, 교안 AI 투입 양측 근거 원장(docs/08)을 함께 관리합니다.
 
-### 바이브코딩 · 미완성 · 설계·중단 저장소 (5개)
-- [**`pdf-flow-server`**](https://github.com/coralstay/pdf-flow-server): *(바이브코딩 · 미완성 · 개발 진행 중)* PDF 문서를 포터블 마크다운(`.pmd.md`)과 구조화 JSON으로 변환하기 위해 실험한 비동기 문서 처리 서버입니다. 핵심 변환 코어 미완성 및 바이브코딩 실험 단계로 핵심 포트폴리오에서 제외했습니다.
-- [**`pdf-flow-markdown`**](https://github.com/coralstay/pdf-flow-markdown): *(바이브코딩 · 미완성 · 규격·하네스)* 이미지 기반 PDF 읽기 흐름 보존 중간 표현(`flow.ir.v1`)과 포터블 마크다운(`pmd.v2`) 규격·하네스 실험 저장소입니다. 코어 구현 미착수로 핵심 목록에서 제외했습니다.
-- [**`crawl-forge`**](https://github.com/coralstay/crawl-forge): *(바이브코딩 · 설계 전용 · 코드 0줄)* `robots.txt`·`llms.txt` 준수 경계 기반 적응형 웹 수집 플랫폼 설계 명세 저장소입니다. 애플리케이션 구현 코드가 없어 핵심 목록에서 제외했습니다.
+### 바이브코딩 · 미완성 · 설계·중단 저장소 (1개)
 - [**`enclave-ssh-queue`**](https://github.com/coralstay/enclave-ssh-queue): *(바이브코딩 · 미완성 · macOS 전용)* AI 코딩 에이전트 변경 영향 범위·P4Merge Diff 확인과 Apple Secure Enclave Touch ID 승인을 실험 중인 메뉴바 SSH 에이전트입니다. 바이브코딩·미완성 상태로 핵심 목록에서 제외했습니다.
-- [**`pg-orm-boundary-lab`**](https://github.com/coralstay/pg-orm-boundary-lab): *(바이브코딩 · 비용 중단 · 1계층 미검증)* `PostgreSQL 18`과 `Hibernate 7` 간 영속성 경계 비교 랩 저장소입니다. 전용 클라우드 벤치마크 비용 부담으로 1계층 성능 실측을 중단해(`$0.00/월`) 핵심 목록에서 제외했습니다.
 
 ### 기타 공개 저장소 (2개)
 - [**`basisbook`**](https://github.com/coralstay/basisbook): Evidence-tracked cost estimation, hotel USALI 12th operations, P0/P1 budget optimization, and PDF-free 7-format deterministic Python engine (in progress)
 - [**`runtime-journey`**](https://github.com/coralstay/runtime-journey): 공개 저장소입니다.
-
-### 외부 포크 · 참조 저장소 (2개)
-- [**`langgraph`**](https://github.com/coralstay/langgraph): Build resilient agents.
-- [**`llama_index`**](https://github.com/coralstay/llama_index): LlamaIndex is the document processing platform for AI
 
 </details>
 <!-- github-metrics:end id="repo.directory" -->
